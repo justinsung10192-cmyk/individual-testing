@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://individual-testing.pages.dev/sitemap.xml
