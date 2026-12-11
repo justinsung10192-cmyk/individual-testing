@@ -249,8 +249,8 @@ body.locked{overflow:hidden}
 <section id="view-home" class="view on">
 <div class="intro">
 <h1>花幾分鐘，看看自己是什麼樣子</h1>
-<p>這裡有二十二個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了十個好玩的：性慾純潔、廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。做完會有一份簡單的結果說明，看看就好，不用太認真。</p>
-<div class="meta-line">共 <span id="testCountLabel">22</span> 個測驗 · 題庫 <span id="bankCountLabel">11000</span> 題 · 你已完成 <b id="doneCount">0</b> 個<span id="globalStat" style="display:none"> · 全站累計 <b id="globalTotal">0</b> 人次完成測驗</span></div>
+<p>這裡有二十二個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了十個好玩的：性慾純潔、廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。每套測驗的題目都是為它自己寫的，題數可以自己選，從 12 題的快速版到把題庫全部做完的完整版都有，不想答的題目可以直接跳過。做完會有一份簡單的結果說明，看看就好，不用太認真。</p>
+<div class="meta-line">共 <span id="testCountLabel">22</span> 個測驗 · 題庫 <span id="bankCountLabel">2095</span> 題 · 你已完成 <b id="doneCount">0</b> 個<span id="globalStat" style="display:none"> · 全站累計 <b id="globalTotal">0</b> 人次完成測驗</span></div>
 </div>
 <div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
 
@@ -657,7 +657,7 @@ return out;
 const eqDims={aware:"自我覺察",manage:"情緒管理",empathy:"同理心",social:"社交技巧"};
 const eqQ=[
 likert("我能很快察覺自己情緒正在變化","aware"),likert("我清楚知道自己生氣時真正的原因","aware"),
-likert("我會留意自己的身體反應（心跳、緊繃）來判斷壓力","aware"),likert("別人還沒開口，我就大概知道自己的心情狀態","aware"),
+likert("我會留意自己的身體反應（心跳、緊繃）來判斷壓力","aware"),likert("不用別人提醒，我通常就知道自己現在心情好不好","aware"),
 likert("我能分辨『累』和『煩躁』是不同的感受","aware"),likert("情緒低落時，我知道什麼方法能讓自己好一點","aware"),
 likert("生氣時我能先停下來，不立刻說出傷人的話","manage"),likert("遇到挫折，我能讓自己冷靜下來再處理","manage"),
 likert("我不會把工作／課業的情緒帶回家發洩","manage"),likert("焦慮時我有固定的方法讓自己安定（運動、呼吸、散步）","manage"),
@@ -1126,7 +1126,7 @@ dream:["夢境旅客","你每晚都像去旅行，夢境精彩到想寫下來分
 nightowl:["夜貓本貓","你白天昏昏欲睡，半夜卻精神百倍，靈感都在深夜報到。夜晚的安靜是你的充電站，只是你的肝可能有不同意見。偶爾早睡一天，體驗一下早晨的空氣也不錯。"]};
 const awkDims={socialawk:"社交尷尬",bodyawk:"肢體尷尬",talkawk:"嘴瓢尷尬",replay:"事後回想"};
 const awkQ=[
-...dimQs("我常在說完話後才發現氣氛冷掉了|我打招呼時常搞錯對方名字或關係|我會在電梯裡和陌生人陷入沉默地獄|我想打招呼結果對方根本沒看到我揮手|我說笑話常常只有自己笑|我會在群體中突然不知道手要放哪裡|我常把『你也來買東西喔』這種廢話當開場|我和不熟的人聊天會緊張到一直喝水|我常在別人講完話後接錯話或聽錯重點|我會對店員說出回錯話的經典句|我常在自我介紹時腦袋一片空白|我揮手打招呼才發現對方不是在跟我揮|我常在離開時對司機說『你也慢走』這種錯頻話","socialawk"),
+...dimQs("我常在說完話後才發現氣氛冷掉了|我打招呼時常搞錯對方名字或關係|我會在電梯裡和陌生人陷入沉默地獄|我想打招呼結果對方根本沒看到我揮手|我說笑話常常只有自己笑|我會在群體中突然不知道手要放哪裡|我常把『你也來買東西喔』這種廢話當開場|我和不熟的人聊天會緊張到一直喝水|我常在別人講完話後接錯話或聽錯重點|我曾對店員或司機說出回錯場合的話，講完才發現不對|我常在自我介紹時腦袋一片空白|我揮手打招呼才發現對方不是在跟我揮|我常在離開時對司機說『你也慢走』這種錯頻話","socialawk"),
 ...dimQs("我走路常撞到門框、桌角或透明門|我會在眾人面前跌倒或絆倒|我揮手打招呼時常撞到旁邊的人或東西|我坐下時常坐空或椅子發出怪聲|我吃東西常掉到衣服上|我會在安靜場合肚子叫超大聲|我打噴嚏或打嗝的時機總是最安靜的時候|我常把飲料打翻在尷尬的時機|我走路偶爾會同手同腳被朋友笑|我常在拍照時眨眼或表情失控|我在重要場合肚子叫的機率特別高|我運動時常跟不上節奏或同手同腳|我常被門夾到或被自己的腳絆倒","bodyawk"),
 ...dimQs("我常把心裡想的直接說出口來不及收回|我叫錯老師、老闆的稱呼（叫成家人之類的）|我常在嚴肅場合忍不住笑出來|我說話常結巴或詞不達意越描越黑|我會把秘密不小心說漏嘴|我常在道歉或告白時說錯重點|我接話太快結果接成完全不同的意思|我常把心裡的吐槽不小心講出來|我緊張時會語速爆炸沒人聽得懂|我常說完才意識到這句話很失禮|我會在安靜的教室或會議室讓手機突然外放|我常把訊息傳錯人或傳錯群組|我打字常打錯字造成天大的誤會","talkawk"),
 ...dimQs("我睡前會突然想起多年前的尷尬事然後腳趾抓地|我國中小時候的糗事我到現在還記得清清楚楚|我會反覆回想今天說錯的話想修改一百遍|別人都忘了只有我還在尷尬的事件超級多|我會因為想起糗事在路上突然抖一下|我常擔心自己剛才的表現是不是很奇怪|我會把尷尬畫面在腦中重播到睡不著|我覺得自己的糗事多到可以出一本書|我常在洗澡時想起最完美的回擊（但已經太晚了）|我會因為小糗事迴避那個人一陣子|我覺得尷尬記憶的保存期限是永久|我常想如果能回到那一刻我一定不會那樣|我會因為怕尷尬而放棄很多嘗試","replay")];
@@ -1180,7 +1180,7 @@ desireDims=P.desire.dims;DESIRE_DESC=P.desire.desc;
 bdsmDims=P.bdsm.dims;BDSM_DESC=P.bdsm.desc;
 desireQ=[];P.desire.groups.forEach(g=>{desireQ.push(...dimQs(g.texts,g.dim));});
 bdsmQ=[];P.bdsm.groups.forEach(g=>{bdsmQ.push(...dimQs(g.texts,g.dim));});
-expandBank(desireQ,500);expandBank(bdsmQ,500);
+
 DIM_DESC.desire=DESIRE_DESC;DIM_DESC.bdsm=BDSM_DESC;
 DIM_PREFIX.desire="DES";DIM_PREFIX.bdsm="BDSM";
 adultZoneData=P.zone;adultCodeNames=P.codeNames;
@@ -1201,8 +1201,7 @@ mount.innerHTML='<div class="adult-zone"><h2>18+ 專區 <span class="badge18">18
 +'<button class="btn" style="background:var(--red);border-color:var(--red)" onclick="openSetup(\'desire\')">'+esc(dt?dt.title:"")+'</button>'
 +'<button class="btn ghost" onclick="openSetup(\'bdsm\')">'+esc(bt?bt.title:"")+'</button>'
 +'</div></div>';
-const tc=document.getElementById("testCountLabel");if(tc)tc.textContent="24";
-const bc=document.getElementById("bankCountLabel");if(bc)bc.textContent="12000";
+updateBankCounts();
 const filters=document.getElementById("filters");
 if(filters&&!filters.querySelector('[data-f="18+"]')){
 const chip=document.createElement("button");chip.className="chip";chip.dataset.f="18+";chip.textContent="18+";
@@ -1214,50 +1213,6 @@ function enterAdultZone(){pendingAdultId=null;show("gate");}
 const DIM_DESC={attach:ATTACH_DESC,procrast:PROC_DESC,socanx:SOC_DESC,perf:PERF_DESC,happy:HAP_DESC,decision:DEC_DESC,pure:PURE_DESC,waste:WASTE_DESC,worker:WORKER_DESC,prodrag:PRODRAG_DESC,foodie:FOODIE_DESC,sleepy:SLEEPY_DESC,awkward:AWK_DESC,phone:PHONE_DESC,luck:LUCK_DESC,kid:KID_DESC};
 const DIM_PREFIX={attach:'ATT',procrast:'PRO',socanx:'SOC',perf:'PERF',happy:'HAP',decision:'DEC',pure:'PUR',waste:'WAS',worker:'WRK',prodrag:'PDR',foodie:'FOOD',sleepy:'SLP',awkward:'AWK',phone:'PHN',luck:'LUCK',kid:'KID'};
 
-const SCENES=[
-"段考前一晚，你坐在書桌前複習，手機在旁邊一直跳出訊息通知。",
-"小組報告前一天，隊友突然傳訊息說他負責的部分做不完，問你能不能幫忙收尾。",
-"週五晚上回到家，你把包包一放，整個人攤在沙發上滑手機。",
-"家庭聚餐上，長輩突然問起你的成績或工作，全桌的人都看向你。",
-"和好朋友約好週末出門，前一天晚上你躺在床上，想著明天的行程。",
-"新學期第一天，你走進一間全是陌生同學的教室，找了個空位坐下。",
-"打工或實習時，主管臨時交代一件你完全沒做過的新任務給你。",
-"深夜十二點，你還醒著，腦子裡反覆想著白天發生的一件小事。",
-"朋友在群組裡熱烈討論著一件事，大家都回了，只有你還沒想好要回什麼。",
-"你排隊等了很久，終於輪到你時，店員說你要的東西剛好賣完了。",
-"出門前你站在鏡子前，猶豫今天要穿哪一套、要不要多打扮一下。",
-"你收到一筆意外的小錢，像是紅包或獎金，正在想要怎麼用它。",
-"連假最後一天晚上，想到明天要上課或上班，你躺在床上翻來覆去。",
-"你和喜歡的人單獨待在同一個空間，氣氛安靜了幾秒，誰都還沒先開口。",
-"比賽或考試成績公布前，你站在公布欄前，心跳有點快。",
-"你傳了一則重要的訊息給對方，對方顯示已讀，卻隔了很久都沒回。",
-"假日早上，你原本想睡到自然醒，卻被家人的聲音和門外的動靜吵醒。",
-"團隊討論時，你的想法和多數人不一樣，現在輪到你發言了。",
-"你一個人走在回家的路上，耳機裡放著歌，天色慢慢暗了下來。",
-"到了月底，你看了一眼戶頭餘額，心裡盤算著剩下的日子要怎麼過。",
-"朋友臨時揪你出門唱歌或吃宵夜，你看了一眼時間和明天的行程。",
-"你在社群媒體上滑到同學或同事分享的生活近況，忍不住和自己比較了一下。",
-"計畫好的行程因為下雨或突發狀況被打亂，你站在原地想下一步怎麼辦。",
-"你身體很累、甚至有點不舒服的那天，還是一堆事情等著你處理。",
-"有人當面給了你一句評價，不管是稱讚還是批評，你當下愣了一下。",
-"你鼓起勇氣向別人開口求助，對方正在忙，你等著他的回應。",
-"截止日期就在明天，你打開檔案，發現進度比想像中落後不少。",
-"你和伴侶或家人因為一件小事起了口角，房間裡的氣氛有點僵。",
-"放假在家一整天，你沒什麼特別的安排，時間慢慢地過。",
-"你剛認識一群新朋友，大家正聊得開心，你想加入他們的話題。"
-];
-function scenarioText(scene,core){
-core=String(core).trim();
-if(/[？?]$/.test(core))return '【情境】'+scene+core;
-const s=core.replace(/。+$/,'').replace(/自我/g,'\u0001').replace(/我/g,'你').replace(/\u0001/g,'自我');
-return '【情境】'+scene+(s.indexOf('你')===0?'這時候，':'這時候的你，')+s+'。';
-}
-function expandBank(qs,target){
-const snap=qs.slice();const seen={};qs.forEach(q=>{seen[q.t]=1;});
-for(const sc of SCENES){if(qs.length>=target)break;for(const b of snap){if(qs.length>=target)break;const t=scenarioText(sc,b.t);if(seen[t])continue;seen[t]=1;const v={t:t,opts:b.opts};if(b.dim)v.dim=b.dim;qs.push(v);}}
-return qs;
-}
-
 IQ_GENS.push(
 ()=>{const a=rnd(11,99),b=rnd(11,99);return mkQ(a+" + "+b+" = ？",a+b,[a+b+10,a+b-10,a+b+1]);},
 ()=>{const a=rnd(3,19),b=rnd(3,19);return mkQ(a+" × "+b+" = ？",a*b,[a*b+a,a*b-b,(a+1)*b]);},
@@ -1266,7 +1221,6 @@ IQ_GENS.push(
 ()=>{const a=rnd(2,12),b=rnd(2,12);return mkQ("若 x+"+a+"="+ (a+b)+"，則 x = ？",b,[b+1,b+a,Math.max(1,b-1)]);},
 ()=>{const n=rnd(3,15);return mkQ("一個正方形邊長 "+n+"，周長是？",4*n,[2*n,n*n,4*n+4]);}
 );
-[mbtiQ,eqQ,loveQ,carQ,strQ,attachQ,procQ,socQ,perfQ,hapQ,decQ,pureQ,wasteQ,workerQ,prodragQ,foodieQ,sleepyQ,awkQ,phoneQ,luckQ,kidQ].forEach(b=>expandBank(b,500));
 (function(){let guard=0;while(iqQ.length<500&&guard++<40){const add=genIQ(500-iqQ.length,iqQ.map(q=>q.t));if(!add.length)break;iqQ.push(...add);}})();
 
 const TESTS=[
@@ -1356,16 +1310,21 @@ history.forEach(h=>{if(ensureReportMeta(h))_metaDirty=true;});
 if(_metaDirty)saveHistory();
 
 function bankSize(t){return t.qs.length;}
+function updateBankCounts(){
+const tc=document.getElementById("testCountLabel");if(tc)tc.textContent=String(TESTS.length);
+const bc=document.getElementById("bankCountLabel");if(bc)bc.textContent=String(TESTS.reduce((a,t)=>a+t.qs.length,0));
+}
 function renderGrid(f){
 $('#testGrid').innerHTML=TESTS.filter(t=>f==='all'||t.cat===f).map(t=>{
 const done=history.find(h=>h.id===t.id);
 const st=(statsCache&&statsCache.tests&&statsCache.tests[t.id]&&typeof statsCache.tests[t.id].total==='number')?statsCache.tests[t.id].total:null;
 return `<article class="card${t.adult?' adult':''}"><span class="tag">${esc(t.cat)}${t.adult?' · <span class="badge18">18+</span>':''}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>
-<div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12–200 題</span>${st!==null?`<span>· 已有 ${Number(st)||0} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${esc(done.headline)}</span>`:''}</div>
+<div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12 題起</span>${st!==null?`<span>· 已有 ${Number(st)||0} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${esc(done.headline)}</span>`:''}</div>
 <button class="btn" ${t.adult?'style="background:var(--red);border-color:var(--red)"':''} onclick="openSetup('${t.id}')">${done?'再做一次':(t.adult?'確認年齡並開始':'開始')}</button></article>`;}).join('');
 }
 document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderGrid(c.dataset.f);});
 renderGrid('all');
+updateBankCounts();
 $('#doneCount').textContent=history.length;
 
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
@@ -1386,7 +1345,7 @@ const TIERS=[
 {key:'std',name:'標準版',n:-1,note:'題數剛好，最多人選這個'},
 {key:'pro',name:'多一點',n:60,note:'題目多一點，結果穩一點'},
 {key:'deep',name:'深度版',n:100,note:'想認真做一次選這個'},
-{key:'full',name:'完整版',n:200,note:'從題庫抽 200 題，做到最完整，需要多一點時間'}
+{key:'full',name:'完整版',n:200,note:'把這個測驗的題目全部做完，最完整，需要多一點時間'}
 ];
 let setupId=null,setupTier='std',curTierName='';
 
@@ -1415,7 +1374,10 @@ show('setup');
 }
 function renderTiers(){
 const test=TESTS.find(t=>t.id===setupId);
-$('#tierOpts').innerHTML=TIERS.map((tr,i)=>{
+const seenCounts={};
+const tiers=TIERS.filter(tr=>{const c=tierCount(test,tr);if(seenCounts[c])return false;seenCounts[c]=1;return true;});
+if(!tiers.find(t=>t.key===setupTier))setupTier='std';
+$('#tierOpts').innerHTML=tiers.map((tr,i)=>{
 const c=tierCount(test,tr);
 return `<button class="opt ${setupTier===tr.key?'sel':''}" onclick="pickTier('${tr.key}')"><span class="k">${'ABCDE'[i]}</span><span><b>${tr.name} · ${c} 題</b>（約 ${estMins(test,c)} 分鐘）<br><span style="color:var(--muted);font-size:13.5px">${tr.note}</span></span></button>`;}).join('');
 }
