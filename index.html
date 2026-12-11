@@ -169,7 +169,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 </div>
 
 <div class="sec-title"><h2>和朋友比一比</h2></div>
-<p style="color:var(--muted);font-size:14.5px;max-width:600px;margin:6px 0 0">每份結果都會有一組代碼，像是 MBTI-INTJ-84。把代碼傳給朋友，再到「結果比較」貼上兩個人的代碼，就能並排看。不用註冊。</p>
+<p style="color:var(--muted);font-size:14.5px;max-width:600px;margin:6px 0 0">每份結果都會有一組代碼，像是 MBTI-INTJ-84。結果頁有「分享結果」可以傳連結給朋友（朋友打開連結會自動帶入你的代碼）、「限動圖卡」可以把結果做成直式圖片下載或直接分享到 Instagram 限時動態；也可以把代碼傳給朋友，再到「結果比較」貼上兩個人的代碼並排看。不用註冊。</p>
 </section>
 
 <!-- QUIZ -->
@@ -229,6 +229,8 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <!-- RESULT -->
 <section id="view-result" class="view"><div id="resultBox"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn" id="btnShare">分享結果</button>
+<button class="btn ghost" id="btnStory">限動圖卡</button>
 <button class="btn navy" id="btnCopyResult">複製摘要</button>
 <button class="btn ghost" id="btnDownload">下載結果 (.txt)</button>
 <button class="btn ghost" id="btnAgain">再做一次</button>
@@ -1075,11 +1077,51 @@ bound:["界線溝通型","比起角色，你最在意的是規則本身：知情
 const DIM_DESC={attach:ATTACH_DESC,procrast:PROC_DESC,socanx:SOC_DESC,perf:PERF_DESC,happy:HAP_DESC,decision:DEC_DESC,pure:PURE_DESC,waste:WASTE_DESC,worker:WORKER_DESC,prodrag:PRODRAG_DESC,foodie:FOODIE_DESC,sleepy:SLEEPY_DESC,awkward:AWK_DESC,phone:PHONE_DESC,luck:LUCK_DESC,kid:KID_DESC,desire:DESIRE_DESC,bdsm:BDSM_DESC};
 const DIM_PREFIX={attach:'ATT',procrast:'PRO',socanx:'SOC',perf:'PERF',happy:'HAP',decision:'DEC',pure:'PUR',waste:'WAS',worker:'WRK',prodrag:'PDR',foodie:'FOOD',sleepy:'SLP',awkward:'AWK',phone:'PHN',luck:'LUCK',kid:'KID',desire:'DES',bdsm:'BDSM'};
 
-/* ============ 題庫擴充至 500 題（情境變化題，計分與原題相同） ============ */
-const CTX=["在學校或課堂上，","在工作或實習時，","和家人相處時，","和朋友相處時，","在團隊合作中，","獨處的時候，","最近一個月，","面對壓力時，","在新的環境裡，","和伴侶或喜歡的人相處時，","在社群媒體上，","週末休息時，","遇到突發狀況時，","做重要決定時，","和陌生人互動時，","在比賽或考試前，","日常生活中，","睡前回想一天時，","被別人評價時，","面對截止日期時，","在聚會場合中，","處理金錢相關的事時，","學習新事物時，","和長輩相處時，","在網路上互動時，","身體疲累時，","心情低落時，","被交付新任務時，","計畫被打亂時，","需要向人求助時，"];
+/* ============ 題庫擴充至 500 題（情境敘述題，計分與原題相同） ============ */
+/* 每道核心題各配一個具體情境來敘述：先給一個真實場景，再把核心敘述放進情境裡。
+   陳述句的第一人稱改用「你」來描述身處情境中的作答者（「自我」等複合詞不替換）；
+   問句型核心題則在情境後直接接上原本的問題。 */
+const SCENES=[
+"段考前一晚，你坐在書桌前複習，手機在旁邊一直跳出訊息通知。",
+"小組報告前一天，隊友突然傳訊息說他負責的部分做不完，問你能不能幫忙收尾。",
+"週五晚上回到家，你把包包一放，整個人攤在沙發上滑手機。",
+"家庭聚餐上，長輩突然問起你的成績或工作，全桌的人都看向你。",
+"和好朋友約好週末出門，前一天晚上你躺在床上，想著明天的行程。",
+"新學期第一天，你走進一間全是陌生同學的教室，找了個空位坐下。",
+"打工或實習時，主管臨時交代一件你完全沒做過的新任務給你。",
+"深夜十二點，你還醒著，腦子裡反覆想著白天發生的一件小事。",
+"朋友在群組裡熱烈討論著一件事，大家都回了，只有你還沒想好要回什麼。",
+"你排隊等了很久，終於輪到你時，店員說你要的東西剛好賣完了。",
+"出門前你站在鏡子前，猶豫今天要穿哪一套、要不要多打扮一下。",
+"你收到一筆意外的小錢，像是紅包或獎金，正在想要怎麼用它。",
+"連假最後一天晚上，想到明天要上課或上班，你躺在床上翻來覆去。",
+"你和喜歡的人單獨待在同一個空間，氣氛安靜了幾秒，誰都還沒先開口。",
+"比賽或考試成績公布前，你站在公布欄前，心跳有點快。",
+"你傳了一則重要的訊息給對方，對方顯示已讀，卻隔了很久都沒回。",
+"假日早上，你原本想睡到自然醒，卻被家人的聲音和門外的動靜吵醒。",
+"團隊討論時，你的想法和多數人不一樣，現在輪到你發言了。",
+"你一個人走在回家的路上，耳機裡放著歌，天色慢慢暗了下來。",
+"到了月底，你看了一眼戶頭餘額，心裡盤算著剩下的日子要怎麼過。",
+"朋友臨時揪你出門唱歌或吃宵夜，你看了一眼時間和明天的行程。",
+"你在社群媒體上滑到同學或同事分享的生活近況，忍不住和自己比較了一下。",
+"計畫好的行程因為下雨或突發狀況被打亂，你站在原地想下一步怎麼辦。",
+"你身體很累、甚至有點不舒服的那天，還是一堆事情等著你處理。",
+"有人當面給了你一句評價，不管是稱讚還是批評，你當下愣了一下。",
+"你鼓起勇氣向別人開口求助，對方正在忙，你等著他的回應。",
+"截止日期就在明天，你打開檔案，發現進度比想像中落後不少。",
+"你和伴侶或家人因為一件小事起了口角，房間裡的氣氛有點僵。",
+"放假在家一整天，你沒什麼特別的安排，時間慢慢地過。",
+"你剛認識一群新朋友，大家正聊得開心，你想加入他們的話題。"
+];
+function scenarioText(scene,core){
+core=String(core).trim();
+if(/[？?]$/.test(core))return '【情境】'+scene+core;
+const s=core.replace(/。+$/,'').replace(/自我/g,'\u0001').replace(/我/g,'你').replace(/\u0001/g,'自我');
+return '【情境】'+scene+(s.indexOf('你')===0?'這時候，':'這時候的你，')+s+'。';
+}
 function expandBank(qs,target){
 const snap=qs.slice();const seen={};qs.forEach(q=>{seen[q.t]=1;});
-for(const ctx of CTX){if(qs.length>=target)break;for(const b of snap){if(qs.length>=target)break;const t=ctx+b.t;if(seen[t])continue;seen[t]=1;const v={t:t,opts:b.opts};if(b.dim)v.dim=b.dim;qs.push(v);}}
+for(const sc of SCENES){if(qs.length>=target)break;for(const b of snap){if(qs.length>=target)break;const t=scenarioText(sc,b.t);if(seen[t])continue;seen[t]=1;const v={t:t,opts:b.opts};if(b.dim)v.dim=b.dim;qs.push(v);}}
 return qs;
 }
 /* IQ 補充產生器（範圍更大，確保唯一題量充足） */
@@ -1448,6 +1490,77 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{t
 $('#btnAgain').onclick=()=>{if(lastResult)openSetup(lastResult.id);};
 $('#btnHome2').onclick=()=>show('home');
 
+/* ============ 分享（連結／限動圖卡） ============ */
+/* 分享連結指向公開部署的網站網址，不讀取本頁網址；連結帶有結果代碼，
+   朋友打開後會自動把代碼填進「結果比較」的朋友欄位（見檔末處理）。 */
+const SITE_URL='https://individual-testing.pages.dev';
+function shareLink(r){return SITE_URL+'/#r='+encodeURIComponent(r.code);}
+function shareText(r){return '我在心理測驗做了「'+r.testTitle+'」，結果是：'+r.headline+'（代碼 '+r.code+'）— '+r.summary;}
+$('#btnShare').onclick=async()=>{
+if(!lastResult)return;const r=lastResult;const url=shareLink(r);const text=shareText(r);
+if(navigator.share){
+try{await navigator.share({title:'心理測驗結果',text:text,url:url});return;}
+catch(e){if(e&&e.name==='AbortError')return;}
+}
+copyText(text+'\n'+url,'已複製分享內容，去貼給朋友吧');
+};
+function storyBars(r){
+const tmp=document.createElement('div');tmp.innerHTML=r.bars||'';
+return Array.prototype.slice.call(tmp.querySelectorAll('.bar-row')).slice(0,5).map(row=>{
+const fl=row.querySelector('.fl'),b=row.querySelector('b'),sp=row.querySelector('span');
+return {label:sp?sp.textContent:'',pct:fl?parseFloat(fl.style.width)||0:0,val:b?b.textContent:''};
+});
+}
+function wrapLines(ctx,text,maxW){
+const lines=[];let line='';
+for(const ch of String(text)){const t=line+ch;if(line&&ctx.measureText(t).width>maxW){lines.push(line);line=ch;}else line=t;}
+if(line)lines.push(line);return lines;
+}
+function roundRectPath(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawStoryCard(r){
+const W=1080,H=1920;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+ctx.fillStyle='#fcfcfb';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#3a5f4f';ctx.fillRect(0,0,W,26);
+let y=170;
+ctx.fillStyle='#73716a';ctx.font='500 34px "Noto Sans TC",sans-serif';ctx.fillText(r.testTitle,90,y);
+y+=100;ctx.fillStyle='#23231f';ctx.font='700 68px "Noto Sans TC",sans-serif';
+wrapLines(ctx,r.headline,900).slice(0,3).forEach(l=>{ctx.fillText(l,90,y);y+=94;});
+y+=30;ctx.fillStyle='#3a5f4f';ctx.font='700 140px "Noto Sans TC",sans-serif';ctx.fillText(String(r.score),90,y+105);
+ctx.fillStyle='#73716a';ctx.font='500 32px "Noto Sans TC",sans-serif';ctx.fillText(r.scoreLabel,90,y+158);
+y+=215;
+ctx.fillStyle='#23231f';ctx.font='600 34px "Noto Sans TC",sans-serif';ctx.fillText(r.barsTitle||'各面向分數',90,y);y+=56;
+storyBars(r).forEach(row=>{
+ctx.font='500 32px "Noto Sans TC",sans-serif';ctx.fillStyle='#23231f';ctx.fillText(row.label,90,y+32);
+ctx.fillStyle='#f4f3ef';roundRectPath(ctx,90,y+46,720,20,10);ctx.fill();
+ctx.fillStyle='#3a5f4f';roundRectPath(ctx,90,y+46,Math.max(20,720*Math.min(100,row.pct)/100),20,10);ctx.fill();
+ctx.font='700 32px "Noto Sans TC",sans-serif';ctx.fillStyle='#23231f';ctx.fillText(row.val,836,y+66);
+y+=92;
+});
+y+=16;ctx.font='400 36px "Noto Sans TC",sans-serif';ctx.fillStyle='#3d3d38';
+wrapLines(ctx,r.summary,900).slice(0,5).forEach(l=>{if(y<1480){ctx.fillText(l,90,y);y+=58;}});
+ctx.fillStyle='#f4f3ef';roundRectPath(ctx,90,1560,900,120,12);ctx.fill();
+ctx.fillStyle='#73716a';ctx.font='500 30px "Noto Sans TC",sans-serif';ctx.fillText('結果代碼',130,1614);
+ctx.fillStyle='#23231f';ctx.font='700 44px "Noto Sans TC",sans-serif';ctx.fillText(r.code,130,1664);
+ctx.fillStyle='#73716a';ctx.font='400 30px "Noto Sans TC",sans-serif';
+ctx.fillText('心理測驗平台 · '+SITE_URL.replace('https://',''),90,1782);
+ctx.fillText('結果僅供娛樂參考，不是專業診斷',90,1836);
+return cv;
+}
+$('#btnStory').onclick=()=>{
+if(!lastResult)return;const r=lastResult;ensureReportMeta(r);
+drawStoryCard(r).toBlob(async blob=>{
+if(!blob){toast('圖卡產生失敗，請再試一次');return;}
+const file=new File([blob],'測驗結果-'+r.code+'.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+try{await navigator.share({files:[file],title:'心理測驗結果',text:shareText(r)});return;}
+catch(e){if(e&&e.name==='AbortError')return;}
+}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+toast('圖卡已下載，打開 Instagram 限時動態把圖放上去吧');
+},'image/png');
+};
+
 /* ============ 全站統計（匿名計數後端） ============ */
 const STATS_API='https://mindlab-stats-api.justinsung1019-2.workers.dev';
 /* 後端 result_code 用現有計分的結果代碼：MBTI 用四字母類型（如 INTJ），
@@ -1554,6 +1667,14 @@ $('#cmpOut').innerHTML=`<div class="cmp-grid">
 <div class="box"><h4>朋友的結果</h4><p style="margin:0"><b>${esc(b.kind)}</b><br>代碼：<code>${esc(b.raw)}</code><br>結果明細：${esc(b.detail||'—')}</p></div></div>
 <div class="box" style="margin-top:14px"><h4>看起來如何</h4><p style="margin:0;font-size:14.5px">${same?`你們做的是同一套「${esc(a.kind)}」，可以直接對照結果明細：相同代表你們在這個面向上非常接近；不同則代表風格互補，適合互相學習對方的做法。建議把兩份完整報告並排看，特別比較「需要留意」的部分，往往能解釋你們相處時的摩擦點。`:`你們做的是不同測驗（${esc(a.kind)} vs ${esc(b.kind)}），分數不能直接相比。想真正比較，請兩人都完成同一套測驗後，再用代碼對照。`}</p></div>`;
 };
+/* 分享連結：網址帶有 #r=代碼 時，自動把代碼填進「結果比較」的朋友欄位並開啟比較頁 */
+(function(){
+const m=(location.hash||'').match(/[#&]r=([^&]+)/);if(!m)return;
+let code=m[1];try{code=decodeURIComponent(code);}catch(e){}
+const p=parseCode(code);if(!p)return;
+$('#cmpB').value=p.raw;show('compare');
+toast('朋友分享了他的結果代碼，已幫你填好，貼上你的代碼就能比較');
+})();
 </script>
 </body>
 </html>
