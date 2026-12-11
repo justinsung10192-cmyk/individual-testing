@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
-<meta name="description" content="洞心心理測驗Find Myself Testing 提供 MBTI 人格測驗、IQ 智力測驗、EQ 情緒智商、愛情類型、職業適性、壓力指數、依附風格、完美主義、幸福感、決策風格等 21 種免費測驗（題庫共 21000 題），免註冊即可開始，了解自己的性格、情緒與職涯傾向。另有 10 種社群測驗與 50 種小遊戲（含多人同樂）。結果僅供娛樂與自我探索參考。"/>
+<meta name="description" content="洞心心理測驗Find Myself Testing 提供 MBTI 人格測驗、IQ 智力測驗、EQ 情緒智商、愛情類型、職業適性、壓力指數、依附風格、完美主義、幸福感、決策風格等 21 種免費測驗（題庫共 21000 題），免註冊即可開始，了解自己的性格、情緒與職涯傾向。另有 10 種社群測驗與 60 種小遊戲（含多人同樂、北爛專區與 3D 遊戲）。結果僅供娛樂與自我探索參考。"/>
 <meta name="keywords" content="洞心心理測驗,Find Myself Testing,心理測驗,MBTI測驗,MBTI人格測驗,IQ測驗,智力測驗,EQ測驗,情緒智商,愛情測驗,職業適性測驗,壓力測驗,依附風格測驗,幸福感測驗,免費心理測驗,線上心理測驗"/>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
 <meta name="author" content="洞心心理測驗Find Myself Testing"/>
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="洞心心理測驗Find Myself Testing"/>
 <meta property="og:locale" content="zh_TW"/>
 <meta property="og:title" content="洞心心理測驗Find Myself Testing｜MBTI、IQ、EQ 等 21 種免費心理測驗"/>
-<meta property="og:description" content="洞心心理測驗Find Myself Testing 提供 MBTI 人格測驗、IQ 智力測驗、EQ 情緒智商、愛情類型、職業適性、壓力指數、依附風格、完美主義、幸福感、決策風格等 21 種免費測驗（題庫共 21000 題），免註冊即可開始，了解自己的性格、情緒與職涯傾向。另有 10 種社群測驗與 50 種小遊戲（含多人同樂）。"/>
+<meta property="og:description" content="洞心心理測驗Find Myself Testing 提供 MBTI 人格測驗、IQ 智力測驗、EQ 情緒智商、愛情類型、職業適性、壓力指數、依附風格、完美主義、幸福感、決策風格等 21 種免費測驗（題庫共 21000 題），免註冊即可開始，了解自己的性格、情緒與職涯傾向。另有 10 種社群測驗與 60 種小遊戲（含多人同樂、北爛專區與 3D 遊戲）。"/>
 <meta property="og:url" content="https://findmyself-testing.pages.dev/"/>
 <meta property="og:image" content="https://findmyself-testing.pages.dev/icon-512.png"/>
 <meta property="og:image:type" content="image/png"/>
@@ -36,7 +36,7 @@
       "@id": "https://findmyself-testing.pages.dev/#website",
       "url": "https://findmyself-testing.pages.dev/",
       "name": "洞心心理測驗Find Myself Testing",
-      "description": "洞心心理測驗Find Myself Testing 提供 MBTI 人格測驗、IQ 智力測驗、EQ 情緒智商、愛情類型、職業適性、壓力指數、依附風格、完美主義、幸福感、決策風格等 21 種免費測驗（題庫共 21000 題），免註冊即可開始，了解自己的性格、情緒與職涯傾向。另有 10 種社群測驗與 50 種小遊戲（含多人同樂）。結果僅供娛樂與自我探索參考。",
+      "description": "洞心心理測驗Find Myself Testing 提供 MBTI 人格測驗、IQ 智力測驗、EQ 情緒智商、愛情類型、職業適性、壓力指數、依附風格、完美主義、幸福感、決策風格等 21 種免費測驗（題庫共 21000 題），免註冊即可開始，了解自己的性格、情緒與職涯傾向。另有 10 種社群測驗與 60 種小遊戲（含多人同樂、北爛專區與 3D 遊戲）。結果僅供娛樂與自我探索參考。",
       "inLanguage": "zh-Hant"
     },
     {
@@ -397,6 +397,26 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 .legal-admin-entry{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);text-align:right}
 .legal-admin-entry button{border:0;background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;padding:4px 2px}
 .legal-admin-entry button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* ===== 北爛專區與 3D 遊戲 ===== */
+.g-gauge{height:14px;max-width:420px;margin:12px auto 0;border:1px solid var(--line);border-radius:999px;background:var(--surface2);overflow:hidden}
+.g-gauge i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .12s linear}
+.hold-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bubble-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:400px;margin:16px auto 0}
+.bubble{aspect-ratio:1;border-radius:50%;border:1px solid rgba(58,95,79,.35);cursor:pointer;padding:0;touch-action:manipulation;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(183,211,174,.55) 38%,rgba(58,95,79,.28) 78%);box-shadow:inset 0 -4px 8px rgba(58,95,79,.25),0 2px 4px rgba(0,0,0,.12)}
+.bubble:active{transform:scale(.94)}
+.bubble.popped{background:radial-gradient(circle at 50% 50%,rgba(58,95,79,.12),rgba(58,95,79,.3) 70%);box-shadow:inset 0 3px 8px rgba(0,0,0,.28);transform:scale(.9);cursor:default}
+.cube-scene{height:290px;display:grid;place-items:center;perspective:760px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;margin-top:8px}
+.cube-scene:active{cursor:grabbing}
+.cube3d{width:150px;height:150px;position:relative;transform-style:preserve-3d}
+.cube-face{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2px;border:2px solid rgba(255,255,255,.7);border-radius:16px;color:#fff;font-weight:700;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.cube-face b{font-size:30px;line-height:1.1}
+.cube-face span{font-size:14px;opacity:.92}
+@keyframes cubeShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.cube-shake{animation:cubeShake .45s ease}
+.tissue-wrap{max-width:420px;margin:16px auto 0;text-align:center}
+.tissue-roll{width:118px;height:118px;margin:0 auto;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--surface2) 0 16%,#fff 17% 34%,#eef1ee 35% 52%,#fff 53% 70%,#e7ece7 71% 88%,#fff 89%);box-shadow:0 6px 16px rgba(0,0,0,.14);transition:transform .15s}
+.tissue-paper{width:96px;height:26px;margin:-8px auto 0;background:repeating-linear-gradient(180deg,#fff 0 34px,#dfe5df 34px 36px);border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 8px 14px rgba(0,0,0,.1);transition:height .12s ease}
+@media(prefers-reduced-motion:reduce){.cube-shake{animation:none}.g-gauge i,.tissue-paper{transition:none}}
 </style>
 </head>
 <body>
@@ -502,7 +522,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </svg>
 <figcaption>從人格、情緒到生活狀態，慢慢看見自己。</figcaption>
 </figure>
-<p>這裡有二十一個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了九個好玩的：廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。每套測驗的題目都是為它自己寫的，題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。智力測驗例外：固定 30 題，先選年齡層，題目以圖形幾何為主、難度一路往上爬，最後還有超難題，結果會依答對的難度和花費的時間一起算。做完會有一份簡單的結果說明，看看就好，不用太認真。另外還有 10 種社群測驗可以出題考朋友，和 50 種小遊戲（其中 10 種是多人同樂），用上方分頁切換就好，不用一直往下滑。</p>
+<p>這裡有二十一個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了九個好玩的：廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。每套測驗的題目都是為它自己寫的，題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。智力測驗例外：固定 30 題，先選年齡層，題目以圖形幾何為主、難度一路往上爬，最後還有超難題，結果會依答對的難度和花費的時間一起算。做完會有一份簡單的結果說明，看看就好，不用太認真。另外還有 10 種社群測驗可以出題考朋友，和 60 種小遊戲（其中 10 種是多人同樂，還有北爛專區和 3D 遊戲），用上方分頁切換就好，不用一直往下滑。</p>
 <div class="meta-line">共 <span id="testCountLabel">21</span> 個測驗 · 題庫 <span id="bankCountLabel">21000</span> 題 · 你已完成 <b id="doneCount">0</b> 個<span id="globalStat" style="display:none"> · 全站累計 <b id="globalTotal">0</b> 人次完成測驗</span></div>
 </div>
 <div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。作答途中會自動暫存在這台裝置，不小心跳出去、重新整理或關掉再開，都可以回來繼續。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
@@ -510,7 +530,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <div class="home-tabs" role="tablist" aria-label="主頁分頁">
 <button class="home-tab on" role="tab" aria-selected="true" data-home-tab="tests" onclick="switchHomeTab('tests')">心理測驗<small>21 種 · 題庫 21000 題</small></button>
 <button class="home-tab" role="tab" aria-selected="false" data-home-tab="friend" onclick="switchHomeTab('friend')">社群測驗<small>10 種 · 朋友排行榜</small></button>
-<button class="home-tab" role="tab" aria-selected="false" data-home-tab="games" onclick="switchHomeTab('games')">小遊戲<small>50 種 · 含多人同樂</small></button>
+<button class="home-tab" role="tab" aria-selected="false" data-home-tab="games" onclick="switchHomeTab('games')">小遊戲<small>60 種 · 含 3D 與北爛專區</small></button>
 </div>
 
 <div class="home-panel on" id="panel-tests" role="tabpanel">
@@ -548,10 +568,12 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </div>
 
 <div class="home-panel" id="panel-games" role="tabpanel">
-<div class="sec-title"><h2>小遊戲</h2><p>50 種小遊戲，含 10 種多人同樂（同裝置輪流／同畫面對戰），手機就能玩，結果可以分享。</p></div>
-<div class="search-row"><input type="text" id="gameSearch" placeholder="搜尋 50 種遊戲，例如：2048、貪吃蛇、轉盤…" aria-label="搜尋遊戲" autocomplete="off"></div>
+<div class="sec-title"><h2>小遊戲</h2><p>60 種小遊戲，含 10 種多人同樂（同裝置輪流／同畫面對戰）、北爛專區和 3D 遊戲（透視賽車、第一人稱迷宮、旋轉方塊），手機就能玩，結果可以分享。</p></div>
+<div class="search-row"><input type="text" id="gameSearch" placeholder="搜尋 60 種遊戲，例如：3D、泡泡紙、拍蚊子、2048…" aria-label="搜尋遊戲" autocomplete="off"></div>
 <div class="toolbar" id="gameFilters">
 <button class="chip on" data-gf="all">全部</button>
+<button class="chip" data-gf="北爛專區">北爛專區</button>
+<button class="chip" data-gf="3D遊戲">3D 遊戲</button>
 <button class="chip" data-gf="反應">反應速度</button>
 <button class="chip" data-gf="腦力">腦力記憶</button>
 <button class="chip" data-gf="運氣">運氣占卜</button>
@@ -4849,6 +4871,16 @@ else if(id==='bomb')renderBomb();
 else if(id==='werewolf')renderWerewolf();
 else if(id==='drawguess')renderDrawGuess();
 else if(id==='charades')renderCharades();
+else if(id==='race3d')renderRace3d();
+else if(id==='jump3d')renderJump3d();
+else if(id==='maze3d')renderMaze3d();
+else if(id==='cube3d')renderCube3d();
+else if(id==='bubble')renderBubble();
+else if(id==='mosquito')renderMosquito();
+else if(id==='tissue')renderTissue();
+else if(id==='shake')renderShake();
+else if(id==='burger')renderBurger();
+else if(id==='sleep')renderSleep();
 show('game');
 }
 /* ===== 主頁分頁與遊戲清單 ===== */
@@ -4858,6 +4890,16 @@ document.querySelectorAll('[data-home-tab]').forEach(function(b){const on=b.data
 }
 function backToGames(){show('home');switchHomeTab('games');}
 const GAMES=[
+{id:'race3d',cat:'3D遊戲',tags:['北爛專區'],title:'3D 賽車閃避',desc:'透視高速公路往前衝，左右換車道閃開前面的車，越開越快。'},
+{id:'jump3d',cat:'3D遊戲',tags:['北爛專區'],title:'3D 跳跳方塊',desc:'按住蓄力、放開跳到下一個立體平台，跳太短太遠都掉下去。'},
+{id:'maze3d',cat:'3D遊戲',tags:['北爛專區'],title:'3D 迷宮走出',desc:'第一人稱走迷宮，轉向、前進，找到發光的出口門走出去。'},
+{id:'cube3d',cat:'3D遊戲',tags:['北爛專區'],title:'3D 旋轉方塊找面大賽',desc:'拖曳旋轉立體方塊，把指定的面轉到正前方，共 5 回合拚速度。'},
+{id:'bubble',cat:'北爛專區',title:'捏泡泡紙無限版',desc:'30 秒狂捏泡泡，捏完一張自動換新還加秒，啵啵啵超療癒。'},
+{id:'mosquito',cat:'北爛專區',title:'拍蚊子大賽',desc:'30 秒拍扁亂飛的蚊子，金色蚊子值 5 分但飛超快。'},
+{id:'tissue',cat:'北爛專區',title:'抽衛生紙大賽',desc:'15 秒連點狂抽衛生紙，看能抽幾公尺，小心紙會斷。'},
+{id:'shake',cat:'北爛專區',title:'搖飲料搖到爆',desc:'狂搖珍珠奶茶把壓力搖到 100% 爆開，越快爆越厲害。'},
+{id:'burger',cat:'北爛專區',title:'疊漢堡大賽',desc:'食材左右滑動，抓準時機放下，漢堡越疊越窄越晃。'},
+{id:'sleep',cat:'北爛專區',title:'上課偷睡覺',desc:'老師背對黑板時按住偷睡，轉頭前快放開，被抓就結束。'},
 {id:'reaction',cat:'反應',title:'反應力測驗',desc:'等畫面變綠立刻點下去，三回合取平均，你是閃電俠還是樹懶？'},
 {id:'truth',cat:'派對',title:'真心話大冒險轉盤',desc:'轉到什麼就做什麼，題目都幫你想好了，和朋友輪流轉。'},
 {id:'food',cat:'運氣',title:'今天吃什麼轉盤',desc:'選擇困難交給轉盤，轉到什麼吃什麼，不許反悔。'},
@@ -4912,7 +4954,7 @@ const GAMES=[
 let homeGameState={filter:'all',query:'',shown:8};
 function renderGameGrid(){
 const q=homeGameState.query.trim().toLowerCase();
-const list=GAMES.filter(function(g){return (homeGameState.filter==='all'||g.cat===homeGameState.filter)&&(!q||(g.title+' '+g.desc+' '+g.cat).toLowerCase().indexOf(q)>=0);});
+const list=GAMES.filter(function(g){return (homeGameState.filter==='all'||g.cat===homeGameState.filter||(g.tags&&g.tags.indexOf(homeGameState.filter)>=0))&&(!q||(g.title+' '+g.desc+' '+g.cat).toLowerCase().indexOf(q)>=0);});
 const visible=list.slice(0,homeGameState.shown);
 const grid=document.getElementById('gameGrid');if(!grid)return;
 grid.innerHTML=visible.length?visible.map(function(g){
@@ -7632,6 +7674,1474 @@ LINK_SYMBOLS.push(...["🍆", "🥕", "🍅", "🥒", "🥬", "🥦", "🧄", "�
 FISH_TYPES.push(...[["金魚", "🐠", 12], ["熱帶魚", "🐟", 15], ["章魚", "🐙", 28], ["水母", "🪼", 20], ["海星", "⭐", 16], ["貝殼", "🐚", 8], ["舊靴子", "🥾", 2], ["金幣", "🪙", 40], ["鑽石", "💎", 60]]);
 MIX_Q.push(...[["青", "#148f77", "黃", "#e6c229", "黃綠", "#8fbc3f", ["淺綠", "#9fd3ae"], ["橄欖綠", "#6b7c2e"], ["綠", "#1e8449"]], ["品紅", "#c2185b", "黃", "#e6c229", "紅橘", "#e64a19", ["橘", "#ca6f1e"], ["粉紅", "#e88bb0"], ["深紅", "#7b241c"]], ["青", "#148f77", "藍", "#2471a3", "藍綠", "#117a8b", ["淺藍", "#8fc1dd"], ["深藍", "#154360"], ["紫", "#7d3c98"]], ["紅", "#c0392b", "綠", "#1e8449", "棕灰", "#6e5a4e", ["灰", "#808b96"], ["橄欖綠", "#6b7c2e"], ["深紅", "#7b241c"]], ["藍", "#2471a3", "橘", "#ca6f1e", "灰棕", "#7a6a5a", ["棕", "#7a4a2a"], ["灰藍", "#5d7a8c"], ["淺橘", "#f0c297"]], ["黃", "#e6c229", "紫", "#7d3c98", "灰褐", "#8a7a6a", ["淺紫", "#b9a7dd"], ["灰", "#808b96"], ["棕", "#7a4a2a"]], ["粉紅", "#e88bb0", "藍", "#2471a3", "淺紫", "#b9a7dd", ["淺藍", "#8fc1dd"], ["粉紅", "#e88bb0"], ["灰", "#808b96"]], ["粉紅", "#e88bb0", "黃", "#e6c229", "淺橘粉", "#f2c4a0", ["淺橘", "#f0c297"], ["粉紅", "#e88bb0"], ["淺黃", "#f2e3a1"]], ["淺藍", "#8fc1dd", "黃", "#e6c229", "淺綠", "#9fd3ae", ["黃綠", "#8fbc3f"], ["淺黃", "#f2e3a1"], ["綠", "#1e8449"]], ["淺綠", "#9fd3ae", "藍", "#2471a3", "藍綠", "#148f77", ["淺藍", "#8fc1dd"], ["深綠", "#145a32"], ["深青", "#0e6655"]], ["橘", "#ca6f1e", "綠", "#1e8449", "橄欖綠", "#6b7c2e", ["黃綠", "#8fbc3f"], ["棕", "#7a4a2a"], ["深綠", "#145a32"]], ["紫", "#7d3c98", "橘", "#ca6f1e", "灰紫棕", "#7a5a6a", ["棕", "#7a4a2a"], ["深紅", "#7b241c"], ["灰", "#808b96"]], ["綠", "#1e8449", "黃", "#e6c229", "黃綠", "#8fbc3f", ["淺綠", "#9fd3ae"], ["橄欖綠", "#6b7c2e"], ["青綠", "#148f77"]], ["黑", "#23231f", "紅", "#c0392b", "深紅", "#7b241c", ["棕", "#7a4a2a"], ["紫", "#7d3c98"], ["橘紅", "#d35400"]], ["白", "#f4f3ef", "黃", "#e6c229", "淺黃", "#f2e3a1", ["淺橘", "#f0c297"], ["米白", "#efe6d4"], ["淺綠", "#9fd3ae"]], ["灰", "#808b96", "藍", "#2471a3", "灰藍", "#5d7a8c", ["淺藍", "#8fc1dd"], ["深藍", "#154360"], ["銀", "#c0c6cc"]], ["青", "#148f77", "白", "#f4f3ef", "淺青", "#7fc8bc", ["淺藍", "#8fc1dd"], ["淺綠", "#9fd3ae"], ["灰", "#808b96"]], ["品紅", "#c2185b", "白", "#f4f3ef", "淺粉紅", "#f2a7c3", ["粉紅", "#e88bb0"], ["淺紫", "#b9a7dd"], ["淺橘", "#f0c297"]]]);
 CHAIN_WORDS.push(...["陪伴", "水母", "企鵝", "專案", "辦公室", "超市", "詩人", "綠化", "烏鴉", "熊貓", "社群媒體", "報告", "音樂廳", "離婚", "煤炭", "葡萄", "峽谷", "檸檬", "學生", "章魚", "火星探測器", "西瓜", "時光", "探險家", "誠實", "爬山", "武器", "奶奶", "偉大", "螞蟻", "修圖", "武術", "結果", "鐵釘", "運動員", "走廊", "冰川", "桌機", "物資", "表哥", "資源", "黃瓜", "爺爺", "聊天室", "感恩", "冥想", "地瓜", "訂婚", "門窗", "山羊", "束縛", "消極", "池塘", "拍照", "獎狀", "婚禮", "風能", "海灘", "合唱團", "行事曆", "公司", "珍珠", "芋頭", "水果", "溪流", "亞軍", "飲料", "燕子", "程式", "獎牌", "開始", "圖片", "太陽能", "漁船", "教室", "購物", "鉛鋅", "學妹", "錳鉻", "郵件", "新聞", "酒吧", "理想", "咖啡廳", "紅酒", "古蹟", "鉑金", "表面", "蟾蜍", "建築師", "簡報", "洗衣機", "雕塑家", "順利", "吸塵器", "實驗室", "機車", "蛋糕", "腳踏車", "恐懼", "菜園", "豆漿", "硬體", "三角板", "柚子", "沼澤", "雜誌", "樂團", "海豚", "飯店", "保護", "驢子", "洗臉", "依賴", "小說", "玄關", "茶園", "終點", "床鋪", "蜜蜂", "更衣", "放鬆", "健身", "配音", "山峰", "玉米", "醒來", "繪圖", "打球", "投籃", "鋁箔", "銅幣", "珍惜", "丈夫", "卑微", "農田", "汽水", "雕塑", "交通", "校慶", "童年", "環保", "星星", "豌豆", "導演", "美術館", "設計", "理財", "黃金", "尺子", "醫生", "節能", "沙漠", "翻譯", "花錢", "姑姑", "半島", "音響", "外部", "農夫", "盆地", "梨子", "百科全書", "內疚", "野餐", "踢球", "本質", "圖書館", "快艇", "宇宙飛船", "荔枝", "有聲書", "管理", "茄子", "消防員", "被動", "外甥女", "憤怒", "水庫", "能源", "火箭", "熱水器", "隊友", "歌劇", "食物", "牛奶", "平板", "啤酒", "老虎", "游泳", "雪花", "欺騙", "編劇", "訊息", "橋梁", "投資", "猴子", "外圍", "沙灘", "錄影", "語音", "特效", "宇宙", "犀牛", "高原", "討論區", "堂姐", "耳機", "學長", "溜冰", "鳳梨", "羨慕", "銅鐵", "網站", "地板", "洪水", "大象", "季軍", "堅強", "外婆", "岩石", "橡皮擦", "海鷗", "流行樂", "海鮮", "正義", "貝殼", "網路", "系統", "男友", "外公", "電視劇", "開學典禮", "花椰菜", "鈦鋯", "圓規", "街道", "回收", "衛生", "鎳鈷", "羞恥", "椰子", "划船", "奇異果", "單身", "湖泊", "跆拳道", "地震", "騎車", "狗狗", "蔥花", "胡椒", "龍眼", "礦物", "驚訝", "邊緣", "防具", "獨立", "森林", "河流", "姐姐", "結束", "燃料", "社團", "衛星", "動物", "分享", "天然氣", "榴槤", "烘衣機", "孔雀", "鋁錫", "懷疑", "運動會", "現代舞", "筆電", "關鍵", "翡翠", "螃蟹", "起點", "燈具", "電梯", "母雞", "任務", "天花板", "關心", "雨滴", "親戚", "留言板", "侄子", "書法", "青蛙", "湯品", "演員", "馬匹", "影片", "牆壁", "桃子", "運河", "電影院", "帆船", "草莓", "愛護", "羞辱", "油輪", "衝浪", "零食", "銀手鐲", "敗北", "麻雀", "火山", "芹菜", "香菜", "運動", "商人", "造林", "同學", "奶茶", "景點", "鋼板", "爸爸", "風景", "悲觀", "絕望", "蝦子", "陶藝", "綜藝節目", "舒適", "律師", "沙發", "暖氣", "街舞", "海星", "清潔", "珊瑚", "溫柔", "園遊會", "火龍果", "公告欄", "宿舍", "湖海", "核心", "主動", "脆弱", "法官", "鄉村樂", "洗澡", "鴨子", "傢俱", "內部", "堂哥", "雪山", "馬路", "蝙蝠", "核能", "漫畫", "檔案", "貓咪", "起司", "視訊", "姐妹", "掃把", "重要", "濕地", "成績", "平凡", "海岸", "電力", "舅舅", "雲朵", "藍調", "攝影", "夢想", "商店", "珍珠項鍊", "糖漿", "蝸牛", "草原", "軍艦", "公雞", "廣播", "太極", "妻子", "冠軍", "老鼠", "碼頭", "海豹", "番茄", "伺服器", "民族舞", "鯊魚", "潛艇", "存錢", "菠菜", "工程師", "冰淇淋", "領導", "電子樂", "老鷹", "希望", "搜尋引擎", "校門口", "冷氣", "鉛筆", "繪畫", "外甥", "潮汐能", "胡蘿蔔", "石油", "芭蕾", "文具盒", "鑽石", "戀愛", "哥哥", "熱氣球", "護士", "失敗", "蛇類", "軟體", "平台", "豹子", "風扇", "月球基地", "休息", "搖滾樂", "方法", "科技", "鯨魚", "世界", "摔跤", "原子筆", "平原", "屋頂", "體貼", "薑片", "山竹", "美化", "糖果", "生物能", "播客", "警察", "公園", "柿子", "支持", "團隊", "鬧鐘", "歲月", "學弟", "民謠", "筆記", "睡眠", "快樂"]);
+/* ===== 北爛專區與 3D 遊戲（canvas 透視投影／CSS 3D 自製，無外部套件） ===== */
+/* pointer 與 touch 同一次觸控只算一次：pointer 先觸發並記錄時間，緊接的 touch 備援跳過 */
+const tapPointerAt={};
+function tapFromPointer(key){tapPointerAt[key]=Date.now();}
+function tapTouchIsDup(key){return tapPointerAt[key]&&Date.now()-tapPointerAt[key]<400;}
+/* 3D 賽車閃避：透視道路 */
+let race3dState=null;
+function renderRace3d(){
+stopGames();
+race3dState={lane:0,x:0,obs:[],dist:0,playing:false,done:false,run:gameRunId,tick:0,spawn:40};
+gameBox().innerHTML=gameHead('3D 遊戲','3D 賽車閃避','透視高速公路一路往前衝，用左右按鈕或點畫面左右半邊換車道，閃開前面的車。速度越來越快，撞到就結束。')
++'<p class="g-info" id="race3dInfo">距離 0 公尺</p>'
++'<canvas id="race3dCv" width="360" height="420" class="g-canvas" aria-label="3D 賽車閃避遊戲畫面"></canvas>'
++'<div class="g-btns"><button class="btn ghost" onclick="race3dMove(-1)">◀ 左換道</button>'
++'<button class="btn" id="race3dStart" onclick="race3dStart()">開始飆車</button>'
++'<button class="btn ghost" onclick="race3dMove(1)">右換道 ▶</button></div><div id="race3dResult"></div>';
+race3dDraw();
+document.getElementById('race3dCv').addEventListener('click',function(e){
+const r=e.currentTarget.getBoundingClientRect();
+race3dMove(e.clientX<r.left+r.width/2?-1:1);
+});
+}
+function race3dMove(d){
+const s=race3dState;if(!s||s.done)return;
+s.lane=Math.max(-1,Math.min(1,s.lane+d));
+if(!s.playing){s.x=s.lane;race3dDraw();}
+}
+function race3dStart(){
+const s=race3dState;if(!s||s.playing)return;
+if(s.done){renderRace3d();return;}
+s.playing=true;s.run=gameRunId;
+document.getElementById('race3dStart').disabled=true;
+requestAnimationFrame(race3dFrame);
+}
+function race3dFrame(){
+const s=race3dState;
+if(!s||!s.playing||s.run!==gameRunId)return;
+s.tick++;
+const speed=0.34+Math.min(0.5,s.tick/2600);
+s.dist+=speed*2.4;
+s.x+=(s.lane-s.x)*0.22;
+s.spawn--;
+if(s.spawn<=0){
+s.spawn=Math.max(34,62-Math.floor(s.tick/420))+Math.floor(Math.random()*16);
+s.obs.push({lane:Math.floor(Math.random()*3)-1,z:62,color:['#2471a3','#b7950b','#7d3c98','#1e8449','#ca6f1e'][Math.floor(Math.random()*5)]});
+}
+let hit=false;
+for(let i=s.obs.length-1;i>=0;i--){
+const o=s.obs[i];o.z-=speed;
+if(o.z<3.2&&o.z>-1&&Math.abs(o.lane-s.x)<0.55)hit=true;
+if(o.z<-4)s.obs.splice(i,1);
+}
+const info=document.getElementById('race3dInfo');
+if(info)info.textContent='距離 '+Math.floor(s.dist)+' 公尺 · 時速 '+Math.round(60+speed*130)+' 公里';
+race3dDraw();
+if(hit){race3dEnd();return;}
+requestAnimationFrame(race3dFrame);
+}
+function race3dProj(z){
+const p=1/(1+z*0.11);
+return {p:p,y:118+(420-118)*p};
+}
+function race3dCar(ctx,cx,baseY,w,color,isPlayer){
+const h=w*0.62;
+ctx.fillStyle='rgba(0,0,0,.25)';
+ctx.beginPath();ctx.ellipse(cx,baseY,w*0.52,w*0.1,0,0,2*Math.PI);ctx.fill();
+ctx.fillStyle='#23231f';
+[[-0.52,-0.3],[0.4,-0.3]].forEach(function(t){
+ctx.beginPath();ctx.roundRect(cx+t[0]*w,baseY-h*0.34,w*0.13,h*0.36,w*0.04);ctx.fill();
+});
+ctx.fillStyle=color;
+ctx.beginPath();ctx.roundRect(cx-w/2,baseY-h,w,h*0.78,w*0.14);ctx.fill();
+ctx.beginPath();
+ctx.moveTo(cx-w*0.36,baseY-h*0.72);ctx.lineTo(cx-w*0.27,baseY-h*1.08);
+ctx.lineTo(cx+w*0.27,baseY-h*1.08);ctx.lineTo(cx+w*0.36,baseY-h*0.72);ctx.closePath();ctx.fill();
+ctx.fillStyle='rgba(210,235,245,.92)';
+ctx.beginPath();ctx.roundRect(cx-w*0.26,baseY-h*1.02,w*0.52,h*0.3,w*0.06);ctx.fill();
+ctx.fillStyle=isPlayer?'#f7dc6f':'#e74c3c';
+[-0.34,0.34].forEach(function(t){
+ctx.beginPath();ctx.roundRect(cx+t*w-w*0.09,baseY-h*0.42,w*0.18,h*0.14,w*0.04);ctx.fill();
+});
+ctx.fillStyle='rgba(255,255,255,.9)';
+ctx.beginPath();ctx.roundRect(cx-w*0.16,baseY-h*0.24,w*0.32,h*0.15,2);ctx.fill();
+}
+function race3dDraw(){
+const s=race3dState,cv=document.getElementById('race3dCv');if(!cv||!s)return;
+const ctx=cv.getContext('2d');
+const sky=ctx.createLinearGradient(0,0,0,150);
+sky.addColorStop(0,'#aed6f1');sky.addColorStop(1,'#eaf6fb');
+ctx.fillStyle=sky;ctx.fillRect(0,0,360,150);
+ctx.fillStyle='#f9e79f';ctx.beginPath();ctx.arc(308,44,22,0,2*Math.PI);ctx.fill();
+ctx.fillStyle='#7fb3a3';
+ctx.beginPath();ctx.moveTo(0,150);ctx.lineTo(70,92);ctx.lineTo(140,150);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.moveTo(190,150);ctx.lineTo(272,84);ctx.lineTo(360,150);ctx.closePath();ctx.fill();
+ctx.fillStyle='#5d8a6a';ctx.fillRect(0,118,360,302);
+/* 道路本體 */
+const far=race3dProj(70),near=race3dProj(0);
+ctx.fillStyle='#4a4a44';
+ctx.beginPath();
+ctx.moveTo(180-178*far.p,far.y);ctx.lineTo(180+178*far.p,far.y);
+ctx.lineTo(180+178*near.p,near.y);ctx.lineTo(180-178*near.p,near.y);
+ctx.closePath();ctx.fill();
+/* 路肩紅白條與車道線，依距離捲動 */
+const off=s.dist%6;
+for(let z=66-off;z>0;z-=6){
+const a=race3dProj(z),b=race3dProj(Math.max(0,z-3));
+const seg=Math.floor((s.dist+z)/6)%2===0;
+ctx.fillStyle=seg?'#c0392b':'#fcfcfb';
+[-1,1].forEach(function(side){
+ctx.beginPath();
+ctx.moveTo(180+side*178*a.p,a.y);ctx.lineTo(180+side*196*a.p,a.y);
+ctx.lineTo(180+side*196*b.p,b.y);ctx.lineTo(180+side*178*b.p,b.y);
+ctx.closePath();ctx.fill();
+});
+ctx.fillStyle='rgba(252,252,251,.9)';
+[-59,59].forEach(function(lx){
+ctx.beginPath();
+ctx.moveTo(180+(lx-3)*a.p,a.y);ctx.lineTo(180+(lx+3)*a.p,a.y);
+ctx.lineTo(180+(lx+3)*b.p,b.y);ctx.lineTo(180+(lx-3)*b.p,b.y);
+ctx.closePath();ctx.fill();
+});
+}
+/* 障礙車由遠而近畫 */
+s.obs.slice().sort(function(a,b){return b.z-a.z;}).forEach(function(o){
+const pr=race3dProj(Math.max(0,o.z));
+race3dCar(ctx,180+o.lane*118*pr.p,pr.y,86*pr.p+8,o.color,false);
+});
+race3dCar(ctx,180+s.x*118,404,92,'#c0392b',true);
+}
+function race3dEnd(){
+const s=race3dState;s.playing=false;s.done=true;stopGames();
+const btn=document.getElementById('race3dStart');
+if(btn){btn.disabled=false;btn.textContent='再飆一次';}
+const d=Math.floor(s.dist);
+const title=d>=900?'高速公路之神，測速照相都拍不到':d>=550?'老司機，穩':d>=300?'普通人的車技':d>=120?'剛上路就撞了':'駕照是雞腿換的吧';
+gEnd('race3dResult','開了 '+d+' 公尺','稱號：'+title,
+'3D 賽車閃避我開了 '+d+' 公尺才撞車，稱號「'+title+'」。你能開多遠？','renderRace3d()');
+}
+/* 3D 跳跳方塊：等角投影，按住蓄力跳平台 */
+let jump3dState=null;
+const JUMP3D_COLORS=[['#8fb8a3','#6f9c86','#527a66'],['#d0a37c','#b98a5f','#96704c'],['#a3b8d0','#7f97b5','#5f7694'],['#c9a3b8','#ab7f97','#8a5f76'],['#b5c98f','#97ab6f','#768a52']];
+function renderJump3d(){
+stopGames();
+jump3dState={plats:[{gx:0,gy:0,c:0}],cur:0,dir:'gx',dist:2.2,score:0,perfect:0,power:0,charging:false,jumping:false,done:false,run:gameRunId,camX:0,camY:0,msg:'按住按鈕蓄力，放開就跳'};
+jump3dNext();
+gameBox().innerHTML=gameHead('3D 遊戲','3D 跳跳方塊','小方塊要跳到下一個立體平台上。按住按鈕蓄力、放開跳出，蓄越久跳越遠。跳太短或太遠都會掉下去，落在正中心有完美加分。')
++'<p class="g-info" id="jump3dInfo"></p>'
++'<canvas id="jump3dCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="3D 跳跳方塊遊戲畫面"></canvas>'
++'<div class="g-gauge" aria-hidden="true"><i id="jump3dGauge"></i></div>'
++'<div class="g-btns"><button class="btn" id="jump3dBtn" onclick="jump3dClickFallback()" style="min-width:220px;min-height:56px;font-size:17px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">按住蓄力，放開跳</button>'
++'<button class="btn ghost" onclick="jump3dClickFallback(true)">點一下跳（固定力道）</button></div>'
++'<div id="jump3dResult"></div>';
+jump3dBind();
+jump3dDraw();
+}
+function jump3dNext(){
+const s=jump3dState;
+s.dir=Math.random()<0.55?'gx':'gy';
+s.dist=1.5+Math.random()*1.8;
+const last=s.plats[s.plats.length-1];
+const np={gx:last.gx,gy:last.gy,c:Math.floor(Math.random()*JUMP3D_COLORS.length)};
+np[s.dir]+=s.dist;
+s.plats.push(np);
+}
+function jump3dIso(gx,gy){
+const s=jump3dState;
+return {x:180+(gx-gy)*34-s.camX,y:300+(gx+gy)*17-s.camY};
+}
+function jump3dBind(){
+const btn=document.getElementById('jump3dBtn'),cv=document.getElementById('jump3dCv');
+function down(e){e.preventDefault();if(jump3dState)jump3dState.lastInput=Date.now();jump3dChargeStart();}
+function up(e){e.preventDefault();if(jump3dState)jump3dState.lastInput=Date.now();jump3dRelease();}
+[btn,cv].forEach(function(el){
+if(!el)return;
+el.addEventListener('pointerdown',down);
+el.addEventListener('pointerup',up);
+el.addEventListener('pointercancel',up);
+el.addEventListener('touchstart',down,{passive:false});
+el.addEventListener('touchend',up,{passive:false});
+el.addEventListener('mousedown',down);
+el.addEventListener('mouseup',up);
+el.addEventListener('contextmenu',function(e){e.preventDefault();});
+});
+if(btn){
+btn.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)jump3dChargeStart();}});
+btn.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();jump3dRelease();}});
+
+}
+}
+function jump3dClickFallback(force){
+const st=jump3dState;
+if(!st||st.done||st.jumping||st.charging)return;
+if(!force&&st.lastInput&&Date.now()-st.lastInput<700)return;
+jump3dChargeStart();
+gameLater(function(){jump3dRelease();},430);
+}
+function jump3dChargeStart(){
+const s=jump3dState;
+if(!s||s.done||s.jumping||s.charging)return;
+s.charging=true;s.power=0;s.chargeT=Date.now();s.run=gameRunId;
+requestAnimationFrame(jump3dChargeFrame);
+}
+function jump3dChargeFrame(){
+const s=jump3dState;
+if(!s||!s.charging||s.run!==gameRunId)return;
+s.power=Math.min(1,(Date.now()-s.chargeT)/1100);
+const g=document.getElementById('jump3dGauge');
+if(g)g.style.width=Math.round(s.power*100)+'%';
+jump3dDraw();
+requestAnimationFrame(jump3dChargeFrame);
+}
+function jump3dRelease(){
+const s=jump3dState;
+if(!s||!s.charging||s.done)return;
+s.charging=false;s.jumping=true;
+const jumpDist=0.35+s.power*3.5;
+const from=s.plats[s.cur],to=s.plats[s.cur+1];
+const start={gx:from.gx,gy:from.gy};
+const end={gx:from.gx,gy:from.gy};
+end[s.dir]+=jumpDist;
+s.anim={t0:Date.now(),dur:460,start:start,end:end,jumpDist:jumpDist};
+const g=document.getElementById('jump3dGauge');
+if(g)g.style.width='0%';
+requestAnimationFrame(jump3dJumpFrame);
+}
+function jump3dJumpFrame(){
+const s=jump3dState;
+if(!s||!s.jumping||s.run!==gameRunId)return;
+const a=s.anim;
+const t=Math.min(1,(Date.now()-a.t0)/a.dur);
+s.cubePos={gx:a.start.gx+(a.end.gx-a.start.gx)*t,gy:a.start.gy+(a.end.gy-a.start.gy)*t,h:Math.sin(t*Math.PI)*(26+a.jumpDist*13)};
+jump3dDraw();
+if(t<1){requestAnimationFrame(jump3dJumpFrame);return;}
+s.jumping=false;s.cubePos=null;
+const diff=a.jumpDist-s.dist;
+if(Math.abs(diff)<=0.44){
+s.cur++;s.score++;
+let extra='';
+if(Math.abs(diff)<=0.13){s.perfect++;s.score++;extra='完美落地，額外加 1 分！';gTone(880,0.16,'sine',0.16);gTone(1318,0.22,'sine',0.14,0.09);}
+else gTone(520,0.12,'sine',0.12);
+s.msg=extra||'跳上去了，繼續。';
+jump3dNext();
+const cur=s.plats[s.cur];
+const targetCam={x:(cur.gx-cur.gy)*34,y:(cur.gx+cur.gy)*17};
+s.camAnim={t0:Date.now(),fromX:s.camX,fromY:s.camY,toX:targetCam.x,toY:targetCam.y};
+requestAnimationFrame(jump3dCamFrame);
+}else{
+s.msg=diff<0?'跳太短了，掉下去啦。':'蓄太久了，飛過頭啦。';
+jump3dDraw();
+jump3dEnd();
+}
+}
+function jump3dCamFrame(){
+const s=jump3dState;
+if(!s||s.run!==gameRunId||!s.camAnim)return;
+const a=s.camAnim,t=Math.min(1,(Date.now()-a.t0)/320);
+const e=1-Math.pow(1-t,3);
+s.camX=a.fromX+(a.toX-a.fromX)*e;
+s.camY=a.fromY+(a.toY-a.fromY)*e;
+jump3dDraw();
+if(t<1)requestAnimationFrame(jump3dCamFrame);
+else s.camAnim=null;
+}
+function jump3dBox(ctx,cx,topY,halfW,depth,colors){
+const halfH=halfW/2;
+ctx.fillStyle=colors[1];
+ctx.beginPath();
+ctx.moveTo(cx-halfW,topY);ctx.lineTo(cx,topY+halfH);ctx.lineTo(cx,topY+halfH+depth);ctx.lineTo(cx-halfW,topY+depth);
+ctx.closePath();ctx.fill();
+ctx.fillStyle=colors[2];
+ctx.beginPath();
+ctx.moveTo(cx+halfW,topY);ctx.lineTo(cx,topY+halfH);ctx.lineTo(cx,topY+halfH+depth);ctx.lineTo(cx+halfW,topY+depth);
+ctx.closePath();ctx.fill();
+ctx.fillStyle=colors[0];
+ctx.beginPath();
+ctx.moveTo(cx,topY-halfH);ctx.lineTo(cx+halfW,topY);ctx.lineTo(cx,topY+halfH);ctx.lineTo(cx-halfW,topY);
+ctx.closePath();ctx.fill();
+}
+function jump3dDraw(){
+const s=jump3dState,cv=document.getElementById('jump3dCv');if(!cv||!s)return;
+const ctx=cv.getContext('2d');
+const bg=ctx.createLinearGradient(0,0,0,400);
+bg.addColorStop(0,'#eaf3ee');bg.addColorStop(1,'#cfe0d4');
+ctx.fillStyle=bg;ctx.fillRect(0,0,360,400);
+ctx.fillStyle='rgba(255,255,255,.75)';
+[[58,52,30],[292,40,38],[180,84,24]].forEach(function(c){
+ctx.beginPath();ctx.ellipse(c[0],c[1],c[2],c[2]*0.36,0,0,2*Math.PI);ctx.fill();
+});
+const info=document.getElementById('jump3dInfo');
+if(info)info.textContent='分數 '+s.score+' · 完美落地 '+s.perfect+' 次 · '+s.msg;
+/* 平台由遠而近 */
+const sorted=s.plats.map(function(p,i){return {p:p,i:i};}).sort(function(a,b){return (a.p.gx+a.p.gy)-(b.p.gx+b.p.gy);});
+sorted.forEach(function(o){
+const pos=jump3dIso(o.p.gx,o.p.gy);
+if(pos.y<-80||pos.y>480)return;
+ctx.fillStyle='rgba(58,95,79,.16)';
+ctx.beginPath();ctx.ellipse(pos.x,pos.y+52,44,13,0,0,2*Math.PI);ctx.fill();
+jump3dBox(ctx,pos.x,pos.y,42,44,JUMP3D_COLORS[o.p.c]);
+if(o.i===s.cur+1){
+ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2;
+ctx.beginPath();ctx.ellipse(pos.x,pos.y,13,6.5,0,0,2*Math.PI);ctx.stroke();
+}
+});
+/* 小方塊 */
+let cubeGx,cubeGy,cubeH=0;
+if(s.cubePos){cubeGx=s.cubePos.gx;cubeGy=s.cubePos.gy;cubeH=s.cubePos.h;}
+else{const cur=s.plats[s.cur];cubeGx=cur.gx;cubeGy=cur.gy;}
+const cp=jump3dIso(cubeGx,cubeGy);
+const squash=s.charging?1-s.power*0.38:1;
+const cubeDepth=30*squash;
+ctx.fillStyle='rgba(58,95,79,.25)';
+ctx.beginPath();ctx.ellipse(cp.x,cp.y+4,17,6,0,0,2*Math.PI);ctx.fill();
+jump3dBox(ctx,cp.x,cp.y-cubeH-cubeDepth+8,17,cubeDepth,['#e8e3d8','#cbbfa8','#a8977c']);
+/* 眼睛 */
+ctx.fillStyle='#2c2c28';
+const eyeY=cp.y-cubeH-cubeDepth+16;
+ctx.beginPath();ctx.arc(cp.x-5,eyeY,2.2,0,2*Math.PI);ctx.arc(cp.x+5,eyeY,2.2,0,2*Math.PI);ctx.fill();
+}
+function jump3dEnd(){
+const s=jump3dState;s.done=true;stopGames();
+const title=s.score>=25?'跳跳方塊之神，平台都怕你':s.score>=15?'彈跳大師':s.score>=8?'穩紮穩打的方塊':s.score>=3?'方塊努力過了':'第一跳就下班';
+gEnd('jump3dResult','分數 '+s.score,'稱號：'+title+' · 完美落地 '+s.perfect+' 次',
+'3D 跳跳方塊我得了 '+s.score+' 分，稱號「'+title+'」。你能跳幾格不掉下去？','renderJump3d()');
+}
+/* 3D 迷宮走出：第一人稱光線投射（raycasting） */
+let maze3dState=null;
+function maze3dGen(){
+const N=13;
+const grid=[];
+for(let y=0;y<N;y++){grid.push([]);for(let x=0;x<N;x++)grid[y].push(1);}
+const stack=[[1,1]];grid[1][1]=0;
+while(stack.length){
+const cur=stack[stack.length-1],cx=cur[0],cy=cur[1];
+const opts=[];
+[[2,0],[-2,0],[0,2],[0,-2]].forEach(function(d){
+const nx=cx+d[0],ny=cy+d[1];
+if(nx>0&&ny>0&&nx<N-1&&ny<N-1&&grid[ny][nx]===1)opts.push([nx,ny,cx+d[0]/2,cy+d[1]/2]);
+});
+if(!opts.length){stack.pop();continue;}
+const pick=opts[Math.floor(Math.random()*opts.length)];
+grid[pick[3]][pick[2]]=0;grid[pick[1]][pick[0]]=0;
+stack.push([pick[0],pick[1]]);
+}
+return grid;
+}
+function renderMaze3d(){
+stopGames();
+const mazeGrid=maze3dGen();
+maze3dState={grid:mazeGrid,x:1.5,y:1.5,ang:mazeGrid[1][2]===0?0:Math.PI/2,steps:0,turns:0,started:0,done:false,anim:null,run:gameRunId,msg:'找到發光的出口門走出去'};
+gameBox().innerHTML=gameHead('3D 遊戲','3D 迷宮走出','第一人稱走迷宮。用按鈕或在畫面上滑動：左右轉向、上下前進後退。右下角小地圖會顯示你的位置和出口，越快走出去越厲害。')
++'<p class="g-info" id="maze3dInfo"></p>'
++'<canvas id="maze3dCv" width="360" height="360" class="g-canvas" style="touch-action:none" aria-label="3D 迷宮遊戲畫面"></canvas>'
++gDpad('maze3dMove','<button class="btn" onclick="maze3dMove(\'up\')" aria-label="前進">前進</button>')
++'<div id="maze3dResult"></div>';
+gSwipe(document.getElementById('maze3dCv'),maze3dMove);
+gameEvery(function(){if(maze3dState&&!maze3dState.done&&maze3dState.started)maze3dDraw();},500);
+maze3dDraw();
+}
+function maze3dMove(dir){
+const s=maze3dState;
+if(!s||s.done||s.anim)return;
+if(!s.started)s.started=Date.now();
+const from={x:s.x,y:s.y,ang:s.ang};
+const to={x:s.x,y:s.y,ang:s.ang};
+if(dir==='left'){to.ang=s.ang-Math.PI/2;s.turns++;}
+else if(dir==='right'){to.ang=s.ang+Math.PI/2;s.turns++;}
+else{
+const step=dir==='up'?1:-1;
+const nx=Math.round(s.x+Math.cos(s.ang)*step-0.5)+0.5;
+const ny=Math.round(s.y+Math.sin(s.ang)*step-0.5)+0.5;
+const cx=Math.floor(nx),cy=Math.floor(ny);
+if(s.grid[cy]&&s.grid[cy][cx]===1){
+s.msg='撞牆了，這邊不通。';
+gTone(140,0.12,'square',0.08);
+maze3dDraw();
+return;
+}
+to.x=nx;to.y=ny;s.steps++;
+}
+s.anim={t0:Date.now(),dur:190,from:from,to:to};
+requestAnimationFrame(maze3dAnimFrame);
+}
+function maze3dAnimFrame(){
+const s=maze3dState;
+if(!s||!s.anim||s.run!==gameRunId)return;
+const a=s.anim,t=Math.min(1,(Date.now()-a.t0)/a.dur);
+const e=t*t*(3-2*t);
+s.x=a.from.x+(a.to.x-a.from.x)*e;
+s.y=a.from.y+(a.to.y-a.from.y)*e;
+s.ang=a.from.ang+(a.to.ang-a.from.ang)*e;
+maze3dDraw();
+if(t<1){requestAnimationFrame(maze3dAnimFrame);return;}
+s.anim=null;
+if(Math.floor(s.x)===11&&Math.floor(s.y)===11)maze3dEnd();
+}
+function maze3dCast(s,ang){
+const dx=Math.cos(ang),dy=Math.sin(ang);
+let mx=Math.floor(s.x),my=Math.floor(s.y);
+const ddx=Math.abs(1/(dx||1e-9)),ddy=Math.abs(1/(dy||1e-9));
+let stepX,stepY,sideX,sideY;
+if(dx<0){stepX=-1;sideX=(s.x-mx)*ddx;}else{stepX=1;sideX=(mx+1-s.x)*ddx;}
+if(dy<0){stepY=-1;sideY=(s.y-my)*ddy;}else{stepY=1;sideY=(my+1-s.y)*ddy;}
+let side=0,guard=0;
+while(guard++<64){
+if(sideX<sideY){sideX+=ddx;mx+=stepX;side=0;}
+else{sideY+=ddy;my+=stepY;side=1;}
+if(!s.grid[my]||s.grid[my][mx]===1)break;
+}
+const dist=side===0?(sideX-ddx):(sideY-ddy);
+const hx=s.x+dist*dx,hy=s.y+dist*dy;
+const frac=side===0?(hy-Math.floor(hy)):(hx-Math.floor(hx));
+return {dist:Math.max(0.05,dist),side:side,frac:frac};
+}
+function maze3dDraw(){
+const s=maze3dState,cv=document.getElementById('maze3dCv');if(!cv||!s)return;
+const ctx=cv.getContext('2d');
+const W=360,H=360;
+const ceil=ctx.createLinearGradient(0,0,0,H/2);
+ceil.addColorStop(0,'#2e4038');ceil.addColorStop(1,'#4a6656');
+ctx.fillStyle=ceil;ctx.fillRect(0,0,W,H/2);
+const floor=ctx.createLinearGradient(0,H/2,0,H);
+floor.addColorStop(0,'#8a7a5f');floor.addColorStop(1,'#5f5240');
+ctx.fillStyle=floor;ctx.fillRect(0,H/2,W,H/2);
+const fov=1.15,cols=180,colW=W/cols;
+const dists=[];
+for(let i=0;i<cols;i++){
+const camX=2*i/cols-1;
+const ang=s.ang+Math.atan(camX*Math.tan(fov/2));
+const hit=maze3dCast(s,ang);
+const corr=hit.dist*Math.cos(ang-s.ang);
+dists.push(corr);
+const wallH=Math.min(H*1.12,H/Math.max(0.12,corr));
+let shade=Math.max(0.18,1-corr/9)*(hit.side?0.72:1);
+if(hit.frac<0.045||hit.frac>0.955)shade*=0.55;
+else if(Math.abs(hit.frac-0.5)<0.02)shade*=0.82;
+const r=Math.round(58*shade+30),g=Math.round(120*shade+26),b=Math.round(92*shade+22);
+ctx.fillStyle='rgb('+r+','+g+','+b+')';
+ctx.fillRect(i*colW,(H-wallH)/2,colW+1,wallH);
+ctx.fillStyle='rgba(255,255,255,'+(0.1*shade)+')';
+ctx.fillRect(i*colW,(H-wallH)/2,colW+1,3);
+ctx.fillStyle='rgba(0,0,0,'+(0.16*shade)+')';
+ctx.fillRect(i*colW,H/2-wallH*0.18,colW+1,2);
+ctx.fillRect(i*colW,H/2+wallH*0.18,colW+1,2);
+}
+/* 出口門：投影到畫面，有遮擋就不畫 */
+const ex=11.5-s.x,ey=11.5-s.y;
+const exDist=Math.hypot(ex,ey);
+let rel=Math.atan2(ey,ex)-s.ang;
+while(rel>Math.PI)rel-=2*Math.PI;
+while(rel<-Math.PI)rel+=2*Math.PI;
+if(Math.abs(rel)<fov/2&&exDist>0.4){
+const screenX=W/2+Math.tan(rel)/Math.tan(fov/2)*W/2;
+const col=Math.max(0,Math.min(cols-1,Math.floor(screenX/colW)));
+if(dists[col]>exDist-0.6){
+const doorH=Math.min(H,H/exDist*0.92);
+const doorW=doorH*0.52;
+ctx.fillStyle='#f7dc6f';
+ctx.beginPath();ctx.roundRect(screenX-doorW/2,(H-doorH)/2,doorW,doorH,6);ctx.fill();
+ctx.fillStyle='#b7950b';
+ctx.beginPath();ctx.roundRect(screenX-doorW/2+5,(H-doorH)/2+5,doorW-10,doorH-10,4);ctx.fill();
+ctx.fillStyle='#fff8dc';
+ctx.font='bold '+Math.max(11,doorH*0.16)+'px sans-serif';
+ctx.textAlign='center';
+ctx.fillText('出口',screenX,H/2+doorH*0.06);
+}
+}
+/* 小地圖 */
+const mapS=104,cell=mapS/13,mx0=W-mapS-10,my0=H-mapS-10;
+ctx.fillStyle='rgba(20,32,26,.78)';
+ctx.beginPath();ctx.roundRect(mx0-5,my0-5,mapS+10,mapS+10,8);ctx.fill();
+for(let y=0;y<13;y++)for(let x=0;x<13;x++){
+ctx.fillStyle=s.grid[y][x]?'rgba(255,255,255,.28)':'rgba(255,255,255,.06)';
+ctx.fillRect(mx0+x*cell,my0+y*cell,cell-0.5,cell-0.5);
+}
+ctx.fillStyle='#f7dc6f';
+ctx.fillRect(mx0+11*cell+1,my0+11*cell+1,cell-2,cell-2);
+ctx.fillStyle='#e74c3c';
+ctx.beginPath();ctx.arc(mx0+s.x*cell,my0+s.y*cell,4,0,2*Math.PI);ctx.fill();
+ctx.strokeStyle='#e74c3c';ctx.lineWidth=2;
+ctx.beginPath();
+ctx.moveTo(mx0+s.x*cell,my0+s.y*cell);
+ctx.lineTo(mx0+(s.x+Math.cos(s.ang)*0.8)*cell,my0+(s.y+Math.sin(s.ang)*0.8)*cell);
+ctx.stroke();
+const secs=s.started?Math.floor((Date.now()-s.started)/1000):0;
+const info=document.getElementById('maze3dInfo');
+if(info)info.textContent='步數 '+s.steps+' · 轉向 '+s.turns+' 次 · 已用 '+secs+' 秒 · '+s.msg;
+}
+function maze3dEnd(){
+const s=maze3dState;s.done=true;stopGames();
+const secs=Math.max(1,Math.round((Date.now()-s.started)/1000));
+const title=secs<=45?'迷宮之神，牆壁都讓路':secs<=90?'方向感一流':secs<=150?'慢慢走也是走出來了':'在迷宮裡住了好一陣子';
+gEnd('maze3dResult',secs+' 秒走出迷宮','稱號：'+title+' · 共 '+s.steps+' 步、轉向 '+s.turns+' 次',
+'3D 迷宮我用 '+secs+' 秒走出來，稱號「'+title+'」。你的方向感如何？','renderMaze3d()');
+}
+/* 3D 旋轉魔方觀察挑戰：CSS 3D transform，拖曳旋轉找指定面 */
+let cube3dState=null;
+const CUBE3D_FACES=[
+{name:'紅色面',label:'蘋果',color:'#c0392b',normal:[0,0,1],css:'translateZ(75px)'},
+{name:'紫色面',label:'葡萄',color:'#7d3c98',normal:[0,0,-1],css:'rotateY(180deg) translateZ(75px)'},
+{name:'藍色面',label:'鯨魚',color:'#2471a3',normal:[1,0,0],css:'rotateY(90deg) translateZ(75px)'},
+{name:'綠色面',label:'青蛙',color:'#1e8449',normal:[-1,0,0],css:'rotateY(-90deg) translateZ(75px)'},
+{name:'黃色面',label:'香蕉',color:'#b7950b',normal:[0,-1,0],css:'rotateX(90deg) translateZ(75px)'},
+{name:'橘色面',label:'橘子',color:'#ca6f1e',normal:[0,1,0],css:'rotateX(-90deg) translateZ(75px)'}
+];
+function renderCube3d(){
+stopGames();
+cube3dState={round:0,total:5,rx:-18,ry:24,target:0,penalty:0,started:0,done:false,drag:null,msg:''};
+gameBox().innerHTML=gameHead('3D 遊戲','3D 旋轉方塊找面大賽','立體方塊有六個面，每面顏色和圖案都不同。拖曳方塊旋轉（也可以用方向按鈕），把指定的面轉到正前方，再按「就是這面」。共 5 回合，按錯加 5 秒。')
++'<p class="g-info" id="cube3dInfo"></p>'
++'<div class="cube-scene" id="cube3dScene" role="img" aria-label="可拖曳旋轉的立體方塊"><div class="cube3d" id="cube3dBox">'
++CUBE3D_FACES.map(function(f){
+return '<div class="cube-face" style="background:'+f.color+';transform:'+f.css+'"><b>'+f.label+'</b><span>'+f.name+'</span></div>';
+}).join('')
++'</div></div>'
++gDpad('cube3dTurn')
++'<div class="g-btns"><button class="btn" id="cube3dCheck" onclick="cube3dCheck()" style="min-width:200px;min-height:52px">就是這面！</button></div>'
++'<div id="cube3dResult"></div>';
+cube3dBind();
+cube3dRound();
+}
+function cube3dFrontIndex(rx,ry){
+const ax=rx*Math.PI/180,ay=ry*Math.PI/180;
+let best=0,bestZ=-9;
+CUBE3D_FACES.forEach(function(f,i){
+const n=f.normal;
+/* 先繞 Y 軸、再繞 X 軸，和 CSS rotateX(rx) rotateY(ry) 相同順序 */
+const x1=n[0]*Math.cos(ay)+n[2]*Math.sin(ay);
+const y1=n[1];
+const z1=-n[0]*Math.sin(ay)+n[2]*Math.cos(ay);
+const z2=y1*Math.sin(ax)+z1*Math.cos(ax);
+if(z2>bestZ){bestZ=z2;best=i;}
+});
+return best;
+}
+function cube3dApply(){
+const s=cube3dState,box=document.getElementById('cube3dBox');
+if(box)box.style.transform='rotateX('+s.rx+'deg) rotateY('+s.ry+'deg)';
+const info=document.getElementById('cube3dInfo');
+if(info&&!s.done){
+const f=CUBE3D_FACES[s.target];
+info.textContent='第 '+(s.round+1)+' / '+s.total+' 回合 · 請把「'+f.name+'（'+f.label+'）」轉到正前方'+(s.msg?' · '+s.msg:'');
+}
+}
+function cube3dRound(){
+const s=cube3dState;
+let guard=0;
+do{
+s.rx=Math.round(-70+Math.random()*140);
+s.ry=Math.round(Math.random()*360);
+s.target=Math.floor(Math.random()*6);
+guard++;
+}while(cube3dFrontIndex(s.rx,s.ry)===s.target&&guard<40);
+s.msg='';
+cube3dApply();
+}
+function cube3dBind(){
+const scene=document.getElementById('cube3dScene');
+if(!scene)return;
+scene.addEventListener('pointerdown',function(e){
+const s=cube3dState;if(!s||s.done)return;
+if(!s.started)s.started=Date.now();
+s.drag={x:e.clientX,y:e.clientY};
+try{scene.setPointerCapture(e.pointerId);}catch(err){}
+});
+scene.addEventListener('pointermove',function(e){
+const s=cube3dState;
+if(!s||!s.drag||s.done)return;
+tapFromPointer('cube');
+const dx=e.clientX-s.drag.x,dy=e.clientY-s.drag.y;
+s.drag={x:e.clientX,y:e.clientY};
+s.ry+=dx*0.5;
+s.rx=Math.max(-90,Math.min(90,s.rx-dy*0.5));
+cube3dApply();
+});
+function endDrag(){const s=cube3dState;if(s)s.drag=null;}
+scene.addEventListener('pointerup',endDrag);
+scene.addEventListener('pointercancel',endDrag);
+scene.addEventListener('touchstart',function(e){
+const s=cube3dState;if(!s||s.done)return;
+if(!s.started)s.started=Date.now();
+s.drag={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+scene.addEventListener('touchmove',function(e){
+const s=cube3dState;
+if(!s||!s.drag||s.done)return;
+e.preventDefault();
+if(tapTouchIsDup('cube'))return;
+const t=e.touches[0];
+const dx=t.clientX-s.drag.x,dy=t.clientY-s.drag.y;
+s.drag={x:t.clientX,y:t.clientY};
+s.ry+=dx*0.5;
+s.rx=Math.max(-90,Math.min(90,s.rx-dy*0.5));
+cube3dApply();
+},{passive:false});
+scene.addEventListener('touchend',endDrag);
+}
+function cube3dTurn(dir){
+const s=cube3dState;if(!s||s.done)return;
+if(!s.started)s.started=Date.now();
+if(dir==='left')s.ry-=30;
+else if(dir==='right')s.ry+=30;
+else if(dir==='up')s.rx=Math.min(90,s.rx+30);
+else if(dir==='down')s.rx=Math.max(-90,s.rx-30);
+cube3dApply();
+}
+function cube3dCheck(){
+const s=cube3dState;if(!s||s.done)return;
+if(!s.started)s.started=Date.now();
+const front=cube3dFrontIndex(s.rx,s.ry);
+if(front===s.target){
+gTone(760,0.14,'sine',0.15);gTone(1140,0.2,'sine',0.13,0.09);
+s.round++;
+if(s.round>=s.total){cube3dEnd();return;}
+s.msg='答對了，下一面。';
+cube3dRound();
+s.msg='答對了，下一面。';
+cube3dApply();
+}else{
+s.penalty+=5;
+gTone(180,0.18,'square',0.09);
+s.msg='這是'+CUBE3D_FACES[front].name+'，不是目標，加 5 秒。';
+const scene=document.getElementById('cube3dScene');
+if(scene){scene.classList.remove('cube-shake');void scene.offsetWidth;scene.classList.add('cube-shake');}
+cube3dApply();
+}
+}
+function cube3dEnd(){
+const s=cube3dState;s.done=true;stopGames();
+const secs=Math.max(1,Math.round((Date.now()-s.started)/1000))+s.penalty;
+const title=secs<=25?'空間感之神，方塊聽你的':secs<=45?'立體思維一流':secs<=75?'慢慢轉也是轉到了':'方塊把你轉暈了';
+const info=document.getElementById('cube3dInfo');
+if(info)info.textContent='全部找完了。';
+gEnd('cube3dResult',secs+' 秒找完 5 面','稱號：'+title+(s.penalty?' · 含按錯罰時 '+s.penalty+' 秒':' · 一次都沒按錯'),
+'3D 旋轉方塊找面大賽我用了 '+secs+' 秒找完 5 面，稱號「'+title+'」。你的空間感如何？','renderCube3d()');
+}
+/* 捏泡泡紙無限版 */
+let bubbleState=null;
+function renderBubble(){
+stopGames();
+bubbleState={popped:0,sheets:0,left:30,playing:false,done:false,run:gameRunId};
+gameBox().innerHTML=gameHead('北爛專區','捏泡泡紙無限版','30 秒狂捏泡泡，捏完一整張會自動換新的一張，還加 2 秒。聽那個啵啵聲，人生就是這麼簡單。')
++'<p class="g-info" id="bubbleInfo">按開始，然後狂捏。</p>'
++'<div class="bubble-grid" id="bubbleGrid"></div>'
++'<div class="g-btns"><button class="btn" id="bubbleStart" onclick="bubbleStart()" style="min-width:200px;min-height:52px">開始捏</button></div>'
++'<div id="bubbleResult"></div>';
+bubbleSheet();
+}
+function bubbleSheet(){
+const grid=document.getElementById('bubbleGrid');if(!grid)return;
+let html='';
+for(let i=0;i<48;i++)html+='<button class="bubble" aria-label="泡泡" onclick="bubblePop(this)"></button>';
+grid.innerHTML=html;
+}
+function bubbleStart(){
+const s=bubbleState;if(!s||s.playing)return;
+if(s.done){renderBubble();return;}
+s.playing=true;s.run=gameRunId;
+document.getElementById('bubbleStart').disabled=true;
+bubbleInfo();
+gameEvery(function(){
+s.left-=0.25;
+if(s.left<=0){s.left=0;bubbleEnd();return;}
+bubbleInfo();
+},250);
+}
+function bubbleInfo(){
+const s=bubbleState,info=document.getElementById('bubbleInfo');
+if(info)info.textContent='剩 '+Math.ceil(s.left)+' 秒 · 已捏 '+s.popped+' 顆 · 完成 '+s.sheets+' 張';
+}
+function bubblePop(el){
+const s=bubbleState;
+if(!s||!s.playing||el.classList.contains('popped'))return;
+el.classList.add('popped');
+s.popped++;
+gNoise(0.06,0.22,0,true);
+gTone(500+Math.random()*700,0.05,'sine',0.08);
+try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}
+const grid=document.getElementById('bubbleGrid');
+if(grid&&grid.querySelectorAll('.bubble:not(.popped)').length===0){
+s.sheets++;s.left+=2;
+gTone(880,0.16,'sine',0.15);gTone(1174,0.2,'sine',0.13,0.1);
+bubbleSheet();
+const info=document.getElementById('bubbleInfo');
+if(info)info.textContent='整張捏完了，換新的一張，加 2 秒。已捏 '+s.popped+' 顆。';
+return;
+}
+bubbleInfo();
+}
+function bubbleEnd(){
+const s=bubbleState;s.playing=false;s.done=true;stopGames();
+const btn=document.getElementById('bubbleStart');
+if(btn){btn.disabled=false;btn.textContent='再捏一輪';}
+const title=s.popped>=130?'泡泡紙殺手，工廠都怕你':s.popped>=95?'捏泡泡大師':s.popped>=60?'療癒系玩家':s.popped>=30?'佛系捏泡泡':'你是不是在珍惜泡泡紙';
+gEnd('bubbleResult','捏了 '+s.popped+' 顆','稱號：'+title+' · 完成 '+s.sheets+' 整張',
+'捏泡泡紙無限版我 30 秒捏了 '+s.popped+' 顆，稱號「'+title+'」。啵啵啵，你能捏幾顆？','renderBubble()');
+}
+/* 拍蚊子大賽 */
+let mosquitoState=null;
+function renderMosquito(){
+stopGames();
+mosquitoState={list:[],splats:[],score:0,kills:0,misses:0,playing:false,done:false,run:gameRunId,t0:0,last:0};
+gameBox().innerHTML=gameHead('北爛專區','拍蚊子大賽','30 秒，蚊子在房間裡亂飛，點到牠就拍扁。金色蚊子值 5 分但飛超快。拍空不扣分，但會顯得你很慌。')
++'<p class="g-info" id="mosquitoInfo">分數 0</p>'
++'<canvas id="mosquitoCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="拍蚊子遊戲畫面"></canvas>'
++'<div class="g-btns"><button class="btn" id="mosquitoStart" onclick="mosquitoStart()" style="min-width:200px;min-height:52px">開始拍蚊子</button></div>'
++'<div id="mosquitoResult"></div>';
+mosquitoDraw();
+const mosquitoCvEl=document.getElementById('mosquitoCv');
+mosquitoCvEl.addEventListener('pointerdown',function(e){tapFromPointer('mosquito');mosquitoTap(e);});
+mosquitoCvEl.addEventListener('touchstart',function(e){e.preventDefault();if(!tapTouchIsDup('mosquito'))mosquitoTap(e.changedTouches[0]);},{passive:false});
+mosquitoCvEl.addEventListener('pointerup',function(){tapFromPointer('mosquito');});
+mosquitoCvEl.addEventListener('touchend',function(){tapFromPointer('mosquito');});
+mosquitoCvEl.addEventListener('click',function(e){if(!tapTouchIsDup('mosquito'))mosquitoTap(e);});
+}
+function mosquitoSpawn(){
+const s=mosquitoState;
+const golden=Math.random()<0.1;
+s.list.push({
+x:30+Math.random()*300,y:40+Math.random()*320,
+vx:(Math.random()-0.5)*(golden?5.2:2.6),vy:(Math.random()-0.5)*(golden?5.2:2.6),
+golden:golden,phase:Math.random()*6.28
+});
+}
+function mosquitoStart(){
+const s=mosquitoState;if(!s||s.playing)return;
+if(s.done){renderMosquito();return;}
+s.playing=true;s.run=gameRunId;s.t0=Date.now();s.last=Date.now();
+document.getElementById('mosquitoStart').disabled=true;
+for(let i=0;i<3;i++)mosquitoSpawn();
+requestAnimationFrame(mosquitoFrame);
+}
+function mosquitoFrame(){
+const s=mosquitoState;
+if(!s||!s.playing||s.run!==gameRunId)return;
+const now=Date.now();
+const elapsed=(now-s.t0)/1000;
+const left=Math.max(0,30-elapsed);
+const want=Math.min(8,3+Math.floor(elapsed/6));
+while(s.list.length<want)mosquitoSpawn();
+s.list.forEach(function(m){
+m.phase+=0.35;
+m.vx+=(Math.random()-0.5)*0.55;
+m.vy+=(Math.random()-0.5)*0.55;
+const sp=Math.hypot(m.vx,m.vy),max=m.golden?5.6:3.1;
+if(sp>max){m.vx=m.vx/sp*max;m.vy=m.vy/sp*max;}
+if(sp<0.9){m.vx*=1.12;m.vy*=1.12;}
+m.x+=m.vx;m.y+=m.vy;
+if(m.x<22||m.x>338)m.vx*=-1;
+if(m.y<30||m.y>372)m.vy*=-1;
+m.x=Math.max(18,Math.min(342,m.x));
+m.y=Math.max(24,Math.min(378,m.y));
+});
+s.splats=s.splats.filter(function(p){return now-p.at<650;});
+const info=document.getElementById('mosquitoInfo');
+if(info)info.textContent='剩 '+Math.ceil(left)+' 秒 · 分數 '+s.score+' · 拍扁 '+s.kills+' 隻';
+mosquitoDraw();
+if(left<=0){mosquitoEnd();return;}
+requestAnimationFrame(mosquitoFrame);
+}
+function mosquitoTap(e){
+const s=mosquitoState;if(!s||!s.playing)return;
+const cv=document.getElementById('mosquitoCv');
+const r=cv.getBoundingClientRect();
+const x=(e.clientX-r.left)*360/r.width,y=(e.clientY-r.top)*400/r.height;
+let best=-1,bestD=42;
+s.list.forEach(function(m,i){
+const d=Math.hypot(m.x-x,m.y-y);
+if(d<bestD){bestD=d;best=i;}
+});
+if(best>=0){
+const m=s.list[best];
+s.list.splice(best,1);
+s.kills++;s.score+=m.golden?5:1;
+s.splats.push({x:m.x,y:m.y,at:Date.now(),golden:m.golden});
+gNoise(0.09,0.28,0,false);
+try{if(navigator.vibrate)navigator.vibrate(18);}catch(err){}
+mosquitoDraw();
+}else{
+s.misses++;
+gNoise(0.05,0.1,0,true);
+}
+}
+function mosquitoDrawOne(ctx,m){
+const ang=Math.atan2(m.vy,m.vx);
+ctx.save();
+ctx.translate(m.x,m.y);
+ctx.rotate(ang);
+const flap=Math.sin(m.phase)*0.7;
+ctx.fillStyle='rgba(220,235,245,.75)';
+[-1,1].forEach(function(side){
+ctx.save();ctx.rotate(side*(0.7+flap*0.35));
+ctx.beginPath();ctx.ellipse(-4,-11*side,13,5,0,0,2*Math.PI);ctx.fill();
+ctx.restore();
+});
+ctx.strokeStyle='rgba(40,36,30,.8)';ctx.lineWidth=1.4;
+[-1,1].forEach(function(side){
+for(let i=0;i<3;i++){
+ctx.beginPath();
+ctx.moveTo(2-i*5,3*side);
+ctx.lineTo(-2-i*6,13*side);
+ctx.lineTo(-7-i*7,17*side);
+ctx.stroke();
+}
+});
+ctx.fillStyle=m.golden?'#d4ac0d':'#4a3f35';
+ctx.beginPath();ctx.ellipse(-4,0,13,5.5,0,0,2*Math.PI);ctx.fill();
+ctx.fillStyle=m.golden?'#f7dc6f':'#6b5d4f';
+ctx.beginPath();ctx.arc(9,0,5,0,2*Math.PI);ctx.fill();
+ctx.strokeStyle=m.golden?'#b7950b':'#33291f';ctx.lineWidth=1.6;
+ctx.beginPath();ctx.moveTo(13,0);ctx.lineTo(24,1);ctx.stroke();
+ctx.fillStyle='#c0392b';
+ctx.beginPath();ctx.arc(10,-2,1.8,0,2*Math.PI);ctx.fill();
+ctx.restore();
+}
+function mosquitoDraw(){
+const s=mosquitoState,cv=document.getElementById('mosquitoCv');if(!cv||!s)return;
+const ctx=cv.getContext('2d');
+const wall=ctx.createLinearGradient(0,0,0,400);
+wall.addColorStop(0,'#f3ead8');wall.addColorStop(1,'#e2d3b8');
+ctx.fillStyle=wall;ctx.fillRect(0,0,360,400);
+ctx.fillStyle='#b8d4e8';ctx.fillRect(238,34,92,118);
+ctx.strokeStyle='#8a7a5f';ctx.lineWidth=5;ctx.strokeRect(238,34,92,118);
+ctx.beginPath();ctx.moveTo(284,34);ctx.lineTo(284,152);ctx.moveTo(238,93);ctx.lineTo(330,93);ctx.stroke();
+ctx.fillStyle='#f9e79f';ctx.beginPath();ctx.arc(306,58,13,0,2*Math.PI);ctx.fill();
+ctx.fillStyle='#a98f68';ctx.fillRect(0,356,360,44);
+ctx.fillStyle='#7d6647';ctx.fillRect(24,300,96,14);ctx.fillRect(32,314,10,44);ctx.fillRect(102,314,10,44);
+ctx.fillStyle='#5d8a6a';
+ctx.beginPath();ctx.ellipse(72,286,26,18,0,0,2*Math.PI);ctx.fill();
+ctx.fillStyle='#b9774f';ctx.fillRect(56,296,32,20);
+s.splats.forEach(function(p){
+const age=(Date.now()-p.at)/650;
+ctx.fillStyle=p.golden?'rgba(212,172,13,'+(0.85-age*0.6)+')':'rgba(150,40,32,'+(0.85-age*0.6)+')';
+ctx.beginPath();
+for(let i=0;i<8;i++){
+const a=i/8*2*Math.PI,r=10+((i*37)%9);
+const px=p.x+Math.cos(a)*r,py=p.y+Math.sin(a)*r*0.8;
+if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+}
+ctx.closePath();ctx.fill();
+});
+s.list.forEach(function(m){mosquitoDrawOne(ctx,m);});
+if(!s.playing&&!s.done){
+ctx.fillStyle='rgba(44,44,40,.72)';
+ctx.font='600 19px sans-serif';ctx.textAlign='center';
+ctx.fillText('蚊子已經在等你了',180,205);
+}
+}
+function mosquitoEnd(){
+const s=mosquitoState;s.playing=false;s.done=true;stopGames();
+const btn=document.getElementById('mosquitoStart');
+if(btn){btn.disabled=false;btn.textContent='再拍一輪';}
+const total=s.kills+s.misses;
+const acc=total?Math.round(s.kills/total*100):0;
+const title=s.score>=32?'蚊子界的末日，牠們搬家了':s.score>=22?'拍蚊子大師，手起蚊落':s.score>=13?'普通人的手速':s.score>=6?'蚊子表示：就這？':'蚊子在你頭上開派對';
+gEnd('mosquitoResult','分數 '+s.score+' · 拍扁 '+s.kills+' 隻','稱號：'+title+' · 命中率 '+acc+'%',
+'拍蚊子大賽我得了 '+s.score+' 分、拍扁 '+s.kills+' 隻，稱號「'+title+'」。你拍得到幾隻？','renderMosquito()');
+}
+/* 抽衛生紙大賽 */
+let tissueState=null;
+function renderTissue(){
+stopGames();
+tissueState={meters:0,pulls:0,tears:0,left:15,playing:false,done:false,torn:false,run:gameRunId};
+gameBox().innerHTML=gameHead('北爛專區','抽衛生紙大賽','15 秒連點狂抽衛生紙，看你能抽出幾公尺。小心，抽太兇紙會斷，斷了要花時間找紙頭。地球在旁邊看著你。')
++'<p class="g-info" id="tissueInfo">按開始，然後狂抽。</p>'
++'<div class="tissue-wrap"><div class="tissue-roll" id="tissueRoll"></div><div class="tissue-paper" id="tissuePaper"></div></div>'
++'<div class="g-btns"><button class="btn" id="tissueBtn" onclick="tissuePull()" style="min-width:220px;min-height:58px;font-size:18px">開始抽</button></div>'
++'<div id="tissueResult"></div>';
+}
+function tissuePull(){
+const s=tissueState;if(!s||s.done||s.torn)return;
+if(!s.playing){
+s.playing=true;s.run=gameRunId;
+document.getElementById('tissueBtn').textContent='抽！抽！抽！';
+gameEvery(function(){
+s.left-=0.25;
+if(s.left<=0){s.left=0;tissueEnd();return;}
+tissueInfo();
+},250);
+}
+s.pulls++;
+s.meters+=0.08+Math.random()*0.09;
+gNoise(0.05,0.1,0,true);
+const paper=document.getElementById('tissuePaper');
+if(paper)paper.style.height=(26+((s.meters*100)%110))+'px';
+const roll=document.getElementById('tissueRoll');
+if(roll)roll.style.transform='rotate('+(s.pulls*24)+'deg) scale('+Math.max(0.72,1-s.meters*0.035)+')';
+const tearChance=Math.min(0.12,0.04+s.pulls*0.0012);
+if(Math.random()<tearChance){
+s.torn=true;s.tears++;
+const btn=document.getElementById('tissueBtn');
+if(btn){btn.disabled=true;btn.textContent='斷了！找紙頭中…';}
+if(paper)paper.style.height='18px';
+gTone(220,0.16,'square',0.09);
+gameLater(function(){
+if(!tissueState||tissueState.done)return;
+s.torn=false;
+const b=document.getElementById('tissueBtn');
+if(b){b.disabled=false;b.textContent='抽！抽！抽！';}
+tissueInfo();
+},1150);
+}
+tissueInfo();
+}
+function tissueInfo(){
+const s=tissueState,info=document.getElementById('tissueInfo');
+if(info)info.textContent='剩 '+Math.ceil(s.left)+' 秒 · 已抽 '+s.meters.toFixed(2)+' 公尺 · 抽了 '+s.pulls+' 下 · 斷了 '+s.tears+' 次';
+}
+function tissueEnd(){
+const s=tissueState;s.playing=false;s.done=true;stopGames();
+const btn=document.getElementById('tissueBtn');
+if(btn){btn.disabled=false;btn.textContent='再抽一輪';}
+const m=s.meters;
+const title=m>=6.5?'衛生紙富翁，廁所之王':m>=4.8?'抽紙大師':m>=3.2?'普通人的手速':m>=1.8?'你是不是怕紙痛':'一張一張慢慢抽，地球謝謝你';
+gEnd('tissueResult','抽出 '+m.toFixed(2)+' 公尺','稱號：'+title+' · 斷了 '+s.tears+' 次',
+'抽衛生紙大賽我 15 秒抽出 '+m.toFixed(2)+' 公尺，稱號「'+title+'」。你能抽幾公尺？','renderTissue()');
+}
+/* 搖飲料搖到爆 */
+let shakeState=null;
+function renderShake(){
+stopGames();
+shakeState={pressure:0,max:0,taps:0,playing:false,done:false,exploded:false,run:gameRunId,t0:0,last:0,particles:[]};
+gameBox().innerHTML=gameHead('北爛專區','搖飲料搖到爆','狂點搖飲料，壓力會上升也會慢慢消退。把壓力搖到 100% 讓它爆開，越快爆越厲害。30 秒沒爆就失敗，飲料表示失望。')
++'<p class="g-info" id="shakeInfo">按開始，然後狂搖。</p>'
++'<canvas id="shakeCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="搖飲料遊戲畫面"></canvas>'
++'<div class="g-gauge" aria-hidden="true"><i id="shakeGauge" style="background:#c0392b"></i></div>'
++'<div class="g-btns"><button class="btn" id="shakeBtn" onclick="shakeTap()" style="min-width:220px;min-height:58px;font-size:18px">開始搖</button></div>'
++'<div id="shakeResult"></div>';
+shakeDraw();
+const shakeCvEl=document.getElementById('shakeCv');
+shakeCvEl.addEventListener('pointerdown',function(){tapFromPointer('shake');shakeTap();});
+shakeCvEl.addEventListener('touchstart',function(e){e.preventDefault();if(!tapTouchIsDup('shake'))shakeTap();},{passive:false});
+shakeCvEl.addEventListener('pointerup',function(){tapFromPointer('shake');});
+shakeCvEl.addEventListener('touchend',function(){tapFromPointer('shake');});
+shakeCvEl.addEventListener('click',function(){if(!tapTouchIsDup('shake'))shakeTap();});
+}
+function shakeTap(){
+const s=shakeState;if(!s||s.done||s.exploded)return;
+if(!s.playing){
+s.playing=true;s.run=gameRunId;s.t0=Date.now();s.last=Date.now();
+document.getElementById('shakeBtn').textContent='搖！搖！搖！';
+requestAnimationFrame(shakeFrame);
+}
+s.taps++;
+s.pressure=Math.min(100,s.pressure+5.2);
+gNoise(0.05,0.12,0,false);
+if(s.pressure>=100)shakeExplode();
+}
+function shakeFrame(){
+const s=shakeState;
+if(!s||s.run!==gameRunId)return;
+const now=Date.now();
+const dt=Math.min(0.05,(now-s.last)/1000);
+s.last=now;
+if(s.exploded){
+s.particles.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.32;});
+shakeDraw();
+if(now-s.explodeAt<1050){requestAnimationFrame(shakeFrame);return;}
+shakeEnd(true);
+return;
+}
+if(!s.playing)return;
+s.pressure=Math.max(0,s.pressure-11.5*dt);
+s.max=Math.max(s.max,s.pressure);
+const elapsed=(now-s.t0)/1000;
+const info=document.getElementById('shakeInfo');
+if(info){
+const stage=s.pressure>=88?'要爆啦！':s.pressure>=65?'快爆了，繼續搖':s.pressure>=38?'開始冒泡了':s.pressure>=15?'有點感覺了':'飲料毫無反應';
+info.textContent='壓力 '+Math.round(s.pressure)+'% · '+stage+' · 已搖 '+elapsed.toFixed(1)+' 秒';
+}
+const g=document.getElementById('shakeGauge');
+if(g)g.style.width=s.pressure+'%';
+shakeDraw();
+if(elapsed>=30){shakeEnd(false);return;}
+requestAnimationFrame(shakeFrame);
+}
+function shakeExplode(){
+const s=shakeState;
+s.exploded=true;s.explodeAt=Date.now();s.explodeTime=(Date.now()-s.t0)/1000;
+gNoise(0.5,0.4,0,false);
+gTone(90,0.5,'sine',0.3);
+try{if(navigator.vibrate)navigator.vibrate([60,40,120]);}catch(e){}
+for(let i=0;i<90;i++){
+const a=Math.random()*2*Math.PI,sp=1.5+Math.random()*6;
+s.particles.push({x:180,y:150,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3.4,r:2+Math.random()*5,
+color:['#b9774f','#8a5a33','#e8d8c3','#5d4037'][Math.floor(Math.random()*4)]});
+}
+const btn=document.getElementById('shakeBtn');
+if(btn){btn.disabled=true;btn.textContent='爆啦！';}
+}
+function shakeDraw(){
+const s=shakeState,cv=document.getElementById('shakeCv');if(!cv||!s)return;
+const ctx=cv.getContext('2d');
+ctx.fillStyle='#eef3ee';ctx.fillRect(0,0,360,400);
+ctx.fillStyle='#d8e2d8';ctx.fillRect(0,330,360,70);
+if(s.exploded){
+ctx.fillStyle='#8a5a33';
+ctx.beginPath();ctx.ellipse(180,338,86,15,0,0,2*Math.PI);ctx.fill();
+ctx.save();
+ctx.translate(180,330);ctx.rotate(0.5);
+ctx.fillStyle='rgba(255,255,255,.75)';
+ctx.beginPath();
+ctx.moveTo(-42,0);ctx.lineTo(42,0);ctx.lineTo(30,-118);ctx.lineTo(-30,-118);ctx.closePath();ctx.fill();
+ctx.restore();
+s.particles.forEach(function(p){
+ctx.fillStyle=p.color;
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,2*Math.PI);ctx.fill();
+});
+ctx.fillStyle='#c0392b';
+ctx.font='700 34px sans-serif';ctx.textAlign='center';
+ctx.fillText('爆啦！',180,84);
+return;
+}
+const amp=s.pressure/100*13;
+const ox=(Math.random()-0.5)*2*amp,oy=(Math.random()-0.5)*amp;
+ctx.save();
+ctx.translate(180+ox,332+oy);
+ctx.rotate((Math.random()-0.5)*s.pressure/100*0.14);
+const liquidH=150+s.pressure*0.35;
+ctx.fillStyle='#b9774f';
+ctx.beginPath();
+ctx.moveTo(-52,0);ctx.lineTo(52,0);ctx.lineTo(66,-liquidH);ctx.lineTo(-66,-liquidH);ctx.closePath();ctx.fill();
+ctx.fillStyle='rgba(60,40,25,.85)';
+for(let i=0;i<14;i++){
+const bx=-42+((i*37)%84),by=-14-((i*53)%Math.max(20,liquidH-26));
+ctx.beginPath();ctx.arc(bx,by,6.5,0,2*Math.PI);ctx.fill();
+}
+const bubbles=Math.floor(s.pressure*0.9);
+ctx.fillStyle='rgba(255,255,255,.75)';
+for(let i=0;i<bubbles;i++){
+const bx=-56+((i*29+Math.floor(Date.now()/90)*(i%5+1))%112);
+const by=-((i*41+Math.floor(Date.now()/7)*(i%3+1))%Math.max(24,liquidH));
+ctx.beginPath();ctx.arc(bx,by,2.2,0,2*Math.PI);ctx.fill();
+}
+ctx.strokeStyle='rgba(90,110,100,.65)';ctx.lineWidth=4;
+ctx.beginPath();
+ctx.moveTo(-56,4);ctx.lineTo(56,4);ctx.lineTo(72,-196);ctx.lineTo(-72,-196);ctx.closePath();ctx.stroke();
+ctx.fillStyle='rgba(255,255,255,.35)';
+ctx.beginPath();
+ctx.moveTo(-56,4);ctx.lineTo(-30,4);ctx.lineTo(-44,-196);ctx.lineTo(-72,-196);ctx.closePath();ctx.fill();
+ctx.fillStyle='#3a5f4f';
+ctx.beginPath();ctx.roundRect(-76,-212,152,20,8);ctx.fill();
+ctx.strokeStyle='#c0392b';ctx.lineWidth=11;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(16,-206);ctx.lineTo(48,-272);ctx.stroke();
+ctx.restore();
+ctx.fillStyle='#2c2c28';
+ctx.font='600 16px sans-serif';ctx.textAlign='center';
+ctx.fillText('珍珠奶茶 · 壓力 '+Math.round(s.pressure)+'%',180,382);
+}
+function shakeEnd(exploded){
+const s=shakeState;
+if(s.done)return;
+s.playing=false;s.done=true;stopGames();
+const btn=document.getElementById('shakeBtn');
+if(btn){btn.disabled=false;btn.textContent='再搖一杯';}
+if(exploded){
+const t=s.explodeTime;
+const title=t<=7.5?'搖飲料界的地震，店員都怕你':t<=10?'搖飲料大師':t<=15?'普通人的臂力':'搖到天荒地老才爆';
+gEnd('shakeResult',t.toFixed(1)+' 秒搖爆','稱號：'+title+' · 共搖 '+s.taps+' 下',
+'搖飲料搖到爆我用 '+t.toFixed(1)+' 秒把飲料搖爆，稱號「'+title+'」。你幾秒能搖爆？','renderShake()');
+}else{
+const title='飲料毫髮無傷，你的手先投降了';
+gEnd('shakeResult','沒爆，最高壓力 '+Math.round(s.max)+'%','稱號：'+title,
+'搖飲料搖到爆我搖了 30 秒還沒爆，最高壓力 '+Math.round(s.max)+'%，稱號「'+title+'」。你搖得爆嗎？','renderShake()');
+}
+}
+/* 疊漢堡 */
+let burgerState=null;
+const BURGER_ING=[
+{name:'肉排',color:'#7a4a2b',dark:'#5d3820'},
+{name:'起司',color:'#f2c14e',dark:'#d9a62e'},
+{name:'生菜',color:'#7fb069',dark:'#5d8a4c'},
+{name:'番茄',color:'#d64541',dark:'#b03030'},
+{name:'洋蔥',color:'#c9a0c9',dark:'#a87ba8'},
+{name:'培根',color:'#c96f5a',dark:'#a84f3d'},
+{name:'蛋',color:'#f7e8b0',dark:'#e0c878'}
+];
+function renderBurger(){
+stopGames();
+burgerState={layers:[],score:0,perfect:0,moving:{x:70,dir:1,speed:2.4},width:150,center:180,playing:false,done:false,falling:null,run:gameRunId,t:0,msg:'按開始，食材會左右滑動'};
+gameBox().innerHTML=gameHead('北爛專區','疊漢堡大賽','食材會在上方左右滑動，點畫面或按放下鈕讓它掉到漢堡上。沒對準的部分會被切掉，漢堡越疊越窄、越疊越晃。完全沒疊到就倒塌。')
++'<p class="g-info" id="burgerInfo"></p>'
++'<canvas id="burgerCv" width="360" height="440" class="g-canvas" style="touch-action:none" aria-label="疊漢堡遊戲畫面"></canvas>'
++'<div class="g-btns"><button class="btn" id="burgerBtn" onclick="burgerAction()" style="min-width:220px;min-height:56px;font-size:17px">開始疊</button></div>'
++'<div id="burgerResult"></div>';
+burgerDraw();
+const burgerCvEl=document.getElementById('burgerCv');
+burgerCvEl.addEventListener('pointerdown',function(){
+tapFromPointer('burger');
+const s=burgerState;
+if(s&&s.playing)burgerDrop();
+});
+burgerCvEl.addEventListener('touchstart',function(e){
+e.preventDefault();
+if(tapTouchIsDup('burger'))return;
+const s=burgerState;
+if(s&&s.playing)burgerDrop();
+},{passive:false});
+burgerCvEl.addEventListener('pointerup',function(){tapFromPointer('burger');});
+burgerCvEl.addEventListener('touchend',function(){tapFromPointer('burger');});
+burgerCvEl.addEventListener('click',function(){
+if(tapTouchIsDup('burger'))return;
+const s=burgerState;
+if(s&&s.playing)burgerDrop();
+});
+}
+function burgerAction(){
+const s=burgerState;if(!s)return;
+if(s.done){renderBurger();return;}
+if(!s.playing){
+s.playing=true;s.run=gameRunId;
+document.getElementById('burgerBtn').textContent='放下食材！';
+requestAnimationFrame(burgerFrame);
+return;
+}
+burgerDrop();
+}
+function burgerFrame(){
+const s=burgerState;
+if(!s||!s.playing||s.run!==gameRunId)return;
+s.t++;
+if(s.falling){
+s.falling.y+=13;
+if(s.falling.y>=s.falling.targetY)burgerLand();
+}else{
+const m=s.moving;
+m.x+=m.dir*m.speed;
+if(m.x<52){m.x=52;m.dir=1;}
+if(m.x>308){m.x=308;m.dir=-1;}
+}
+burgerDraw();
+if(s.playing)requestAnimationFrame(burgerFrame);
+}
+function burgerTopY(){
+const s=burgerState;
+return 392-s.layers.length*22;
+}
+function burgerDrop(){
+const s=burgerState;
+if(!s||!s.playing||s.falling||s.done)return;
+const camY=Math.max(0,(s.layers.length-9)*22);
+s.falling={x:s.moving.x,y:Math.max(30,burgerTopY()-86+camY),targetY:burgerTopY()-22+camY,ing:BURGER_ING[s.score%BURGER_ING.length]};
+}
+function burgerLand(){
+const s=burgerState,f=s.falling;
+s.falling=null;
+const dx=f.x-s.center;
+if(Math.abs(dx)>=s.width){
+s.msg='完全沒疊到，漢堡倒塌了。';
+burgerDraw();
+burgerEnd();
+return;
+}
+const overlap=s.width-Math.abs(dx);
+let newWidth=overlap;
+let newCenter=s.center+dx/2;
+if(Math.abs(dx)<=6){
+s.perfect++;
+newWidth=Math.min(150,s.width+7);
+newCenter=s.center;
+s.msg='完美對準，寬度補回一點。';
+gTone(880,0.14,'sine',0.14);
+}else{
+s.msg='疊上去了，邊邊被切掉。';
+gTone(420,0.1,'sine',0.1);
+}
+s.layers.push({ing:f.ing,width:newWidth,center:newCenter});
+s.width=newWidth;s.center=newCenter;s.score++;
+s.moving.speed=Math.min(6.4,2.4+s.score*0.24);
+s.moving.x=Math.random()<0.5?56:304;
+s.moving.dir=s.moving.x<180?1:-1;
+}
+function burgerDrawLayer(ctx,ing,cx,y,w){
+ctx.fillStyle=ing.color;
+ctx.beginPath();ctx.roundRect(cx-w/2,y,w,20,9);ctx.fill();
+ctx.fillStyle=ing.dark;
+if(ing.name==='生菜'){
+for(let x=cx-w/2+8;x<cx+w/2-4;x+=16){
+ctx.beginPath();ctx.arc(x,y+19,7,0,Math.PI);ctx.fill();
+}
+}else if(ing.name==='起司'){
+ctx.beginPath();
+ctx.moveTo(cx-w/2+6,y+20);ctx.lineTo(cx-w/2+22,y+20);ctx.lineTo(cx-w/2+14,y+31);ctx.closePath();ctx.fill();
+ctx.beginPath();
+ctx.moveTo(cx+w/2-24,y+20);ctx.lineTo(cx+w/2-6,y+20);ctx.lineTo(cx+w/2-15,y+30);ctx.closePath();ctx.fill();
+}else if(ing.name==='洋蔥'){
+ctx.strokeStyle=ing.dark;ctx.lineWidth=2.4;
+for(let x=cx-w/2+14;x<cx+w/2-8;x+=24){
+ctx.beginPath();ctx.ellipse(x,y+10,9,5.5,0,0,2*Math.PI);ctx.stroke();
+}
+}else if(ing.name==='培根'){
+for(let x=cx-w/2+8;x<cx+w/2-8;x+=20)ctx.fillRect(x,y+3,7,14);
+}else if(ing.name==='蛋'){
+ctx.fillStyle='#f2994a';
+ctx.beginPath();ctx.ellipse(cx,y+10,15,7.5,0,0,2*Math.PI);ctx.fill();
+}else{
+for(let x=cx-w/2+12;x<cx+w/2-8;x+=26){
+ctx.beginPath();ctx.arc(x,y+10,3,0,2*Math.PI);ctx.fill();
+}
+}
+}
+function burgerDraw(){
+const s=burgerState,cv=document.getElementById('burgerCv');if(!cv||!s)return;
+const ctx=cv.getContext('2d');
+ctx.fillStyle='#f6efe3';ctx.fillRect(0,0,360,440);
+ctx.fillStyle='#e8dcc4';ctx.fillRect(0,398,360,42);
+const camY=Math.max(0,(s.layers.length-9)*22);
+const sway=Math.sin(s.t/16)*Math.min(9,s.layers.length*0.55);
+const info=document.getElementById('burgerInfo');
+if(info)info.textContent='已疊 '+s.score+' 層 · 完美 '+s.perfect+' 次 · '+s.msg;
+ctx.save();
+ctx.translate(0,camY);
+/* 盤子與底層麵包 */
+ctx.fillStyle='#c9cfd4';
+ctx.beginPath();ctx.ellipse(180,420,118,15,0,0,2*Math.PI);ctx.fill();
+ctx.fillStyle='#e0aa6e';
+ctx.beginPath();ctx.roundRect(180-78,392,156,24,11);ctx.fill();
+ctx.fillStyle='#c98f4e';ctx.fillRect(102,410,156,6);
+s.layers.forEach(function(layer,i){
+const y=392-(i+1)*22;
+const off=sway*(i+1)/Math.max(1,s.layers.length);
+burgerDrawLayer(ctx,layer.ing,layer.center+off,y,layer.width);
+});
+if(s.done&&s.score>0){
+const topY=burgerTopY();
+const off=sway;
+ctx.fillStyle='#e8b478';
+ctx.beginPath();
+ctx.ellipse(s.center+off,topY,Math.max(24,s.width/2+4),30,0,Math.PI,0);
+ctx.closePath();ctx.fill();
+ctx.fillStyle='#fff3d6';
+[[-0.5,-16],[-0.18,-24],[0.16,-20],[0.48,-13],[0,-12]].forEach(function(p){
+ctx.beginPath();ctx.ellipse(s.center+off+p[0]*s.width,topY+p[1],4.6,2.6,0.5,0,2*Math.PI);ctx.fill();
+});
+}
+ctx.restore();
+/* 滑動中的食材（不跟鏡頭） */
+if(s.playing&&!s.done){
+const ing=BURGER_ING[s.score%BURGER_ING.length];
+if(s.falling){
+burgerDrawLayer(ctx,s.falling.ing,s.falling.x,s.falling.y,s.width);
+}else{
+const y=Math.max(30,burgerTopY()-86+camY);
+ctx.strokeStyle='rgba(120,100,70,.5)';ctx.lineWidth=2;ctx.setLineDash([5,6]);
+ctx.beginPath();ctx.moveTo(s.moving.x,y+22);ctx.lineTo(s.moving.x,Math.min(392,burgerTopY()+camY));ctx.stroke();
+ctx.setLineDash([]);
+burgerDrawLayer(ctx,ing,s.moving.x,y,s.width);
+ctx.fillStyle='#6b5d4f';ctx.font='600 14px sans-serif';ctx.textAlign='center';
+ctx.fillText('下一層：'+ing.name,180,24);
+}
+}
+}
+function burgerEnd(){
+const s=burgerState;s.playing=false;s.done=true;stopGames();
+burgerDraw();
+const btn=document.getElementById('burgerBtn');
+if(btn)btn.textContent='再疊一次';
+const title=s.score>=18?'漢堡摩天樓建築師':s.score>=12?'疊漢堡大師':s.score>=7?'普通人的漢堡':s.score>=3?'小漢堡也是漢堡':'麵包表示很孤單';
+gEnd('burgerResult','疊了 '+s.score+' 層','稱號：'+title+' · 完美對準 '+s.perfect+' 次',
+'疊漢堡大賽我疊了 '+s.score+' 層才倒，稱號「'+title+'」。你能疊幾層？','renderBurger()');
+}
+/* 上課偷睡覺 */
+let sleepState=null;
+function renderSleep(){
+stopGames();
+sleepState={phase:'board',phaseEnd:0,sleep:0,holding:false,playing:false,done:false,run:gameRunId,last:0,msg:'按住按鈕開始偷睡'};
+gameBox().innerHTML=gameHead('北爛專區','上課偷睡覺','老師背對黑板寫字時，按住按鈕偷睡累積睡眠秒數。老師快轉頭時會先有動靜，警告時還睡得分加倍，但老師一轉過來你還在睡，就被抓了。也可以隨時按安全下課結算。')
++'<p class="g-info" id="sleepInfo"></p>'
++'<canvas id="sleepCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="上課偷睡覺遊戲畫面"></canvas>'
++'<div class="g-btns"><button class="btn" id="sleepBtn" onclick="sleepClickFallback(event)" style="min-width:220px;min-height:58px;font-size:17px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">按住偷睡</button>'
++'<button class="btn ghost" onclick="sleepClickFallback(event,true)">點一下偷睡 1 秒</button>'
++'<button class="btn ghost" id="sleepQuit" onclick="sleepFinish(false)">安全下課結算</button></div>'
++'<div id="sleepResult"></div>';
+sleepBind();
+sleepDraw();
+}
+function sleepBind(){
+const btn=document.getElementById('sleepBtn'),cv=document.getElementById('sleepCv');
+function down(e){
+e.preventDefault();
+const s=sleepState;if(!s||s.done)return;
+s.lastInput=Date.now();
+if(!s.playing)sleepStart();
+s.holding=true;
+}
+function up(e){
+if(e)e.preventDefault();
+const s=sleepState;if(s){s.lastInput=Date.now();s.holding=false;}
+}
+[btn,cv].forEach(function(el){
+if(!el)return;
+el.addEventListener('pointerdown',down);
+el.addEventListener('pointerup',up);
+el.addEventListener('pointercancel',up);
+el.addEventListener('pointerleave',up);
+el.addEventListener('touchstart',down,{passive:false});
+el.addEventListener('touchend',up,{passive:false});
+el.addEventListener('touchcancel',up);
+el.addEventListener('mousedown',down);
+el.addEventListener('mouseup',up);
+el.addEventListener('contextmenu',function(e){e.preventDefault();});
+});
+if(btn){
+btn.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();down(e);}});
+btn.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();up(e);}});
+
+}
+}
+function sleepClickFallback(e,force){
+const st=sleepState;
+if(!st||st.done)return;
+if(!force&&st.lastInput&&Date.now()-st.lastInput<700)return;
+st.lastInput=Date.now();
+if(!st.playing)sleepStart();
+st.holding=true;
+gameLater(function(){if(sleepState)sleepState.holding=false;},900);
+}
+function sleepStart(){
+const s=sleepState;
+s.playing=true;s.run=gameRunId;s.last=Date.now();
+s.phase='board';
+s.phaseEnd=Date.now()+2200+Math.random()*2200;
+requestAnimationFrame(sleepFrame);
+}
+function sleepFrame(){
+const s=sleepState;
+if(!s||!s.playing||s.run!==gameRunId)return;
+const now=Date.now();
+const dt=Math.min(0.05,(now-s.last)/1000);
+s.last=now;
+const speedUp=Math.min(0.45,s.sleep/90);
+if(s.holding){
+if(s.phase==='board')s.sleep+=dt;
+else if(s.phase==='warn')s.sleep+=dt*2;
+else if(s.phase==='look'){sleepFinish(true);return;}
+}
+if(now>=s.phaseEnd){
+if(s.phase==='board'){
+s.phase='warn';
+s.fake=Math.random()<0.3;
+s.phaseEnd=now+(760+Math.random()*420)*(1-speedUp*0.5);
+s.msg='老師好像要轉頭了…';
+gTone(660,0.1,'sine',0.08);
+}else if(s.phase==='warn'){
+if(s.fake){
+s.phase='board';
+s.phaseEnd=now+(2000+Math.random()*2400)*(1-speedUp);
+s.msg='虛驚一場，老師繼續寫黑板。';
+}else{
+s.phase='look';
+s.phaseEnd=now+1300+Math.random()*900;
+s.msg='老師轉過來了，快裝認真。';
+if(s.holding){sleepFinish(true);return;}
+}
+}else if(s.phase==='look'){
+s.phase='board';
+s.phaseEnd=now+(1900+Math.random()*2300)*(1-speedUp);
+s.msg='老師轉回去寫黑板了。';
+}
+}
+sleepDraw();
+requestAnimationFrame(sleepFrame);
+}
+function sleepDraw(){
+const s=sleepState,cv=document.getElementById('sleepCv');if(!cv||!s)return;
+const ctx=cv.getContext('2d');
+ctx.fillStyle='#e9e2d0';ctx.fillRect(0,0,360,400);
+ctx.fillStyle='#2e4a3e';ctx.fillRect(38,26,284,128);
+ctx.strokeStyle='#8a6f4d';ctx.lineWidth=7;ctx.strokeRect(38,26,284,128);
+ctx.fillStyle='rgba(255,255,255,.88)';
+ctx.font='600 17px sans-serif';ctx.textAlign='left';
+ctx.fillText('今天的課程：不要睡覺',58,62);
+ctx.font='15px sans-serif';
+ctx.fillStyle='rgba(255,255,255,.65)';
+ctx.fillText('1. 專心聽講',58,94);
+ctx.fillText('2. 老師背後也有眼睛',58,120);
+ctx.fillStyle='#fff';
+ctx.beginPath();ctx.arc(318,42,17,0,2*Math.PI);ctx.fill();
+ctx.strokeStyle='#6b5d4f';ctx.lineWidth=2.4;
+ctx.beginPath();ctx.arc(318,42,17,0,2*Math.PI);ctx.stroke();
+ctx.beginPath();ctx.moveTo(318,42);ctx.lineTo(318,30);ctx.moveTo(318,42);ctx.lineTo(327,47);ctx.stroke();
+/* 老師 */
+const tx=180,ty=196;
+ctx.fillStyle='#4a5a7a';
+ctx.beginPath();ctx.roundRect(tx-34,ty+34,68,86,16);ctx.fill();
+ctx.fillStyle='#f2c9a0';
+ctx.beginPath();ctx.arc(tx,ty,31,0,2*Math.PI);ctx.fill();
+if(s.phase==='board'){
+ctx.fillStyle='#3a2e26';
+ctx.beginPath();ctx.arc(tx,ty-3,31,Math.PI*0.95,Math.PI*2.05);ctx.fill();
+ctx.fillRect(tx-31,ty-6,62,24);
+ctx.strokeStyle='#4a5a7a';ctx.lineWidth=13;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(tx+28,ty+52);ctx.lineTo(tx+66,ty+6);ctx.stroke();
+ctx.fillStyle='#fff';ctx.fillRect(tx+62,ty-4,12,6);
+}else if(s.phase==='warn'){
+ctx.fillStyle='#3a2e26';
+ctx.beginPath();ctx.arc(tx-8,ty-4,29,Math.PI*0.8,Math.PI*1.9);ctx.fill();
+ctx.fillStyle='#2c2c28';
+ctx.beginPath();ctx.arc(tx+13,ty+2,3.2,0,2*Math.PI);ctx.fill();
+ctx.strokeStyle='#2c2c28';ctx.lineWidth=2.6;
+ctx.beginPath();ctx.moveTo(tx+6,ty-8);ctx.lineTo(tx+20,ty-6);ctx.stroke();
+ctx.fillStyle='#c0392b';ctx.font='700 26px sans-serif';ctx.textAlign='center';
+ctx.fillText('嗯？',tx+58,ty-34);
+}else{
+ctx.fillStyle='#3a2e26';
+ctx.beginPath();ctx.arc(tx,ty-9,31,Math.PI,2*Math.PI);ctx.fill();
+ctx.fillRect(tx-31,ty-12,10,26);ctx.fillRect(tx+21,ty-12,10,26);
+ctx.fillStyle='#2c2c28';
+const scan=Math.sin(Date.now()/240)*5;
+ctx.beginPath();ctx.arc(tx-12+scan,ty+3,3.4,0,2*Math.PI);ctx.arc(tx+12+scan,ty+3,3.4,0,2*Math.PI);ctx.fill();
+ctx.strokeStyle='#2c2c28';ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(tx-20,ty-7);ctx.lineTo(tx-5,ty-3);ctx.stroke();
+ctx.beginPath();ctx.moveTo(tx+20,ty-7);ctx.lineTo(tx+5,ty-3);ctx.stroke();
+ctx.beginPath();ctx.arc(tx,ty+19,8,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
+}
+/* 學生桌子與頭 */
+ctx.fillStyle='#a98f68';ctx.fillRect(70,344,220,20);
+ctx.fillStyle='#8a7150';ctx.fillRect(84,364,14,36);ctx.fillRect(262,364,14,36);
+ctx.fillStyle='#fff';ctx.fillRect(126,330,108,16);
+ctx.strokeStyle='#c9cfd4';ctx.strokeRect(126,330,108,16);
+const sleeping=s.holding&&s.playing&&!s.done;
+if(sleeping){
+ctx.fillStyle='#3a2e26';
+ctx.beginPath();ctx.ellipse(180,330,34,20,0,0,2*Math.PI);ctx.fill();
+ctx.fillStyle='#5d8a6a';
+ctx.font='700 24px sans-serif';ctx.textAlign='left';
+const bob=Math.sin(Date.now()/300)*4;
+ctx.fillText('Z',226,306+bob);
+ctx.font='700 18px sans-serif';
+ctx.fillText('Z',246,288+bob);
+ctx.font='700 13px sans-serif';
+ctx.fillText('Z',260,274+bob);
+}else{
+ctx.fillStyle='#f2c9a0';
+ctx.beginPath();ctx.arc(180,312,25,0,2*Math.PI);ctx.fill();
+ctx.fillStyle='#3a2e26';
+ctx.beginPath();ctx.arc(180,304,25,Math.PI,2*Math.PI);ctx.fill();
+ctx.fillStyle='#2c2c28';
+ctx.beginPath();ctx.arc(171,314,2.6,0,2*Math.PI);ctx.arc(189,314,2.6,0,2*Math.PI);ctx.fill();
+ctx.strokeStyle='#2c2c28';ctx.lineWidth=2.2;
+ctx.beginPath();ctx.arc(180,322,6,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+}
+const info=document.getElementById('sleepInfo');
+if(info){
+if(s.done)info.textContent='下課了。';
+else if(!s.playing)info.textContent='已偷睡 0.0 秒 · '+s.msg;
+else info.textContent='已偷睡 '+s.sleep.toFixed(1)+' 秒 · '+(s.holding?(s.phase==='warn'?'警告中還睡，加倍計分，膽子很大。':'偷睡中，舒服。'):s.msg);
+}
+}
+function sleepFinish(caught){
+const s=sleepState;
+if(!s||s.done)return;
+if(!s.playing&&!caught&&s.sleep===0){
+s.msg='先按住偷睡一下再結算嘛。';
+sleepDraw();
+return;
+}
+s.done=true;s.playing=false;s.holding=false;stopGames();
+sleepDraw();
+const btn=document.getElementById('sleepBtn');
+if(btn)btn.disabled=true;
+const quit=document.getElementById('sleepQuit');
+if(quit)quit.disabled=true;
+const sec=s.sleep;
+const title=sec>=45?'睡神轉世，老師都佩服':sec>=28?'偷睡大師，膽大心細':sec>=16?'普通人的偷睡功力':sec>=7?'睡得很淺，隨時驚醒':'根本沒睡著，太乖了';
+const head=caught?'被老師抓到了，偷睡 '+sec.toFixed(1)+' 秒':'安全下課，偷睡 '+sec.toFixed(1)+' 秒';
+gEnd('sleepResult',head,'稱號：'+title,
+'上課偷睡覺我偷睡了 '+sec.toFixed(1)+' 秒'+(caught?'才被老師抓到':'，還安全下課')+'，稱號「'+title+'」。你敢睡幾秒？','renderSleep()');
+}
 /* ===== 多人同樂：同裝置輪流／同畫面對戰（10 種） ===== */
 const MP_WORDS=['蘋果','香蕉','大象','獅子','企鵝','蝴蝶','蜜蜂','蜘蛛','螃蟹','鯊魚','青蛙','烏龜','熊貓','猴子','狐狸','長頸鹿','袋鼠','無尾熊','海豚','章魚','飛機','火車','汽車','腳踏車','輪船','火箭','直升機','雨傘','眼鏡','手錶','錢包','鑰匙','相機','耳機','吉他','鋼琴','小提琴','籃球','足球','棒球','羽球','桌球','游泳','跑步','跳舞','唱歌','畫畫','煮飯','釣魚','爬山','露營','滑雪','衝浪','打拳','瑜伽','魔術','小丑','超人','公主','王子','巫婆','海盜','忍者','機器人','外星人','恐龍','獨角獸','美人魚','聖誕老人','月亮','太陽','星星','彩虹','雪人','火山','瀑布','沙漠','森林','海島','城堡','燈塔','摩天輪','雲霄飛車','旋轉木馬','冰淇淋','蛋糕','披薩','漢堡','壽司','拉麵','火鍋','珍珠奶茶','爆米花','棉花糖','西瓜','草莓','葡萄','鳳梨','芒果','檸檬','胡蘿蔔','花椰菜','蘑菇','南瓜','向日葵','玫瑰花','櫻花','聖誕樹','風箏','氣球','泡泡','陀螺','積木','拼圖','撲克牌','骰子','棋盤','跳繩','呼拉圈','滑板','溜冰鞋','望遠鏡','顯微鏡','溫度計','指南針','地圖','寶箱','鑰匙圈','背包','帽子','圍巾','手套','襪子','鞋子','牙刷','梳子','鏡子','剪刀','湯匙','叉子','筷子','碗盤','茶壺','咖啡杯','冰箱','洗衣機','電視','電腦','手機','平板','鍵盤','滑鼠','印表機','冷氣','電風扇','檯燈','鬧鐘','日曆','書本','鉛筆','橡皮擦','尺子','剪貼簿','膠水','膠帶','釘書機','迴紋針','信封','郵票','明信片','禮物盒','蠟燭','火柴','打火機','手電筒','電池','插頭','電線','燈泡','開關','門把','窗簾','地毯','沙發','桌子','椅子','床鋪','枕頭','棉被','衣櫃','書櫃','鞋櫃','浴缸','馬桶','洗手台','蓮蓬頭','毛巾','牙膏','肥皂','洗髮精','沐浴乳','衛生紙','垃圾桶','掃把','拖把','吸塵器','洗衣籃','晾衣架','熨斗','縫紉機','針線','鈕扣','拉鍊','口袋','領帶','皮帶','手提包','行李箱','護照','機票','車票','門票','地鐵','公車','計程車','救護車','消防車','警車','垃圾車','挖土機','起重機','推土機','拖拉機','收割機','播種機'];
 function mpScoreBar(names,scores,turn){
