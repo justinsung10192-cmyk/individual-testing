@@ -96,6 +96,8 @@ nav.main button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .box p{font-size:14.5px}
 .codebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface2);border-radius:6px;padding:12px 14px;margin-top:8px}
 .codebox code{font-size:16px;font-weight:600;letter-spacing:.06em;background:var(--surface);padding:5px 10px;border-radius:6px;border:1px solid var(--line)}
+.peer-stat{margin-top:14px;background:var(--surface2);border-radius:6px;padding:14px 16px;font-size:14.5px;line-height:1.65}
+.peer-stat b{font-weight:700}
 table.hist{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px}
 table.hist th,table.hist td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}
 table.hist th{background:var(--surface2);font-size:13px;font-weight:600;color:var(--muted)}
@@ -133,7 +135,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <div class="intro">
 <h1>花幾分鐘，看看自己是什麼樣子</h1>
 <p>這裡有二十四個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了十個好玩的：性慾純潔、廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。頁面下方另有 18+ 專區，會用正確的名稱來談性慾、性興奮、性行為和主導／臣服傾向，進入前要先確認年齡。題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。做完會有一份簡單的結果說明，看看就好，不用太認真。</p>
-<div class="meta-line">共 24 個測驗 · 題庫 12000 題 · 你已完成 <b id="doneCount">0</b> 個</div>
+<div class="meta-line">共 24 個測驗 · 題庫 12000 題 · 你已完成 <b id="doneCount">0</b> 個<span id="globalStat" style="display:none"> · 全站累計 <b id="globalTotal">0</b> 人次完成測驗</span></div>
 </div>
 <div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
 
@@ -241,7 +243,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <h2>先確認一下年齡</h2>
 <p>接下來要做的測驗是 18+ 專區的內容，題目會用正確的名稱直接談成年人的性慾、性幻想、性興奮、自慰、性行為、性高潮，以及主導與臣服傾向、界線和知情同意。用健康的角度把名詞講出來，是為了讓你能好好認識和溝通自己的需求，不是渲染情色，但仍不適合未成年人。</p>
 <ul>
-<li>請誠實作答，結果只會留在這台裝置，不會公開。</li>
+<li>請誠實作答。完成後只會送出一筆匿名計數（哪個測驗、哪種結果），不含姓名、作答內容，也不會公開任何個人資料；完整報告只留在這台裝置。</li>
 <li>任何性行為或親密探索的大前提都是雙方知情同意、隨時可以喊停；安全性行為請正確使用保險套來避孕並預防性傳播感染。</li>
 <li>不想答的題目一樣可以跳過，跳過不計分。</li>
 </ul>
@@ -1154,6 +1156,7 @@ guard:["安全感依賴型","你在關係中最需要的是『確定感』：明
 
 /* ============ state ============ */
 let cur=null,answers=[],skipped=[],qi=0,timerInt=null,timeLeft=0,lastResult=null,pendingList=[];
+let statsCache=null;
 const HISTORY_KEY='mindlab_history_v1';
 function ensureReportMeta(r){
 let changed=false;
@@ -1188,8 +1191,9 @@ function bankSize(t){return t.qs.length;}
 function renderGrid(f){
 $('#testGrid').innerHTML=TESTS.filter(t=>f==='all'||t.cat===f).map(t=>{
 const done=history.find(h=>h.id===t.id);
+const st=(statsCache&&statsCache.tests&&statsCache.tests[t.id]&&typeof statsCache.tests[t.id].total==='number')?statsCache.tests[t.id].total:null;
 return `<article class="card${t.adult?' adult':''}"><span class="tag">${t.cat}${t.adult?' · <span class="badge18">18+</span>':''}</span><h3>${t.title}</h3><p>${t.desc}</p>
-<div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12–200 題</span>${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${done.headline}</span>`:''}</div>
+<div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12–200 題</span>${st!==null?`<span>· 已有 ${st} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${done.headline}</span>`:''}</div>
 <button class="btn" ${t.adult?'style="background:var(--red);border-color:var(--red)"':''} onclick="openSetup('${t.id}')">${done?'再做一次':(t.adult?'確認年齡並開始':'開始')}</button></article>`;}).join('');
 }
 document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderGrid(c.dataset.f);});
@@ -1341,6 +1345,7 @@ $('#doneCount').textContent=history.length;
 renderGrid(document.querySelector('#filters .chip.on').dataset.f);
 renderReport(res);
 show('result');
+recordResult(res);
 }
 function tally(){const s={};answers.forEach((a,i)=>{if(a===null)return;const sc=cur.qs[i].opts[a].s;for(const k in sc)s[k]=(s[k]||0)+sc[k];});return s;}
 function barsHTML(rows){return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="tr"><div class="fl" style="width:${Math.max(3,Math.min(100,r[1]))}%"></div></div><b>${r[2]}</b></div>`).join('')}</div>`;}
@@ -1431,8 +1436,10 @@ $('#resultBox').innerHTML=`<div class="report">
 <h3>可以試試看</h3><div class="box"><ul>${r.advice.map(x=>`<li>${x}</li>`).join('')}</ul></div>
 <h3>結果代碼</h3>
 <div class="codebox"><code>${r.code}</code><button class="btn" onclick="copyText('${r.code}','代碼已複製')">複製代碼</button><span style="font-size:13px;color:var(--muted)">把代碼傳給朋友，到「結果比較」貼上就能並排看。</span></div>
+<div class="peer-stat" id="peerStat" style="display:none"></div>
 <p style="font-size:12.5px;color:var(--muted);margin-top:18px">這份結果是本站自己編的題目算出來的，僅供娛樂參考，不是正式診斷。</p>
 </div></div>`;
+loadPeerStat(r);
 }
 function copyText(txt,msg){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(msg||'已複製'));else toast(txt);}
 $('#btnCopyResult').onclick=()=>{if(!lastResult)return;copyText(`我的結果：${lastResult.headline}（代碼 ${lastResult.code}）— ${lastResult.summary}`,'已複製，去貼給朋友吧');};
@@ -1440,6 +1447,71 @@ $('#btnDownload').onclick=()=>{if(!lastResult)return;const r=lastResult;ensureRe
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='測驗結果-'+r.code+'.txt';a.click();toast('已下載');};
 $('#btnAgain').onclick=()=>{if(lastResult)openSetup(lastResult.id);};
 $('#btnHome2').onclick=()=>show('home');
+
+/* ============ 全站統計（匿名計數後端） ============ */
+const STATS_API='https://mindlab-stats-api.justinsung1019-2.workers.dev';
+/* 後端 result_code 用現有計分的結果代碼：MBTI 用四字母類型（如 INTJ），
+   向度型測驗用代碼中代表最高向度的部分（如 LOVE-SPARK 的 SPARK、PUR-INNOCENT 的 INNOCENT、JOB-RI 的 RI），
+   IQ／EQ 用分數（如 IQ118、EQ72），壓力用等級名稱（如 中度壓力）。只送測驗代號與結果代碼，不含任何個資或作答內容。 */
+function statsResultCode(r){
+if(!r||!r.code)return null;
+const parts=String(r.code).split('-');
+if(r.id==='mbti')return parts[1]||null;
+if(r.id==='iq')return 'IQ'+(r.score!=null?r.score:(parts[1]||''));
+if(r.id==='eq')return 'EQ'+(r.score!=null?r.score:(parts[parts.length-1]||''));
+if(r.id==='stress'){const b=(r.headline||'').split(' · ')[0];return b||('STR'+(r.score!=null?r.score:''));}
+return parts.slice(1).join('-')||null;
+}
+function statPct(e,total){
+let p=(e&&typeof e.pct==='number'&&!isNaN(e.pct))?e.pct:null;
+if(p===null)p=total?(e.count/total*100):0;
+else if(p>0&&p<=1)p=p*100;
+return Math.round(p*10)/10;
+}
+function recordResult(r){
+const code=statsResultCode(r);if(!code)return;
+try{
+fetch(STATS_API+'/api/record',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test_id:r.id,result_code:code}),keepalive:true})
+.then(res=>{if(!res.ok)throw new Error('record failed');fetchAllStats();loadPeerStat(r);})
+.catch(()=>{});
+}catch(e){}
+}
+let _peerSeq=0;
+function loadPeerStat(r){
+const box=$('#peerStat');if(!box||!r)return;
+const code=statsResultCode(r);if(!code)return;
+const seq=++_peerSeq;
+try{
+fetch(STATS_API+'/api/stats?test='+encodeURIComponent(r.id))
+.then(res=>res.ok?res.json():Promise.reject(new Error('stats failed')))
+.then(d=>{
+if(seq!==_peerSeq)return;
+const total=(d&&typeof d.total==='number')?d.total:0;
+const list=(d&&Array.isArray(d.results))?d.results:[];
+const mine=list.find(x=>x&&x.result_code===code);
+if(!mine||total<=0){box.style.display='none';return;}
+box.innerHTML='<b>大家的結果</b><br>這個測驗全站累計有 '+total+' 人完成。和你一樣得到「'+r.headline+'」的有 '+mine.count+' 人，佔 '+statPct(mine,total)+'% 。';
+box.style.display='block';
+})
+.catch(()=>{if(seq===_peerSeq)box.style.display='none';});
+}catch(e){box.style.display='none';}
+}
+function fetchAllStats(){
+try{
+fetch(STATS_API+'/api/stats/all')
+.then(res=>res.ok?res.json():Promise.reject(new Error('stats all failed')))
+.then(d=>{
+if(!d||!d.tests)return;
+statsCache=d;
+let sum=0;Object.keys(d.tests).forEach(k=>{const t=d.tests[k];if(t&&typeof t.total==='number')sum+=t.total;});
+if(sum>0){$('#globalTotal').textContent=sum;$('#globalStat').style.display='';}
+const on=document.querySelector('#filters .chip.on');
+renderGrid(on?on.dataset.f:'all');
+})
+.catch(()=>{});
+}catch(e){}
+}
+fetchAllStats();
 
 /* ============ history ============ */
 function renderHistory(){
