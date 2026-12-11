@@ -359,6 +359,31 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 .rhythm-dot.beat{background:var(--accent);transform:scale(1.14)}
 .dice-face{font-size:84px;line-height:1.15}
 .fortune-card{max-width:420px;margin:18px auto 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:26px 20px;text-align:center}
+
+.draft-box{margin-top:20px;border:1px solid var(--accent);background:var(--art-soft);border-radius:8px;padding:16px 18px}
+.draft-box h2{margin:0;font-size:17px;font-weight:700;line-height:1.45}
+.draft-box>p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65}
+.draft-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.draft-item:first-of-type{border-top:0;padding-top:0}
+.draft-item b{font-size:15px}
+.draft-meta{display:block;color:var(--muted);font-size:13px;line-height:1.6;margin-top:1px}
+.draft-actions{display:flex;gap:8px;flex-wrap:wrap}
+.setup-draft{margin-top:18px}
+.code-meaning{background:var(--surface2);border-radius:6px;padding:14px 16px;font-size:14.5px;line-height:1.75}
+.code-meaning p{margin:0 0 8px;font-size:14.5px}
+.code-meaning p:last-child{margin-bottom:0}
+.code-meaning ul{margin:6px 0;padding-left:20px}
+.code-meaning li{margin:3px 0}
+.letter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.letter-grid.six{grid-template-columns:repeat(3,1fr)}
+.letter-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 12px;line-height:1.55}
+.letter-card b{display:block;font-size:16px;color:var(--ink)}
+.letter-card span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.letter-card p{margin:5px 0 0!important;font-size:13px!important;line-height:1.6!important}
+@media(max-width:640px){.letter-grid,.letter-grid.six{grid-template-columns:1fr 1fr}.draft-actions{width:100%}.draft-actions .btn{flex:1}}
+.legal-admin-entry{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);text-align:right}
+.legal-admin-entry button{border:0;background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer;padding:4px 2px}
+.legal-admin-entry button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -368,7 +393,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <h2 id="consentTitle">使用者協議、隱私政策及免責聲明同意聲明</h2>
 <p>歡迎使用洞心心理測驗Find Myself Testing（以下簡稱「本平台」）。本平台所提供之各項測驗，均屬娛樂性質之自我探索服務，不構成心理衡鑑、心理諮商、心理治療或醫療診斷。您於繼續使用本平台服務前，應詳閱下列《使用者協議》、《隱私政策》及《免責聲明》之重點摘要；點選「本人已詳閱並同意」即視為您已審閱、理解並同意受該等文件之拘束。</p>
 <ul>
-<li><strong>作答資料之處理方式：</strong>一般測驗之作答內容及完整報告，僅儲存於您所使用裝置之瀏覽器中，不傳輸至後端伺服器。社群測驗（朋友默契）例外：出題者名稱、題目、答案，以及作答朋友之暱稱、答案與分數，會傳輸至後端保存 180 天並顯示於排行榜，出題者得隨時刪除，請勿填寫真實個資。</li>
+<li><strong>作答資料之處理方式：</strong>一般測驗之作答內容、未完成測驗之暫時存檔及完整報告，僅儲存於您所使用裝置之瀏覽器中，不傳輸至後端伺服器；暫時存檔於完成測驗或選擇放棄重來時清除。社群測驗出題與作答之未完成進度亦先暫存於本機，送出後才傳輸至後端。社群測驗（朋友默契）例外：出題者名稱、題目、答案，以及作答朋友之暱稱、答案與分數，會傳輸至後端保存 180 天並顯示於排行榜，出題者得隨時刪除，請勿填寫真實個資。</li>
 <li><strong>後端系統接收資料之範圍：</strong>後端系統接收匿名統計計數（測驗代號及結果代碼）、匿名錯題回報，以及社群測驗之出題者名稱、題目、答案與作答者暱稱、答案及分數（保存 180 天，出題者可刪除）。除社群測驗由使用者自行填寫之名稱與暱稱外，後端不接收電子郵件地址或原始 IP 位址。</li>
 </ul>
 <div class="consent-scroll" tabindex="0" aria-label="法律文件重點摘要">
@@ -400,6 +425,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <div class="wrap">
 
 <section id="view-home" class="view on">
+<div id="draftBox"></div>
 <div class="intro">
 <h1>花幾分鐘，看看自己是什麼樣子</h1>
 <figure class="hero-art">
@@ -466,7 +492,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <p>這裡有二十一個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了九個好玩的：廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。每套測驗的題目都是為它自己寫的，題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。智力測驗例外：固定 30 題，先選年齡層，題目以圖形幾何為主、難度一路往上爬，最後還有超難題，結果會依答對的難度和花費的時間一起算。做完會有一份簡單的結果說明，看看就好，不用太認真。另外還有社群測驗可以出題考朋友，和 20 種無厘頭小遊戲，用上方分頁切換就好，不用一直往下滑。</p>
 <div class="meta-line">共 <span id="testCountLabel">21</span> 個測驗 · 題庫 <span id="bankCountLabel">10500</span> 題 · 你已完成 <b id="doneCount">0</b> 個<span id="globalStat" style="display:none"> · 全站累計 <b id="globalTotal">0</b> 人次完成測驗</span></div>
 </div>
-<div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
+<div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。作答途中會自動暫存在這台裝置，不小心跳出去、重新整理或關掉再開，都可以回來繼續。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
 
 <div class="home-tabs" role="tablist" aria-label="主頁分頁">
 <button class="home-tab on" role="tab" aria-selected="true" data-home-tab="tests" onclick="switchHomeTab('tests')">心理測驗<small>21 種 · 題庫 10500 題</small></button>
@@ -475,7 +501,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </div>
 
 <div class="home-panel on" id="panel-tests" role="tabpanel">
-<div class="sec-title"><h2>選一個來做</h2><p>點了就能開始，中途可以回上一題改答案。</p></div>
+<div class="sec-title"><h2>選一個來做</h2><p>點了就能開始，中途可以回上一題改答案；每答一題都會自動暫存，離開後也能接著做。</p></div>
 <div class="search-row"><input type="text" id="testSearch" placeholder="搜尋測驗，例如：MBTI、壓力、拖延…" aria-label="搜尋測驗" autocomplete="off"></div>
 <div class="toolbar" id="filters">
 <button class="chip on" data-f="all">全部</button>
@@ -536,7 +562,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <div class="quiz-nav">
 <button class="btn ghost" id="btnPrev">← 上一題</button>
 <button class="btn ghost" id="btnSkip">跳過這題</button>
-<button class="btn ghost" id="btnQuit">放棄測驗</button>
+<button class="btn ghost" id="btnQuit">先離開（自動暫存）</button>
 <div class="sp"></div>
 <button class="btn" id="btnNext" disabled>下一題 →</button>
 </div>
@@ -560,6 +586,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <h2 id="setupTitle" style="margin:2px 0 0;font-size:20px;font-weight:600"></h2>
 <p id="setupDesc" style="margin:8px 0 0;color:var(--muted);font-size:14px"></p>
 </div>
+<div id="setupDraftBox"></div>
 <div class="qcard">
 <div class="qnum" id="setupQLabel">要做幾題？</div>
 <div class="qtext" id="setupHint" style="font-size:17px">題目越多，結果越穩定；題目越少，越快看到大方向。隨便選一個就好，之後想再做隨時可以重來。</div>
@@ -644,7 +671,6 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <button data-legal-link="privacy">隱私政策</button>
 <button data-legal-link="disclaimer">免責聲明</button>
 <button data-legal-link="security">資安與資料保護說明</button>
-<button id="btnAdminLink" type="button">後台管理</button>
 </div>
 洞心心理測驗Find Myself Testing · 結果僅供娛樂參考，不是專業診斷
 </footer>
@@ -853,6 +879,29 @@ ISTP:["鑑賞家","冷靜的動手派，你喜歡拆解事物如何運作，在�
 ISFP:["探險家","溫柔的藝術靈魂，你活在當下、用感受體驗世界，對美與自由有自己的堅持。"],
 ESTP:["企業家","行動派玩家，你反應快、膽子大，喜歡在現場即興解決問題並享受刺激。"],
 ESFP:["表演者","天生的舞台焦點，你熱愛與人分享快樂，能把平凡日常過得像一場派對。"]};
+
+const MBTI_LETTERS={
+E:{name:'外向',axis:'能量來源',desc:'從與人互動、外在活動中獲得能量'},
+I:{name:'內向',axis:'能量來源',desc:'從獨處、內在思考中恢復能量'},
+S:{name:'感覺（實感）',axis:'接收資訊',desc:'重視眼前事實、具體經驗與細節'},
+N:{name:'直覺',axis:'接收資訊',desc:'重視整體模式、可能性與背後意義'},
+T:{name:'思考',axis:'做決定',desc:'優先用邏輯、原則與客觀分析判斷'},
+F:{name:'情感',axis:'做決定',desc:'優先考量感受、價值與對人的影響'},
+J:{name:'判斷',axis:'生活態度',desc:'喜歡計畫、秩序與事情有定案'},
+P:{name:'感知',axis:'生活態度',desc:'喜歡彈性、開放選項與邊走邊調整'}};
+const MBTI_AXES=[
+{axis:'能量來源',left:'E',right:'I'},
+{axis:'接收資訊',left:'S',right:'N'},
+{axis:'做決定',left:'T',right:'F'},
+{axis:'生活態度',left:'J',right:'P'}];
+function mbtiLetterText(letter){const x=MBTI_LETTERS[letter];return x?(letter+' '+x.name):letter;}
+function mbtiBreakdown(type){return String(type||'').split('').map(mbtiLetterText).join(' + ');}
+function mbtiLegendHTML(){
+const order=['E','I','S','N','T','F','J','P'];
+return '<div class="letter-grid">'+order.map(function(letter){const x=MBTI_LETTERS[letter];
+return '<div class="letter-card"><b>'+esc(letter)+' '+esc(x.name)+'</b><span>'+esc(x.axis)+'</span><p>'+esc(x.desc)+'</p></div>';}).join('')+'</div>'
++'<p>四個字母依序代表四個面向的偏向。例如 <b>INTP</b> = I 內向 + N 直覺 + T 思考 + P 感知。結果頁每一軸的百分比，是你在該軸相關題目中選到兩邊答案的比例；哪一邊百分比比較高，就代表你比較偏向那一邊。百分比不是能力分數，也不是人口比例。</p>';
+}
 
 const mbtiX3=[
 ["公司尾牙你比較想？","E","上台表演或參加遊戲","I","坐著好好吃飯看表演"],
@@ -2481,7 +2530,7 @@ kidQ.push(...dimQs("看到沒見過的昆蟲或植物，我會蹲下來研究半
 kidQ.push(...dimQs("開心時我會直接笑出來，藏都藏不住|難過時我不想假裝沒事，會直接說我心情不好|我喜歡一個人時，態度明顯到大家都看得出來|生氣時我會把不滿說出口，不想悶在心裡|我收到禮物會當場露出超開心的表情|我覺得想哭就哭沒什麼丟臉的|我的情緒寫在臉上，朋友一眼就看得出來|我開心時會忍不住哼歌或蹦蹦跳跳|被誤會時我會急著解釋，情緒全寫在語氣裡|我喜歡就說喜歡，不喜歡也不太會演|興奮時我講話會變快變大聲，停不下來|我難過時需要人陪，會直接開口說|我的好惡很分明，不太會為了迎合而改變|看到感人的畫面，我的眼淚說來就來|我生氣來得快去得也快，不太記仇|我覺得把感受說出來，比猜來猜去輕鬆多了","blunt"));
 const TESTS=[
 {id:"mbti",cat:"人格",icon:"🧭",title:"MBTI 人格測驗",sub:"人格傾向",mins:8,qs:mbtiQ,kind:"mbti",
-desc:"看看你偏外向還是內向、做決定靠邏輯還是感受，最後會得到一個四字母的人格類型。"},
+desc:"E 外向／I 內向、S 感覺／N 直覺、T 思考／F 情感、J 判斷／P 感知，四組偏好組成你的人格類型。"},
 {id:"iq",cat:"能力",icon:"🧩",title:"智力測驗 IQ",sub:"圖形推理 · 難度遞增",mins:15,qs:iqQ,kind:"iq",timed:1260,
 desc:"門薩式圖形幾何題為主，另有數學與邏輯。固定 30 題，依你選的年齡層出題，難度由入門一路升到超難題；結果依難度加權，並依作答時間調整。"},
 {id:"eq",cat:"能力",icon:"💗",title:"情緒智商 EQ 測驗",sub:"情緒能力",mins:7,qs:eqQ,kind:"dims",dims:eqDims,
@@ -2529,7 +2578,7 @@ const SLUG_TESTS={};Object.keys(TEST_SLUGS).forEach(id=>{SLUG_TESTS[TEST_SLUGS[i
 function testSlug(id){return TEST_SLUGS[id]||'';}
 function testUrl(id){const s=testSlug(id);return s?('/'+s):'/';}
 const TEST_INTRO={
-mbti:{what:'MBTI 人格測驗用四組偏好來描述你的性格傾向：能量來源（外向 E／內向 I）、接收資訊的方式（實感 S／直覺 N）、做決定的依據（思考 T／感受 F），以及生活態度（判斷 J／知覺 P）。四組偏好組合起來，就是 16 種人格類型之一。題目是本站自己編寫的生活情境題，不是官方 MBTI 量表，結果適合拿來認識自己的偏好，而不是替自己貼上固定標籤。',who:'適合想認識自己性格、好奇朋友為什麼和自己想法不同，或想了解自己適合什麼工作與相處方式的人。',result:'結果會給你一個四字母類型（例如 INTJ）、類型名稱與傾向清晰度，並用長條圖顯示四個面向各偏向哪一端。清晰度越高，代表你的偏好越明確；接近五五波時，代表你會依情境切換，類型僅供參考方向。記得：這裡說的是偏好，不是能力，偏內向不代表不擅長社交。',faq:[['MBTI 結果會變嗎？','會。人的偏好會隨年齡、環境和當下狀態改變，隔一段時間再測，結果不同很正常，尤其清晰度低的面向最容易翻轉。'],['做幾題比較準？','標準版 28 題已經能看出大方向；想更穩定可以選 60 題以上，題目越多，單一題目的影響越小。']]},
+mbti:{what:'MBTI 人格測驗用四組偏好來描述你的性格傾向：能量來源是 E 外向／I 內向，接收資訊是 S 感覺（實感）／N 直覺，做決定是 T 思考／F 情感，生活態度是 J 判斷／P 感知。四組偏好組合起來，就是 16 種人格類型之一；例如 INTP 就是 I 內向、N 直覺、T 思考、P 感知。題目是本站自己編寫的生活情境題，不是官方 MBTI 量表，結果適合拿來認識自己的偏好，而不是替自己貼上固定標籤。',who:'適合想認識自己性格、好奇朋友為什麼和自己想法不同，或想了解自己適合什麼工作與相處方式的人。',result:'結果會給你一個四字母類型（例如 INTJ = I 內向 + N 直覺 + T 思考 + J 判斷）、類型名稱與傾向清晰度，並逐軸拆解每個字母的意義。每一軸的百分比代表你在該軸題目中偏向哪一邊，例如 I 內向 72%（E 外向 28%）就是比較偏 I 內向；越接近 50%／50%，代表兩邊越均衡、越會依情境切換。記得：百分比說的是偏好，不是能力，偏內向不代表不擅長社交。',faq:[['MBTI 結果會變嗎？','會。人的偏好會隨年齡、環境和當下狀態改變，隔一段時間再測，結果不同很正常，尤其清晰度低的面向最容易翻轉。'],['做幾題比較準？','標準版 28 題已經能看出大方向；想更穩定可以選 60 題以上，題目越多，單一題目的影響越小。']]},
 iq:{what:'智力測驗 IQ 以門薩式圖形幾何題為主（17 題），另外有數學題 7 題、邏輯題 6 題，固定 30 題。難度分 Lv1 入門到 Lv6 超難，由淺入深排列，最後 3 題是刻意設計的超難題，答不出來很正常。題目會依你選的年齡層（9–11 歲到 50 歲以上共六組）調整難度與計分標準。',who:'適合想挑戰圖形推理、看看自己邏輯與數學反應速度的人；學生可以選自己的年齡層，和同齡的標準比較。',result:'分數依答對題目的難度加權，越難的題答對加分越多，並依作答時間調整：同樣答對，答得越快分數越高。跳過的題目以未答對計。這個分數是本站自編題目的娛樂性估計，不是正式智力衡鑑，不能和門薩或臨床量表的分數直接比較。',faq:[['為什麼要選年齡層？','同樣的題目對 10 歲和 25 歲的難度不同。選對年齡層，題目難度、用時標準和計分都會依該年齡層調整，結果才公平。'],['超難題答不出來怎麼辦？','直接跳過就好，不要在一題上卡太久。最後 3 題本來就是設計給少數人答對的，跳過以未答對計，但省下的時間對總分更有利。']]},
 eq:{what:'情緒智商 EQ 測驗看四個面向：自我覺察（知不知道自己正在感受什麼）、情緒管理（能不能穩住情緒、不被牽著走）、同理心（懂不懂別人的感受），以及社交技巧（能不能把關係經營好）。題目多半是日常人際情境，照你平常的真實反應作答就好。',who:'適合常覺得自己情緒起伏大、想改善人際關係，或好奇自己 EQ 強項和弱項在哪裡的人。',result:'結果會顯示四個面向的分數長條圖和最突出的一面，並附上說明與建議。分數高低沒有絕對好壞，重點是看哪一面相對較弱，那就是最值得練習的地方。',faq:[['EQ 可以後天提升嗎？','可以。情緒覺察和管理都是能練習的技巧，例如先辨認情緒再回應、給自己幾秒緩衝，長期下來都會有差。'],['EQ 高就代表人緣好嗎？','不完全。EQ 是理解與管理情緒的能力，人緣還牽涉價值觀、環境和緣分；但 EQ 較高的人，通常比較少在關係裡踩雷。']]},
 love:{what:'愛情類型測驗看你在感情裡最在意的是什麼，分成六種類型：熱情浪漫型、穩定陪伴型、自由空間型、靈魂共鳴型、行動付出型和安全感依賴型。題目圍繞約會、相處、吵架與未來想像等情境，選最像你的反應就好，不需要有交往經驗才能做。',who:'適合單身想認識自己的戀愛模式、正在交往想了解彼此差異，或單純好奇自己是哪一型的人。',result:'結果會告訴你最主要的愛情類型、它的優勢與容易踩的雷，並用長條圖顯示六種類型的分布。次高分的那一型通常是你的隱藏面，兩型一起看會更完整。',faq:[['沒有交往經驗可以做嗎？','可以。題目問的是你的偏好與想像，照你希望的相處方式選就好，結果反映的是你的戀愛傾向。'],['和伴侶類型不同怎麼辦？','類型不同不代表不合，重點是知道彼此在意什麼。例如一方要空間、一方要安全感，事先講好聯絡節奏就能減少摩擦。']]},
@@ -2580,6 +2629,29 @@ if(SLUG_TESTS[clean])return SLUG_TESTS[clean];
 }catch(e){}
 return null;
 }
+const HOLLAND_LETTERS={
+R:{name:'實作型',desc:'喜歡動手操作、工具、機器與具體成果'},
+I:{name:'研究型',desc:'喜歡分析、探索原理與解決複雜問題'},
+A:{name:'藝術型',desc:'喜歡創作、美感與自由表達'},
+S:{name:'社會型',desc:'喜歡幫助、教學、照顧與與人合作'},
+E:{name:'企業型',desc:'喜歡領導、說服、競爭與推動事情'},
+C:{name:'常規型',desc:'喜歡秩序、資料、流程與穩定執行'}};
+function hollandLegendHTML(){
+return '<div class="letter-grid six">'+Object.keys(HOLLAND_LETTERS).map(function(letter){
+const x=HOLLAND_LETTERS[letter];
+return '<div class="letter-card"><b>'+esc(letter)+' '+esc(x.name)+'</b><span>Holland 職業興趣</span><p>'+esc(x.desc)+'</p></div>';
+}).join('')+'</div><p>結果代碼例如 <b>JOB-IA</b>：JOB 代表職業適性，I 是研究型（第一名），A 是藝術型（第二名）。這裡的 E、I、S 是 Holland 代號，意義和 MBTI 的字母不同。</p>';
+}
+function testCodeIntroHTML(test){
+if(test.id==='mbti')return '<h3>代號代表什麼？</h3>'+mbtiLegendHTML();
+if(test.id==='career')return '<h3>代號代表什麼？</h3>'+hollandLegendHTML();
+if(test.id==='iq')return '<h3>結果代碼怎麼看？</h3><p>例如 <b>IQ-118-21</b>：IQ 代表智力測驗，118 是估計 IQ 分數，21 是答對題數。</p>';
+if(test.id==='eq')return '<h3>結果代碼怎麼看？</h3><p>例如 <b>EQ-AWMAEMSO-76</b>：EQ 代表情緒智商；AW 是自我覺察、MA 是情緒管理、EM 是同理心、SO 是社交技巧，四組字母依分數由高到低排序；最後的 76 是整體分數。</p>';
+if(test.id==='stress')return '<h3>結果代碼怎麼看？</h3><p>例如 <b>STR-62</b>：STR 代表壓力指數，62 是 0–100 的壓力分數，數字越高代表壓力越大。</p>';
+if(test.id==='love')return '<h3>結果代碼怎麼看？</h3><p>例如 <b>LOVE-SPARK</b>：LOVE 代表愛情類型，SPARK 代表熱情浪漫型；後半段就是你最高分的愛情類型代號。</p>';
+if(DIM_PREFIX[test.id])return '<h3>結果代碼怎麼看？</h3><p>結果代碼前半段 <b>'+esc(DIM_PREFIX[test.id])+'</b> 代表《'+esc(test.title)+'》，後半段是你最高分面向的英文代號；結果頁會把代號對應的中文名稱寫出來。</p>';
+return '';
+}
 function setupIntroHTML(test){
 const info=TEST_INTRO[test.id];if(!info)return '';
 let countHtml;
@@ -2595,8 +2667,9 @@ return '<h3>這個測驗在測什麼？</h3><p>'+esc(info.what)+'</p>'
 +'<h3>適合誰做？</h3><p>'+esc(info.who)+'</p>'
 +'<h3>題數與時間</h3><p>'+esc(countHtml)+'</p>'
 +'<h3>結果怎麼看？</h3><p>'+esc(info.result)+'</p>'
++testCodeIntroHTML(test)
 +'<h3>常見問題</h3>'+info.faq.map(f=>'<p class="faq-q">'+esc(f[0])+'</p><p>'+esc(f[1])+'</p>').join('')
-+'<p class="faq-q">需要註冊或付費嗎？</p><p>不用。免註冊、不用下載，選好題數就能開始。作答與完整報告只留在這台裝置，完成時只會送出一筆匿名計數（哪個測驗、哪種結果），不含姓名與作答內容。</p>'
++'<p class="faq-q">需要註冊或付費嗎？</p><p>不用。免註冊、不用下載，選好題數就能開始。作答途中會自動暫存在這台裝置，離開或重新整理後可以繼續；完成後暫存會清除。完整報告只留在這台裝置，完成時只會送出一筆匿名計數（哪個測驗、哪種結果），不含姓名與作答內容。</p>'
 +'<p class="faq-q">結果準嗎？</p><p>本站測驗的題目是自己編寫的，結果僅供娛樂與自我探索參考，不構成心理衡鑑、心理諮商或醫療診斷。把它當成認識自己的一個角度，而不是結論。</p>'
 +relHtml;
 }
@@ -2613,6 +2686,370 @@ guard:["安全感依賴型","你在關係中最需要的是『確定感』：明
 let cur=null,answers=[],skipped=[],qi=0,timerInt=null,timeLeft=0,lastResult=null,pendingList=[];
 let curAgeKey='a18',quizStartAt=0,quizLimitSec=0,quizTimedOut=false;
 let statsCache=null;
+
+/* ===== 未完成測驗暫時存檔（只存這台裝置的 localStorage，不送後端） ===== */
+const QUIZ_DRAFT_KEY='mindlab_quiz_drafts_v1';
+const FRIEND_DRAFT_KEY='mindlab_friend_drafts_v1';
+let quizDraftActive=false,draftSaveWarned=false;
+function readDraftMap(key){
+try{const v=JSON.parse(localStorage.getItem(key)||'{}');return (v&&typeof v==='object'&&!Array.isArray(v))?v:{};}catch(e){return {};}
+}
+function writeDraftMap(key,map){
+try{
+if(map&&Object.keys(map).length)localStorage.setItem(key,JSON.stringify(map));
+else localStorage.removeItem(key);
+return true;
+}catch(e){return false;}
+}
+function sanitizeDraftSvg(svg){
+if(typeof svg!=='string'||!svg)return '';
+try{
+const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+const root=doc.documentElement;
+if(!root||String(root.tagName).toLowerCase()!=='svg')return '';
+const allowed={svg:1,g:1,rect:1,circle:1,ellipse:1,polygon:1,polyline:1,path:1,line:1,text:1};
+function cleanAttrs(node){
+Array.from(node.attributes||[]).forEach(function(attr){
+const n=String(attr.name).toLowerCase(),v=String(attr.value||'');
+if(n.indexOf('on')===0||n==='href'||n==='xlink:href'||(n==='style'&&/url\s*\(|expression|javascript:/i.test(v)))node.removeAttribute(attr.name);
+});
+}
+function walk(node){
+Array.from(node.childNodes).forEach(function(child){
+if(child.nodeType===3)return;
+if(child.nodeType!==1||!allowed[String(child.tagName).toLowerCase()]){child.remove();return;}
+cleanAttrs(child);walk(child);
+});
+}
+cleanAttrs(root);walk(root);
+return new XMLSerializer().serializeToString(root);
+}catch(e){return '';}
+}
+function serializeDraftQuestion(test,q){
+if(test.id!=='iq'){
+const idx=test.qs.indexOf(q);
+if(idx>=0)return {idx:idx,t:q.t};
+}
+return {t:q.t,dim:q.dim||'',svg:q.svg||'',diff:q.diff||0,band:q.band||0,cat:q.cat||'',key:q.key||'',
+opts:(q.opts||[]).map(function(o){return {t:o.t||'',svg:o.svg||'',s:Object.assign({},o.s||{})};})};
+}
+function restoreDraftQuestion(test,q){
+if(!q||typeof q!=='object')return null;
+if(Number.isInteger(q.idx)&&typeof q.t==='string'){
+const byIndex=test.qs[q.idx];
+if(byIndex&&byIndex.t===q.t)return byIndex;
+return test.qs.find(function(x){return x.t===q.t;})||null;
+}
+if(typeof q.t!=='string'||!Array.isArray(q.opts)||q.opts.length<2||q.opts.length>6)return null;
+const opts=[];
+for(const o of q.opts){
+if(!o||typeof o.t!=='string'||!o.s||typeof o.s!=='object'||Array.isArray(o.s))return null;
+const scores={};
+for(const k of Object.keys(o.s)){
+const v=Number(o.s[k]);
+if(!Number.isFinite(v))return null;
+scores[k]=v;
+}
+opts.push({t:o.t,svg:sanitizeDraftSvg(o.svg||''),s:scores});
+}
+const out={t:q.t,dim:typeof q.dim==='string'?q.dim:'',svg:sanitizeDraftSvg(q.svg||''),opts:opts};
+if(test.id==='iq'){
+if(opts.length!==4||!Number.isInteger(q.diff)||q.diff<1||q.diff>6||!IQ_CAT_NAME[q.cat])return null;
+if(opts.filter(function(o){return o.s.correct===1;}).length!==1)return null;
+out.diff=q.diff;out.band=Number.isInteger(q.band)?q.band:0;out.cat=q.cat;out.key=typeof q.key==='string'?q.key:'';
+}
+return out;
+}
+function normalizedQuizDraft(raw){
+if(!raw||raw.v!==1||typeof raw.testId!=='string')return null;
+const test=TESTS.find(function(t){return t.id===raw.testId;});
+if(!test||!Array.isArray(raw.questions)||!raw.questions.length||raw.questions.length>200)return null;
+if(test.id==='iq'&&raw.questions.length!==30)return null;
+const qs=raw.questions.map(function(q){return restoreDraftQuestion(test,q);});
+if(qs.some(function(q){return !q;}))return null;
+if(!Array.isArray(raw.answers)||raw.answers.length!==qs.length)return null;
+if(!Array.isArray(raw.skipped)||raw.skipped.length!==qs.length)return null;
+const ans=[];
+for(let i=0;i<qs.length;i++){
+const a=raw.answers[i];
+if(a!==null&&(!Number.isInteger(a)||a<0||a>=qs[i].opts.length))return null;
+ans.push(a);
+}
+const ageKey=IQ_AGES.some(function(a){return a.key===raw.ageKey;})?raw.ageKey:'a18';
+return {v:1,testId:test.id,test:test,title:test.title,
+tierName:typeof raw.tierName==='string'&&raw.tierName?raw.tierName.slice(0,60):'標準版',
+ageKey:ageKey,questions:qs,answers:ans,skipped:raw.skipped.map(Boolean),
+qi:Math.max(0,Math.min(qs.length-1,Number.isInteger(raw.qi)?raw.qi:0)),
+elapsedSec:Number.isFinite(Number(raw.elapsedSec))?Math.max(0,Number(raw.elapsedSec)):0,
+limitSec:Number.isFinite(Number(raw.limitSec))?Math.max(0,Number(raw.limitSec)):0,
+updatedAt:Number.isFinite(Number(raw.updatedAt))?Number(raw.updatedAt):0};
+}
+function getQuizDrafts(){
+const map=readDraftMap(QUIZ_DRAFT_KEY),out={};
+let changed=false;
+Object.keys(map).forEach(function(id){
+const d=normalizedQuizDraft(map[id]);
+if(d&&d.testId===id)out[id]=d;
+else{delete map[id];changed=true;}
+});
+if(changed)writeDraftMap(QUIZ_DRAFT_KEY,map);
+return out;
+}
+function saveQuizDraft(){
+if(!quizDraftActive||!cur||!Array.isArray(cur.qs)||!cur.qs.length)return false;
+const test=TESTS.find(function(t){return t.id===cur.id;});
+if(!test)return false;
+let elapsed;
+if(quizLimitSec)elapsed=quizTimedOut?quizLimitSec:Math.max(0,quizLimitSec-Math.max(0,timeLeft));
+else elapsed=quizStartAt?Math.max(0,(Date.now()-quizStartAt)/1000):0;
+const draft={v:1,testId:cur.id,title:cur.title,tierName:curTierName||'標準版',ageKey:curAgeKey,
+questions:cur.qs.map(function(q){return serializeDraftQuestion(test,q);}),
+answers:answers.slice(),skipped:skipped.slice(),qi:qi,
+elapsedSec:Math.round(elapsed),limitSec:quizLimitSec||0,updatedAt:Date.now()};
+const map=readDraftMap(QUIZ_DRAFT_KEY);
+map[cur.id]=draft;
+const ok=writeDraftMap(QUIZ_DRAFT_KEY,map);
+if(ok)draftSaveWarned=false;
+else if(!draftSaveWarned){draftSaveWarned=true;toast('這台裝置的暫存空間不足，未完成進度可能無法保存');}
+return ok;
+}
+function clearQuizDraft(id){
+if(!id)return;
+const map=readDraftMap(QUIZ_DRAFT_KEY);
+if(Object.prototype.hasOwnProperty.call(map,id)){delete map[id];writeDraftMap(QUIZ_DRAFT_KEY,map);}
+}
+function draftElapsedText(sec){
+sec=Math.max(0,Math.round(Number(sec)||0));
+return Math.floor(sec/60)+' 分 '+String(sec%60).padStart(2,'0')+' 秒';
+}
+function draftUpdatedText(ts){
+if(!ts)return '';
+const d=new Date(ts);
+if(isNaN(d.getTime()))return '';
+return ' · 上次暫存 '+d.toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function quizDraftMeta(d){
+const answered=d.answers.filter(function(a){return a!==null;}).length;
+const skipN=d.skipped.filter(Boolean).length;
+let meta='第 '+(d.qi+1)+' / '+d.questions.length+' 題 · 已答 '+answered+' 題';
+if(skipN)meta+=' · 跳過 '+skipN+' 題';
+meta+=' · '+d.tierName;
+if(d.testId==='iq')meta+=' · 年齡層 '+iqAge(d.ageKey).label+' · 已用 '+draftElapsedText(d.elapsedSec);
+return meta+draftUpdatedText(d.updatedAt);
+}
+function draftItemHTML(title,meta,continueAction,abandonAction,id){
+return '<div class="draft-item"><div><b>'+esc(title)+'</b><span class="draft-meta">'+esc(meta)+'</span></div>'
++'<div class="draft-actions"><button class="btn" type="button" data-draft-action="'+continueAction+'" data-draft-id="'+esc(id)+'">繼續作答</button>'
++'<button class="btn ghost" type="button" data-draft-action="'+abandonAction+'" data-draft-id="'+esc(id)+'">放棄重來</button></div></div>';
+}
+function bindDraftButtons(root){
+if(!root)return;
+root.querySelectorAll('[data-draft-action]').forEach(function(btn){
+btn.onclick=function(){
+const action=btn.dataset.draftAction,id=btn.dataset.draftId||'';
+if(action==='quiz-continue')continueQuizDraft(id);
+else if(action==='quiz-abandon')abandonQuizDraft(id);
+else if(action==='friend-create-continue')continueFriendCreateDraft(id);
+else if(action==='friend-create-abandon')abandonFriendCreateDraft(id);
+else if(action==='friend-play-continue')openFriendPlay(id,'continue');
+else if(action==='friend-play-abandon')abandonFriendPlayDraft(id);
+};
+});
+}
+function renderDraftPrompts(){
+const box=$('#draftBox');
+if(!box)return;
+const items=[];
+const quiz=getQuizDrafts();
+Object.keys(quiz).sort(function(a,b){return quiz[b].updatedAt-quiz[a].updatedAt;}).forEach(function(id){
+const d=quiz[id];
+items.push(draftItemHTML('《'+d.title+'》',quizDraftMeta(d),'quiz-continue','quiz-abandon',id));
+});
+const friend=getFriendDrafts();
+Object.keys(friend.create||{}).forEach(function(theme){
+const d=friend.create[theme];
+const done=d.items.filter(function(x){return x.answer!==null;}).length;
+items.push(draftItemHTML('社群測驗出題《'+FRIEND_THEMES[theme].name+'》',
+'已選答案 '+done+' / '+d.items.length+' 題'+(d.name?' · 出題者 '+d.name:'')+draftUpdatedText(d.updatedAt),
+'friend-create-continue','friend-create-abandon',theme));
+});
+Object.keys(friend.play||{}).forEach(function(id){
+const d=friend.play[id];
+const answered=d.answers.filter(function(a){return a!==null&&a!==undefined;}).length;
+items.push(draftItemHTML('社群測驗《你有多了解'+d.creator+'？》',
+'已猜 '+answered+' / '+d.questions.length+' 題'+(d.nickname?' · 暱稱 '+d.nickname:'')+draftUpdatedText(d.updatedAt),
+'friend-play-continue','friend-play-abandon',id));
+});
+if(!items.length){box.innerHTML='';return;}
+box.innerHTML='<div class="draft-box" role="status"><h2>你有未完成的測驗</h2><p>進度已自動暫存在這台裝置，不會送到後端。可以接著做，或放棄重來。</p>'+items.join('')+'</div>';
+bindDraftButtons(box);
+}
+function renderSetupDraft(id){
+const box=$('#setupDraftBox');
+if(!box)return;
+const d=id?getQuizDrafts()[id]:null;
+if(!d){box.innerHTML='';return;}
+box.innerHTML='<div class="draft-box setup-draft" role="status"><h2>你有未完成的《'+esc(d.title)+'》</h2><p>'+esc(quizDraftMeta(d))+'。進度只暫存在這台裝置。</p>'
++draftItemHTML('接著上次進度做，或放棄重來','繼續會回到原本的題目、答案與進度。','quiz-continue','quiz-abandon',id)+'</div>';
+bindDraftButtons(box);
+}
+function abandonQuizDraft(id){
+clearQuizDraft(id);
+renderDraftPrompts();
+renderSetupDraft(typeof setupId!=='undefined'?setupId:null);
+if(typeof renderGrid==='function')renderGrid();
+toast('已放棄未完成進度，可以重新開始');
+}
+function continueQuizDraft(id){
+const draft=getQuizDrafts()[id];
+if(!draft){renderDraftPrompts();renderSetupDraft(id);toast('找不到未完成進度，請重新開始');return;}
+const test=draft.test;
+cur=Object.assign({},test,{qs:draft.questions});
+answers=draft.answers.slice();skipped=draft.skipped.slice();qi=draft.qi;
+curTierName=draft.tierName;curAgeKey=draft.ageKey;setupId=id;setupAge=draft.ageKey;
+quizLimitSec=cur.timed?(cur.kind==='iq'?iqAge(curAgeKey).limit:(draft.limitSec||cur.qs.length*30)):0;
+const elapsed=quizLimitSec?Math.min(draft.elapsedSec,Math.max(0,quizLimitSec-1)):draft.elapsedSec;
+quizStartAt=Date.now()-elapsed*1000;
+timeLeft=quizLimitSec?Math.max(1,quizLimitSec-elapsed):0;
+quizTimedOut=false;quizDraftActive=true;
+$('#finishBox').style.display='none';
+$('#quizCat').textContent=cur.cat+' · '+cur.sub+' · '+curTierName;
+$('#quizTitle').textContent=cur.title;
+$('#quizNote').textContent=cur.kind==='iq'?'已回到上次進度，離開期間不計時。題目越後面越難，最後 3 題是超難題；跳過以未答對計，同樣答對，花的時間越少分數越高。':'已回到上次進度。每答一題都會自動暫存在這台裝置；不想答的題目可以直接跳過，跳過不計分。';
+updateTestMeta(test);syncTestUrl(test);
+show('quiz');
+if(cur.timed){renderTimer();startQuizTimer();}else{$('#quizTimer').textContent='';}
+renderQ();
+toast('已回到上次進度：第 '+(qi+1)+' / '+cur.qs.length+' 題');
+}
+
+/* 社群測驗暫存：出題草稿依主題保存，作答草稿依測驗 id 保存；送出成功後清除 */
+function validFriendDraftItem(x){
+return !!(x&&typeof x.q==='string'&&Array.isArray(x.options)&&x.options.length===4&&x.options.every(function(o){return typeof o==='string';}));
+}
+function normalizedFriendCreateDraft(raw){
+if(!raw||!FRIEND_THEMES[raw.theme]||!Array.isArray(raw.items)||raw.items.length!==10)return null;
+if(raw.items.some(function(x){return !validFriendDraftItem(x)||(x.answer!==null&&![0,1,2,3].includes(x.answer));}))return null;
+const pool=Array.isArray(raw.pool)?raw.pool.filter(validFriendDraftItem).slice(0,40).map(function(x){
+return {q:x.q.slice(0,200),options:x.options.map(function(o){return o.slice(0,100);})};
+}):[];
+const customEdits={};
+if(raw.customEdits&&typeof raw.customEdits==='object'){
+Object.keys(raw.customEdits).forEach(function(k){
+const i=Number(k),v=raw.customEdits[k];
+if(Number.isInteger(i)&&i>=0&&i<10&&v&&typeof v.q==='string'&&Array.isArray(v.options)&&v.options.length===4&&v.options.every(function(o){return typeof o==='string';})){
+customEdits[i]={q:v.q.slice(0,120),options:v.options.map(function(o){return o.slice(0,60);})};
+}
+});
+}
+return {theme:raw.theme,name:typeof raw.name==='string'?raw.name.slice(0,30):'',
+items:raw.items.map(function(x){return {q:x.q.slice(0,200),options:x.options.map(function(o){return o.slice(0,100);}),answer:x.answer,custom:!!x.custom};}),
+pool:pool,customEdits:customEdits,
+openCustom:Number.isInteger(raw.openCustom)&&raw.openCustom>=0&&raw.openCustom<10?raw.openCustom:null,
+busy:false,err:'',updatedAt:Number.isFinite(Number(raw.updatedAt))?Number(raw.updatedAt):0};
+}
+function normalizedFriendPlayDraft(raw){
+if(!raw||typeof raw.id!=='string'||!raw.id||!Array.isArray(raw.questions)||!raw.questions.length||raw.questions.length>20)return null;
+if(raw.questions.some(function(q){return !q||typeof q.q!=='string'||!Array.isArray(q.options)||q.options.length<2||q.options.length>6||q.options.some(function(o){return typeof o!=='string';});}))return null;
+const questions=raw.questions.map(function(q){return {q:q.q.slice(0,300),options:q.options.map(function(o){return o.slice(0,120);})};});
+const rawAnswers=Array.isArray(raw.answers)?raw.answers:[];
+const ans=[];
+for(let i=0;i<questions.length;i++){
+const a=rawAnswers[i];
+if(a===null||a===undefined)ans.push(null);
+else if(Number.isInteger(a)&&a>=0&&a<questions[i].options.length)ans.push(a);
+else return null;
+}
+return {id:raw.id,creator:typeof raw.creator==='string'&&raw.creator?raw.creator.slice(0,60):'朋友',
+questions:questions,board:Array.isArray(raw.board)?raw.board.slice(0,100):[],
+idx:Math.max(0,Math.min(questions.length,Number.isInteger(raw.idx)?raw.idx:0)),
+answers:ans,nickname:typeof raw.nickname==='string'?raw.nickname.slice(0,30):'',
+busy:false,draftDone:false,updatedAt:Number.isFinite(Number(raw.updatedAt))?Number(raw.updatedAt):0};
+}
+function getFriendDrafts(){
+const map=readDraftMap(FRIEND_DRAFT_KEY);
+const out={create:{},play:{}};
+let changed=false;
+const create=(map.create&&typeof map.create==='object')?map.create:{};
+const play=(map.play&&typeof map.play==='object')?map.play:{};
+Object.keys(create).forEach(function(theme){
+const d=normalizedFriendCreateDraft(create[theme]);
+if(d&&d.theme===theme)out.create[theme]=d;else changed=true;
+});
+Object.keys(play).forEach(function(id){
+const d=normalizedFriendPlayDraft(play[id]);
+if(d&&d.id===id)out.play[id]=d;else changed=true;
+});
+if(changed)writeDraftMap(FRIEND_DRAFT_KEY,out);
+return out;
+}
+function saveFriendCreateDraft(){
+if(!friendDraft||!FRIEND_THEMES[friendDraft.theme])return false;
+const d=friendDraft;
+const nameEl=document.getElementById('friendName');
+if(nameEl)d.name=nameEl.value.slice(0,30);
+const customEdits=Object.assign({},d.customEdits||{});
+d.items.forEach(function(it,i){
+const box=document.getElementById('friendCustom'+i);
+if(box&&box.style.display!=='none'){
+const qEl=document.getElementById('fcQ'+i);
+const opts=[0,1,2,3].map(function(j){const el=document.getElementById('fcO'+i+'_'+j);return el?el.value:'';});
+if(qEl)customEdits[i]={q:qEl.value.slice(0,120),options:opts.map(function(o){return o.slice(0,60);})};
+}
+});
+d.customEdits=customEdits;
+const drafts=getFriendDrafts();
+drafts.create[d.theme]={theme:d.theme,name:d.name||'',items:d.items,pool:d.pool||[],
+customEdits:customEdits,openCustom:Number.isInteger(d.openCustom)?d.openCustom:null,updatedAt:Date.now()};
+return writeDraftMap(FRIEND_DRAFT_KEY,drafts);
+}
+function clearFriendCreateDraft(theme){
+const drafts=getFriendDrafts();
+if(drafts.create[theme]){delete drafts.create[theme];writeDraftMap(FRIEND_DRAFT_KEY,drafts);}
+}
+function saveFriendPlayDraft(){
+if(!friendPlay||friendPlay.draftDone||!friendPlay.id)return false;
+const nickEl=document.getElementById('friendNick');
+if(nickEl)friendPlay.nickname=nickEl.value.slice(0,30);
+const hasProgress=!!String(friendPlay.nickname||'').trim()||friendPlay.idx>0||(Array.isArray(friendPlay.answers)&&friendPlay.answers.some(function(a){return a!==null&&a!==undefined;}));
+if(!hasProgress){clearFriendPlayDraft(friendPlay.id);return false;}
+const drafts=getFriendDrafts();
+drafts.play[friendPlay.id]={id:friendPlay.id,creator:friendPlay.creator,questions:friendPlay.questions,
+board:friendPlay.board||[],idx:friendPlay.idx,answers:friendPlay.answers,nickname:friendPlay.nickname||'',updatedAt:Date.now()};
+return writeDraftMap(FRIEND_DRAFT_KEY,drafts);
+}
+function clearFriendPlayDraft(id){
+const drafts=getFriendDrafts();
+if(drafts.play[id]){delete drafts.play[id];writeDraftMap(FRIEND_DRAFT_KEY,drafts);}
+}
+function continueFriendCreateDraft(theme){
+const draft=getFriendDrafts().create[theme];
+if(!draft){renderDraftPrompts();toast('找不到未完成出題進度');return;}
+friendDraft=draft;
+renderFriendCreate();
+show('friend');
+toast('已回到未完成的社群測驗出題');
+}
+function abandonFriendCreateDraft(theme){
+clearFriendCreateDraft(theme);
+renderDraftPrompts();
+toast('已放棄未完成出題進度');
+}
+function abandonFriendPlayDraft(id){
+clearFriendPlayDraft(id);
+renderDraftPrompts();
+toast('已放棄未完成作答進度');
+}
+function saveAllDrafts(){
+saveQuizDraft();
+if(friendDraft)saveFriendCreateDraft();
+if(friendPlay)saveFriendPlayDraft();
+}
+window.addEventListener('pagehide',saveAllDrafts);
+document.addEventListener('visibilitychange',function(){
+if(document.visibilityState==='hidden')saveAllDrafts();
+});
+
 const HISTORY_KEY='mindlab_history_v1';
 function ensureReportMeta(r){
 let changed=false;
@@ -2818,10 +3255,13 @@ let recLeft=(f==='all'&&!homeTestState.query)?4:2;
 const q=homeTestState.query.trim().toLowerCase();
 const ranked=rankTests(TESTS.filter(t=>(f==='all'||t.cat===f)&&(!q||(t.title+' '+t.sub+' '+t.cat+' '+t.desc+' '+t.id).toLowerCase().indexOf(q)>=0)));
 const visible=ranked.slice(0,homeTestState.shown);
+const quizDrafts=getQuizDrafts();
 $('#testGrid').innerHTML=visible.length?visible.map(r=>{
-const t=r.t,done=r.done,st=r.st;
+const t=r.t,done=r.done,st=r.st,draft=quizDrafts[t.id];
 let badge='';
-if(done){
+if(draft){
+badge='<span class="rec-badge">未完成 · 可繼續</span><span class="rec-reason">已暫存到第 '+(draft.qi+1)+' / '+draft.questions.length+' 題</span>';
+}else if(done){
 const ageDays=r.doneAt?Math.max(0,(Date.now()-r.doneAt)/86400000):0;
 badge='<span class="done-badge">'+(ageDays>90?'做過了 · 可以再測一次':'✓ 已完成')+'</span>';
 }else if(recLeft>0&&r.reason){
@@ -2830,8 +3270,8 @@ badge='<span class="rec-badge">為你推薦</span><span class="rec-reason">'+esc
 }
 const slug=testSlug(t.id);
 return `<article class="card"><div class="card-top"><span class="card-icon" aria-hidden="true">${testIcon(t.id)}</span><span class="card-badges"><span class="tag">${esc(t.cat)}</span>${badge}</span></div><h3>${slug?`<a href="/${slug}" data-test-link="${t.id}">${esc(t.title)}</a>`:esc(t.title)}</h3><p>${esc(t.desc)}</p>
-<div class="meta"><span>${t.id==='iq'?'固定 30 題 · 依年齡層出題 · 難度遞增':('題庫 '+bankSize(t)+' 題 · 可選 12 題起')}</span>${st!==null?`<span>· 已有 ${Number(st)||0} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${esc(done.headline)}</span>`:''}</div>
-<div class="card-actions"><button class="btn" onclick="openSetup('${t.id}')">${done?'再做一次':'開始'}</button>${slug?`<a class="intro-link" href="/${slug}" data-test-link="${t.id}" aria-label="看${esc(t.title)}介紹">看介紹 →</a>`:''}</div></article>`;}).join(''):'<div class="empty-note">找不到符合的測驗，換個關鍵字或分類試試。</div>';
+<div class="meta"><span>${t.id==='iq'?'固定 30 題 · 依年齡層出題 · 難度遞增':('題庫 '+bankSize(t)+' 題 · 可選 12 題起')}</span>${st!==null?`<span>· 已有 ${Number(st)||0} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${draft?`<span>· 未完成進度已暫存</span>`:done?`<span>· 上次：${esc(done.headline)}</span>`:''}</div>
+<div class="card-actions"><button class="btn" onclick="openSetup('${t.id}')">${draft?'繼續／重來':done?'再做一次':'開始'}</button>${slug?`<a class="intro-link" href="/${slug}" data-test-link="${t.id}" aria-label="看${esc(t.title)}介紹">看介紹 →</a>`:''}</div></article>`;}).join(''):'<div class="empty-note">找不到符合的測驗，換個關鍵字或分類試試。</div>';
 const moreRow=document.getElementById('testMoreRow');
 if(moreRow){
 if(ranked.length>visible.length)moreRow.innerHTML='<p class="muted-p">顯示 '+visible.length+' / '+ranked.length+' 個測驗</p><button class="btn ghost" onclick="loadMoreTests()">載入更多測驗</button>';
@@ -2848,7 +3288,7 @@ $('#doneCount').textContent=history.length;
 
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
 function show(view){
-
+if(view!=='quiz')saveAllDrafts();
 try{if(view!=='legal'&&typeof hasConsent==='function'&&!hasConsent()){if(typeof showConsent==='function')showConsent();return;}}catch(e){}
 
 if(view==='home'&&typeof restoreHomeMeta==='function')restoreHomeMeta();
@@ -2856,7 +3296,10 @@ if(view!=='game'&&typeof stopGames==='function')stopGames();
 if(view!=='quiz')stopTimer();
 document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
 $('#view-'+view).classList.add('on');
+window.scrollTo(0,0);
 document.querySelectorAll('nav.main button').forEach(b=>b.classList.toggle('on',b.dataset.nav===view||(view==='quiz'&&b.dataset.nav==='home')||(view==='setup'&&b.dataset.nav==='home')||(view==='result'&&b.dataset.nav==='history')||(view==='friend'&&b.dataset.nav==='home')||(view==='game'&&b.dataset.nav==='home')));
+if(view==='home'){renderGrid();renderDraftPrompts();}
+if(view==='setup')renderSetupDraft(setupId);
 window.scrollTo({top:0});
 }
 document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>{if(b.dataset.nav==='history')renderHistory();show(b.dataset.nav);});
@@ -2887,6 +3330,7 @@ $('#setupCat').textContent=test.cat+' · '+test.sub;
 $('#setupTitle').textContent=test.title;
 $('#setupDesc').textContent=test.desc;
 renderTiers();
+renderSetupDraft(id);
 renderSetupIntro(test);
 updateTestMeta(test);
 if(!keepUrl)syncTestUrl(test);
@@ -2896,12 +3340,12 @@ function renderTiers(){
 const test=TESTS.find(t=>t.id===setupId);
 if(test.id==='iq'){
 $('#setupQLabel').textContent='你是哪個年齡層？';
-$('#setupHint').textContent='智力測驗固定 30 題：圖形幾何 17 題、數學 7 題、邏輯 6 題，難度由 Lv1 入門一路升到 Lv6 超難（最後 3 題）。選你的年齡層，題目難度、用時標準和計分常模都會依年齡層調整。跳過的題目以未答對計。';
+$('#setupHint').textContent='智力測驗固定 30 題：圖形幾何 17 題、數學 7 題、邏輯 6 題，難度由 Lv1 入門一路升到 Lv6 超難（最後 3 題）。選你的年齡層，題目難度、用時標準和計分常模都會依年齡層調整。跳過的題目以未答對計；中途離開會自動暫存題目、答案、年齡層與已用時間，回來可以繼續。';
 $('#tierOpts').innerHTML=IQ_AGES.map((a,i)=>`<button class="opt ${setupAge===a.key?'sel':''}" onclick="pickAge('${a.key}')"><span class="k">${'ABCDEF'[i]}</span><span><b>${a.label}</b>（${a.sub}）· 固定 30 題 · 限時 ${Math.round(a.limit/60)} 分鐘<br><span style="color:var(--muted);font-size:13.5px">同樣答對，答得越快分數越高；超難題答對加分最多</span></span></button>`).join('');
 return;
 }
 $('#setupQLabel').textContent='要做幾題？';
-$('#setupHint').textContent='題目越多，結果越穩定；題目越少，越快看到大方向。隨便選一個就好，之後想再做隨時可以重來。';
+$('#setupHint').textContent='題目越多，結果越穩定；題目越少，越快看到大方向。隨便選一個就好，中途離開會自動暫存，之後可以繼續或放棄重來。';
 const seenCounts={};
 const tiers=TIERS.filter(tr=>{const c=tierCount(test,tr);if(seenCounts[c])return false;seenCounts[c]=1;return true;});
 if(!tiers.find(t=>t.key===setupTier))setupTier='std';
@@ -2945,13 +3389,15 @@ curTierName=tierName||'標準版';
 answers=new Array(qs.length).fill(null);skipped=new Array(qs.length).fill(false);qi=0;$('#finishBox').style.display='none';
 $('#quizCat').textContent=cur.cat+' · '+cur.sub+' · '+curTierName;
 $('#quizTitle').textContent=cur.title;
+quizTimedOut=false;quizStartAt=Date.now();quizDraftActive=true;
+quizLimitSec=cur.timed?(cur.kind==='iq'?iqAge(curAgeKey).limit:qs.length*30):0;
+timeLeft=quizLimitSec;
+$('#quizNote').textContent=cur.kind==='iq'?'每答一題都會自動暫存在這台裝置，不小心跳出去或關掉再開都能繼續，離開期間不計時。題目越後面越難，最後 3 題是超難題，答不出來很正常。跳過以未答對計；同樣答對，花的時間越少分數越高，所以不要在一題上卡太久。':'每答一題都會自動暫存在這台裝置，不小心跳出去或關掉再開都能繼續。照最近的真實狀態、第一直覺選就好，沒有對錯。不想答或答不出來的題目可以直接跳過，跳過不計分。刻意選「理想答案」，結果反而會不像你。';
 show('quiz');
-quizTimedOut=false;quizStartAt=Date.now();
-$('#quizNote').textContent=cur.kind==='iq'?'題目越後面越難，最後 3 題是超難題，答不出來很正常。跳過以未答對計；同樣答對，花的時間越少分數越高，所以不要在一題上卡太久。':'照最近的真實狀態、第一直覺選就好，沒有對錯。不想答或答不出來的題目可以直接跳過，跳過不計分。刻意選「理想答案」，結果反而會不像你。';
-if(cur.timed){quizLimitSec=cur.kind==='iq'?iqAge(curAgeKey).limit:qs.length*30;timeLeft=quizLimitSec;renderTimer();startQuizTimer();}else{quizLimitSec=0;$('#quizTimer').textContent='';}
+if(cur.timed){renderTimer();startQuizTimer();}else{$('#quizTimer').textContent='';}
 renderQ();
 }
-function startQuizTimer(){stopTimer();timerInt=setInterval(()=>{if(!document.querySelector('#view-quiz.on')){stopTimer();return;}timeLeft--;renderTimer();if(timeLeft<=0){stopTimer();quizTimedOut=true;toast('時間到了');doFinish();}},1000);}
+function startQuizTimer(){stopTimer();timerInt=setInterval(()=>{if(!document.querySelector('#view-quiz.on')){stopTimer();return;}timeLeft--;renderTimer();if(timeLeft>0&&timeLeft%10===0)saveQuizDraft();if(timeLeft<=0){stopTimer();quizTimedOut=true;toast('時間到了');doFinish();}},1000);}
 function renderTimer(){const m=Math.floor(timeLeft/60),s=String(timeLeft%60).padStart(2,'0');$('#quizTimer').textContent='剩餘 '+m+':'+s;$('#quizTimer').style.color=timeLeft<60?'var(--red)':'';}
 function renderQ(){
 const q=cur.qs[qi];
@@ -2968,17 +3414,18 @@ $('#qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt ${answers[qi]===i?'s
 $('#skipNote').textContent=cur.kind==='iq'?'這題你跳過了，會以未答對計。想改的話直接點一個答案就好。':'這題你跳過了，不會計分。想改的話直接點一個答案就好。';
 $('#skipNote').style.display=skipped[qi]?'block':'none';
 $('#btnSkip').textContent=skipped[qi]?'已跳過這題':'跳過這題';
-$('#skipCount').textContent='已作答 '+(doneN-skipN)+' 題 · 跳過 '+skipN+' 題'+(cur.kind==='iq'?'（跳過以未答對計）':'（跳過不計分）');
+$('#skipCount').textContent='已作答 '+(doneN-skipN)+' 題 · 跳過 '+skipN+' 題'+(cur.kind==='iq'?'（跳過以未答對計）':'（跳過不計分）')+' · 已自動暫存到這台裝置';
 $('#btnPrev').disabled=qi===0;
 $('#btnNext').textContent=qi===cur.qs.length-1?'看結果':'下一題 →';
 $('#btnNext').disabled=answers[qi]===null&&!skipped[qi];
+saveQuizDraft();
 if(typeof updateReportBtn==='function')updateReportBtn();
 }
 function pick(i){answers[qi]=i;skipped[qi]=false;$('#finishBox').style.display='none';renderQ();}
 $('#btnPrev').onclick=()=>{if(qi>0){qi--;$('#finishBox').style.display='none';renderQ();}};
 $('#btnSkip').onclick=()=>{skipped[qi]=true;answers[qi]=null;if(qi<cur.qs.length-1){qi++;renderQ();}else{renderQ();tryFinish();}};
 $('#btnNext').onclick=()=>{if(qi<cur.qs.length-1){qi++;renderQ();}else tryFinish();};
-$('#btnQuit').onclick=()=>{stopTimer();$('#finishBox').style.display='none';show('home');toast('已取消');};
+$('#btnQuit').onclick=()=>{saveQuizDraft();stopTimer();$('#finishBox').style.display='none';show('home');toast('已自動暫存，回到首頁可以繼續或放棄重來');};
 $('#btnBackFill').onclick=()=>{$('#finishBox').style.display='none';if(pendingList.length){qi=pendingList[0];renderQ();}};
 $('#btnCancelFinish').onclick=()=>{$('#finishBox').style.display='none';};
 $('#btnSubmitAnyway').onclick=()=>{$('#finishBox').style.display='none';doFinish();};
@@ -2999,9 +3446,13 @@ function doFinish(){
 stopTimer();
 let res;
 if(cur.kind==='mbti')res=scoreMBTI();
-else if(cur.kind==='iq'){const elapsed=quizTimedOut?quizLimitSec:Math.min(quizLimitSec||86400,Math.max(1,Math.round((Date.now()-quizStartAt)/1000)));res=scoreIQ(elapsed);}
+else if(cur.kind==='iq'){const elapsed=quizTimedOut?quizLimitSec:Math.max(1,Math.min(quizLimitSec||86400,quizLimitSec?quizLimitSec-Math.max(0,timeLeft):Math.round((Date.now()-quizStartAt)/1000)));res=scoreIQ(elapsed);}
 else if(cur.kind==='stress')res=scoreStress();
 else res=scoreDims();
+quizDraftActive=false;
+clearQuizDraft(cur.id);
+renderDraftPrompts();
+renderSetupDraft(cur.id);
 lastResult=res;
 res.count=answers.filter(a=>a!==null).length;res.total=answers.length;res.skipped=skipped.filter(Boolean).length;res.tier=curTierName;
 ensureReportMeta(res);
@@ -3019,15 +3470,28 @@ function barsHTML(rows){return `<div class="bars">${rows.map(r=>`<div class="bar
 
 function scoreMBTI(){
 const s=tally();
-const pairs=[['E','I'],['S','N'],['T','F'],['J','P']];
-const type=pairs.map(p=> (s[p[0]]||0)>=(s[p[1]]||0)?p[0]:p[1]).join('');
-const rows=pairs.map(p=>{const a=s[p[0]]||0,b=s[p[1]]||0,tot=Math.max(1,a+b);const win=a>=b?p[0]:p[1];return [win===p[0]?p[0]+' 傾向':p[1]+' 傾向',Math.round(Math.max(a,b)/tot*100),Math.round(Math.max(a,b)/tot*100)+'%'];});
-const clarity=Math.round(pairs.reduce((acc,p)=>{const a=s[p[0]]||0,b=s[p[1]]||0;return acc+Math.abs(a-b)/Math.max(1,a+b);},0)/4*100);
+const axisData=MBTI_AXES.map(function(axis){
+const a=s[axis.left]||0,b=s[axis.right]||0,total=a+b;
+const leftPct=total?Math.round(a/total*100):50,rightPct=100-leftPct;
+const win=a>=b?axis.left:axis.right,other=win===axis.left?axis.right:axis.left;
+const winPct=Math.max(leftPct,rightPct);
+return {axis:axis.axis,left:axis.left,right:axis.right,leftCount:a,rightCount:b,leftPct:leftPct,rightPct:rightPct,win:win,other:other,winPct:winPct,otherPct:100-winPct,tie:a===b};
+});
+const type=axisData.map(function(x){return x.win;}).join('');
+const rows=axisData.map(function(x){return [x.win==='S'?'S 感覺':mbtiLetterText(x.win),x.winPct,x.winPct+'%'];});
+const clarity=Math.round(axisData.reduce(function(acc,x){return acc+Math.abs(x.leftCount-x.rightCount)/Math.max(1,x.leftCount+x.rightCount);},0)/4*100);
 const info=MBTI_TYPES[type];
+const breakdown=mbtiBreakdown(type);
+const axisLines=axisData.map(function(x){
+if(x.tie)return x.axis+' '+mbtiLetterText(x.left)+'／'+mbtiLetterText(x.right)+'：兩邊各 50%，偏向不明顯，代碼暫列 '+mbtiLetterText(x.win)+'，實際上你可能依情境切換。';
+return x.axis+' '+mbtiLetterText(x.left)+'／'+mbtiLetterText(x.right)+'：'+mbtiLetterText(x.win)+' '+x.winPct+'%（'+mbtiLetterText(x.other)+' '+x.otherPct+'%），代表這一軸偏向 '+mbtiLetterText(x.win)+'。';
+});
+const codeMeaning='<p><b>'+esc(type)+'</b> = '+esc(breakdown)+'</p><ul>'+axisLines.map(function(line){return '<li>'+esc(line)+'</li>';}).join('')+'</ul><p>每一軸的百分比，是你在該軸相關題目中選到兩邊答案的比例；哪一邊比較高，就代表比較偏向那一邊。百分比不是能力分數，也不是人口比例。結果代碼最後的 '+clarity+' 是傾向清晰度，數字越高，四個面向的偏向越明確。</p>';
 return {id:'mbti',testTitle:cur.title,headline:type+' · '+info[0],code:'MBTI-'+type+'-'+clarity,scoreLabel:'傾向程度',score:clarity+'%',
-barsTitle:'四個面向',bars:barsHTML(rows),
-summary:info[1],
-detail:`你的作答呈現 ${type} 的典型模式。傾向清晰度 ${clarity}% 代表你的偏好${clarity>=65?'相當明確，生活中的選擇與行為模式高度一致':clarity>=45?'中等明確，多數情境有穩定傾向，但仍會依情境彈性切換':'相對均衡，你在兩端之間切換自如，類型結果僅供參考方向'}。提醒一下：這裡說的是偏好，不是能力。偏內向不代表不擅長社交，偏感受也不代表不理性。`,
+barsTitle:'四個面向（百分比代表偏向哪一邊）',bars:barsHTML(rows),
+summary:type+' = '+breakdown+'。'+info[1],
+detail:'你的四個字母依序是 '+breakdown+'。'+axisLines.join('')+'傾向清晰度 '+clarity+'% 代表你的偏好'+(clarity>=65?'相當明確，生活中的選擇與行為模式高度一致':clarity>=45?'中等明確，多數情境有穩定傾向，但仍會依情境彈性切換':'相對均衡，你在兩端之間切換自如，類型結果僅供參考方向')+'。提醒一下：這裡說的是偏好，不是能力。I 內向不代表不擅長社交，F 情感也不代表不理性；S 感覺（實感）重視事實細節，N 直覺重視整體與可能性；J 判斷喜歡有計畫，P 感知喜歡保留彈性。',
+codeMeaning:codeMeaning,
 strengths:['在符合自身偏好的環境中，能穩定發揮專長與熱情','自我認知清晰，能主動選擇適合自己的工作與相處方式','理解自己的決策風格後，可有意識地補強較弱的一端'],
 watch:['避免把類型當成限制自己的標籤（「我是 I 人所以不行」）','壓力大時容易過度使用慣用模式，忽略另一端的觀點','與相反類型的人合作時，先假設對方只是風格不同，而非故意找碴'],
 advice:['挑一個你較弱的維度，每週做一次小練習（例如 I 人主動約一次飯局）','重大決定時，刻意用另一端視角檢查一次：數據派看感受、感受派看數據','把這份結果和朋友交換看，討論彼此眼中的你是否一致']};
@@ -3063,6 +3527,7 @@ return {id:'iq',testTitle:cur.title,headline:'IQ '+iq,code:'IQ-'+iq+'-'+correct,
 barsTitle:'各難度答對情況',bars:bars,
 summary:'你以「'+age.label+'」年齡層作答，答對 '+correct+' / '+total+' 題，其中超難題答對 '+r.superCorrect+' / '+r.superTotal+' 題；用時 '+mins+' 分 '+secs+' 秒。難度加權後換算 IQ 約 '+iq+'（百分位約 PR '+r.pr+'），落在「'+level+'」。',
 detail:'計分方式：30 題依難度加權，Lv1 入門每題 1 分、Lv6 超難每題 4.2 分，總權重 '+r.maxW+' 分，你拿到 '+r.earned+' 分（達成率 '+Math.round(r.ratio*100)+'%）。先扣除四選一猜測的期望值，再依「'+age.label+'」年齡常模換算出基礎分 '+r.base+'，最後依用時調整 '+adjText+' 分（同年齡層參考時間約 '+normMins+' 分鐘，你用了 '+mins+' 分 '+secs+' 秒；同樣答對，越快分數越高，太慢則扣分）。題目以門薩式圖形幾何為主（17 題），另有數學 7 題、邏輯 6 題，越後面越難。這反映的是當下的推理表現，會受睡眠、專注與狀態影響，不等於固定的智力高低。',
+codeMeaning:'<p><b>IQ-'+iq+'-'+correct+'</b>：IQ 代表智力測驗，'+iq+' 是估計 IQ 分數，'+correct+' 是答對題數（共 '+total+' 題）。</p>',
 strengths:strengths,watch:watch,
 advice:['練習圖形矩陣推理（找行列規律：形狀、數量、旋轉、填色），這是本測驗比重最高的題型','做限時推理練習時，養成「卡住超過 1 分鐘先跳過」的節奏，時間也是分數的一部分','保持充足睡眠，隔一段時間用同一個年齡層重測一次，比較各難度答對數的變化']};
 }
@@ -3071,6 +3536,7 @@ const s=tally();const raw=s.stress||0;const max=Math.max(1,answers.filter(a=>a!=
 const band=idx<30?['低壓區','身心狀態大致穩定']:idx<55?['中度壓力','已有可察覺的負荷']:idx<75?['高壓警戒','壓力已影響身心']:['過載區','請認真考慮尋求協助'];
 return {id:'stress',testTitle:cur.title,headline:band[0]+' · 指數 '+idx,code:'STR-'+idx,scoreLabel:'壓力指數',score:idx,
 barsTitle:'壓力程度',bars:barsHTML([['整體壓力指數',idx,idx+' / 100']]),
+codeMeaning:'<p><b>STR-'+idx+'</b>：STR 代表壓力指數，'+idx+' 是 0–100 的壓力分數，數字越高代表壓力越大。</p>',
 summary:`你的壓力指數為 ${idx}，落在「${band[0]}」——${band[1]}。這是依你近一個月感受到緊張、失控和身體不舒服的頻率算出來的，分數越高，代表壓力越大。`,
 detail:idx<30?'你目前對生活的掌控感良好，偶爾的緊張多半能自行消化。請維持現有的作息與紓壓習慣，並留意壓力是累積型的，定期用本測驗自我檢查。':idx<55?'你已經累積了可察覺的壓力，常見訊號包括睡眠品質下降、容易不耐煩與專注力變差。這是身體在提醒你調整節奏的階段，若放著不管，容易往高壓區移動。':idx<75?'你的作答顯示壓力已開始影響睡眠、情緒或身體狀態。請優先處理最可控的一兩個壓力源，並刻意安排恢復時間；若症狀持續兩週以上，建議諮詢專業人員。':'你的分數顯示身心處於明顯過載狀態。這不是意志力的問題，而是負荷真的太大了。請盡快減少非必要負擔，並考慮向學校輔導室、心理師或醫療專業求助，必要時撥打安心專線 1925（台灣）。',
 strengths:['你願意停下來檢視自己的狀態，這是壓力管理的第一步','能覺察身心訊號的人，通常也較能及早調整','壓力反應代表你在乎正在做的事，適度壓力本身不是壞事'],
@@ -3084,34 +3550,66 @@ let max=0;cur.qs.forEach((q,qi2)=>{if(answers[qi2]===null)return;let m=0;q.opts.
 return {k,label:dims[k],val:s[k]||0,max:Math.max(1,max),pct:Math.round((s[k]||0)/Math.max(1,max)*100)};
 }).sort((a,b)=>b.pct-a.pct);
 const top=entries[0],second=entries[1];
-let headline,code,summary,detail,jobs='';
+let headline,code,summary,detail,jobs='',codeMeaning='';
 if(cur.id==='eq'){headline='EQ 總評 '+Math.round(entries.reduce((a,e)=>a+e.pct,0)/entries.length)+' 分';code='EQ-'+entries.map(e=>e.k.slice(0,2).toUpperCase()).join('')+'-'+Math.round(entries.reduce((a,e)=>a+e.pct,0)/entries.length);
 summary=`你的情緒智商整體表現以「${top.label}」最突出（${top.pct} 分），相對待加強的是「${entries[entries.length-1].label}」（${entries[entries.length-1].pct} 分）。EQ 不是天生的固定值，而是可以透過練習改變的習慣組合。`;
+codeMeaning='<p><b>'+esc(code)+'</b>：EQ 代表情緒智商；'+entries.map(function(e){return esc(e.k.slice(0,2).toUpperCase())+' 是'+esc(e.label)+'（'+e.pct+' 分）';}).join('、')+'，四組字母依分數由高到低排序；最後的數字是整體分數。</p>';
 detail='高 EQ 的核心不是「脾氣好」，而是能準確辨識情緒、理解情緒背後的訊息，並在不壓抑的前提下選擇合適的表達方式。你的強項維度代表你最自然的情緒策略；弱項維度則是你最容易在壓力下「當機」的環節，針對弱項做小練習，整體提升最明顯。';}
 else if(cur.id==='love'){const info=LOVE_DESC[top.k];headline=info[0];code='LOVE-'+top.k.toUpperCase();
 summary=info[1];
+codeMeaning='<p><b>'+esc(code)+'</b>：LOVE 代表愛情類型，'+esc(top.k.toUpperCase())+' 代表「'+esc(info[0])+'」，是你最高分的愛情類型。</p>';
 detail=`你的次要傾向是「${LOVE_DESC[second.k][0]}」，這代表你在關係中除了核心需求之外，也重視${LOVE_DESC[second.k][0].replace('型','')}的元素。理想伴侶通常是能滿足你首要需求、同時不排斥次要需求的人。相處摩擦多半發生在：你的首要需求長期沒被滿足時。把這份結果給伴侶看，直接討論彼此的需求排序，是最有效的用法。`;}
 else if(DIM_DESC[cur.id]){const info=DIM_DESC[cur.id][top.k];headline=info[0];code=DIM_PREFIX[cur.id]+'-'+top.k.toUpperCase();
 summary=info[1];
+codeMeaning='<p><b>'+esc(code)+'</b>：'+esc(DIM_PREFIX[cur.id])+' 代表《'+esc(cur.title)+'》，'+esc(top.k.toUpperCase())+' 代表「'+esc(info[0])+'」，是你最高分的面向。</p>';
 detail=`你的次要傾向是「${DIM_DESC[cur.id][second.k][0]}」（${second.pct} 分），相對最低的是「${DIM_DESC[cur.id][entries[entries.length-1].k][0]}」（${entries[entries.length-1].pct} 分）。分數是依你實際作答的題目計算的（跳過的題目不計分），反映的是你目前最明顯的模式，而不是固定標籤；不同人生階段，排序也可能改變。`;}
 else {headline=top.label+' + '+second.label;code='JOB-'+top.k+second.k;
-summary=`你的 Holland 興趣組合以「${top.label}」（${top.pct} 分）為首，其次是「${second.label}」（${second.pct} 分），組合代碼為 ${top.k}${second.k}。這類組合的人在同時需要這兩種元素的環境中表現最好。`;
+summary=`你的 Holland 興趣組合以「${top.label}」（${top.pct} 分）為首，其次是「${second.label}」（${second.pct} 分），組合代碼為 ${top.k}${second.k}（${top.k} ${HOLLAND_LETTERS[top.k].name} + ${second.k} ${HOLLAND_LETTERS[second.k].name}）。這類組合的人在同時需要這兩種元素的環境中表現最好。`;
+codeMeaning='<p><b>'+esc(code)+'</b>：JOB 代表職業適性；'+esc(top.k)+' 是'+esc(HOLLAND_LETTERS[top.k].name)+'（第一名，'+esc(HOLLAND_LETTERS[top.k].desc)+'），'+esc(second.k)+' 是'+esc(HOLLAND_LETTERS[second.k].name)+'（第二名，'+esc(HOLLAND_LETTERS[second.k].desc)+'）。Holland 的 E、I、S 意義和 MBTI 不同。</p>';
 jobs=CAREER_JOBS[top.k];
 detail=`首要類型「${top.label}」適合的方向包括：${jobs}。次要類型「${second.label}」適合：${CAREER_JOBS[second.k]}。選科系或工作時，優先找同時包含兩者元素的選項（例如 ${top.k} 為主、${second.k} 為輔的職位），滿意度通常最高。興趣不等于能力，但興趣決定你願意投入多少時間，而時間正是能力累積的來源。`;}
 return {id:cur.id,testTitle:cur.title,headline:headline,code:code,
 scoreLabel:cur.id==='eq'?'整體分數':'最高分',score:cur.id==='eq'?Math.round(entries.reduce((a,e)=>a+e.pct,0)/entries.length):top.pct,
 barsTitle:'各面向分數',bars:barsHTML(entries.map(e=>[e.label,e.pct,e.pct])),
-summary:summary,detail:detail,
+summary:summary,detail:detail,codeMeaning:codeMeaning,
 strengths:[`「${top.label}」是你的明顯優勢，在相關情境中表現穩定且自然`,`「${second.label}」也有不錯基礎，能與首要傾向互相搭配`,'你對自己的偏好有清楚的覺察，這是做出好選擇的前提'],
 watch:[`相對弱項是「${entries[entries.length-1].label}」，在壓力或疲勞時最容易出狀況`,'避免只用優勢模式應付所有情境，彈性才是成熟的表現','本結果反映目前的偏好與習慣，會隨經驗與階段改變'],
 advice:DIM_DESC[cur.id]?['先從分數最低的那個面向下手，每天做一個 5 分鐘內能完成的小練習','把這份結果和信任的人分享，聽聽他們眼中的你是否一致','一個月後再做一次，看看排序有沒有變化，變化本身就是有用的資訊']:cur.id==='career'?['找一份同時包含前兩類元素的實習、社團或專案驗證興趣','訪談一位正在做目標工作的前輩，確認日常與你的想像是否一致','先補強目標方向最需要的一項技能，再談轉換跑道']:cur.id==='love'?['把你的需求排序直接告訴伴侶，不要期待對方用猜的','吵架時先確認：是事件本身，還是核心需求沒被滿足？','每季和伴侶做一次「關係盤點」，聊聊彼此的滿意度']:['針對弱項維度，每天做一個 5 分鐘小練習（命名情緒、深呼吸、先聽後說）','情緒上頭時先離開現場 10 分鐘再回應，避免說出無法收回的話','記錄一週的情緒日記，找出你最常出現的觸發點']};
 }
 
+function derivedCodeMeaningHTML(r){
+const parts=String(r.code||'').split('-');
+if(r.id==='mbti'&&MBTI_TYPES[parts[1]]){
+return '<p><b>'+esc(parts[1])+'</b> = '+esc(mbtiBreakdown(parts[1]))+'</p><p>四個字母依序代表能量來源、接收資訊、做決定與生活態度；結果代碼最後的 '+esc(parts[2]||'')+' 是傾向清晰度。每一軸的百分比代表你在該軸題目中偏向哪一邊，百分比越高，偏向越明確；接近 50%／50% 代表兩邊均衡。</p>';
+}
+if(r.id==='career'&&parts[1]&&parts[1].length===2&&HOLLAND_LETTERS[parts[1][0]]&&HOLLAND_LETTERS[parts[1][1]]){
+const a=HOLLAND_LETTERS[parts[1][0]],b=HOLLAND_LETTERS[parts[1][1]];
+return '<p><b>'+esc(r.code)+'</b>：JOB 代表職業適性；'+esc(parts[1][0])+' 是'+esc(a.name)+'（第一名，'+esc(a.desc)+'），'+esc(parts[1][1])+' 是'+esc(b.name)+'（第二名，'+esc(b.desc)+'）。</p>';
+}
+if(r.id==='eq'&&parts[1]&&parts[1].length===8){
+const labels={AW:'自我覺察',MA:'情緒管理',EM:'同理心',SO:'社交技巧'};
+const chunks=[parts[1].slice(0,2),parts[1].slice(2,4),parts[1].slice(4,6),parts[1].slice(6,8)];
+return '<p><b>'+esc(r.code)+'</b>：EQ 代表情緒智商；'+chunks.map(function(c){return esc(c)+' 是'+esc(labels[c]||c);}).join('、')+'，四組字母依分數由高到低排序；最後的 '+esc(parts[2]||'')+' 是整體分數。</p>';
+}
+if(r.id==='love'&&LOVE_DESC[(parts[1]||'').toLowerCase()]){
+return '<p><b>'+esc(r.code)+'</b>：LOVE 代表愛情類型，'+esc(parts[1])+' 代表「'+esc(LOVE_DESC[parts[1].toLowerCase()][0])+'」。</p>';
+}
+if(r.id==='iq')return '<p><b>'+esc(r.code)+'</b>：IQ 代表智力測驗，'+esc(parts[1]||'')+' 是估計 IQ 分數，'+esc(parts[2]||'')+' 是答對題數。</p>';
+if(r.id==='stress')return '<p><b>'+esc(r.code)+'</b>：STR 代表壓力指數，'+esc(parts[1]||'')+' 是 0–100 的壓力分數，數字越高代表壓力越大。</p>';
+const tid=Object.keys(DIM_PREFIX).find(function(k){return DIM_PREFIX[k]===parts[0];});
+if(tid&&DIM_DESC[tid][(parts[1]||'').toLowerCase()]){
+const test=TESTS.find(function(t){return t.id===tid;});
+return '<p><b>'+esc(r.code)+'</b>：'+esc(parts[0])+' 代表《'+esc(test?test.title:tid)+'》，'+esc(parts[1])+' 代表「'+esc(DIM_DESC[tid][parts[1].toLowerCase()][0])+'」。</p>';
+}
+return '';
+}
+function resultCodeMeaningHTML(r){return r.codeMeaning||derivedCodeMeaningHTML(r);}
 function renderReport(r){
 
 const _changed=ensureReportMeta(r);
 if(_changed&&history.includes(r))saveHistory();
 const no=r.reportNo;
+const meaningHTML=resultCodeMeaningHTML(r);
 $('#resultBox').innerHTML=`<div class="report">
 <div class="report-top"><div class="rno">編號 ${esc(no)}</div><h2>${esc(r.headline)}</h2><p>${esc(r.testTitle)} · ${esc(r.completedDate)} 完成${r.count?` ｜ 本次作答 ${Number(r.count)||0}${r.total&&r.total!==r.count?' / '+(Number(r.total)||0):''} 題（${esc(r.tier||'標準版')}）${r.skipped?'，跳過 '+(Number(r.skipped)||0)+' 題不計分':''}`:''}</p></div>
 <div class="report-body">
@@ -3121,10 +3619,11 @@ $('#resultBox').innerHTML=`<div class="report">
 <div class="two"><div class="box"><h4>做得不錯的地方</h4><ul>${(r.strengths||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="box"><h4>可以留意的地方</h4><ul>${(r.watch||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
 <h3>可以試試看</h3><div class="box"><ul>${(r.advice||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+${meaningHTML?`<h3>代碼怎麼看</h3><div class="code-meaning">${meaningHTML}</div>`:''}
 <h3>結果代碼</h3>
 <div class="codebox"><code>${esc(r.code)}</code><button class="btn" id="btnCopyCode">複製代碼</button><span style="font-size:13px;color:var(--muted)">把代碼傳給朋友，到「結果比較」貼上就能並排看。</span></div>
 <div class="peer-stat" id="peerStat" style="display:none"></div>
-<p style="font-size:12.5px;color:var(--muted);margin-top:18px">這份結果是本站自己編的題目算出來的，僅供娛樂參考，不是正式診斷。作答內容只留在這台裝置，不會送到後端。</p>
+<p style="font-size:12.5px;color:var(--muted);margin-top:18px">這份結果是本站自己編的題目算出來的，僅供娛樂參考，不是正式診斷。作答內容與未完成暫存只留在這台裝置，不會送到後端；完成測驗後暫存已清除。</p>
 </div></div>`;
 const _cc=$('#btnCopyCode');if(_cc)_cc.onclick=()=>copyText(r.code,'代碼已複製');
 loadPeerStat(r);
@@ -3434,7 +3933,6 @@ $('#adminLoginBox').style.display='';
 $('#adminPw').value='';
 adminPwMem='';adminDataCache=null;adminConfirmKey=null;adminBusyKey=null;adminActionErr=null;adminExpanded.clear();
 }
-$('#btnAdminLink').onclick=openAdmin;
 $('#btnAdminBack').onclick=()=>show('home');
 $('#btnAdminHome').onclick=()=>{closeAdminData();show('home');};
 $('#btnAdminClose').onclick=()=>{closeAdminData();toast('後台已關閉');};
@@ -3656,7 +4154,15 @@ else if(parts[0]==='JOB')ok=parts.length===2&&/^[RIASEC]{2}$/.test(parts[1]||'')
 else if(parts[0]==='STR')ok=parts.length===2&&num(parts[1],0,100);
 else if(DIM_PREFIX[Object.keys(DIM_PREFIX).find(k=>DIM_PREFIX[k]===parts[0])]){const tid=Object.keys(DIM_PREFIX).find(k=>DIM_PREFIX[k]===parts[0]);ok=parts.length===2&&!!DIM_DESC[tid][(parts[1]||'').toLowerCase()];}
 if(!ok)return null;
-return {kind:map[parts[0]],raw:c,detail:parts.slice(1).join('-')};
+let meaning='';
+if(parts[0]==='MBTI')meaning=parts[1]+' = '+mbtiBreakdown(parts[1])+'；最後的 '+parts[2]+' 是傾向清晰度。每一軸百分比代表偏向哪一邊，越高越明確。';
+else if(parts[0]==='JOB')meaning=parts[1][0]+' 是'+HOLLAND_LETTERS[parts[1][0]].name+'（第一名），'+parts[1][1]+' 是'+HOLLAND_LETTERS[parts[1][1]].name+'（第二名）。';
+else if(parts[0]==='IQ')meaning=parts[1]+' 是估計 IQ 分數，'+parts[2]+' 是答對題數。';
+else if(parts[0]==='EQ'){const labels={AW:'自我覺察',MA:'情緒管理',EM:'同理心',SO:'社交技巧'};meaning=[0,2,4,6].map(function(i){const chunk=parts[1].slice(i,i+2);return chunk+' 是'+labels[chunk];}).join('、')+'，依分數由高到低排序；最後的 '+parts[2]+' 是整體分數。';}
+else if(parts[0]==='LOVE')meaning=parts[1]+' 代表「'+LOVE_DESC[parts[1].toLowerCase()][0]+'」。';
+else if(parts[0]==='STR')meaning=parts[1]+' 是 0–100 的壓力指數，數字越高壓力越大。';
+else{const tid=Object.keys(DIM_PREFIX).find(function(k){return DIM_PREFIX[k]===parts[0];});if(tid)meaning=parts[1]+' 代表「'+DIM_DESC[tid][parts[1].toLowerCase()][0]+'」。';}
+return {kind:map[parts[0]],raw:c,detail:parts.slice(1).join('-'),meaning:meaning};
 }
 $('#btnCmp').onclick=()=>{
 const a=parseCode($('#cmpA').value),b=parseCode($('#cmpB').value);
@@ -3674,6 +4180,7 @@ p.appendChild(document.createTextNode('代碼：'));
 const code=document.createElement('code');code.textContent=obj.raw;p.appendChild(code);
 p.appendChild(document.createElement('br'));
 p.appendChild(document.createTextNode('結果明細：'+(obj.detail||'—')));
+if(obj.meaning){p.appendChild(document.createElement('br'));p.appendChild(document.createTextNode('代碼意義：'+obj.meaning));}
 box.appendChild(p);return box;
 }
 const grid=document.createElement('div');grid.className='cmp-grid';
@@ -3731,31 +4238,46 @@ if(!board||!board.length)return '<p class="muted-p">還沒有人作答，第一�
 const rows=board.slice().sort(function(a,b){return (b.score-a.score)||(new Date(a.created_at)-new Date(b.created_at));});
 return '<ol class="board">'+rows.map(function(r,i){return '<li><span class="board-rank">'+(i+1)+'</span><span class="board-name">'+esc(r.nickname||'匿名朋友')+'</span><b>'+Number(r.score||0)+' / '+Number(r.total||0)+'</b></li>';}).join('')+'</ol>';
 }
-function openFriendCreate(theme){
+function openFriendCreate(theme,mode){
 if(!FRIEND_THEMES[theme])theme='classic';
+const draft=getFriendDrafts().create[theme];
+if(draft&&mode!=='new'){renderFriendCreateDraftPrompt(theme,draft);show('friend');return;}
 const bank=shuffleArr(friendBank(theme).slice());
-friendDraft={theme:theme,name:'',items:bank.slice(0,10).map(function(x){return {q:x.q,options:x.options.slice(),answer:null,custom:false};}),pool:bank.slice(10),busy:false,err:''};
+friendDraft={theme:theme,name:'',items:bank.slice(0,10).map(function(x){return {q:x.q,options:x.options.slice(),answer:null,custom:false};}),pool:bank.slice(10),customEdits:{},openCustom:null,busy:false,err:''};
 renderFriendCreate();show('friend');
+}
+function renderFriendCreateDraftPrompt(theme,draft){
+const done=draft.items.filter(function(x){return x.answer!==null;}).length;
+friendBox().innerHTML='<div class="draft-box" role="status"><h2>你有未完成的社群測驗出題</h2><p>《'+esc(FRIEND_THEMES[theme].name)+'》已選答案 '+done+' / '+draft.items.length+' 題'+(draft.name?'，出題者 '+esc(draft.name):'')+'。進度只暫存在這台裝置，尚未送到後端。</p>'
++'<div class="draft-actions" style="margin-top:14px"><button class="btn" type="button" id="btnFriendDraftContinue">繼續出題</button><button class="btn ghost" type="button" id="btnFriendDraftAbandon">放棄重來</button><button class="btn ghost" type="button" id="btnFriendDraftHome">回首頁</button></div></div>';
+document.getElementById('btnFriendDraftContinue').onclick=function(){continueFriendCreateDraft(theme);};
+document.getElementById('btnFriendDraftAbandon').onclick=function(){clearFriendCreateDraft(theme);openFriendCreate(theme,'new');toast('已放棄舊進度，重新出題');};
+document.getElementById('btnFriendDraftHome').onclick=function(){show('home');switchHomeTab('friend');};
 }
 function renderFriendCreate(){
 const d=friendDraft,t=FRIEND_THEMES[d.theme];
 const done=d.items.filter(function(x){return x.answer!==null;}).length;
-friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 出題</div><h2 class="view-h2">'+esc(t.name)+'</h2><p class="muted-p">'+esc(t.desc)+'從題庫隨機抽了 10 題，不喜歡可以換一題，也可以改成自己寫的題目。選好你自己的答案，朋友來猜，猜對越多排名越前面。</p></div>'
+friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 出題</div><h2 class="view-h2">'+esc(t.name)+'</h2><p class="muted-p">'+esc(t.desc)+'從題庫隨機抽了 10 題，不喜歡可以換一題，也可以改成自己寫的題目。選好你自己的答案，朋友來猜，猜對越多排名越前面。出題進度會自動暫存在這台裝置，離開或重新整理後可以繼續，送出前不會傳到後端。</p></div>'
 +'<label class="fld-label" for="friendName">你的名字（朋友會看到，最長 30 字）</label><input type="text" id="friendName" maxlength="30" placeholder="例如：小明" value="'+esc(d.name)+'">'
-+'<p class="muted-p" style="margin-top:8px">已選答案 '+done+' / 10 題。暱稱、題目、答案和分數會存在後端 180 天，請不要填真實個資。</p>'
++'<p class="muted-p" style="margin-top:8px">已選答案 '+done+' / 10 題 · 已自動暫存。建立後，名稱、題目、答案和朋友分數會存在後端 180 天，請不要填真實個資。</p>'
 +d.items.map(function(it,i){
+const edit=(d.customEdits&&d.customEdits[i])||it;
 return '<div class="qcard friend-q"><div class="qnum">第 '+(i+1)+' 題'+(it.custom?' · 自訂題目':'')+'</div><div class="qtext" style="font-size:17px">'+esc(it.q)+'</div>'
 +'<div class="opts">'+it.options.map(function(o,j){return '<button class="opt'+(it.answer===j?' sel':'')+'" onclick="friendPick('+i+','+j+')"><span class="k">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';}).join('')+'</div>'
 +'<div class="friend-q-actions"><button class="btn ghost small" onclick="friendSwap('+i+')">換一題</button><button class="btn ghost small" onclick="friendToggleCustom('+i+')">'+(it.custom?'編輯自訂題目':'自己寫這題')+'</button></div>'
-+'<div id="friendCustom'+i+'" style="display:none;margin-top:12px">'
-+'<label class="fld-label">題目（最長 120 字）</label><input type="text" id="fcQ'+i+'" maxlength="120" value="'+esc(it.q)+'">'
-+it.options.map(function(o,j){return '<label class="fld-label">選項 '+'ABCD'[j]+'（最長 60 字）</label><input type="text" id="fcO'+i+'_'+j+'" maxlength="60" value="'+esc(o)+'">';}).join('')
++'<div id="friendCustom'+i+'" style="display:'+(d.openCustom===i?'block':'none')+';margin-top:12px">'
++'<label class="fld-label">題目（最長 120 字）</label><input type="text" id="fcQ'+i+'" maxlength="120" value="'+esc(edit.q)+'">'
++edit.options.map(function(o,j){return '<label class="fld-label">選項 '+'ABCD'[j]+'（最長 60 字）</label><input type="text" id="fcO'+i+'_'+j+'" maxlength="60" value="'+esc(o)+'">';}).join('')
 +'<div style="margin-top:10px"><button class="btn small" onclick="friendSaveCustom('+i+')">套用自訂題目</button></div></div></div>';
 }).join('')
 +(d.err?'<p class="report-err" style="margin-top:14px">'+esc(d.err)+'</p>':'')
-+'<div class="quiz-nav"><button class="btn ghost" onclick="show(\'home\')">← 回首頁</button><div class="sp"></div><button class="btn" id="btnFriendCreate" onclick="friendSubmit()"'+(d.busy?' disabled':'')+'>'+(d.busy?'建立中…':'建立測驗，產生連結 →')+'</button></div>';
++'<div class="quiz-nav"><button class="btn ghost" onclick="saveFriendCreateDraft();show(\'home\');switchHomeTab(\'friend\')">← 先離開（自動暫存）</button><div class="sp"></div><button class="btn" id="btnFriendCreate" onclick="friendSubmit()"'+(d.busy?' disabled':'')+'>'+(d.busy?'建立中…':'建立測驗，產生連結 →')+'</button></div>';
 const nameEl=document.getElementById('friendName');
-nameEl.oninput=function(){friendDraft.name=nameEl.value;};
+nameEl.oninput=function(){friendDraft.name=nameEl.value;saveFriendCreateDraft();};
+document.querySelectorAll('#friendBox input[id^="fc"]').forEach(function(el){
+el.oninput=function(){saveFriendCreateDraft();};
+});
+saveFriendCreateDraft();
 }
 function friendPick(i,j){friendDraft.items[i].answer=j;renderFriendCreate();}
 function friendSwap(i){
@@ -3763,15 +4285,19 @@ const d=friendDraft;
 if(!d.pool.length){toast('題庫的題目都用過了，可以自己寫一題');return;}
 const next=d.pool.shift();
 if(!d.items[i].custom)d.pool.push({q:d.items[i].q,options:d.items[i].options.slice()});
+if(d.customEdits)delete d.customEdits[i];
+if(d.openCustom===i)d.openCustom=null;
 d.items[i]={q:next.q,options:next.options.slice(),answer:null,custom:false};
 renderFriendCreate();
 }
-function friendToggleCustom(i){const el=document.getElementById('friendCustom'+i);el.style.display=el.style.display==='none'?'block':'none';}
+function friendToggleCustom(i){const el=document.getElementById('friendCustom'+i);const opening=el.style.display==='none';el.style.display=opening?'block':'none';friendDraft.openCustom=opening?i:null;saveFriendCreateDraft();}
 function friendSaveCustom(i){
 const q=document.getElementById('fcQ'+i).value.trim();
 const opts=[0,1,2,3].map(function(j){return document.getElementById('fcO'+i+'_'+j).value.trim();});
 if(!q||opts.some(function(o){return !o;})){toast('題目和四個選項都要填');return;}
 friendDraft.items[i]={q:q.slice(0,120),options:opts.map(function(o){return o.slice(0,60);}),answer:null,custom:true};
+if(friendDraft.customEdits)delete friendDraft.customEdits[i];
+friendDraft.openCustom=null;
 renderFriendCreate();toast('已套用自訂題目，記得選你的答案');
 }
 async function friendSubmit(){
@@ -3779,12 +4305,15 @@ const d=friendDraft;
 d.name=(document.getElementById('friendName').value||'').trim().slice(0,30);
 if(!d.name){d.err='先填你的名字，朋友才知道在猜誰的答案。';renderFriendCreate();return;}
 if(d.items.some(function(x){return x.answer===null;})){d.err='還有題目沒選你的答案，全部選完才能建立。';renderFriendCreate();return;}
-d.busy=true;d.err='';renderFriendCreate();
+d.busy=true;d.err='';saveFriendCreateDraft();renderFriendCreate();
 try{
 const data=await friendApi('/api/friend/create',{creator_name:d.name,questions:d.items.map(function(x){return {q:x.q,options:x.options};}),answers:d.items.map(function(x){return x.answer;})});
 const mine=friendMine();
 mine.unshift({id:data.id,manage_token:data.manage_token,creator_name:d.name,theme:d.theme,theme_name:FRIEND_THEMES[d.theme].name,created_at:new Date().toISOString(),expires_at:data.expires_at||''});
 friendMineSave(mine);renderMyFriendList();
+clearFriendCreateDraft(d.theme);
+friendDraft=null;
+renderDraftPrompts();
 renderFriendCreated(data.id,d.name);
 }catch(e){d.busy=false;d.err='建立失敗：'+e.message+'，請檢查網路後再試一次。';renderFriendCreate();}
 }
@@ -3857,43 +4386,110 @@ friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 
 friendBox().innerHTML='<div class="quiz-head"><h2 class="view-h2">載入失敗</h2><p class="muted-p">'+esc(e.message)+'。測驗可能已過期或被刪除。</p></div><div style="margin-top:16px"><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>';
 }
 }
-async function openFriendPlay(id){
+function activateFriendPlayDraft(draft,fresh){
+if(fresh){
+if(!Array.isArray(fresh.questions)||fresh.questions.length!==draft.questions.length)return false;
+draft.creator=fresh.creator||draft.creator;
+draft.questions=fresh.questions;
+draft.board=fresh.board||[];
+}
+friendPlay=draft;
+friendPlay.busy=false;friendPlay.draftDone=false;
+if(friendPlay.idx>0||friendPlay.answers.some(function(a){return a!==null;}))renderFriendQuestion();
+else renderFriendStart();
+show('friend');
+return true;
+}
+function renderFriendPlayDraftPrompt(id,draft,fresh,loadError){
+const answered=draft.answers.filter(function(a){return a!==null;}).length;
+friendBox().innerHTML='<div class="draft-box" role="status"><h2>你有未完成的社群測驗</h2><p>《你有多了解'+esc(draft.creator)+'？》已猜 '+answered+' / '+draft.questions.length+' 題'+(draft.nickname?'，暱稱 '+esc(draft.nickname):'')+'。進度只暫存在這台裝置，尚未送出。'+(loadError?'目前連不上後端，仍可先回到暫存進度，送出時再連線。':'')+'</p>'
++'<div class="draft-actions" style="margin-top:14px"><button class="btn" type="button" id="btnFriendPlayContinue">繼續作答</button><button class="btn ghost" type="button" id="btnFriendPlayAbandon">放棄重來</button><button class="btn ghost" type="button" id="btnFriendPlayHome">回首頁</button></div></div>';
+document.getElementById('btnFriendPlayContinue').onclick=function(){
+if(activateFriendPlayDraft(draft,fresh)){toast('已回到上次作答進度');return;}
+clearFriendPlayDraft(id);
+if(fresh){friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board||[],idx:0,answers:[],nickname:'',busy:false,draftDone:false};renderFriendStart();toast('測驗題目已更新，請重新作答');}
+else{show('home');toast('暫存進度已失效，請重新開啟連結');}
+};
+document.getElementById('btnFriendPlayAbandon').onclick=function(){
+clearFriendPlayDraft(id);
+renderDraftPrompts();
+if(fresh){friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board||[],idx:0,answers:[],nickname:'',busy:false,draftDone:false};renderFriendStart();toast('已放棄舊進度，重新作答');}
+else{show('home');toast('已放棄未完成作答進度');}
+};
+document.getElementById('btnFriendPlayHome').onclick=function(){show('home');};
+show('friend');
+}
+async function openFriendPlay(id,mode){
 friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗</div><h2 class="view-h2">載入測驗中…</h2></div>';
 show('friend');
+const draft=getFriendDrafts().play[id]||null;
 try{
 const data=await friendApi('/api/friend/quiz?id='+encodeURIComponent(id));
-friendPlay={id:id,creator:data.creator_name||'朋友',questions:data.questions||[],board:data.board||[],idx:0,answers:[],nickname:'',busy:false};
+const fresh={creator:data.creator_name||'朋友',questions:data.questions||[],board:data.board||[]};
+if(draft&&mode==='continue'){
+if(activateFriendPlayDraft(draft,fresh)){toast('已回到上次作答進度');return;}
+clearFriendPlayDraft(id);
+toast('測驗題目已更新，請重新作答');
+}else if(draft&&mode!=='new'){
+renderFriendPlayDraftPrompt(id,draft,fresh,null);
+return;
+}
+friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board,idx:0,answers:[],nickname:'',busy:false,draftDone:false};
 renderFriendStart();
 }catch(e){
+if(draft&&mode==='continue'){
+activateFriendPlayDraft(draft,null);
+toast('目前連不上後端，已先回到本機暫存進度');
+return;
+}
+if(draft&&mode!=='new'){
+renderFriendPlayDraftPrompt(id,draft,null,e);
+return;
+}
 friendBox().innerHTML='<div class="quiz-head"><h2 class="view-h2">這個測驗打不開</h2><p class="muted-p">'+esc(e.message)+'。連結可能已過期（180 天）或測驗已被出題者刪除。</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" onclick="openFriendCreate(\'classic\')">我也要出題</button><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>';
 }
 }
 function renderFriendStart(){
 const p=friendPlay;
-friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 朋友默契</div><h2 class="view-h2">你有多了解'+esc(p.creator)+'？</h2><p class="muted-p">共 '+p.questions.length+' 題，每題猜一個答案，全部猜完公布分數、稱號和排行榜。暱稱、分數會顯示在排行榜上，請不要填真實個資。</p></div>'
+friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 朋友默契</div><h2 class="view-h2">你有多了解'+esc(p.creator)+'？</h2><p class="muted-p">共 '+p.questions.length+' 題，每題猜一個答案，全部猜完公布分數、稱號和排行榜。作答進度會自動暫存在這台裝置，離開或重新整理後可以繼續；送出後暱稱與分數會顯示在排行榜上，請不要填真實個資。</p></div>'
 +'<label class="fld-label" for="friendNick">你的暱稱（最長 30 字）</label><input type="text" id="friendNick" maxlength="30" placeholder="例如：阿哲" value="'+esc(p.nickname)+'">'
 +'<h3 class="sub-h3">目前排行榜</h3>'+boardHTML(p.board)
-+'<div class="quiz-nav"><button class="btn ghost" onclick="show(\'home\')">← 回首頁</button><div class="sp"></div><button class="btn" onclick="friendStartPlay()">開始猜 →</button></div>';
++'<div class="quiz-nav"><button class="btn ghost" onclick="saveFriendPlayDraft();show(\'home\')">← 先離開（自動暫存）</button><div class="sp"></div><button class="btn" onclick="friendStartPlay()">開始猜 →</button></div>';
+const nickEl=document.getElementById('friendNick');
+if(nickEl)nickEl.oninput=function(){friendPlay.nickname=nickEl.value;saveFriendPlayDraft();};
 }
 function friendStartPlay(){
 const nick=(document.getElementById('friendNick').value||'').trim().slice(0,30);
 if(!nick){toast('先填暱稱，排行榜上才知道你是誰');return;}
-friendPlay.nickname=nick;friendPlay.idx=0;friendPlay.answers=[];
+friendPlay.nickname=nick;
+if(!Array.isArray(friendPlay.answers)||friendPlay.answers.length!==friendPlay.questions.length){
+friendPlay.answers=new Array(friendPlay.questions.length).fill(null);
+friendPlay.idx=0;
+}
+saveFriendPlayDraft();
 renderFriendQuestion();
 }
 function renderFriendQuestion(){
-const p=friendPlay,q=p.questions[p.idx];
+const p=friendPlay;
+if(p.idx>=p.questions.length){
+friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 已全部猜完</div><h2 class="view-h2">答案都暫存好了</h2><p class="muted-p">你已猜完 '+p.questions.length+' 題，送出後就會公布分數、稱號和排行榜。</p></div>'
++'<div class="quiz-nav"><button class="btn ghost" onclick="saveFriendPlayDraft();show(\'home\')">← 先離開（自動暫存）</button><div class="sp"></div><button class="btn" onclick="friendSubmitAnswers()">送出看結果 →</button></div>';
+saveFriendPlayDraft();
+return;
+}
+const q=p.questions[p.idx];
 friendBox().innerHTML='<div class="quiz-head"><div class="qnum">'+esc(p.creator)+' 的默契測驗 · 第 '+(p.idx+1)+' / '+p.questions.length+' 題</div>'
 +'<div class="progress"><i style="width:'+Math.round(p.idx/p.questions.length*100)+'%"></i></div></div>'
 +'<div class="qcard"><div class="qtext">'+esc(q.q)+'</div><div class="opts">'
 +(q.options||[]).map(function(o,j){return '<button class="opt" onclick="friendAnswerPick('+j+')"><span class="k">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';}).join('')
-+'</div><p class="muted-p" style="margin-top:12px">選了就進下一題，全部猜完一起公布對錯。</p></div>';
++'</div><p class="muted-p" style="margin-top:12px">選了就進下一題，全部猜完一起公布對錯。每答一題都會自動暫存在這台裝置。</p><div class="quiz-nav"><button class="btn ghost" onclick="saveFriendPlayDraft();show(\'home\')">← 先離開（自動暫存）</button></div></div>';
+saveFriendPlayDraft();
 }
 function friendAnswerPick(j){
 const p=friendPlay;
 p.answers[p.idx]=j;
-if(p.idx<p.questions.length-1){p.idx++;renderFriendQuestion();}
-else friendSubmitAnswers();
+if(p.idx<p.questions.length-1){p.idx++;saveFriendPlayDraft();renderFriendQuestion();}
+else{p.idx=p.questions.length;saveFriendPlayDraft();friendSubmitAnswers();}
 }
 function friendTitle(score,total){
 const r=total?score/total:0;
@@ -3907,11 +4503,16 @@ return '反指標大師，完美避開所有答案';
 }
 async function friendSubmitAnswers(){
 const p=friendPlay;
+saveFriendPlayDraft();
 friendBox().innerHTML='<div class="quiz-head"><h2 class="view-h2">公布成績中…</h2><p class="muted-p">正在和'+esc(p.creator)+'的答案對照。</p></div>';
 try{
 const data=await friendApi('/api/friend/answer',{id:p.id,nickname:p.nickname,answers:p.answers});
+clearFriendPlayDraft(p.id);
+p.draftDone=true;
+renderDraftPrompts();
 renderFriendResult(data);
 }catch(e){
+saveFriendPlayDraft();
 friendBox().innerHTML='<div class="quiz-head"><h2 class="view-h2">送出失敗</h2><p class="muted-p">'+esc(e.message)+'</p></div><div style="display:flex;gap:10px;margin-top:16px"><button class="btn" onclick="friendSubmitAnswers()">再試一次</button><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>';
 }
 }
@@ -4893,7 +5494,7 @@ terms:{title:'使用者協議',html:`
 <h3>第二條　使用資格與未成年人之保護</h3>
 <p>依《民法》第 12 條規定，滿十八歲者為成年人；未滿十八歲者為限制行為能力人（同法第 13 條），應於法定代理人同意或陪同下使用本平台。</p>
 <h3>第三條　服務內容與服務之變更</h3>
-<p>本平台免費提供娛樂性質之心理測驗、測驗結果說明、本機歷史紀錄之保存，以及匿名全站統計數據之顯示。經營者得修改、暫停或終止全部或一部服務、測驗或題庫；涉及使用者權益之重大變更，應於本平台公告之。本平台服務係依「現況」提供，經營者不保證服務不中斷、無錯誤，或完全符合使用者之期待。</p>
+<p>本平台免費提供娛樂性質之心理測驗、測驗結果說明、本機歷史紀錄與未完成測驗暫時存檔之保存，以及匿名全站統計數據之顯示。經營者得修改、暫停或終止全部或一部服務、測驗或題庫；涉及使用者權益之重大變更，應於本平台公告之。本平台服務係依「現況」提供，經營者不保證服務不中斷、無錯誤，或完全符合使用者之期待。</p>
 <h3>第四條　使用者之義務與禁止行為</h3>
 <p>使用者使用本平台，不得有下列行為：</p>
 <ol>
@@ -4945,6 +5546,7 @@ privacy:{title:'隱私政策',html:`
 <h3>第六條　儲存於使用者裝置之資料</h3>
 <ul>
 <li><strong>測驗歷史紀錄：</strong>保存使用者所完成之測驗、結果、結果代碼、報告編號及完成日期，僅儲存於該裝置之瀏覽器中，經營者無從閱覽，亦無從遠端刪除。</li>
+<li><strong>未完成測驗之暫時存檔：</strong>為避免使用者誤觸其他按鈕、重新整理或關閉頁面而中斷測驗，系統會將測驗代號、抽到的題目、已答答案、跳過狀態、目前進度、IQ 年齡層與已用時間，以及社群測驗出題或作答之未完成進度，暫時保存於該裝置之瀏覽器中。暫時存檔不傳輸至後端；一般測驗完成或使用者選擇放棄重來時即予清除，社群測驗送出完成時亦予清除。使用者亦得清除瀏覽器網站資料刪除之。</li>
 <li><strong>同意紀錄：</strong>僅保存使用者所同意之法律文件版本及同意時間，儲存於該裝置之瀏覽器，用以避免每次開啟本平台均重複顯示同意聲明；法律文件版本變更時，應重新取得使用者之同意。</li>
 <li><strong>刪除方式：</strong>使用者清除瀏覽器之網站資料或瀏覽紀錄，即得刪除前開本機資料。使用者於共用裝置使用本平台者，建議於使用完畢後清除之，以避免同裝置之其他使用者閱覽其歷史結果。</li>
 <li><strong>字型之載入：</strong>本平台頁面自 Google Fonts 載入字型，使用者之瀏覽器將因此連線至 Google 之伺服器；本平台不藉此蒐集資料，或建立使用者之個人檔案。</li>
@@ -4977,7 +5579,7 @@ security:{title:'資安與資料保護說明',html:`
 <p class="doc-preamble">為使使用者瞭解洞心心理測驗Find Myself Testing（以下簡稱「本平台」）於資訊安全及資料保護所採行之措施，經營者特訂定本說明。本說明與《隱私政策》併同適用。</p>
 <h3>第一條　資料保護原則</h3>
 <ul>
-<li>使用者之一般測驗作答、計分、完整報告及歷史紀錄，均於其自身瀏覽器內完成，僅保存於該裝置之瀏覽器中，不將作答內容傳輸至任何伺服器。社群測驗之題目、答案、暱稱與分數則依《隱私政策》傳輸至後端保存 180 天，出題者得隨時刪除。</li>
+<li>使用者之一般測驗作答、未完成測驗之暫時存檔、計分、完整報告及歷史紀錄，均於其自身瀏覽器內完成，僅保存於該裝置之瀏覽器中，不將作答內容或暫時存檔傳輸至任何伺服器。社群測驗未送出之出題與作答進度亦僅暫存於本機。社群測驗之題目、答案、暱稱與分數則依《隱私政策》傳輸至後端保存 180 天，出題者得隨時刪除。</li>
 <li>本平台不設帳號及登入機制，不設置電子郵件地址之輸入欄位，故無帳號資料庫得供外洩或查詢。社群測驗之名稱與暱稱由使用者自行填寫，請勿填寫真實個資。</li>
 <li>分享功能僅產生包含結果代碼之連結及結果摘要文字，不夾帶作答內容或歷史紀錄。</li>
 </ul>
@@ -5005,7 +5607,9 @@ let legalKey='terms';
 function openLegal(key){
 legalKey=LEGAL_DOCS[key]?key:'terms';
 $('#legalTitle').textContent=LEGAL_DOCS[legalKey].title;
-$('#legalBody').innerHTML=LEGAL_DOCS[legalKey].html;
+$('#legalBody').innerHTML=LEGAL_DOCS[legalKey].html+(legalKey==='terms'?'<div class="legal-admin-entry"><button id="btnAdminLink" type="button">管理員入口</button></div>':'');
+const adminLink=document.getElementById('btnAdminLink');
+if(adminLink)adminLink.onclick=openAdmin;
 document.querySelectorAll('[data-legal]').forEach(c=>c.classList.toggle('on',c.dataset.legal===legalKey));
 show('legal');
 }
@@ -5034,6 +5638,7 @@ else if(pendingDeepTest){const id=pendingDeepTest;pendingDeepTest=null;openSetup
 };
 $('#btnConsentNo').onclick=()=>{$('#consentDenied').style.display='block';};
 $('#btnConsentLegal').onclick=()=>{hideConsent();openLegal('terms');$('#btnLegalConsent').style.display='';window.scrollTo({top:0});};
+renderDraftPrompts();
 if(!hasConsent())showConsent();
 
 document.addEventListener('click',function(e){
