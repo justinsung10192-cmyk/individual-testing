@@ -142,13 +142,13 @@ body.locked{overflow:hidden}
 </style>
 </head>
 <body>
-<!-- 進站同意彈窗：未同意前鎖定頁面；同意紀錄只存本機，版本變更會重新跳出 -->
+
 <div class="consent-overlay" id="consentOverlay" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
 <div class="consent-box">
 <h2 id="consentTitle">開始前，請先看完並同意</h2>
 <p>歡迎使用心理測驗平台。本站是<strong>娛樂性質</strong>的自我探索工具，不是心理衡鑑、心理諮商、心理治療或醫療診斷。繼續使用前，請閱讀下面的使用者協議、隱私政策與免責聲明重點，並按下「我同意」。</p>
 <ul>
-<li><strong>你的作答不會外流：</strong>作答內容與完整報告只存在你這台裝置的瀏覽器（localStorage），不會送到後端，經營者看不到、也無法從後端取得。</li>
+<li><strong>你的作答不會外流：</strong>作答內容與完整報告只存在你這台裝置的瀏覽器裡，不會送出，經營者看不到、也無法從後端取得。</li>
 <li><strong>後端只收匿名計數：</strong>完成測驗時只送「測驗代號＋結果代碼」計 +1，不含姓名、Email、作答內容或原始 IP；分享連結只帶結果代碼。</li>
 <li><strong>18+ 專區：</strong>未滿 18 歲不得進入；每次重新開啟網站都要重新確認年齡，沒有永久免確認。</li>
 </ul>
@@ -156,10 +156,10 @@ body.locked{overflow:hidden}
 <h3>使用者協議（重點）</h3>
 <p>使用本站即表示同意本協議。本協議屬《消費者保護法》第 2 條第 7 款的定型化契約；條款如有疑義，依同法第 11 條作有利於你的解釋，顯失公平的條款依第 12 條不生效力。本站免費提供娛樂測驗，得修改、暫停或終止服務；你不得違法使用、冒充年齡進入 18+ 專區、干擾或自動化大量存取本站。本站內容受《著作權法》保護，僅供個人、非商業使用。準據法為中華民國法律，合意以臺灣臺北地方法院為第一審管轄法院，但不影響你依法得主張的其他管轄權益；經營者對故意或重大過失的責任不預先免除（《民法》第 222 條）。完整版請見頁尾「使用者協議」。</p>
 <h3>隱私政策（重點）</h3>
-<p>依《個人資料保護法》第 2 條第 1 款，能直接或間接識別個人的資料才是個人資料。本站不註冊、不蒐集姓名、Email、生日或帳號；涉及性生活、病歷、醫療等特種資料（同法第 6 條）只在你的瀏覽器內計分，絕不傳送到伺服器。唯一送出的資料是匿名統計計數；後端限流時僅將 IP 以 SHA-256 雜湊後保留 1 小時，不保存原始 IP，也不與測驗結果連結。你依同法第 3 條享有查詢、閱覽、複製、補充更正、停止蒐集處理利用及刪除等權利；因本站後端不保存可識別你的資料，你的本機紀錄可隨時清除瀏覽器資料自行刪除。完整版請見頁尾「隱私政策」。</p>
+<p>依《個人資料保護法》第 2 條第 1 款，能直接或間接識別個人的資料才是個人資料。本站不註冊、不蒐集姓名、Email、生日或帳號；涉及性生活、病歷、醫療等特種資料（同法第 6 條）只在你的瀏覽器內計分，絕不傳送到伺服器。唯一送出的資料是匿名統計計數；後端不會保存你的原始 IP 位址，也不會把連線資訊與測驗結果連結。你依同法第 3 條享有查詢、閱覽、複製、補充更正、停止蒐集處理利用及刪除等權利；因本站後端不保存可識別你的資料，你的本機紀錄可隨時清除瀏覽器資料自行刪除。完整版請見頁尾「隱私政策」。</p>
 <h3>免責聲明（重點）</h3>
 <p>依《心理師法》第 13、14 條，心理衡鑑、心理諮商與心理治療屬臨床／諮商心理師業務，非心理師不得執行（第 42 條），非心理治療所或心理諮商所不得為心理治療或諮商廣告（第 27 條第 2 項）；非醫療機構不得為醫療廣告（《醫療法》第 84 條）。本站結果不具臨床效度，不能診斷、篩檢或治療任何疾病或心理問題。如有情緒困擾，請尋求合格臨床心理師、諮商心理師或精神科醫師協助，或撥打衛生福利部安心專線 1925。完整版請見頁尾「免責聲明」。</p>
-<p><strong>本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</strong>版本：2026-12-11 v1。</p>
+<p>最後更新日期：2026 年 12 月 11 日。</p>
 </div>
 <div class="consent-actions">
 <button class="btn" id="btnConsentYes" style="flex:1;min-width:180px">我已閱讀並同意，開始使用</button>
@@ -179,7 +179,7 @@ body.locked{overflow:hidden}
 </div></header>
 
 <div class="wrap">
-<!-- HOME -->
+
 <section id="view-home" class="view on">
 <div class="intro">
 <h1>花幾分鐘，看看自己是什麼樣子</h1>
@@ -221,7 +221,6 @@ body.locked{overflow:hidden}
 <p style="color:var(--muted);font-size:14.5px;max-width:600px;margin:6px 0 0">每份結果都會有一組代碼，像是 MBTI-INTJ-84。結果頁有「分享結果」可以傳連結給朋友（朋友打開連結會自動帶入你的代碼）、「限動圖卡」可以把結果做成直式圖片下載或直接分享到 Instagram 限時動態；也可以把代碼傳給朋友，再到「結果比較」貼上兩個人的代碼並排看。不用註冊。</p>
 </section>
 
-<!-- QUIZ -->
 <section id="view-quiz" class="view">
 <div class="quiz-head">
 <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
@@ -256,7 +255,6 @@ body.locked{overflow:hidden}
 <p style="font-size:13px;color:var(--muted);margin-top:12px">照最近的真實狀態、第一直覺選就好，沒有對錯。不想答或答不出來的題目可以直接跳過，跳過不計分。刻意選「理想答案」，結果反而會不像你。</p>
 </section>
 
-<!-- SETUP -->
 <section id="view-setup" class="view">
 <div class="quiz-head">
 <div class="qnum" id="setupCat"></div>
@@ -275,7 +273,6 @@ body.locked{overflow:hidden}
 </div>
 </section>
 
-<!-- RESULT -->
 <section id="view-result" class="view"><div id="resultBox"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
 <button class="btn" id="btnShare">分享結果</button>
@@ -287,7 +284,6 @@ body.locked{overflow:hidden}
 </div>
 </section>
 
-<!-- ADULT GATE -->
 <section id="view-gate" class="view">
 <div class="gate-box">
 <span class="badge18">18+</span>
@@ -306,13 +302,11 @@ body.locked{overflow:hidden}
 </div>
 </section>
 
-<!-- HISTORY -->
 <section id="view-history" class="view">
 <div class="sec-title"><h2>我的結果</h2><p>做過的結果會存在這台裝置，重新整理也還在。</p></div>
 <div id="histBox"></div>
 </section>
 
-<!-- COMPARE -->
 <section id="view-compare" class="view">
 <div class="sec-title"><h2>結果比較</h2><p>貼上兩個人的代碼，並排看。</p></div>
 <div class="two">
@@ -323,9 +317,8 @@ body.locked{overflow:hidden}
 <div id="cmpOut"></div>
 </section>
 
-<!-- LEGAL -->
 <section id="view-legal" class="view">
-<div class="sec-title"><h2 id="legalTitle">法律文件</h2><p>版本：2026-12-11 v1 · 本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</p></div>
+<div class="sec-title"><h2 id="legalTitle">法律文件</h2><p>最後更新日期：2026 年 12 月 11 日</p></div>
 <div class="legal-nav">
 <button class="chip" data-legal="terms">使用者協議</button>
 <button class="chip" data-legal="privacy">隱私政策</button>
@@ -343,25 +336,23 @@ body.locked{overflow:hidden}
 <button data-legal-link="disclaimer">免責聲明</button>
 <button data-legal-link="security">資安與資料保護說明</button>
 </div>
-心理測驗平台 · 結果僅供娛樂參考，不是專業診斷<br>
-<span>本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</span>
+心理測驗平台 · 結果僅供娛樂參考，不是專業診斷
 </footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ helpers ============ */
+
 const $=s=>document.querySelector(s);
 const L5=[["非常不同意",1],["不同意",2],["普通",3],["同意",4],["非常同意",5]];
 const L5F=[["從不",1],["很少",2],["有時",3],["經常",4],["總是",5]];
 function likert(text,dim,opts,rev){return {t:text,dim:dim,opts:(opts||L5).map(o=>{const v=o[1]-1;return {t:o[0],s:{[dim]:rev?4-v:v}};})};}
-/* EQ 量尺與愛情／職業統一為 0–4 分，避免最低分被墊高到 20 分 */
+
 function choice(text,opts){return {t:text,opts:opts.map(o=>({t:o[0],s:o[1]}))};}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
-/* 所有來自使用者輸入或本機儲存、要放進畫面的文字一律先跳脫；比較頁的代碼另以 textContent 顯示，雙重防範 XSS */
+
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
-/* ============ MBTI ============ */
 const mbtiQ=[];
 [["在聚會結束後，你通常感覺？","E","充滿能量，還想繼續聊","I","有點耗電，想獨處充電"],
 ["認識新朋友時，你通常？","E","主動開話題，很快熱絡","I","先觀察，等對方先開口"],
@@ -392,7 +383,7 @@ const mbtiQ=[];
 ["你比較受不了？","J","計畫被打亂、不確定","P","被規定綁住、太死板"],
 ["待辦事項你會？","J","列清單逐項打勾","P","記在腦中，想到再做"]
 ].forEach(a=>{mbtiQ.push(choice(a[0],[ [a[2],{[a[1]]:1}], [a[4],{[a[3]]:1}]]));});
-/* MBTI 擴充題庫（精細／深度／完整版使用） */
+
 const mbtiX=[
 ["在團體出遊時，你比較想？","E","主動揪大家玩遊戲","I","找個角落和一兩個人深聊"],
 ["工作一整天後，晚上你想？","E","和同事朋友吃飯聊天","I","回家安靜休息"],
@@ -539,7 +530,6 @@ ISFP:["探險家","溫柔的藝術靈魂，你活在當下、用感受體驗世�
 ESTP:["企業家","行動派玩家，你反應快、膽子大，喜歡在現場即興解決問題並享受刺激。"],
 ESFP:["表演者","天生的舞台焦點，你熱愛與人分享快樂，能把平凡日常過得像一場派對。"]};
 
-/* ============ IQ ============ */
 const iqRaw=[
 ["數列：2, 6, 12, 20, 30, ？",[["40",0],["42",1],["44",0],["36",0]]],
 ["如果所有貓都是動物、有些動物會游泳，那麼下列何者必然正確？",[["有些貓會游泳",0],["貓是動物",1],["所有動物都是貓",0],["不會游泳的不是動物",0]]],
@@ -569,7 +559,6 @@ const iqRaw=[
 ];
 const iqQ=iqRaw.map(q=>choice(q[0],q[1].map(o=>({t:o[0],s:{correct:o[1]}})).sort(()=>0)) && choice(q[0],q[1].map(o=>[o[0],{correct:o[1]}])));
 
-/* ============ IQ 程式化題庫（精細版以上自動產生，答案皆由程式計算） ============ */
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function mkQ(text,correct,distractors){
@@ -606,7 +595,6 @@ if(q&&!seen[q.t]){seen[q.t]=1;out.push(q);}}
 return out;
 }
 
-/* ============ EQ ============ */
 const eqDims={aware:"自我覺察",manage:"情緒管理",empathy:"同理心",social:"社交技巧"};
 const eqQ=[
 likert("我能很快察覺自己情緒正在變化","aware"),likert("我清楚知道自己生氣時真正的原因","aware"),
@@ -622,7 +610,7 @@ likert("我能自然地開啟與陌生人的對話","social"),likert("衝突時�
 likert("我會主動維持與朋友的聯繫","social"),likert("在團體中，我能適時表達自己的意見","social"),
 likert("我拒絕別人時，能說得委婉又明確","social"),likert("別人對我有意見時，我願意聽完再回應","social")
 ];
-/* EQ 擴充題庫（精細／深度／完整版使用） */
+
 eqQ.push(...[
 ["我能分辨自己是真的餓，還是只是心情不好想吃東西","aware"],["我知道自己在什麼情況下最容易失去耐心","aware"],
 ["我能感覺到自己開始緊張時身體哪裡先有反應","aware"],["我睡不好時，能察覺隔天情緒比較容易波動","aware"],
@@ -692,7 +680,6 @@ eqQ.push(...[
 ["我和人初次見面時能留下好印象","social"]
 ].map(x=>likert(x[0],x[1])));
 
-/* ============ LOVE ============ */
 const loveDims={spark:"熱情浪漫型",steady:"穩定陪伴型",free:"自由空間型",soul:"靈魂共鳴型",act:"行動付出型",guard:"安全感依賴型"};
 const loveQ=[
 choice("理想的第一次約會是？",[["精心安排的驚喜行程",{spark:2}],["一起去喜歡的餐廳慢慢吃",{steady:2}],["隨興散步，走到哪算哪",{free:2}],["去書店或展覽，邊看邊聊",{soul:2}]]),
@@ -700,7 +687,7 @@ choice("你最想從伴侶身上得到？",[["心動的感覺",{spark:2}],["長�
 choice("吵架後你通常？",[["需要立刻講開抱一下",{guard:1,spark:1}],["先冷靜，各自想一想",{free:2}],["買他喜歡的東西賠罪",{act:2}],["寫一段長訊息把心裡話說清",{soul:2}]]),
 choice("你表達愛的方式是？",[["常說甜言蜜語",{spark:2}],["記得對方的小習慣並照顧他",{act:2}],["每天固定陪伴聊天",{steady:2}],["尊重對方的獨處時間",{free:2}]]),
 choice("對『每天聯絡』的看法？",[["當然要，是安全感來源",{guard:2}],["有空再聊也沒關係",{free:2}],["質比量重要，聊得深就好",{soul:2}],["穩定報備是基本默契",{steady:2}]]),
-likert("我很容易對一個人一見鍾情",null), /* placeholder replaced below */
+likert("我很容易對一個人一見鍾情",null), 
 ];
 loveQ.pop();
 loveQ.push(
@@ -718,7 +705,7 @@ choice("分手最可能的原因？",[["感覺沒了",{spark:2}],["價值觀與�
 choice("你希望伴侶怎麼陪你過低潮？",[["抱著我、一直陪著",{guard:2}],["默默幫我把生活打理好",{act:2}],["聽我說、和我聊到想通",{soul:2}],["給我空間，我自己會好",{free:2}]]),
 choice("紀念日你最希望怎麼過？",[["盛大慶祝、留下難忘回憶",{spark:2}],["在家吃頓好的，平實溫馨",{steady:2}],["去一個沒去過的地方探險",{free:1,spark:1}],["交換一封寫給對方的信",{soul:2}]])
 );
-/* 愛情類型擴充題庫（精細／深度／完整版使用） */
+
 loveQ.push(...[
 ["我喜歡戀愛中那種小鹿亂撞的感覺","spark"],["我會為了給對方驚喜花很多心思","spark"],
 ["我覺得約會就是要不斷嘗試新事物","spark"],["我對伴侶的外表和魅力很在意","spark"],
@@ -791,7 +778,6 @@ loveQ.push(...[
 ].map(x=>likert2(x[0],x[1])));
 function likert2(text,dim){return {t:text,dim:dim,opts:L5.map(o=>({t:o[0],s:{[dim]:o[1]-1}}))};}
 
-/* ============ CAREER (Holland) ============ */
 const carDims={R:"實作型 R",I:"研究型 I",A:"藝術型 A",S:"社會型 S",E:"企業型 E",C:"常規型 C"};
 function carL(text,dim){return {t:text,dim:dim,opts:L5.map(o=>({t:o[0],s:{[dim]:o[1]-1}}))};}
 const carQ=[
@@ -808,7 +794,7 @@ carL("我對賺錢、經營與市場機會敏感","E"),carL("我享受競爭並�
 carL("我喜歡有條理地整理資料與檔案","C"),carL("處理數字、帳目或表格讓我安心","C"),
 carL("我做事謹慎，會反覆檢查細節","C"),carL("我偏好規則清楚、流程穩定的工作環境","C")
 ];
-/* 職業適性擴充題庫（精細／深度／完整版使用） */
+
 carQ.push(...[
 ["我喜歡自己動手做木工、模型或手工藝","R"],["我對烹飪、烘焙等實作型活動有興趣","R"],
 ["我喜歡研究工具或家電的使用方式","R"],["體能訓練或運動相關的工作吸引我","R"],
@@ -880,7 +866,6 @@ carQ.push(...[
 ["我覺得把事情做得正確比做得快更重要","C"]
 ].map(x=>carL(x[0],x[1])));
 
-/* ============ STRESS ============ */
 function strL(text){return {t:text,opts:L5F.map(o=>({t:o[0],s:{stress:o[1]-1}}))};}
 const strQ=[
 strL("我覺得事情多到超出自己能負荷的程度"),strL("我因為突發狀況而感到心煩意亂"),
@@ -896,7 +881,7 @@ strL("我情緒起伏比以前大，容易想哭或生氣"),strL("我覺得身�
 strL("放假時我也無法真正放鬆"),strL("我反覆想著同一件煩惱，停不下來"),
 strL("我覺得生活節奏快到讓我喘不過氣"),strL("我對明天的待辦感到焦慮")
 ];
-/* 壓力擴充題庫（精細／深度／完整版使用） */
+
 strQ.push(...[
 "我覺得自己被工作或課業追著跑","我一想到明天的行程就感到疲憊","我覺得身邊的人對我的期待太高",
 "我常常覺得喘不過氣，需要深呼吸","我對聲音或人群變得特別敏感","我覺得自己的時間被別人佔滿",
@@ -944,7 +929,6 @@ strQ.push(...[
 "我常覺得身體緊繃到需要按摩或伸展才能緩解","我覺得自己快要撐不下去了","我常因為壓力而磨牙或下巴緊繃"
 ].map(strL));
 
-/* ============ 新增六種測驗 ============ */
 function dimQs(str,dim){return str.split('|').map(t=>likert(t,dim));}
 const attachDims={secure:"安全型",anxious:"焦慮型",avoidant:"迴避型",fearful:"混亂型"};
 const attachQ=[
@@ -1014,7 +998,7 @@ intuitive:["直覺判斷型","你的決策核心是感覺：第一印象、身�
 depend:["依賴他人型","你習慣集思廣益：問家人朋友、看評價、聽專家。這能避開很多坑，但也可能讓你越來越不敢自己拍板，或選了『大家都說好』卻不適合你的選項。練習在小事上完全自己決定並承擔結果，是建立決策自信的開始。"],
 avoidd:["迴避拖延型","你最常見的決定是『先不決定』：拖著、放著、等事情自己解決。短期避開了壓力，長期卻常錯過時機或被迫接受最差的選項。給決定設一個明確的截止時間，並接受『七成把握就可以行動』，會對你很有幫助。"],
 spont:["衝動快速型","你信奉先做了再說：速度快、行動力強、錯了再改。這在變化快的情境是優勢，但在大額、不可逆的決定上容易付出代價。給自己一個規則：金額或影響超過某個門檻，就強制冷靜 24 小時再決定。"]};
-/* ============ 趣味測驗（十種） ============ */
+
 const pureDims={innocent:"純潔人設",daydream:"慾望幻想",flirty:"身體電流",bold:"慾望直球"};
 const pureQ=[
 ...dimQs("朋友聊到接吻經驗，我會假裝很淡定但耳朵已經紅了|看到吻戲或比較親密的戲，我第一反應是尷尬到想轉台或遮眼睛|被問到有沒有想過和喜歡的人更親密一點，我會立刻否認裝沒事|光是想到要主動牽手、擁抱，我就會緊張到手心冒汗|別人開有點黃或很曖昧的玩笑，我常常慢半拍才聽懂|我覺得接吻是很慎重的事，確定關係很久之後才可以|和喜歡的人獨處時，我會緊張到不知道手要放哪、眼睛要看哪|被喜歡的人稍微靠近一點，我就心跳爆表、想往後退|我不太敢盯著身材很好的人看太久，會覺得很不好意思|聊到慾望、親密關係這種話題，我會覺得離我還很遠|我連傳訊息說想你都會刪刪改改半天，更別說更直接的話|看到情侶在公共場合擁抱、親吻，我會默默別開視線裝沒看到|老實說，我的戀愛幻想目前還停在牽手階段，再多就臉紅了","innocent"),
@@ -1125,7 +1109,7 @@ treat:["零食小學生","你內心住著一個看到零食就眼睛發亮的小
 play:["玩心小學生","你的玩心完全沒被大人世界磨掉：遊樂設施想玩、水窪想踩、遊戲贏了開心一整天。這份活力很珍貴，它是你累的時候最快的充電方式。"],
 wonder:["好奇小學生","你對世界的好奇心還停在小學全盛期：為什麼問個不停、看到彩虹會興奮、想拆開東西看構造。好奇心是最好的學習引擎，請不要讓它畢業。"],
 blunt:["直球小學生","你的情緒像小學生一樣直接：開心就笑、委屈就哭、吵完很快和好。在大人世界裡，這份坦率反而稀有。繼續做自己，只是偶爾記得先深呼吸再開口就好。"]};
-/* ============ 18+ 專區 ============ */
+
 const desireDims={drive:"性慾驅力",fantasy:"性幻想與好奇",active:"主動表達性需求",sensory:"性興奮與身體反應"};
 const desireQ=[
 ...dimQs("我對性行為和親密接觸的渴望（性慾）比身邊朋友來得強烈|一天裡我會好幾次自然地想到性、性幻想或和伴侶的性行為|壓力大或放鬆下來時，我的性慾反而更容易被喚起|如果好幾天沒有性行為或自慰，我會明顯覺得性需求沒有被滿足|我對性慾的態度是想要就承認，不會假裝沒有|只要氣氛對了，我很容易進入性興奮的狀態|我覺得性慾和性生活是感情裡很重要的一部分，缺少了會失落|我會主動創造機會和伴侶親近、發展到性行為，而不是一直等|比起壓抑，我更傾向和伴侶好好談彼此的性需求和想要的頻率|我的性慾來得快，也很難用理性完全壓下去|被喜歡的人輕輕碰一下，我就很容易出現心跳加快這類性興奮反應|我對性行為的期待不只在特殊日子，日常也常會想要|如果伴侶性慾明顯比我低，我會認真想辦法溝通調整","drive"),
@@ -1151,10 +1135,6 @@ bound:["界線溝通型","比起角色，你最在意的是規則本身：知情
 const DIM_DESC={attach:ATTACH_DESC,procrast:PROC_DESC,socanx:SOC_DESC,perf:PERF_DESC,happy:HAP_DESC,decision:DEC_DESC,pure:PURE_DESC,waste:WASTE_DESC,worker:WORKER_DESC,prodrag:PRODRAG_DESC,foodie:FOODIE_DESC,sleepy:SLEEPY_DESC,awkward:AWK_DESC,phone:PHONE_DESC,luck:LUCK_DESC,kid:KID_DESC,desire:DESIRE_DESC,bdsm:BDSM_DESC};
 const DIM_PREFIX={attach:'ATT',procrast:'PRO',socanx:'SOC',perf:'PERF',happy:'HAP',decision:'DEC',pure:'PUR',waste:'WAS',worker:'WRK',prodrag:'PDR',foodie:'FOOD',sleepy:'SLP',awkward:'AWK',phone:'PHN',luck:'LUCK',kid:'KID',desire:'DES',bdsm:'BDSM'};
 
-/* ============ 題庫擴充至 500 題（情境敘述題，計分與原題相同） ============ */
-/* 每道核心題各配一個具體情境來敘述：先給一個真實場景，再把核心敘述放進情境裡。
-   陳述句的第一人稱改用「你」來描述身處情境中的作答者（「自我」等複合詞不替換）；
-   問句型核心題則在情境後直接接上原本的問題。 */
 const SCENES=[
 "段考前一晚，你坐在書桌前複習，手機在旁邊一直跳出訊息通知。",
 "小組報告前一天，隊友突然傳訊息說他負責的部分做不完，問你能不能幫忙收尾。",
@@ -1198,7 +1178,7 @@ const snap=qs.slice();const seen={};qs.forEach(q=>{seen[q.t]=1;});
 for(const sc of SCENES){if(qs.length>=target)break;for(const b of snap){if(qs.length>=target)break;const t=scenarioText(sc,b.t);if(seen[t])continue;seen[t]=1;const v={t:t,opts:b.opts};if(b.dim)v.dim=b.dim;qs.push(v);}}
 return qs;
 }
-/* IQ 補充產生器（範圍更大，確保唯一題量充足） */
+
 IQ_GENS.push(
 ()=>{const a=rnd(11,99),b=rnd(11,99);return mkQ(a+" + "+b+" = ？",a+b,[a+b+10,a+b-10,a+b+1]);},
 ()=>{const a=rnd(3,19),b=rnd(3,19);return mkQ(a+" × "+b+" = ？",a*b,[a*b+a,a*b-b,(a+1)*b]);},
@@ -1210,7 +1190,6 @@ IQ_GENS.push(
 [mbtiQ,eqQ,loveQ,carQ,strQ,attachQ,procQ,socQ,perfQ,hapQ,decQ,pureQ,wasteQ,workerQ,prodragQ,foodieQ,sleepyQ,awkQ,phoneQ,luckQ,kidQ,desireQ,bdsmQ].forEach(b=>expandBank(b,500));
 (function(){let guard=0;while(iqQ.length<500&&guard++<40){const add=genIQ(500-iqQ.length,iqQ.map(q=>q.t));if(!add.length)break;iqQ.push(...add);}})();
 
-/* ============ TEST DEFINITIONS ============ */
 const TESTS=[
 {id:"mbti",cat:"人格",icon:"🧭",title:"MBTI 人格測驗",sub:"人格傾向",mins:8,qs:mbtiQ,kind:"mbti",
 desc:"看看你偏外向還是內向、做決定靠邏輯還是感受，最後會得到一個四字母的人格類型。"},
@@ -1270,7 +1249,6 @@ soul:["靈魂共鳴型","你追求的是『被真正理解』。比起外表與�
 act:["行動付出型","你不擅長甜言蜜語，但會默默把對方的事放在心上：接送、記口味、幫忙處理麻煩事。你的愛藏在行動裡。記得偶爾也要說出口，不然對方可能感受不到你的心意。"],
 guard:["安全感依賴型","你在關係中最需要的是『確定感』：明確的承諾、穩定的回應、被堅定選擇的感覺。忽冷忽熱會讓你非常焦慮。你的深情很珍貴，找一個願意給承諾、情緒穩定的人會幸福很多。"]};
 
-/* ============ state ============ */
 let cur=null,answers=[],skipped=[],qi=0,timerInt=null,timeLeft=0,lastResult=null,pendingList=[];
 let statsCache=null;
 const HISTORY_KEY='mindlab_history_v1';
@@ -1302,7 +1280,6 @@ let _metaDirty=false;
 history.forEach(h=>{if(ensureReportMeta(h))_metaDirty=true;});
 if(_metaDirty)saveHistory();
 
-/* ============ render home ============ */
 function bankSize(t){return t.qs.length;}
 function renderGrid(f){
 $('#testGrid').innerHTML=TESTS.filter(t=>f==='all'||t.cat===f).map(t=>{
@@ -1318,9 +1295,9 @@ $('#doneCount').textContent=history.length;
 
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
 function show(view){
-/* 未完成進站同意前，只能看法律文件，其餘畫面一律先回到同意彈窗 */
+
 try{if(view!=='legal'&&typeof hasConsent==='function'&&!hasConsent()){if(typeof showConsent==='function')showConsent();return;}}catch(e){}
-/* 離開作答畫面就必須停掉限時計時器，避免在背景跑完後強制跳到結果頁 */
+
 if(view!=='quiz')stopTimer();
 document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
 $('#view-'+view).classList.add('on');
@@ -1329,8 +1306,6 @@ window.scrollTo({top:0});
 }
 document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>{if(b.dataset.nav==='history')renderHistory();show(b.dataset.nav);});
 
-/* ============ quiz flow ============ */
-/* ============ 精細度（作答題數） ============ */
 const TIERS=[
 {key:'quick',name:'快速版',n:12,note:'先看看大方向'},
 {key:'std',name:'標準版',n:-1,note:'題數剛好，最多人選這個'},
@@ -1339,10 +1314,10 @@ const TIERS=[
 {key:'full',name:'完整版',n:200,note:'從題庫抽 200 題，做到最完整，需要多一點時間'}
 ];
 let setupId=null,setupTier='std',curTierName='';
-/* 年齡確認只存在本次開啟的記憶體變數，不寫入 localStorage：每次重新開啟網站都要重新確認，沒有永久免確認 */
+
 let adultVerified=false,pendingAdultId=null;
 function tierCount(test,tier){
-if(tier.n===-1){/* 標準版＝擴充前的經典題數，避免與 150 題完整版相同 */
+if(tier.n===-1){
 if(test.id==='mbti')return 28;
 if(test.id==='iq')return 25;
 return 24;
@@ -1446,7 +1421,6 @@ return;
 doFinish();
 }
 
-/* ============ scoring ============ */
 function doFinish(){
 stopTimer();
 let res;
@@ -1538,9 +1512,8 @@ watch:[`相對弱項是「${entries[entries.length-1].label}」，在壓力或�
 advice:DIM_DESC[cur.id]?['先從分數最低的那個面向下手，每天做一個 5 分鐘內能完成的小練習','把這份結果和信任的人分享，聽聽他們眼中的你是否一致','一個月後再做一次，看看排序有沒有變化，變化本身就是有用的資訊']:cur.id==='career'?['找一份同時包含前兩類元素的實習、社團或專案驗證興趣','訪談一位正在做目標工作的前輩，確認日常與你的想像是否一致','先補強目標方向最需要的一項技能，再談轉換跑道']:cur.id==='love'?['把你的需求排序直接告訴伴侶，不要期待對方用猜的','吵架時先確認：是事件本身，還是核心需求沒被滿足？','每季和伴侶做一次「關係盤點」，聊聊彼此的滿意度']:['針對弱項維度，每天做一個 5 分鐘小練習（命名情緒、深呼吸、先聽後說）','情緒上頭時先離開現場 10 分鐘再回應，避免說出無法收回的話','記錄一週的情緒日記，找出你最常出現的觸發點']};
 }
 
-/* ============ report render ============ */
 function renderReport(r){
-/* 報告編號與完成日期只在第一次產生時建立，重看歷史報告時沿用已保存的值 */
+
 const _changed=ensureReportMeta(r);
 if(_changed&&history.includes(r))saveHistory();
 const no=r.reportNo;
@@ -1568,9 +1541,6 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{t
 $('#btnAgain').onclick=()=>{if(lastResult)openSetup(lastResult.id);};
 $('#btnHome2').onclick=()=>show('home');
 
-/* ============ 分享（連結／限動圖卡） ============ */
-/* 分享連結指向公開部署的網站網址，不讀取本頁網址；連結帶有結果代碼，
-   朋友打開後會自動把代碼填進「結果比較」的朋友欄位（見檔末處理）。 */
 const SITE_URL='https://individual-testing.pages.dev';
 function shareLink(r){return SITE_URL+'/#r='+encodeURIComponent(r.code);}
 function shareText(r){return '我在心理測驗做了「'+r.testTitle+'」，結果是：'+r.headline+'（代碼 '+r.code+'）— '+r.summary;}
@@ -1639,11 +1609,8 @@ toast('圖卡已下載，打開 Instagram 限時動態把圖放上去吧');
 },'image/png');
 };
 
-/* ============ 全站統計（匿名計數後端） ============ */
 const STATS_API='https://mindlab-stats-api.justinsung1019-2.workers.dev';
-/* 後端 result_code 用現有計分的結果代碼：MBTI 用四字母類型（如 INTJ），
-   向度型測驗用代碼中代表最高向度的部分（如 LOVE-SPARK 的 SPARK、PUR-INNOCENT 的 INNOCENT、JOB-RI 的 RI），
-   IQ／EQ 用分數（如 IQ118、EQ72），壓力用等級名稱（如 中度壓力）。只送測驗代號與結果代碼，不含任何個資或作答內容。 */
+
 function statsResultCode(r){
 if(!r||!r.code)return null;
 const parts=String(r.code).split('-');
@@ -1707,7 +1674,6 @@ renderGrid(on?on.dataset.f:'all');
 }
 fetchAllStats();
 
-/* ============ history ============ */
 function renderHistory(){
 $('#histBox').innerHTML=history.length?`<table class="hist"><tr><th>測驗</th><th>結果</th><th>代碼</th><th></th></tr>${history.map((h,hi)=>`<tr><td>${esc(h.testTitle)}<br><span style="font-size:12.5px;color:var(--muted)">${esc(h.completedDate||'')}${h.reportNo?' · '+esc(h.reportNo):''}</span></td><td><b>${esc(h.headline)}</b></td><td><code>${esc(h.code)}</code></td><td><button class="btn ghost" style="padding:6px 12px" onclick="viewHistByIndex(${hi})">查看</button></td></tr>`).join('')}</table>`
 :`<div class="empty">還沒有做過任何測驗。<br><button class="btn" style="margin-top:12px" onclick="show('home')">去做一個</button></div>`;
@@ -1715,7 +1681,6 @@ $('#histBox').innerHTML=history.length?`<table class="hist"><tr><th>測驗</th><
 function viewHist(id){const r=history.find(h=>h.id===id);if(r){lastResult=r;renderReport(r);show('result');}}
 function viewHistByIndex(i){const r=history[i];if(r){lastResult=r;renderReport(r);show('result');}}
 
-/* ============ compare ============ */
 function parseCode(c){
 c=(c||'').trim().toUpperCase();if(!c)return null;
 const map={MBTI:'MBTI 16 型人格',IQ:'智力測驗 IQ',EQ:'情緒智商 EQ',LOVE:'愛情類型',JOB:'職業適性',STR:'壓力指數',ATT:'依附風格',PRO:'拖延與自律',SOC:'社交焦慮',PERF:'完美主義',HAP:'幸福感',DEC:'決策風格',PUR:'性慾純潔',WAS:'廢柴指數',WRK:'社畜靈魂',PDR:'拖延症末期',FOOD:'吃貨雷達',SLP:'睡覺成癮度',AWK:'尷尬癌晚期',PHN:'手機成癮度',LUCK:'幸運體質',KID:'內心小學生',DES:'慾望測驗（直接版）',BDSM:'主導與臣服傾向'};
@@ -1723,7 +1688,7 @@ const parts=c.split('-');
 if(!map[parts[0]])return null;
 const num=(v,lo,hi)=>/^\d+$/.test(v||'')&&+v>=lo&&+v<=hi;
 let ok=false;
-/* 依各測驗實際產生的代碼格式逐項驗證明細，格式對但內容不存在的假代碼一律拒絕 */
+
 if(parts[0]==='MBTI')ok=parts.length===3&&!!MBTI_TYPES[parts[1]]&&num(parts[2],0,100);
 else if(parts[0]==='IQ')ok=parts.length===3&&num(parts[1],70,140)&&num(parts[2],0,200);
 else if(parts[0]==='EQ'){
@@ -1743,7 +1708,7 @@ $('#btnCmp').onclick=()=>{
 const a=parseCode($('#cmpA').value),b=parseCode($('#cmpB').value);
 const out=$('#cmpOut');out.textContent='';
 if(!a||!b){const d=document.createElement('div');d.className='empty';d.style.marginTop='14px';d.textContent='代碼好像不對，請確認是從結果頁複製的完整代碼，例如 MBTI-INTJ-84。';out.appendChild(d);return;}
-/* 貼上的代碼一律以 textContent 以純文字顯示，不經 innerHTML，避免代碼內容被當成 HTML/腳本執行 */
+
 const same=a.kind===b.kind;
 function cmpCard(title,obj){
 const box=document.createElement('div');box.className='box';
@@ -1765,10 +1730,8 @@ const np=document.createElement('p');np.style.margin='0';np.style.fontSize='14.5
 np.textContent=same?('你們做的是同一套「'+a.kind+'」，可以直接對照結果明細：相同代表你們在這個面向上非常接近；不同則代表風格互補，適合互相學習對方的做法。建議把兩份完整報告並排看，特別比較「需要留意」的部分，往往能解釋你們相處時的摩擦點。'):('你們做的是不同測驗（'+a.kind+' vs '+b.kind+'），分數不能直接相比。想真正比較，請兩人都完成同一套測驗後，再用代碼對照。');
 note.appendChild(np);out.appendChild(note);
 };
-/* ============ 法律文件（使用者協議／隱私政策／免責聲明／資安說明） ============
-   依台灣法律研究報告撰寫（2026-12-11 查閱 law.moj.gov.tw 等正式來源）。
-   本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。 */
-const LEGAL_SRC='<h4>主要法源</h4><ul><li>個人資料保護法（全國法規資料庫 law.moj.gov.tw，條號：I0050021）</li><li>心理師法（條號：L0020098）、醫療法、刑法第 235 條、司法院釋字第 617 號</li><li>兒童及少年性剝削防制條例、兒童及少年福利與權益保障法</li><li>消費者保護法、民法、著作權法</li></ul><p>法規如有修正，以全國法規資料庫公布的現行條文為準。本文件的法源查閱日期為 2026-12-11；個人資料保護法 2025 年修正部分條文的施行日期由行政院定之，正式上線前應再確認。</p>';
+
+const LEGAL_SRC='<h4>主要法源</h4><ul><li>個人資料保護法</li><li>心理師法、醫療法、刑法第 235 條、司法院釋字第 617 號</li><li>兒童及少年性剝削防制條例、兒童及少年福利與權益保障法</li><li>消費者保護法、民法、著作權法</li></ul><p>法規如有修正，以全國法規資料庫公布的現行條文為準。</p>';
 const LEGAL_DOCS={
 terms:{title:'使用者協議',html:`
 <h3>一、同意與契約性質</h3>
@@ -1802,23 +1765,23 @@ privacy:{title:'隱私政策',html:`
 <ol>
 <li><strong>蒐集者名稱：</strong>心理測驗平台經營者。</li>
 <li><strong>蒐集目的：</strong>提供娛樂測驗服務、顯示匿名的全站完成人數與結果比例、維持服務運作與安全（例如防止統計灌水）。</li>
-<li><strong>個人資料類別：</strong>本站不蒐集可識別個人的資料。會送到後端的只有匿名計數欄位：測驗代號（test_id）與結果代碼（result_code）。作答內容、姓名、Email、原始 IP 都不在其中。</li>
+<li><strong>個人資料類別：</strong>本站不蒐集可識別個人的資料。會送出的只有匿名計數：測驗代號與結果代碼。作答內容、姓名、Email、原始 IP 位址都不會送出。</li>
 <li><strong>利用期間、地區、對象及方式：</strong>匿名計數會以彙總統計形式長期保存並顯示在本站；處理地區為本站託管與後端服務所在的雲端地區；對象僅為經營者與提供託管的服務商；方式為自動化計數與彙總，不作個人剖析、不作廣告追蹤、不出售。</li>
 <li><strong>你的權利（同法第 3 條）：</strong>你得查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集處理或利用、請求刪除你的個人資料，且這些權利不得預先拋棄。因後端不保存可識別你的資料，經營者通常無從以個人為單位查詢或刪除；保存在你裝置上的紀錄，你可隨時清除瀏覽器資料自行刪除（見第六節）。</li>
 <li><strong>不提供資料的影響：</strong>你不需要提供任何個人資料就能作答。若你阻擋本站與統計後端的連線，測驗、計分與本機紀錄仍可使用，只是全站人數與比例可能不顯示，你的完成也不會被計入統計。</li>
 </ol>
 <h3>五、後端到底收到什麼</h3>
 <ul>
-<li><strong>匿名計數：</strong>完成測驗時，前端送出 <code>{"test_id":"…","result_code":"…"}</code> 一筆，後端只把對應結果的計數加 1，不保存作答、不保存裝置識別碼、不建立個人檔案。</li>
+<li><strong>匿名計數：</strong>完成測驗時，只會送出一筆匿名計數（哪個測驗、哪種結果代碼），後端只把對應結果的人數加 1，不保存作答、不保存裝置識別碼、不建立個人檔案。</li>
 <li><strong>限流用的 IP 雜湊：</strong>為防止灌水，統計後端對每個 IP 每分鐘最多接受 10 次紀錄；判斷限流時只把 IP 經 SHA-256 雜湊後保留 1 小時，不保存原始 IP，也不把雜湊值與測驗結果連結成個人紀錄。</li>
 <li><strong>來源限制：</strong>後端只接受本站正式網域（https://individual-testing.pages.dev 及其子網域部署網址）的跨來源請求，不再開放任意網站呼叫。</li>
 <li><strong>託管的技術紀錄：</strong>網站託管與雲端服務商基於維運與安全，可能在它們的系統中產生一般的連線技術紀錄；經營者不把這類紀錄與測驗作答或結果連結使用。本站不使用廣告追蹤像素，也不使用第三方分析識別工具。</li>
 </ul>
-<h3>六、存在你裝置上的資料（localStorage）</h3>
+<h3>六、存在你裝置上的資料</h3>
 <ul>
-<li><strong>測驗歷史（鍵名 mindlab_history_v1）：</strong>保存你做過的測驗、結果、代碼、報告編號與完成日期，只存在這台裝置的瀏覽器，經營者看不到，也無法遠端刪除。</li>
-<li><strong>同意紀錄（鍵名 mindlab_consent_v1）：</strong>只保存你同意的法律文件版本與時間，存在這台裝置，用來避免每次開啟都重複跳出同意彈窗；文件版本變更時會重新請你同意。</li>
-<li><strong>18+ 年齡確認不保存：</strong>年齡確認只在本次開啟期間以記憶體狀態保存，不寫入 localStorage 永久免確認；每次重新開啟網站，進入 18+ 專區前都要重新確認。</li>
+<li><strong>測驗歷史：</strong>保存你做過的測驗、結果、代碼、報告編號與完成日期，只存在這台裝置的瀏覽器，經營者看不到，也無法遠端刪除。</li>
+<li><strong>同意紀錄：</strong>只保存你同意的法律文件版本與時間，存在這台裝置，用來避免每次開啟都重複跳出同意彈窗；文件版本變更時會重新請你同意。</li>
+<li><strong>18+ 年齡確認不保存：</strong>年齡確認只在本次開啟期間有效，不會永久保存；每次重新開啟網站，進入 18+ 專區前都要重新確認。</li>
 <li><strong>如何刪除：</strong>清除瀏覽器的網站資料／瀏覽紀錄即可刪除上述本機資料；使用共用裝置時，建議做完後清除，避免同裝置的其他人看到你的歷史結果。</li>
 <li><strong>字型載入：</strong>本站頁面會向 Google Fonts 載入字型，你的瀏覽器會因此連線到 Google 的伺服器；本站不藉此蒐集或建立你的個人檔案。</li>
 </ul>
@@ -1852,7 +1815,7 @@ disclaimer:{title:'免責聲明',html:`
 security:{title:'資安與資料保護說明',html:`
 <h3>一、設計原則：資料不離開你的裝置</h3>
 <ul>
-<li>作答、計分、完整報告與歷史紀錄，全部在你自己的瀏覽器內完成，只存入這台裝置的 localStorage；前端程式不會把作答內容送到任何伺服器。</li>
+<li>作答、計分、完整報告與歷史紀錄，全部在你自己的瀏覽器內完成，只保存在這台裝置的瀏覽器裡，不會把作答內容送到任何伺服器。</li>
 <li>沒有帳號、沒有登入、沒有姓名或 Email 欄位，因此沒有帳號資料庫可供外洩或被查詢。</li>
 <li>分享功能只產生「結果代碼」連結與結果摘要文字，不夾帶作答或歷史。</li>
 </ul>
@@ -1866,16 +1829,15 @@ security:{title:'資安與資料保護說明',html:`
 <h3>三、前端的防護</h3>
 <ul>
 <li>頁面設有 Content-Security-Policy：只允許本站自身、字型服務與統計後端連線，禁止物件嵌入與任意表單送出目標，降低被植入外部腳本的風險。</li>
-<li>結果比較頁貼上的代碼會先驗證格式（假代碼會被拒絕），並以純文字（textContent）方式顯示；歷史與報告中來自本機儲存的文字在顯示前都會跳脫處理，避免儲存型 XSS。</li>
+<li>結果比較頁貼上的代碼會先驗證格式（假代碼會被拒絕），並以純文字方式顯示；歷史與報告中保存的文字在顯示前都會安全處理，不會被當成網頁程式執行。</li>
 <li>18+ 年齡確認只保存在本次開啟的記憶體狀態，每次重新開啟都要重新確認，沒有永久免確認設定可被共用裝置沿用。</li>
 </ul>
 <h3>四、你要留意的事</h3>
 <ul>
-<li>localStorage 在同一台裝置、同一瀏覽器的人之間是共用的：在共用或公用裝置做完測驗後，請清除瀏覽器網站資料。</li>
+<li>保存在瀏覽器裡的紀錄，在同一台裝置、同一瀏覽器的人之間是共用的：在共用或公用裝置做完測驗後，請清除瀏覽器網站資料。</li>
 <li>結果代碼本身就是你主動分享的資訊：把代碼或分享連結給別人，對方就能看到該代碼代表的結果類型與分數，請只分享給你信任的人。</li>
 <li>本站不使用廣告追蹤或第三方分析識別工具；若日後新增，會先更新《隱私政策》並重新取得同意。</li>
-</ul>
-<p><strong>本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</strong></p>`}
+</ul>`}
 };
 let legalKey='terms';
 function openLegal(key){
@@ -1890,7 +1852,6 @@ document.querySelectorAll('[data-legal-link]').forEach(b=>b.onclick=()=>openLega
 $('#btnLegalHome').onclick=()=>{if(!hasConsent()){showConsent();return;}show('home');};
 $('#btnLegalConsent').onclick=()=>{showConsent();};
 
-/* ============ 進站同意（版本化，本機保存） ============ */
 const CONSENT_KEY='mindlab_consent_v1';
 const CONSENT_VERSION='2026-12-11-v1';
 function hasConsent(){
@@ -1911,7 +1872,6 @@ $('#btnConsentNo').onclick=()=>{$('#consentDenied').style.display='block';};
 $('#btnConsentLegal').onclick=()=>{hideConsent();openLegal('terms');$('#btnLegalConsent').style.display='';window.scrollTo({top:0});};
 if(!hasConsent())showConsent();
 
-/* 分享連結：網址帶有 #r=代碼 時，自動把代碼填進「結果比較」的朋友欄位並開啟比較頁 */
 (function(){
 const m=(location.hash||'').match(/[#&]r=([^&]+)/);if(!m)return;
 let code=m[1];try{code=decodeURIComponent(code);}catch(e){}
