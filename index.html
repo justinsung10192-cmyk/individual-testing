@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>心理測驗平台 — MindLab 心理測量中心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#EEF2F5; --surface:#FFFFFF; --surface2:#E6EDF2; --ink:#15242E; --muted:#5B7182; --line:#D5DEE5;
+--navy:#16324A; --teal:#0E7C6B; --teal2:#0A5E51; --gold:#C08A2C; --red:#B23A3A; --radius:16px;
+--shadow:0 10px 30px rgba(22,50,74,.10);
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#0C141B; --surface:#15222E; --surface2:#1C2E3D; --ink:#E7EEF3; --muted:#9AB0C0; --line:#2A3F50; --navy:#7FB3D9; --teal:#2FBFA5; --teal2:#2FBFA5; --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.65}
+button,[role="button"],select,input:not([type=checkbox],[type=radio]){min-height:2.25rem;font-family:inherit}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:19px}
+@media(prefers-color-scheme:dark){.brand-mark{background:var(--teal);color:#06231D}}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:14px;padding:8px 13px;border-radius:999px;cursor:pointer}
+nav.main button.on{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){nav.main button.on{background:var(--teal);color:#06231D}}
+.hero{margin-top:22px;background:linear-gradient(135deg,#16324A,#0E7C6B);color:#fff;border-radius:22px;padding:34px 30px;position:relative;overflow:hidden}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(28px,5vw,44px);margin:0 0 8px;line-height:1.25}
+.hero p{margin:0;max-width:640px;color:#D8EAE5;font-size:15.5px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hstat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 16px}
+.hstat b{display:block;font-size:22px;line-height:1.1}
+.hstat span{font-size:12.5px;color:#CFE6E0}
+.notice{margin-top:14px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px}
+.sec-title{display:flex;align-items:baseline;gap:12px;margin:34px 0 6px;flex-wrap:wrap}
+.sec-title h2{white-space:nowrap}
+.sec-title h2{font-family:"Noto Serif TC",serif;font-size:24px;margin:0}
+.sec-title p{margin:0;color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card .tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--navy)}
+.card h3{margin:2px 0 0;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.meta{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:11px 20px;font-weight:800;font-size:15px;cursor:pointer;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal2)}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.on{display:block}
+/* quiz */
+.quiz-head{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width.3s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);margin-top:16px}
+.qnum{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.08em}
+.qtext{font-size:20px;font-weight:700;margin:8px 0 18px;line-height:1.55}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15.5px;cursor:pointer;color:var(--ink);line-height:1.5}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--surface))}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.opt.sel .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.quiz-nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.quiz-nav .sp{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy)}
+/* report */
+.report{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-top:20px}
+.report-top{background:linear-gradient(135deg,#16324A,#0E7C6B);color:#fff;padding:28px}
+.report-top .rno{font-size:12.5px;letter-spacing:.14em;color:#BFE0D8;font-weight:800}
+.report-top h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,4.5vw,38px);margin:6px 0 4px}
+.report-top p{margin:0;color:#D8EAE5}
+.report-body{padding:26px}
+.score-row{display:flex;gap:18px;flex-wrap:wrap;align-items:stretch}
+.big-score{flex:none;width:170px;background:var(--surface2);border-radius:16px;padding:18px;text-align:center}
+.big-score b{font-size:46px;line-height:1;display:block;color:var(--navy)}
+.big-score span{font-size:13px;color:var(--muted)}
+.bars{flex:1;min-width:260px;display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;font-size:14px}
+.bar-row .tr{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar-row .fl{height:100%;background:var(--teal);border-radius:99px}
+.bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+.report-body h3{font-family:"Noto Serif TC",serif;font-size:19px;margin:26px 0 8px;border-bottom:2px solid var(--surface2);padding-bottom:6px}
+.report-body p{font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.two{grid-template-columns:1fr}.bar-row{grid-template-columns:88px 1fr 46px}}
+.box{background:var(--surface2);border-radius:12px;padding:16px 18px}
+.box h4{margin:0 0 8px;font-size:15px}
+.box ul{margin:0;padding-left:20px;font-size:14.5px}
+.codebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface2);border-radius:12px;padding:14px 16px;margin-top:8px}
+.codebox code{font-size:17px;font-weight:800;letter-spacing:.1em;background:var(--surface);padding:6px 12px;border-radius:8px;border:1px dashed var(--teal)}
+table.hist{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+table.hist th,table.hist td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}
+table.hist th{background:var(--surface2);font-size:13px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:11px;padding:11px 13px;font-size:15px;background:var(--surface);color:var(--ink);font-family:inherit}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:640px){.cmp-grid{grid-template-columns:1fr}}
+footer{margin-top:44px;color:var(--muted);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<div class="brand"><div class="brand-mark">心</div><div>MindLab 心理測量中心</div></div>
+<nav class="main">
+<button data-nav="home" class="on">測驗總覽</button>
+<button data-nav="history">我的報告</button>
+<button data-nav="compare">結果比較</button>
+</nav>
+</div></header>
+
+<div class="wrap">
+<!-- HOME -->
+<section id="view-home" class="view on">
+<div class="hero">
+<h1>用一份像樣的報告，<br>重新認識你自己。</h1>
+<p>六套量表、題庫共 900 題，作答精細度由你決定：從 12 題快速版到 150 題完整版，從人格、智力到壓力狀態，作答後立即產生含維度分數、常模對照與行動建議的完整分析報告。</p>
+<div class="hero-stats">
+<div class="hstat"><b>6</b><span>套完整測驗</span></div>
+<div class="hstat"><b>900</b><span>道題庫題目</span></div>
+<div class="hstat"><b>150</b><span>單次最高題數</span></div>
+<div class="hstat"><b id="doneCount">0</b><span>你已完成的測驗</span></div>
+</div>
+</div>
+<div class="notice">⚠ 本平台所有測驗為娛樂與自我探索用途，題目與常模為本站自編，並非醫療或臨床診斷工具；若你正經歷強烈情緒困擾，請尋求專業心理師或醫療協助。</div>
+
+<div class="sec-title"><h2>測驗總覽</h2><p>點任一測驗即可開始，作答中途可回上一題修改。</p></div>
+<div class="toolbar" id="filters">
+<button class="chip on" data-f="all">全部</button>
+<button class="chip" data-f="人格">人格</button>
+<button class="chip" data-f="能力">能力</button>
+<button class="chip" data-f="情感">情感</button>
+<button class="chip" data-f="職涯">職涯</button>
+<button class="chip" data-f="狀態">狀態</button>
+</div>
+<div class="grid" id="testGrid"></div>
+
+<div class="sec-title"><h2>怎麼使用結果代碼？</h2></div>
+<div class="two">
+<div class="box"><h4>1 · 完成測驗拿到代碼</h4><p style="margin:0;font-size:14.5px">每份報告都會產生一組專屬結果代碼（例如 <b>MBTI-INTJ-84</b>），把代碼傳給朋友。</p></div>
+<div class="box"><h4>2 · 到「結果比較」貼上代碼</h4><p style="margin:0;font-size:14.5px">輸入你和朋友的代碼，就能並排比較兩人的結果與契合提示，不需要註冊帳號。</p></div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="view-quiz" class="view">
+<div class="quiz-head">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+<div><div class="qnum" id="quizCat"></div><h2 id="quizTitle" style="margin:2px 0 0;font-family:'Noto Serif TC',serif;font-size:22px"></h2></div>
+<div style="text-align:right"><div class="timer" id="quizTimer"></div><div style="font-size:13px;color:var(--muted)" id="quizProgText"></div></div>
+</div>
+<div class="progress"><i id="progBar" style="width:0%"></i></div>
+</div>
+<div class="qcard">
+<div class="qnum" id="qNum"></div>
+<div class="qtext" id="qText"></div>
+<div class="opts" id="qOpts"></div>
+<div class="quiz-nav">
+<button class="btn ghost" id="btnPrev">← 上一題</button>
+<button class="btn ghost" id="btnQuit">放棄測驗</button>
+<div class="sp"></div>
+<button class="btn" id="btnNext" disabled>下一題 →</button>
+</div>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:12px">作答提醒：請依最近三個月的真實狀態、第一直覺作答，沒有對錯之分；刻意挑選「理想答案」只會讓報告失真。</p>
+</section>
+
+<!-- SETUP -->
+<section id="view-setup" class="view">
+<div class="quiz-head">
+<div class="qnum" id="setupCat"></div>
+<h2 id="setupTitle" style="margin:2px 0 0;font-family:'Noto Serif TC',serif;font-size:22px"></h2>
+<p id="setupDesc" style="margin:8px 0 0;color:var(--muted);font-size:14px"></p>
+</div>
+<div class="qcard">
+<div class="qnum">選擇作答精細度</div>
+<div class="qtext" style="font-size:17px">題目越多，維度分數越穩定、報告越精細；題目越少，越快抓到大方向。每一種精細度都會從題庫中依維度均衡抽題。</div>
+<div class="opts" id="tierOpts"></div>
+<div class="quiz-nav">
+<button class="btn ghost" id="btnSetupBack">← 回測驗總覽</button>
+<div class="sp"></div>
+<button class="btn" id="btnSetupStart">開始作答 →</button>
+</div>
+</div>
+</section>
+
+<!-- RESULT -->
+<section id="view-result" class="view"><div id="resultBox"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn navy" id="btnCopyResult">📋 複製結果摘要</button>
+<button class="btn ghost" id="btnDownload">⬇ 下載報告（.txt）</button>
+<button class="btn ghost" id="btnAgain">↻ 重新測驗</button>
+<button class="btn ghost" id="btnHome2">回測驗總覽</button>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="view-history" class="view">
+<div class="sec-title"><h2>我的報告</h2><p>完成的報告會保存在此裝置，重新整理後仍可查看。</p></div>
+<div id="histBox"></div>
+</section>
+
+<!-- COMPARE -->
+<section id="view-compare" class="view">
+<div class="sec-title"><h2>結果比較</h2><p>貼上兩組結果代碼，並排比較。</p></div>
+<div class="two">
+<div><label style="font-weight:700;font-size:14px">我的代碼</label><input type="text" id="cmpA" placeholder="例如 MBTI-INTJ-84"></div>
+<div><label style="font-weight:700;font-size:14px">朋友的代碼</label><input type="text" id="cmpB" placeholder="例如 EQ-HIGH-76"></div>
+</div>
+<button class="btn" id="btnCmp" style="margin-top:14px">開始比較</button>
+<div id="cmpOut"></div>
+</section>
+
+<footer>MindLab 心理測量中心 · 本站測驗僅供娛樂與自我探索，非專業心理診斷 · 報告內容請勿作為醫療、升學或錄用決策依據</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const L5=[["非常不同意",1],["不同意",2],["普通",3],["同意",4],["非常同意",5]];
+const L5F=[["從不",1],["很少",2],["有時",3],["經常",4],["總是",5]];
+function likert(text,dim,opts,rev){return {t:text,dim:dim,opts:(opts||L5).map(o=>{const v=o[1]-1;return {t:o[0],s:{[dim]:rev?4-v:v}};})};}
+/* EQ 量尺與愛情／職業統一為 0–4 分，避免最低分被墊高到 20 分 */
+function choice(text,opts){return {t:text,opts:opts.map(o=>({t:o[0],s:o[1]}))};}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+/* ============ MBTI ============ */
+const mbtiQ=[];
+[["在聚會結束後，你通常感覺？","E","充滿能量，還想繼續聊","I","有點耗電，想獨處充電"],
+["認識新朋友時，你通常？","E","主動開話題，很快熱絡","I","先觀察，等對方先開口"],
+["週末你更想？","E","約朋友出門活動","I","在家做自己的事"],
+["思考問題時你習慣？","E","邊說邊想，說出來才清楚","I","先在腦中想好再說"],
+["在團體中你比較像？","E","帶氣氛、發言多的人","I","傾聽、觀察多的人"],
+["電話或訊息你通常？","E","很快回覆、喜歡即時互動","I","想好再回，不急"],
+["注意力容易被什麼吸引？","E","身邊的人與正在發生的事","I","自己的想法與內在世界"],
+["學習新東西時，什麼細節最吸引你？","S","具體步驟與實際做法","N","背後的原理與可能性"],
+["你比較信任？","S","親身經驗與事實","N","直覺與靈感"],
+["描述事情時你傾向？","S","按順序、講細節","N","講重點、抓大方向"],
+["你比較喜歡哪種工作？","S","有明確流程、看得到成果","N","能發想、變化多"],
+["面對傳統做法，你通常？","S","先照做，有效最重要","N","想能不能換個新方法"],
+["你更容易記住？","S","具體數字、日期與畫面","N","概念、印象與關聯"],
+["談未來時你？","S","先想下個月要做什麼","N","常想三五年後的樣子"],
+["做決定時你先看？","T","邏輯是否合理、是否公平","F","對人的影響與感受"],
+["朋友來訴苦，你先？","T","幫他分析問題、找解法","F","先安慰、陪他感受情緒"],
+["被批評時你比較在意？","T","對方說得有沒有道理","F","對方的語氣與態度"],
+["團隊有衝突時你傾向？","T","就事論事、按規則處理","F","先顧及大家的關係"],
+["你認為更重要的是？","T","誠實直接","F","體貼和諧"],
+["選工作時你更看重？","T","薪資、發展與合理性","F","氛圍、認同與意義感"],
+["別人形容你比較多是？","T","理性、客觀","F","溫暖、好相處"],
+["行程你習慣？","J","先排好計畫，照表操課","P","保持彈性，到時再說"],
+["房間／桌面通常？","J","整齊分類、各就其位","P","有點亂但自己找得到"],
+["截止日前你通常？","J","提早完成，安心收尾","P","最後衝刺，壓力下效率高"],
+["出遊時你？","J","先訂好交通住宿與行程","P","訂大方向，細節隨興"],
+["做完決定後你？","J","就定案了，不太再改","P","還會想有沒有別的選項"],
+["你比較受不了？","J","計畫被打亂、不確定","P","被規定綁住、太死板"],
+["待辦事項你會？","J","列清單逐項打勾","P","記在腦中，想到再做"]
+].forEach(a=>{mbtiQ.push(choice(a[0],[ [a[2],{[a[1]]:1}], [a[4],{[a[3]]:1}]]));});
+/* MBTI 擴充題庫（精細／深度／完整版使用） */
+const mbtiX=[
+["在團體出遊時，你比較想？","E","主動揪大家玩遊戲","I","找個角落和一兩個人深聊"],
+["工作一整天後，晚上你想？","E","和同事朋友吃飯聊天","I","回家安靜休息"],
+["在課堂或會議上，你通常？","E","想到就舉手發言","I","先聽別人說，想清楚再講"],
+["你的朋友圈比較像？","E","人數多、什麼朋友都有","I","人數少但都很熟"],
+["遇到開心的事，你第一反應？","E","立刻分享給大家","I","先自己開心一下再說"],
+["在派對上你比較常？","E","到處走動認識新朋友","I","和熟識的人待在一起"],
+["你講電話的習慣？","E","喜歡直接打電話聊","I","比較喜歡傳訊息"],
+["獨處一整天後你會？","E","覺得悶，想找人說話","I","覺得剛好，很充電"],
+["在新環境（新班級／新公司）你？","E","很快就和大家打成一片","I","需要一段時間才熟起來"],
+["你比較喜歡哪種座位？","E","熱鬧的中心位置","I","安靜的邊邊角落"],
+["思考卡住時你會？","E","找人討論，越聊越有想法","I","自己靜靜想，想通再說"],
+["你的假日行程通常？","E","排了好幾個和人的約","I","大部分留給自己"],
+["在群組聊天室你通常？","E","很活躍，常丟話題","I","大多潛水看大家聊"],
+["被大家注目的感覺？","E","享受，是表現機會","I","有壓力，想低調一點"],
+["你認識朋友的方式多半是？","E","主動搭話認識的","I","慢慢熟起來變朋友的"],
+["心情不好時你想？","E","找朋友聊聊說出來","I","自己消化，不太說"],
+["哪種日常情境你比較受不了？","E","整天沒人說話","I","整天行程滿檔沒空獨處"],
+["團隊合作時你偏好？","E","大家一起腦力激盪","I","各自負責一部分再彙整"],
+["你的生日你想？","E","辦個熱鬧的聚會","I","和最親近的幾個人簡單過"],
+["在電梯遇到鄰居你會？","E","主動打招呼聊天","I","點頭微笑就好"],
+["你吸收資訊的方式偏好？","E","和人討論中理解","I","自己閱讀思考"],
+["你說話的風格比較像？","E","想到什麼說什麼，很直接","I","會先想過再開口"],
+["長途旅行你偏好？","E","跟一群朋友一起熱鬧","I","自己或一兩個人慢慢玩"],
+["你在社群媒體上？","E","常發文分享生活","I","很少發文，多半看別人"],
+["需要充電時你會？","E","去人多熱鬧的地方","I","找個安靜的地方待著"],
+["你比較喜歡的工作型態？","E","需要常和人互動的","I","可以專心獨立作業的"],
+["第一次主持會議你會？","E","滿自然的，享受帶場","I","會有點緊張，想快點結束"],
+["你的房間門通常？","E","開著，歡迎大家進來聊","I","關著，喜歡自己的空間"],
+["朋友臨時揪出門你通常？","E","好啊，馬上出門","I","看心情，常常想待在家"],
+["你覺得哪種更像你？","E","先行動，邊做邊調整","I","先想清楚，再行動"],
+["在讀書會／社團你比較想擔任？","E","主持或帶活動的人","I","默默參與的成員"],
+["看說明書時你通常？","S","一步一步照著做","N","先看懂原理再自己摸索"],
+["你比較相信哪種說法？","S","有數據和實例支持的","N","邏輯上說得通的"],
+["老師講課你偏好？","S","舉很多實際例子","N","講觀念和架構"],
+["你做事比較重視？","S","把眼前的事做好","N","這件事未來的影響"],
+["你容易被哪種故事吸引？","S","真實事件改編","N","科幻或奇幻世界"],
+["你的記憶力強項是？","S","記得細節：誰說了什麼、何時何地","N","記得概念和整體印象"],
+["買東西時你先看？","S","規格、材質和評價","N","整體感覺和設計理念"],
+["你比較擅長？","S","處理具體、明確的任務","N","發想新點子和可能性"],
+["談話中你常聊？","S","最近發生的具體事情","N","想法、趨勢和假設性問題"],
+["你對「經驗」的態度？","S","經驗最可靠，照做就對了","N","經驗是參考，該變通就變通"],
+["寫報告時你習慣？","S","先列出事實和資料","N","先想出主軸和觀點"],
+["你更容易注意到？","S","環境的實際變化（燈光、聲音、擺設）","N","氣氛和言外之意"],
+["學語言時你覺得重要的是？","S","單字文法打好基礎","N","語感和實際對話"],
+["你比較喜歡哪種遊戲？","S","規則明確、比技巧的","N","需要想像和策略創意的"],
+["面對新工具你會？","S","先看教學照步驟學","N","先亂按看看，邊玩邊學"],
+["你形容事情時常說？","S","「實際上就是…」","N","「有沒有可能…」"],
+["你偏好哪種同事？","S","做事踏實、交代清楚的","N","想法多、能激發靈感的"],
+["你對細節的態度？","S","細節決定成敗，不能馬虎","N","大方向對了，細節可以調整"],
+["看地圖時你？","S","照著路線一步步走","N","先看懂方位，找自己的路"],
+["你比較想培養的能力？","S","把一件事做到精熟","N","跨領域連結不同知識"],
+["你做夢的內容多半？","S","日常生活的延伸","N","天馬行空、不合邏輯"],
+["你選課／選書偏好？","S","實用、學了馬上能用的","N","有趣、能開拓視野的"],
+["你對「傳統」的看法？","S","傳統有它的道理","N","傳統就是用來突破的"],
+["處理問題時你先？","S","看過去類似案例怎麼解","N","想有沒有全新的解法"],
+["你的穿搭／擺設偏好？","S","舒適實用為主","N","要有自己的風格和巧思"],
+["你比較容易忽略？","S","事情背後的含意","N","眼前的具體細節"],
+["你喜歡的旅遊方式？","S","照攻略把景點走完","N","隨意探索，期待意外發現"],
+["你判斷消息真假靠？","S","看來源和證據","N","看邏輯合不合理"],
+["你寫筆記的方式？","S","條列重點、記錄細節","N","畫概念圖、抓關聯"],
+["你對未來的想像？","S","比較少想，先顧好現在","N","常常在想各種可能"],
+["你比較佩服哪種人？","S","把平凡事做到極致的人","N","能想出沒人想過點子的人"]
+];
+mbtiX.forEach(a=>{mbtiQ.push(choice(a[0],[ [a[2],{[a[1]]:1}], [a[4],{[a[3]]:1}]]));});
+const mbtiX2=[
+["朋友遲到半小時，你先想？","T","原因合不合理、下次怎麼避免","F","他是不是遇到什麼事了"],
+["評估一個方案你先看？","T","成本效益和可行性","F","大家能不能接受"],
+["你給意見的方式？","T","直接指出問題在哪","F","先肯定再委婉建議"],
+["規則和人情衝突時你？","T","規則優先，一視同仁","F","看情況通融一下"],
+["你認為好的主管是？","T","賞罰分明、做事有效率","F","體諒部屬、讓人想跟隨"],
+["看到不公平的事你會？","T","分析制度哪裡出問題","F","先為受委屈的人抱不平"],
+["你道歉的時機是？","T","確認自己有錯的時候","F","看到對方難過就先道歉"],
+["討論事情時你重視？","T","把道理講清楚","F","不要傷了和氣"],
+["你選隊友先看？","T","能力夠不夠","F","好不好相處"],
+["別人哭的時候你會？","T","想辦法幫他解決問題","F","先陪著他、遞衛生紙"],
+["你對「批評」的看法？","T","對事不對人，有幫助就該說","F","要顧慮對方感受，方式很重要"],
+["做公益或捐款你偏好？","T","看組織效率和透明度","F","被故事打動就捐"],
+["你和人爭執時在意？","T","誰的論點站得住腳","F","不要把關係弄僵"],
+["你覺得自己比較像？","T","頭腦清楚的分析者","F","心軟的重感情的人"],
+["安排座位／分組時你先考慮？","T","效率和任務需求","F","大家坐得開不開心"],
+["你受不了哪種人？","T","做事沒邏輯、亂來的人","F","冷漠、不顧別人感受的人"],
+["你做選擇的依據多半是？","T","利弊分析的結果","F","內心覺得對不對"],
+["朋友間借錢你覺得？","T","講清楚金額和期限是基本","F","太計較會傷感情"],
+["你誇獎別人時通常？","T","具體指出他做得好的地方","F","讓對方感覺被重視和喜歡"],
+["面對兩難你傾向？","T","選整體效益最大的","F","選比較不傷害人的"],
+["你比較信任哪種決策？","T","數據和證據導向的","F","考量人性的"],
+["你的口頭禪比較接近？","T","「這樣不合理吧」","F","「這樣他會很難過吧」"],
+["團隊氣氛差時你會？","T","找出問題根源來改","F","主動關心大家的狀態"],
+["你認為誠實應該？","T","有話直說，不用拐彎","F","也要看場合和說法"],
+["被誤解時你比較想？","T","把事實和邏輯講清楚","F","希望對方懂我的心情"],
+["你挑禮物的方式？","T","挑實用、對方需要的","F","挑有心意、能感動對方的"],
+["你對輸贏的態度？","T","贏就是要靠實力","F","過程開心、大家盡興比較重要"],
+["你處理客訴／抱怨時先？","T","釐清責任和事實","F","先安撫情緒再談事情"],
+["你覺得哪個更難？","T","承認自己的邏輯有漏洞","F","看到別人失望的表情"],
+["你希望自己被記得是？","T","一個做事靠譜、判斷準確的人","F","一個溫暖、讓人安心的人"],
+["你的行事曆通常？","J","排得滿滿、清清楚楚","P","只有大約的安排"],
+["收到新任務你會？","J","立刻拆解步驟、排進度","P","先放著，快到期再衝"],
+["你的信箱／通知通常？","J","隨手整理、保持已讀","P","累積一堆未讀"],
+["你出門前會？","J","檢查清單，東西帶齊","P","抓了必需品就走"],
+["你比較喜歡哪種驚喜？","J","其實不太喜歡驚喜","P","很喜歡，越意外越開心"],
+["工作環境你偏好？","J","流程固定、可預期","P","自由彈性、變化多"],
+["你買東西的習慣？","J","列好清單照著買","P","逛到喜歡的就買"],
+["你對「計畫趕不上變化」的反應？","J","很煩，要趕快修正計畫","P","很正常，隨機應變就好"],
+["你的書桌抽屜？","J","分類整齊","P","什麼都有，像百寶箱"],
+["長假你會？","J","先規劃每天大概做什麼","P","完全不排，想到什麼做什麼"],
+["你交作業／報告的習慣？","J","提前幾天就完成","P","死線前熬夜趕出來"],
+["你喜歡先把事情？","J","定下來，越早確定越安心","P","保留彈性，最後再決定"],
+["你的手機桌面？","J","App 分類放好資料夾","P","隨便放，找得到就好"],
+["遇到突發狀況你？","J","照應變計畫處理","P","臨場發揮，通常也搞得定"],
+["你對遲到的態度？","J","很在意，會提早出門","P","偶爾遲到一下沒關係"],
+["你做事的方式偏好？","J","一次專心做完一件","P","同時做好幾件切換"],
+["你的存錢方式？","J","固定比例自動存起來","P","有剩才存"],
+["你看劇／看書喜歡？","J","一次看完知道結局","P","慢慢看，享受過程"],
+["你比較受不了哪種？","J","事情懸而未決","P","每天一成不變"],
+["你的購物車通常？","J","想好才加、很快結帳","P","放了一堆，慢慢考慮"],
+["團隊出遊分工你想？","J","先把每件事分配好","P","到現場再說，隨性一點"],
+["你對規則的態度？","J","規則就是用來遵守的","P","規則是參考，看情況調整"],
+["你的早晨通常？","J","固定流程，幾點做什麼都一樣","P","看當天心情和狀況"],
+["新年新希望你會？","J","寫下目標並追蹤進度","P","放在心裡，有做到就好"],
+["你整理照片／檔案的習慣？","J","定期分類備份","P","累積到找不到才整理"],
+["你偏好哪種截止日？","J","明確的日期和時間","P","大概的方向就好"],
+["你回訊息的習慣？","J","看到就回、處理完畢","P","想到再回，可能拖很久"],
+["你覺得哪種生活比較吸引你？","J","穩定規律、步步為營","P","自由隨興、充滿可能"],
+["你開始新專案時會？","J","先寫完整的企劃","P","先做再說，邊做邊修正"],
+["你的待辦清單完成度？","J","幾乎都會打勾完成","P","常常有幾項一直往後延"]
+];
+mbtiX2.forEach(a=>{mbtiQ.push(choice(a[0],[ [a[2],{[a[1]]:1}], [a[4],{[a[3]]:1}]]));});
+const MBTI_TYPES={
+INTJ:["建築師","冷靜的策略家，腦中永遠有一張全局地圖。你擅長把複雜問題拆成系統，用長期規劃一步步逼近目標。"],
+INTP:["邏輯學家","好奇心驅動的思想家，對『為什麼』有無止境的追問。你享受拆解概念、找漏洞，再拼出更完整的理解。"],
+ENTJ:["指揮官","天生的組織者，看到目標就想調度資源去達成。你果斷、重視效率，在團體中自然站到決策位置。"],
+ENTP:["辯論家","點子王兼氣氛製造機，你喜歡挑戰既有想法，在辯論與腦力激盪中找到樂趣與新可能。"],
+INFJ:["提倡者","安靜但意志堅定，你對人有深刻的洞察，總想讓世界往更好的方向移動一點點。"],
+INFP:["調停者","理想主義的感受者，內心有一套清晰的價值排序。你溫和包容，卻在原則問題上異常堅定。"],
+ENFJ:["主人公","天生的引導者，你能敏銳讀出他人的需要，並真心希望身邊的人一起變好。"],
+ENFP:["競選者","熱情的探索者，你對人與世界充滿好奇，靈感來得快，也最怕生活變得無聊重複。"],
+ISTJ:["物流師","可靠的執行者，你重視承諾與秩序，事情交到你手上就不用別人操心。"],
+ISFJ:["守衛者","溫暖的守護者，你默默照顧身邊的人，用實際行動而不是言語表達在乎。"],
+ESTJ:["總經理","務實的管理者，你擅長建立規則與流程，讓混亂的場面迅速回到軌道。"],
+ESFJ:["執政官","熱心的照顧者，你重視和諧與歸屬感，是團體中讓大家聚在一起的黏著劑。"],
+ISTP:["鑑賞家","冷靜的動手派，你喜歡拆解事物如何運作，在實作中找到掌控感與樂趣。"],
+ISFP:["探險家","溫柔的藝術靈魂，你活在當下、用感受體驗世界，對美與自由有自己的堅持。"],
+ESTP:["企業家","行動派玩家，你反應快、膽子大，喜歡在現場即興解決問題並享受刺激。"],
+ESFP:["表演者","天生的舞台焦點，你熱愛與人分享快樂，能把平凡日常過得像一場派對。"]};
+
+/* ============ IQ ============ */
+const iqRaw=[
+["數列：2, 6, 12, 20, 30, ？",[["40",0],["42",1],["44",0],["36",0]]],
+["如果所有貓都是動物、有些動物會游泳，那麼下列何者必然正確？",[["有些貓會游泳",0],["貓是動物",1],["所有動物都是貓",0],["不會游泳的不是動物",0]]],
+["3, 5, 9, 17, 33, ？",[["49",0],["57",0],["65",1],["63",0]]],
+["「書」之於「閱讀」，如同「筆」之於？",[["紙張",0],["書寫",1],["墨水",0],["學校",0]]],
+["一個正方形切去一個角，還剩幾個角？",[["3 個",0],["4 個",0],["5 個",1],["6 個",0]]],
+["如果今天是星期五，那麼 10 天後是星期幾？",[["星期一",1],["星期二",0],["星期日",0],["星期五",0]]],
+["7 的倍數中，介於 50 與 70 之間有幾個？",[["2 個",0],["3 個",1],["4 個",0],["1 個",0]]],
+["A 比 B 高，C 比 A 矮但比 B 高，三人由高到矮是？",[["B、C、A",0],["A、C、B",1],["C、A、B",0],["A、B、C",0]]],
+["1, 1, 2, 3, 5, 8, ？",[["11",0],["12",0],["13",1],["15",0]]],
+["時鐘在 3:15 時，時針與分針的夾角約為？",[["0 度",0],["7.5 度",1],["15 度",0],["90 度",0]]],
+["某班 30 人，喜歡數學 18 人、喜歡英文 15 人、兩者都喜歡 8 人，兩者都不喜歡有幾人？",[["3 人",0],["5 人",1],["7 人",0],["10 人",0]]],
+["「鳥」之於「天空」，如同「魚」之於？",[["鱗片",0],["水",1],["漁夫",0],["游泳",0]]],
+["若 5 台機器 5 分鐘做 5 個零件，100 台機器做 100 個零件要幾分鐘？",[["100 分鐘",0],["5 分鐘",1],["20 分鐘",0],["1 分鐘",0]]],
+["正方體有幾個面？",[["4",0],["5",0],["6",1],["8",0]]],
+["甲乙兩人年齡和 40，甲比乙大 8 歲，乙幾歲？",[["14",0],["16",1],["18",0],["24",0]]],
+["下列哪個數字不能被 3 整除？",[["123",0],["456",0],["789",0],["124",1]]],
+["如果雨天地面會濕，現在地面是乾的，可以推論？",[["現在沒下雨",1],["等一下會下雨",0],["地面剛被擦乾",0],["無法推論任何事",0]]],
+["2, 3, 5, 7, 11, ？",[["12",0],["13",1],["15",0],["17",0]]],
+["一條繩子對折三次後剪一刀（在折疊處中央剪），會變成幾段？",[["4 段",0],["8 段",0],["9 段",1],["16 段",0]]],
+["甲說：『乙在說謊』，乙說：『甲和丙都在說謊』，丙說：『甲在說謊』。至少可以確定？",[["甲說謊",0],["丙說實話",0],["三人中至少一人說謊",1],["乙說實話",0]]],
+["36 的因數有幾個？",[["6 個",0],["8 個",0],["9 個",1],["12 個",0]]],
+["若 A=1、B=2…Z=26，CAT 的字母總和是？",[["24",1],["22",0],["26",0],["20",0]]],
+["骰子擲兩次，兩次都是偶數的機率是？",[["1/2",0],["1/4",1],["1/3",0],["1/6",0]]],
+["找規律：△○□、○□△、□△○、下一組是？",[["△○□",1],["○△□",0],["□○△",0],["△□○",0]]],
+["一本書有 120 頁，小明第一天看了全書的 1/4，第二天看了剩下頁數的 1/3，他還剩幾頁沒看？",[["50 頁",0],["55 頁",0],["60 頁",1],["65 頁",0]]]
+];
+const iqQ=iqRaw.map(q=>choice(q[0],q[1].map(o=>({t:o[0],s:{correct:o[1]}})).sort(()=>0)) && choice(q[0],q[1].map(o=>[o[0],{correct:o[1]}])));
+
+/* ============ IQ 程式化題庫（精細版以上自動產生，答案皆由程式計算） ============ */
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function mkQ(text,correct,distractors){
+const opts=[{t:String(correct),s:{correct:1}}];
+shuffleArr(distractors.slice()).forEach(d=>{const t=String(d);if(t!==String(correct)&&!opts.some(o=>o.t===t))opts.push({t:t,s:{correct:0}});});
+if(opts.length<4)return null;
+return {t:text,opts:shuffleArr(opts).slice(0,4)};
+}
+function fracStr(n,d){let g=1;for(let i=2;i<=Math.min(n,d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);}
+const IQ_GENS=[
+()=>{const a=rnd(2,20),d=rnd(2,9),s=[0,1,2,3,4].map(i=>a+i*d),ans=a+5*d;return mkQ("數列："+s.join(", ")+", ？",ans,[ans+d,ans-d,ans+1]);},
+()=>{const a=rnd(1,5),r=rnd(2,3),s=[0,1,2,3].map(i=>a*Math.pow(r,i)),ans=a*Math.pow(r,4);return mkQ("數列："+s.join(", ")+", ？",ans,[ans+a*Math.pow(r,3),ans-a*Math.pow(r,3),ans*2]);},
+()=>{const k=rnd(1,6),s=[0,1,2,3].map(i=>(k+i)*(k+i)),ans=(k+4)*(k+4);return mkQ("數列："+s.join(", ")+", ？",ans,[ans+10,ans-10,ans+1]);},
+()=>{const x=rnd(1,6);let y=rnd(1,9);const s=[x,y];while(s.length<5)s.push(s[s.length-1]+s[s.length-2]);const ans=s[4]+s[3];return mkQ("數列："+s.join(", ")+", ？",ans,[ans+y,ans-x,ans+1]);},
+()=>{const a=rnd(2,15),d=rnd(2,6),k=rnd(1,3);const s=[a];let diff=d;for(let i=0;i<4;i++){s.push(s[s.length-1]+diff);diff+=k;}const ans=s[4]+diff;return mkQ("數列："+s.join(", ")+", ？（差值規律）",ans,[ans+k,ans-k,ans+diff]);},
+()=>{const a1=rnd(1,9),d1=rnd(1,5),a2=rnd(10,30),d2=rnd(1,4);const s=[a1,a2,a1+d1,a2+d2,a1+2*d1,a2+2*d2];const ans=a1+3*d1;return mkQ("數列："+s.join(", ")+", ？",ans,[ans+d1,a2+3*d2,ans+1]);},
+()=>{const D=[2,4,6,8,10,12,14,16][rnd(0,7)];let S=rnd(30,60);if((S-D)%2!==0)S++;const b=(S-D)/2,a=S-b;const askA=Math.random()<0.5;return mkQ("甲乙兩人年齡和 "+S+"，甲比乙大 "+D+" 歲，"+(askA?"甲":"乙")+"幾歲？",askA?a:b,[askA?a-2:b+2,askA?b:a,Math.floor(S/2)]);},
+()=>{const k=[3,4,5,6][rnd(0,3)],K=k*rnd(2,5);return mkQ("若 "+k+" 台機器 "+k+" 分鐘做 "+k+" 個零件，"+K+" 台機器做 "+K+" 個零件要幾分鐘？",k,[K,k*2,Math.max(1,Math.round(K/k))]);},
+()=>{const n=[24,30,36,42,48,60,72,84,96,100][rnd(0,9)];let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return mkQ(n+" 的因數有幾個？",c,[c-1,c+1,c+2]);},
+()=>{const words=["CAT","DOG","SUN","BOOK","FISH","BIRD","CAKE","MOON","STAR","APPLE","HOUSE","WATER","HAPPY","MUSIC","TIGER"];const w=words[rnd(0,words.length-1)];const sum=w.split("").reduce((acc,ch)=>acc+ch.charCodeAt(0)-64,0);return mkQ("若 A=1、B=2…Z=26，"+w+" 的字母總和是？",sum,[sum+1,sum-1,sum+5]);},
+()=>{const r=rnd(1,6),b=rnd(1,6),tot=r+b;return mkQ("袋中有紅球 "+r+" 顆、藍球 "+b+" 顆，隨機抽一顆是紅球的機率是？",fracStr(r,tot),[fracStr(b,tot),fracStr(1,tot),fracStr(r+1,tot+1)]);},
+()=>{const H=rnd(1,11),M=[0,15,30,45][rnd(0,3)];let ang=Math.abs(30*H-5.5*M);if(ang>180)ang=360-ang;const f=x=>x+" 度";return mkQ("時鐘在 "+H+":"+String(M).padStart(2,"0")+" 時，時針與分針的夾角約為？",f(ang),[f(Math.min(180,ang+15)),f(Math.max(0,ang-22.5)),f(90)]);},
+()=>{const T=[28,30,32,36,40][rnd(0,4)];const a=rnd(10,18),b=rnd(8,15),c=rnd(3,Math.min(7,a,b));const neither=T-(a+b-c);if(neither<0)return null;return mkQ("某班 "+T+" 人，喜歡數學 "+a+" 人、喜歡英文 "+b+" 人、兩者都喜歡 "+c+" 人，兩者都不喜歡有幾人？",neither,[neither+2,Math.max(0,neither-2),c]);},
+()=>{const f=rnd(2,4),seg=Math.pow(2,f)+1;return mkQ("一條繩子對折 "+f+" 次後在折疊處中央剪一刀，會變成幾段？",seg+" 段",[(seg-1)+" 段",(seg+1)+" 段",(f*2)+" 段"]);},
+()=>{const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43];const i=rnd(0,9);const s=primes.slice(i,i+4),ans=primes[i+4];return mkQ("數列："+s.join(", ")+", ？",ans,[ans+2,ans+4,ans-2]);},
+()=>{const n=[10,15,20,25,30,40,50][rnd(0,6)],sum=n*(n+1)/2;return mkQ("1+2+3+…+"+n+" 的總和是？",sum,[sum+n,sum-n,sum+5]);},
+()=>{const sets=[["蘋果","水果","食物"],["鯨魚","哺乳類","動物"],["玫瑰","花卉","植物"],["企鵝","鳥類","動物"],["小提琴","樂器","物品"]];const st=sets[rnd(0,sets.length-1)];return mkQ("如果所有"+st[0]+"都是"+st[1]+"、所有"+st[1]+"都是"+st[2]+"，下列何者必然正確？","所有"+st[0]+"都是"+st[2],["所有"+st[2]+"都是"+st[0],"有些"+st[0]+"不是"+st[2],"所有"+st[1]+"都是"+st[0]]);},
+()=>{const a=rnd(3,12),b=rnd(3,12);const area=a*b;return mkQ("一個長方形長 "+a+"、寬 "+b+"，面積是？",area,[area+a,area-b,(a+b)*2]);}
+];
+function genIQ(n,exclude){
+const out=[],seen={};(exclude||[]).forEach(t=>{seen[t]=1;});let guard=0;
+while(out.length<n&&guard++<n*60){const g=IQ_GENS[Math.floor(Math.random()*IQ_GENS.length)];let q=null;try{q=g();}catch(e){q=null;}
+if(q&&!seen[q.t]){seen[q.t]=1;out.push(q);}}
+return out;
+}
+
+/* ============ EQ ============ */
+const eqDims={aware:"自我覺察",manage:"情緒管理",empathy:"同理心",social:"社交技巧"};
+const eqQ=[
+likert("我能很快察覺自己情緒正在變化","aware"),likert("我清楚知道自己生氣時真正的原因","aware"),
+likert("我會留意自己的身體反應（心跳、緊繃）來判斷壓力","aware"),likert("別人還沒開口，我就大概知道自己的心情狀態","aware"),
+likert("我能分辨『累』和『煩躁』是不同的感受","aware"),likert("情緒低落時，我知道什麼方法能讓自己好一點","aware"),
+likert("生氣時我能先停下來，不立刻說出傷人的話","manage"),likert("遇到挫折，我能讓自己冷靜下來再處理","manage"),
+likert("我不會把工作／課業的情緒帶回家發洩","manage"),likert("焦慮時我有固定的方法讓自己安定（運動、呼吸、散步）","manage"),
+likert("被誤會時，我能控制音量好好解釋","manage"),likert("心情再差，我也能完成該做的事","manage"),
+likert("朋友難過時，我能感受到他的感受而不只是聽內容","empathy"),likert("我常能猜到別人不說出口的顧慮","empathy"),
+likert("與人意見不同時，我會先試著站在對方角度想","empathy"),likert("看到別人被排擠，我會感到不舒服並想幫忙","empathy"),
+likert("我能分辨對方是需要建議還是只需要被聽","empathy"),likert("別人成功時，我能真心替他開心","empathy"),
+likert("我能自然地開啟與陌生人的對話","social"),likert("衝突時，我能把話說清楚又不傷和氣","social"),
+likert("我會主動維持與朋友的聯繫","social"),likert("在團體中，我能適時表達自己的意見","social"),
+likert("我拒絕別人時，能說得委婉又明確","social"),likert("別人對我有意見時，我願意聽完再回應","social")
+];
+/* EQ 擴充題庫（精細／深度／完整版使用） */
+eqQ.push(...[
+["我能分辨自己是真的餓，還是只是心情不好想吃東西","aware"],["我知道自己在什麼情況下最容易失去耐心","aware"],
+["我能感覺到自己開始緊張時身體哪裡先有反應","aware"],["我睡不好時，能察覺隔天情緒比較容易波動","aware"],
+["我能說得出最近一週自己最常出現的情緒是什麼","aware"],["我知道哪些話最容易戳中我的情緒地雷","aware"],
+["我能察覺自己在嫉妒，而不是假裝不在意","aware"],["我累的時候會知道要休息，而不是硬撐到崩潰","aware"],
+["我能分辨「我想要」和「我需要」的差別","aware"],["我會留意自己說話的語氣有沒有變衝","aware"],
+["我知道自己壓力大時會出現哪些小習慣（咬指甲、抖腳）","aware"],["我能察覺自己對某人有偏見，並提醒自己客觀一點","aware"],
+["我開心時能清楚知道是因為什麼而開心","aware"],["我能感覺到自己正在逞強","aware"],
+["我知道什麼樣的環境最容易讓我放鬆","aware"],["我能察覺自己的注意力被情緒拉走","aware"],
+["我會定期問自己：我現在真的好嗎？","aware"],["我能分辨失望和憤怒的不同感受","aware"],
+["我知道自己在逃避某件事時會有什麼行為","aware"],["我能察覺別人的一句話為什麼讓我不舒服","aware"],
+["我留意自己一天中情緒的起伏規律","aware"],["我知道自己在什麼話題上特別敏感","aware"],
+["我能感覺到自己快要哭出來並允許自己哭","aware"],["我能察覺自己在比較心態中變得不快樂","aware"],
+["我知道自己真正害怕的是什麼，而不只是表面原因","aware"],["我能分辨身體的疲累和心理的疲累","aware"],
+["我會注意到自己重複想著同一件煩惱","aware"],["我能察覺自己在討好別人而委屈自己","aware"],
+["我知道哪些音樂或活動能快速改善我的心情","aware"],["我能誠實面對自己的缺點而不過度自責","aware"],
+["我能察覺自己對某件事其實還沒放下","aware"],["我了解自己情緒恢復大概需要多久","aware"],
+["被插隊或遇到不講理的人時，我能保持冷靜不爆發","manage"],["考試或報告前很焦慮時，我有方法讓自己專心下來","manage"],
+["被主管或老師當眾指正時，我能先聽完不頂嘴","manage"],["我能在吵架後主動先開口和好","manage"],
+["遇到塞車或延誤，我能不讓壞心情毀了一整天","manage"],["我不會因為一件小事不開心一整天","manage"],
+["緊張到手心冒汗時，我能用呼吸讓自己穩下來","manage"],["我能把「想罵人」的話換成平和的說法說出口","manage"],
+["失戀或失敗後，我能給自己時間但不一直沉溺","manage"],["我能在情緒激動時先去洗把臉或走一圈再回來談","manage"],
+["被冤枉時我能有條理地說明，而不是激動到說不清","manage"],["我睡前不會一直反芻白天的不愉快","manage"],
+["我能接受事情不如預期，不會一直怪自己或怪別人","manage"],["嫉妒別人時，我能把注意力拉回自己的目標","manage"],
+["我能在疲累時控制自己不對家人擺臉色","manage"],["遇到討厭的任務，我能調適心情把它做完","manage"],
+["我不會用暴飲暴食或衝動購物來發洩情緒","manage"],["被否定時，我能分開「這件事沒做好」和「我整個人不好」","manage"],
+["我能在壓力下保持作息，不熬夜亂吃","manage"],["和人有摩擦時，我能先處理事情而不是先發脾氣","manage"],
+["我能承認自己錯了並道歉，不會硬拗","manage"],["等待重要結果時，我能不讓焦慮影響日常","manage"],
+["我能在公開場合控制想哭或想笑的衝動","manage"],["被激怒時，我知道先離開現場是最好的選擇並真的做到","manage"],
+["我能把大壓力拆成小步驟，一件一件處理","manage"],["心情不好時，我不會取消所有原本答應的事","manage"],
+["我能快速從尷尬場面中恢復過來","manage"],["我不會把上一段關係的情緒帶進下一段關係","manage"],
+["我能在被催促時穩住節奏，不慌亂出錯","manage"],["遇到突發壞消息，我能先穩住再想辦法","manage"],
+["我能原諒曾經傷害我的人，不讓怨恨一直佔據心裡","manage"]
+].map(x=>likert(x[0],x[1])));
+eqQ.push(...[
+["我能從朋友的語氣聽出他今天心情好不好","empathy"],["我會注意到同事或同學默默承受的壓力","empathy"],
+["我能理解父母那一輩和我們想法不同的原因","empathy"],["看到新聞裡的受害者，我會真心感到難過","empathy"],
+["我能分辨朋友開玩笑和真的不開心","empathy"],["我會主動問安靜的同學要不要一起吃飯","empathy"],
+["我能理解服務人員被客訴時的委屈","empathy"],["爭吵時，我能先承認對方的感受是合理的","empathy"],
+["我能猜到小孩哭鬧背後真正的需求","empathy"],["我會留意新成員在團體中是否被冷落","empathy"],
+["我能理解和我立場相反的人為什麼那樣想","empathy"],["朋友成功時，我不會酸言酸語，而是真心祝福","empathy"],
+["我能感受到長輩嘮叨背後的關心","empathy"],["我會在對方開口前就遞上他需要的東西","empathy"],
+["我能理解伴侶忙碌時的冷淡不是不愛了","empathy"],["聽別人說話時，我不會急著打斷或下結論","empathy"],
+["我能察覺朋友說「我沒事」其實有事","empathy"],["我會為弱勢族群的不便多想一步","empathy"],
+["我能理解隊友失誤時的心情，而不是只想責怪","empathy"],["我會記得別人提過的喜好和忌諱","empathy"],
+["我能同理第一次做某件事的人的緊張","empathy"],["我說話前會想一下這句話聽在對方耳裡是什麼感覺","empathy"],
+["我能理解年長者學新科技的挫折感","empathy"],["朋友低潮時，我不會說「想開一點」這種沒用的話","empathy"],
+["我能感受到動物被棄養時的無助並想幫忙","empathy"],["我會主動關心最近家裡有事的同事或朋友","empathy"],
+["我能理解競爭對手也有他的難處","empathy"],["我在批評前會先想想對方已經付出的努力","empathy"],
+["我能從別人的表情變化察覺氣氛不對","empathy"],["我會把心比心，不對別人做自己討厭被做的事","empathy"],
+["我能理解沉默的人不一定是冷漠，可能只是害羞","empathy"],["我安慰人時會先陪伴，而不是急著講道理","empathy"],
+["我能在聚會中自然地把話題接下去","social"],["我會記得新朋友的名字並在下次見面時叫出來","social"],
+["我能清楚表達自己的需求，而不是等別人猜","social"],["我在被拒絕後不會因此疏遠對方","social"],
+["我能適時給予真誠的讚美讓對方開心","social"],["我會主動邀約想認識的人喝咖啡或吃飯","social"],
+["我能在意見不合時保持禮貌地堅持立場","social"],["我懂得在適當時機結束一段談話","social"],
+["我能向不熟的人求助而不覺得丟臉","social"],["我會在朋友需要時主動伸出援手","social"],
+["我能把複雜的事情說得讓人容易懂","social"],["我道歉時能說得誠懇而不找藉口","social"],
+["我能在團體中協調不同意見找到共識","social"],["我會用對方能接受的方式給建議","social"],
+["我能自然地加入一群正在聊天的人","social"],["我拒絕邀約時能讓對方不覺得被否定","social"],
+["我能在簡報或發言時穩住台風","social"],["我會定期和老朋友聯絡感情","social"],
+["我能察言觀色，避免在不適合的場合開玩笑","social"],["我能在衝突後修復關係，而不是冷戰到底","social"],
+["我向別人介紹朋友時能讓雙方都自在","social"],["我能接受別人的好意而不覺得欠人情","social"],
+["我能在網路留言時保持理性不筆戰","social"],["我會主動感謝幫助過我的人","social"],
+["我能在團隊中分配工作讓每個人發揮所長","social"],["我說話時會注意對方有沒有在聽","social"],
+["我能在尷尬沉默時找到新話題","social"],["我會尊重不同文化和背景的人的習慣","social"],
+["我能把自己的界線說清楚而不傷感情","social"],["我能在需要時扮演傾聽者而不是主講者","social"],
+["我和人初次見面時能留下好印象","social"]
+].map(x=>likert(x[0],x[1])));
+
+/* ============ LOVE ============ */
+const loveDims={spark:"熱情浪漫型",steady:"穩定陪伴型",free:"自由空間型",soul:"靈魂共鳴型",act:"行動付出型",guard:"安全感依賴型"};
+const loveQ=[
+choice("理想的第一次約會是？",[["精心安排的驚喜行程",{spark:2}],["一起去喜歡的餐廳慢慢吃",{steady:2}],["隨興散步，走到哪算哪",{free:2}],["去書店或展覽，邊看邊聊",{soul:2}]]),
+choice("你最想從伴侶身上得到？",[["心動的感覺",{spark:2}],["長久的陪伴",{steady:2}],["被理解的默契",{soul:2}],["被照顧的安心",{guard:2}]]),
+choice("吵架後你通常？",[["需要立刻講開抱一下",{guard:1,spark:1}],["先冷靜，各自想一想",{free:2}],["買他喜歡的東西賠罪",{act:2}],["寫一段長訊息把心裡話說清",{soul:2}]]),
+choice("你表達愛的方式是？",[["常說甜言蜜語",{spark:2}],["記得對方的小習慣並照顧他",{act:2}],["每天固定陪伴聊天",{steady:2}],["尊重對方的獨處時間",{free:2}]]),
+choice("對『每天聯絡』的看法？",[["當然要，是安全感來源",{guard:2}],["有空再聊也沒關係",{free:2}],["質比量重要，聊得深就好",{soul:2}],["穩定報備是基本默契",{steady:2}]]),
+likert("我很容易對一個人一見鍾情",null), /* placeholder replaced below */
+];
+loveQ.pop();
+loveQ.push(
+likert2("我很容易對一個人一見鍾情","spark"),likert2("交往後我還是需要很多自己的時間","free"),
+likert2("比起驚喜，我更喜歡可預期、穩定的日常","steady"),likert2("我需要對方常給我明確的承諾才安心","guard"),
+likert2("我覺得『懂我』比『對我好』更重要","soul"),likert2("我會用做事情（接送、幫忙）代替說我愛你","act"),
+likert2("熱戀期過後感覺變淡，我會想找回火花","spark"),likert2("我能接受伴侶有我不參與的興趣圈","free"),
+likert2("我想和伴侶一起規劃未來（存錢、居住）","steady"),likert2("對方已讀不回會讓我胡思亂想","guard"),
+likert2("深夜長談、交換人生故事是我最喜歡的相處","soul"),likert2("我會記下對方提過想吃的、想去的，再默默安排","act"),
+choice("選一份最想收到的禮物？",[["一束花＋手寫卡片",{spark:2}],["他親手做的晚餐",{act:2}],["一本他覺得『很像你』的書",{soul:2}],["一起去旅行的行程表",{free:1,steady:1}]]),
+choice("你最受不了伴侶哪一點？",[["忽冷忽熱、訊息消失",{guard:2}],["太黏、沒有自己的生活",{free:2}],["不浪漫、生活無趣",{spark:2}],["不願意溝通心事",{soul:2}]]),
+choice("理想的週末情侶日常？",[["在家煮飯追劇耍廢",{steady:2}],["各自做自己的事，晚上再一起吃飯",{free:2}],["出門探險、嘗試新店家",{spark:2}],["幫對方處理他拖延很久的事",{act:2}]]),
+choice("你相信？",[["愛要及時說出口",{spark:1,act:1}],["細水長流才是真愛",{steady:2}],["靈魂契合可遇不可求",{soul:2}],["被堅定選擇最重要",{guard:2}]]),
+choice("分手最可能的原因？",[["感覺沒了",{spark:2}],["價值觀與未來規劃不同",{steady:1,soul:1}],["被束縛得喘不過氣",{free:2}],["對方讓我沒安全感",{guard:2}]]),
+choice("你希望伴侶怎麼陪你過低潮？",[["抱著我、一直陪著",{guard:2}],["默默幫我把生活打理好",{act:2}],["聽我說、和我聊到想通",{soul:2}],["給我空間，我自己會好",{free:2}]]),
+choice("紀念日你最希望怎麼過？",[["盛大慶祝、留下難忘回憶",{spark:2}],["在家吃頓好的，平實溫馨",{steady:2}],["去一個沒去過的地方探險",{free:1,spark:1}],["交換一封寫給對方的信",{soul:2}]])
+);
+/* 愛情類型擴充題庫（精細／深度／完整版使用） */
+loveQ.push(...[
+["我喜歡戀愛中那種小鹿亂撞的感覺","spark"],["我會為了給對方驚喜花很多心思","spark"],
+["我覺得約會就是要不斷嘗試新事物","spark"],["我對伴侶的外表和魅力很在意","spark"],
+["我喜歡被對方熱烈追求的感覺","spark"],["我會想和伴侶一起完成瘋狂的夢想清單","spark"],
+["我覺得親密接觸（牽手、擁抱）越多越好","spark"],["我容易被有才華或有魅力的人吸引","spark"],
+["我喜歡在紀念日製造大場面","spark"],["我覺得戀愛就該轟轟烈烈才值得","spark"],
+["我會因為對方一個眼神就心動不已","spark"],["我喜歡和伴侶一起嘗試刺激的活動","spark"],
+["我希望對方常常對我說情話","spark"],["我覺得保持神秘感能讓感情升溫","spark"],
+["我會精心打扮只為見對方一面","spark"],["我喜歡被對方吃醋的感覺（代表在乎）","spark"],
+["我覺得一見鍾情是真實存在的","spark"],["我希望戀情像電影一樣浪漫","spark"],
+["我會想和對方去很多地方留下回憶","spark"],["我覺得熱情退去的感情就失去意義","spark"],
+["我喜歡收到對方突如其來的告白或驚喜","spark"],
+["我希望和伴侶有規律的相處節奏","steady"],["我覺得一起做家事也是種浪漫","steady"],
+["我想和伴侶一起養成共同的生活習慣","steady"],["我重視伴侶是否可靠、說到做到","steady"],
+["我希望感情能平穩地走下去，不求大起大落","steady"],["我覺得一起存錢買房是愛的表現","steady"],
+["我喜歡和伴侶分享日常瑣事","steady"],["我希望對方能融入我的家人和朋友圈","steady"],
+["我覺得長久的關係靠的是經營而不是運氣","steady"],["我想和伴侶一起變老","steady"],
+["我重視伴侶的生活習慣是否合得來","steady"],["我覺得穩定的陪伴比激情更重要","steady"],
+["我希望每天睡前能和對方聊聊今天的事","steady"],["我覺得伴侶是我最想分享日常的人","steady"],
+["我會為了關係的長遠而妥協小事","steady"],["我喜歡和伴侶有共同的興趣或嗜好","steady"],
+["我希望對方在我生病時會照顧我","steady"],["我覺得信任是慢慢累積出來的","steady"],
+["我想和伴侶建立屬於我們的小傳統（每週約會日）","steady"],["我覺得平淡的幸福最難得","steady"],
+["我希望伴侶是我最好的朋友","steady"],
+["我覺得情侶也應該保有各自的房間或空間","free"],["我不喜歡被問「你在哪裡、跟誰」","free"],
+["我覺得各自出國旅行也很正常","free"],["我希望伴侶不要干涉我的工作或夢想","free"],
+["我覺得愛不應該以犧牲自由為代價","free"],["我不喜歡情侶裝或過度高調放閃","free"],
+["我覺得保有自己的朋友圈很重要","free"],["我希望對方尊重我不想說話的時候","free"],
+["我覺得距離有時能讓感情更好","free"],["我不想要被 24 小時掌握行蹤","free"],
+["我覺得伴侶不該看我的手機","free"],["我希望保有自己一個人旅行的自由","free"],
+["我覺得黏在一起反而容易吵架","free"],["我不喜歡對方替我決定事情","free"],
+["我覺得各自成長的關係才健康","free"],["我希望週末也能有一天完全屬於自己","free"],
+["我覺得被管束會讓我想逃離關係","free"],["我重視伴侶是否支持我追求個人目標","free"],
+["我覺得情侶之間也需要界線","free"],["我不習慣每天報備行程","free"],
+["我覺得最好的愛是互不束縛","free"]
+].map(x=>likert2(x[0],x[1])));
+loveQ.push(...[
+["我希望伴侶能懂我的幽默感","soul"],["我覺得價值觀一致比條件好更重要","soul"],
+["我喜歡和伴侶討論哲學或人生問題","soul"],["我希望對方能接住我的情緒和脆弱","soul"],
+["我覺得被理解比被寵愛更讓我感動","soul"],["我想找一個能一起成長的伴侶","soul"],
+["我覺得心靈契合是可遇不可求的","soul"],["我希望伴侶是我最想分享想法的人","soul"],
+["我喜歡和對方交換書單或歌單","soul"],["我覺得能一起沉默也不尷尬才是真契合","soul"],
+["我希望對方懂我不說出口的堅持","soul"],["我覺得深度對話能拉近心的距離","soul"],
+["我想和伴侶一起上課或學習新事物","soul"],["我希望對方欣賞我的內在多於外在","soul"],
+["我覺得靈魂伴侶是存在的","soul"],["我喜歡和伴侶聊小時候和成長故事","soul"],
+["我希望對方能理解我的夢想並支持我","soul"],["我覺得三觀不合是分手的正當理由","soul"],
+["我想和伴侶一起為理想努力","soul"],["我覺得眼神交流就能懂彼此是最高境界","soul"],
+["我希望伴侶是我最想深夜長談的對象","soul"],
+["我會主動幫伴侶處理他不擅長的事","act"],["我覺得陪對方去醫院比送花更實際","act"],
+["我會記得對方的生理期或重要日子並提前準備","act"],["我喜歡為伴侶下廚做他愛吃的菜","act"],
+["我覺得愛是把對方的需求放在心上並做到","act"],["我會在對方加班時去接他或送宵夜","act"],
+["我覺得幫對方省錢省時間也是愛","act"],["我會默默修好對方壞掉的東西","act"],
+["我喜歡用行動證明而不是用承諾","act"],["我會在對方忙碌時主動分擔他的工作","act"],
+["我覺得陪伴對方做無聊的事也很有意義","act"],["我會提前查好約會的路線和餐廳","act"],
+["我喜歡幫伴侶按摩或照顧他的身體不適","act"],["我覺得對方隨口提到的事我都會記下來","act"],
+["我會在對方低潮時默默陪著做事","act"],["我覺得愛是出現在對方需要的時候","act"],
+["我會幫伴侶留意他需要的資訊或機會","act"],["我喜歡親手做東西送給對方","act"],
+["我覺得把對方的家人也照顧好很重要","act"],["我會在對方睡前幫他準備好明天的東西","act"],
+["我覺得說一萬句愛你不如做一件實事","act"],
+["我需要對方明確說出對未來的規劃包含我","guard"],["我會因為對方和異性走太近而不安","guard"],
+["我希望對方把我介紹給他的家人朋友","guard"],["我覺得公開關係是對我的尊重","guard"],
+["我需要對方在我不安時給我保證","guard"],["我會反覆確認對方是不是還愛我","guard"],
+["我希望對方主動報備行程讓我安心","guard"],["我覺得被堅定選擇比被追求更重要","guard"],
+["我害怕對方突然變冷淡或消失","guard"],["我需要對方在我情緒不好時先安撫我","guard"],
+["我希望對方記得我們的每個紀念日","guard"],["我覺得承諾說出口才算數","guard"],
+["我會因為對方沒秒回而焦慮","guard"],["我希望成為對方心中最重要的人","guard"],
+["我覺得安全感來自對方的穩定和一致","guard"],["我需要對方在我面前保持手機透明（不避諱）","guard"],
+["我希望對方能察覺我的不安並主動安慰","guard"],["我覺得被需要讓我感到安心","guard"],
+["我害怕自己在關係中被取代","guard"],["我希望對方對前任保持距離讓我放心","guard"],
+["我覺得被公開承認的關係才讓我踏實","guard"]
+].map(x=>likert2(x[0],x[1])));
+function likert2(text,dim){return {t:text,dim:dim,opts:L5.map(o=>({t:o[0],s:{[dim]:o[1]-1}}))};}
+
+/* ============ CAREER (Holland) ============ */
+const carDims={R:"實作型 R",I:"研究型 I",A:"藝術型 A",S:"社會型 S",E:"企業型 E",C:"常規型 C"};
+function carL(text,dim){return {t:text,dim:dim,opts:L5.map(o=>({t:o[0],s:{[dim]:o[1]-1}}))};}
+const carQ=[
+carL("我喜歡動手組裝、修理或操作工具與機器","R"),carL("比起開會，我更喜歡實際把東西做出來","R"),
+carL("戶外或體力型的工作對我有吸引力","R"),carL("我對機械、電子或車輛的構造有興趣","R"),
+carL("我喜歡研究問題背後的原因與原理","I"),carL("解開一道難題會讓我很有成就感","I"),
+carL("我對科學、數據或新知識充滿好奇","I"),carL("我享受長時間專注分析一份資料","I"),
+carL("我喜歡畫畫、寫作、音樂或設計等創作","A"),carL("我重視美感，看到好設計會特別留意","A"),
+carL("我喜歡用自己的方式表達想法，不愛被格式限制","A"),carL("我想像力豐富，常有天馬行空的點子","A"),
+carL("幫助別人解決困難讓我很有成就感","S"),carL("我喜歡教學、輔導或照顧他人的工作","S"),
+carL("我善於傾聽，朋友常找我聊心事","S"),carL("我希望工作能對社會有正面影響","S"),
+carL("我喜歡帶領團隊、負責決策","E"),carL("說服別人接受我的想法對我不難","E"),
+carL("我對賺錢、經營與市場機會敏感","E"),carL("我享受競爭並想在領域中出頭","E"),
+carL("我喜歡有條理地整理資料與檔案","C"),carL("處理數字、帳目或表格讓我安心","C"),
+carL("我做事謹慎，會反覆檢查細節","C"),carL("我偏好規則清楚、流程穩定的工作環境","C")
+];
+/* 職業適性擴充題庫（精細／深度／完整版使用） */
+carQ.push(...[
+["我喜歡自己動手做木工、模型或手工藝","R"],["我對烹飪、烘焙等實作型活動有興趣","R"],
+["我喜歡研究工具或家電的使用方式","R"],["體能訓練或運動相關的工作吸引我","R"],
+["我享受把壞掉的東西修好的成就感","R"],["我對植物栽培或動物照顧有興趣","R"],
+["我喜歡開車、騎車或操作機械的感覺","R"],["我做事喜歡親力親為，不喜歡只出嘴巴","R"],
+["我對建築、裝潢或室內施工有興趣","R"],["我喜歡在戶外工作勝過整天待在辦公室","R"],
+["我擅長空間感，組裝家具不太需要看說明書","R"],["我對攝影器材、音響等設備的規格很有興趣","R"],
+["我喜歡運動競賽並享受身體的挑戰","R"],["我願意學習一門手藝並靠它吃飯","R"],
+["我對車輛維修或改裝有興趣","R"],["我喜歡把東西拆開來看裡面的構造","R"],
+["我做實驗或實作課時特別投入","R"],["我對農業、園藝或漁業工作不排斥","R"],
+["我喜歡用身體記憶學會一項技能","R"],["我覺得做出實體成品比寫報告有成就感","R"],
+["我對消防、救護等現場工作感到嚮往","R"],
+["我喜歡玩需要推理的桌遊或解謎遊戲","I"],["我會主動查資料搞懂不懂的概念","I"],
+["我對數學或物理的規律感到著迷","I"],["我喜歡觀察人或現象並找出模式","I"],
+["我對醫學或生物知識有濃厚興趣","I"],["我享受寫程式或用工具自動化問題","I"],
+["我喜歡讀科普書籍或看知識型影片","I"],["我對經濟數據或統計圖表有興趣","I"],
+["我做決定前喜歡先蒐集充分證據","I"],["我喜歡問「為什麼」並追根究柢","I"],
+["我對宇宙、天文等未知領域充滿好奇","I"],["我擅長把複雜問題拆解成小部分分析","I"],
+["我喜歡做實驗驗證自己的想法","I"],["我對語言的結構或邏輯感到有趣","I"],
+["我願意花很長時間鑽研一個冷門主題","I"],["我喜歡和人辯論觀點並交換證據","I"],
+["我對新科技的發展趨勢很敏感","I"],["我享受在圖書館或資料庫裡找答案","I"],
+["我喜歡預測事情的發展並驗證準不準","I"],["我對心理學或人類行為的研究有興趣","I"],
+["我覺得發現新知比賺大錢更有成就感","I"],
+["我喜歡改造舊物，賦予它新樣貌","A"],["我對穿搭和色彩搭配有自己的想法","A"],
+["我喜歡寫日記、散文或經營文字創作","A"],["我會被一首歌或一幅畫深深打動","A"],
+["我喜歡拍影片或剪輯記錄生活","A"],["我對室內設計或空間美學有興趣","A"],
+["我喜歡即興表演或角色扮演","A"],["我做簡報時會花很多時間在版面美感上","A"],
+["我喜歡逛美術館、設計展或文創市集","A"],["我常有把日常小事寫成故事的衝動","A"],
+["我對字體、排版等視覺細節很敏感","A"],["我喜歡用音樂表達情緒","A"],
+["我嚮往自由接案或創作型的生活方式","A"],["我喜歡手作獨一無二的禮物送人","A"],
+["我對戲劇、舞蹈等表演藝術有興趣","A"],["我腦中常浮現畫面或旋律","A"],
+["我喜歡嘗試沒人做過的創意企劃","A"],["我對品牌故事和廣告文案有興趣","A"],
+["我覺得工作環境的美感很重要","A"],["我喜歡把房間布置成自己的風格","A"],
+["我願意為了創作熬夜趕工也不覺得累","A"]
+].map(x=>carL(x[0],x[1])));
+carQ.push(...[
+["我喜歡帶新人或學弟妹熟悉環境","S"],["我對特殊教育或弱勢照顧議題有興趣","S"],
+["我擅長化解朋友之間的誤會","S"],["我喜歡參與志工服務或公益活動","S"],
+["我對幼兒或長輩照護工作不排斥","S"],["我享受被別人信任和需要的感覺","S"],
+["我喜歡規劃讓大家都開心的團體活動","S"],["我對公共衛生或健康促進議題有興趣","S"],
+["我願意花時間聽別人慢慢說完心事","S"],["我喜歡在團隊中扮演照顧大家的角色","S"],
+["我對社區營造或地方創生有興趣","S"],["我覺得工作的意義比薪水高低更重要","S"],
+["我喜歡教小朋友或初學者新東西","S"],["我對諮商或心理輔導領域有興趣","S"],
+["我擅長記住別人的生日和重要日子","S"],["我喜歡促進不同族群之間的理解","S"],
+["我對醫療照護工作感到嚮往","S"],["我在團體中會主動照顧落單的人","S"],
+["我喜歡寫文章或拍片喚起大家對議題的關注","S"],["我覺得看到別人因為我而變好是最棒的回報","S"],
+["我對人資或員工關懷的工作有興趣","S"],
+["我喜歡在二手市場或談判中爭取好價格","E"],["我對股票、投資或理財話題有興趣","E"],
+["我享受在比賽中贏過對手的感覺","E"],["我喜歡發起一個計畫並號召大家加入","E"],
+["我對政治或公共事務有興趣並想參與","E"],["我擅長在短時間內說服別人","E"],
+["我喜歡擔任社團幹部或班級幹部","E"],["我對開店或經營自媒體頻道有興趣","E"],
+["我願意為了升遷或成就承擔更大責任","E"],["我喜歡研究市場趨勢和消費者心理","E"],
+["我在團體中常自然成為決策者","E"],["我對演講或辯論比賽感到興奮","E"],
+["我喜歡設定業績或目標並努力達成","E"],["我對管理或領導的書籍有興趣","E"],
+["我敢於在會議上提出不同意見","E"],["我喜歡把閒置資源變成收入來源","E"],
+["我對法律或談判技巧有興趣","E"],["我享受被人注目和肯定的舞台","E"],
+["我做事喜歡講求效率和成果導向","E"],["我對房地產或商業開發話題有興趣","E"],
+["我願意冒合理的風險換取更大的回報","E"],
+["我喜歡把收據和發票整理得井井有條","C"],["我對記帳或管理個人財務有興趣","C"],
+["我做事前喜歡先確認流程和規範","C"],["我擅長發現文件或數字中的小錯誤","C"],
+["我喜歡使用試算表或工具管理資訊","C"],["我對圖書管理或檔案分類有興趣","C"],
+["我做事喜歡按部就班，不喜歡跳步驟","C"],["我對品管或檢驗類工作不排斥","C"],
+["我喜歡把行程和待辦排得清清楚楚","C"],["我對銀行或保險業的穩定工作有興趣","C"],
+["我擅長長時間專注在重複但重要的工作上","C"],["我喜歡研究法規或制度的細節","C"],
+["我對倉儲或物流管理有興趣","C"],["我做事會留下紀錄方便日後查核","C"],
+["我喜歡準時上下班、生活規律的工作","C"],["我對資料輸入或文書處理不覺得無聊","C"],
+["我擅長遵守保密規定處理敏感資訊","C"],["我喜歡把混亂的資料整理成清楚的表格","C"],
+["我對公家機關的行政工作有興趣","C"],["我檢查作業或文件時特別仔細","C"],
+["我覺得把事情做得正確比做得快更重要","C"]
+].map(x=>carL(x[0],x[1])));
+
+/* ============ STRESS ============ */
+function strL(text){return {t:text,opts:L5F.map(o=>({t:o[0],s:{stress:o[1]-1}}))};}
+const strQ=[
+strL("我覺得事情多到超出自己能負荷的程度"),strL("我因為突發狀況而感到心煩意亂"),
+strL("我感到緊張或壓力很大"),strL("我覺得自己無法掌控生活中重要的事"),
+strL("我因為事情不在計畫內而生氣"),strL("我覺得困難堆積如山，難以克服"),
+strL("我睡不好，腦中一直想著煩惱的事"),strL("我感到疲倦，休息後也恢復不了"),
+strL("我對小事變得容易不耐煩"),strL("我食慾明顯改變（變多或變少）"),
+strL("我難以專心，常常忘東忘西"),strL("我覺得肩頸緊繃、頭痛或腸胃不適"),
+strL("我對原本喜歡的事提不起興趣"),strL("我會想逃避社交或訊息"),
+strL("我覺得時間永遠不夠用"),strL("我擔心未來會發生不好的事"),
+strL("我覺得自己做什麼都不夠好"),strL("我需要靠咖啡、糖或滑手機來撐住"),
+strL("我情緒起伏比以前大，容易想哭或生氣"),strL("我覺得身邊的人不理解我的壓力"),
+strL("放假時我也無法真正放鬆"),strL("我反覆想著同一件煩惱，停不下來"),
+strL("我覺得生活節奏快到讓我喘不過氣"),strL("我對明天的待辦感到焦慮")
+];
+/* 壓力擴充題庫（精細／深度／完整版使用） */
+strQ.push(...[
+"我覺得自己被工作或課業追著跑","我一想到明天的行程就感到疲憊","我覺得身邊的人對我的期待太高",
+"我常常覺得喘不過氣，需要深呼吸","我對聲音或人群變得特別敏感","我覺得自己的時間被別人佔滿",
+"我很難拒絕別人的請求，事後又後悔","我覺得努力了卻看不到成果","我常因為經濟或金錢問題煩惱",
+"我覺得和家人或伴侶的關係緊張","我睡前會滑手機滑到更焦慮","我覺得自己的身體越來越差",
+"我常感到莫名的煩躁，想找人吵架","我覺得別人都比我過得輕鬆","我一放鬆下來就感到罪惡感",
+"我覺得事情永遠做不完","我常頭暈或眼睛疲勞痠痛","我對未來感到迷茫和不安",
+"我覺得自己沒有可以真正休息的地方","我常在半夜醒來後就睡不著","我覺得社交應酬讓我非常耗能",
+"我常因為小失誤自責很久","我覺得自己的表現達不到自己的標準","我胃口不好或常靠零食果腹",
+"我覺得生活被行程表綁架","我常感到心跳加速或手心冒汗","我覺得想哭卻哭不出來",
+"我對工作的熱情明顯下降","我常覺得腦袋像塞滿東西一樣脹","我覺得和朋友相處也變成一種負擔",
+"我常拖延重要的事，越拖越焦慮","我覺得自己的情緒像隨時會爆發","我常咬指甲、抖腳或拔頭髮",
+"我覺得休息日也在想工作的事","我對他人的評價變得過度在意","我常覺得喉嚨卡卡或胸口悶",
+"我覺得自己越來越不像自己","我常因為比較而感到挫敗","我覺得沒有人可以分擔我的責任",
+"我入睡需要很長時間","我覺得每天都在重複同樣的疲憊","我常對親近的人失去耐心",
+"我覺得自己的記憶力變差了","我常感到無力改變現狀","我覺得被訊息和通知追著跑",
+"我常肌肉痠痛或落枕","我覺得快樂變得很短暫","我常擔心自己會生病或出意外",
+"我覺得人際關係讓我心很累","我常在該專心的時候分心滑手機","我覺得自己被困在不喜歡的生活裡",
+"我常因為期限逼近而胃痛","我覺得哭點變低，看什麼都想哭","我常覺得時間被瑣事切得支離破碎",
+"我覺得自己需要獨處卻總是沒機會","我常做夢夢到工作或考試出包","我覺得身體沉重，提不起勁出門",
+"我常因為怕做不好而不敢開始","我覺得被期待壓得喘不過氣","我常在人前強顏歡笑",
+"我覺得自己的脾氣變差了","我常感到眼睛乾澀或視線模糊","我覺得假日結束前一晚就開始焦慮"
+].map(strL));
+strQ.push(...[
+"我常覺得努力趕不上變化","我覺得自己沒有犯錯的餘地","我常靠含糖飲料提神",
+"我覺得心裡有一塊石頭壓著","我常因為家人的事操心","我覺得自己被工作訊息綁架，下班也在回",
+"我常感到孤單，即使身邊有人","我覺得做決定變得很困難","我常因為一點小事就想放棄",
+"我覺得皮膚狀況變差或常冒痘","我常覺得腦中同時有太多事在轉","我覺得自己對生活失去了掌控感",
+"我常在安靜時被自己的心跳聲煩到","我覺得和伴侶或朋友溝通變得很累","我常覺得「我不行了」的念頭閃過",
+"我覺得身體的小毛病變多了（感冒、嘴破）","我常因為怕錯過訊息而不停檢查手機","我覺得自己的耐心被磨光了",
+"我常感到下背痛或姿勢不良的痠痛","我覺得每天都像在打仗","我常因為別人的情緒而受影響",
+"我覺得自己值得休息卻不敢休息","我常半夜被惡夢驚醒","我覺得專注力只能維持很短時間",
+"我常覺得被比較（成績、薪資、成就）","我覺得自己的熱情被日常消磨殆盡","我常不自覺地嘆氣",
+"我覺得通勤或塞車讓我特別煩躁","我常覺得事情的結果不如預期而失望","我覺得自己越來越悲觀",
+"我常因為睡眠不足而頭腦昏沉","我覺得被責任追趕，沒有喘息空間","我常對未來的工作或學業感到恐懼",
+"我覺得自己需要幫助卻開不了口","我常感到手腳冰冷或容易冒冷汗","我覺得生活缺乏讓我期待的事",
+"我常因為趕時間而吃飯很快或跳過一餐","我覺得自己的抗壓性比以前差","我常在重要場合前緊張到肚子痛",
+"我覺得被同儕壓力推著走","我常覺得腦袋停不下來，連洗澡都在想事情","我覺得自己笑不太出來",
+"我常因為別人的請求而打亂自己的計畫並感到生氣","我覺得運動或受傷後恢復得比以前慢","我常覺得被期限和期待雙重夾擊",
+"我覺得自己沒有真正放假的感覺","我常因為想太多而錯過行動時機","我覺得人際衝突讓我整晚睡不好",
+"我常感到肩膀像扛著重物","我覺得自己對噪音的忍受度變低","我常因為怕被討厭而不敢說不",
+"我覺得每天醒來第一個念頭是煩惱","我常覺得努力被忽視或否定","我覺得自己的生活步調被別人決定",
+"我常感到莫名的想吐或反胃","我覺得越來越難找到讓自己開心的方法","我常因為工作或課業犧牲和家人相處的時間",
+"我覺得自己像機器一樣運轉，沒有感覺","我常在放鬆時突然想起未完成的事而緊張","我覺得被社群媒體上的比較搞得心情很差",
+"我常覺得身體緊繃到需要按摩或伸展才能緩解","我覺得自己快要撐不下去了","我常因為壓力而磨牙或下巴緊繃"
+].map(strL));
+
+/* ============ TEST DEFINITIONS ============ */
+const TESTS=[
+{id:"mbti",cat:"人格",icon:"🧭",title:"MBTI 16 型人格測驗",sub:"四維度人格傾向完整量表",mins:8,qs:mbtiQ,kind:"mbti",
+desc:"以榮格心理類型為基礎的四維度量表：外向／內向、實感／直覺、思考／情感、判斷／知覺，題庫共 150 題，產出你的四字母人格類型與完整剖析。"},
+{id:"iq",cat:"能力",icon:"🧩",title:"智力測驗 IQ",sub:"邏輯・數列・推理綜合測驗",mins:12,qs:iqQ,kind:"iq",timed:720,
+desc:"涵蓋數列推理、邏輯判斷、類比、空間與機率，題庫共 150 題，限時依題數計算（每題 30 秒），完成後換算 IQ 分數與百分位對照。"},
+{id:"eq",cat:"能力",icon:"💗",title:"情緒智商 EQ 測驗",sub:"四大情緒能力維度評估",mins:7,qs:eqQ,kind:"dims",dims:eqDims,
+desc:"從自我覺察、情緒管理、同理心、社交技巧四大維度，題庫共 150 題，評估你理解與運用情緒的能力，並給出各維度強弱分析。"},
+{id:"love",cat:"情感",icon:"💌",title:"愛情類型測驗",sub:"你的戀愛風格與需求剖析",mins:7,qs:loveQ,kind:"dims",dims:loveDims,
+desc:"從 150 題題庫依精細度抽題，測出你在關係中最核心的需求與表達方式：是熱情浪漫、穩定陪伴，還是靈魂共鳴？附伴侶相處建議。"},
+{id:"career",cat:"職涯",icon:"🧰",title:"職業適性測驗",sub:"Holland 六大職業興趣向度",mins:7,qs:carQ,kind:"dims",dims:carDims,
+desc:"以 Holland 職業興趣理論為框架，從 150 題題庫依精細度抽題，測出你的 RIASEC 興趣組合，並對應推薦職業方向與發展建議。"},
+{id:"stress",cat:"狀態",icon:"🌡",title:"壓力指數測驗",sub:"近一個月身心壓力評估",mins:5,qs:strQ,kind:"stress",
+desc:"從 150 題題庫依精細度抽題，評估你近一個月的壓力負荷、身心症狀與恢復狀況，給出壓力等級、風險提醒與具體減壓行動清單。"}
+];
+const CAREER_JOBS={R:"工程師、技師、廚師、運動教練、農林漁牧、維修與製造業",I:"研究員、數據分析師、醫師、程式設計師、學者",A:"設計師、作家、音樂人、攝影師、行銷創意、演員",S:"教師、社工、心理師、護理師、客服與人資",E:"業務、創業者、主管、律師、政治與公關",C:"會計、行政、銀行員、品管、物流與資料管理"};
+const LOVE_DESC={
+spark:["熱情浪漫型","你靠『心動』活著。戀愛對你來說要有火花、有驚喜、有怦然心跳的瞬間，你也願意主動製造浪漫。你的熱情很有感染力，但要小心熱度退得也快——真正的考驗是平淡期還能不能找到新的心動理由。"],
+steady:["穩定陪伴型","你要的不是轟轟烈烈，而是細水長流。固定的陪伴、共同的生活節奏、一起規劃未來，這些『無聊的小事』才是你眼中的浪漫。你給人很強的安定感，適合願意一起過日子的人。"],
+free:["自由空間型","你愛一個人，但不願被愛綁住。你需要大量的個人空間與自主權，最理想的關係是『兩個完整的人並肩走』。你最怕黏人與查勤，選伴侶時請優先找同樣獨立的人。"],
+soul:["靈魂共鳴型","你追求的是『被真正理解』。比起外表與條件，你更在意聊不聊得來、價值觀合不合。深夜長談對你來說比燭光晚餐更浪漫。你的門檻高，但一旦認定，就是很深的連結。"],
+act:["行動付出型","你不擅長甜言蜜語，但會默默把對方的事放在心上：接送、記口味、幫忙處理麻煩事。你的愛藏在行動裡。記得偶爾也要說出口，不然對方可能感受不到你的心意。"],
+guard:["安全感依賴型","你在關係中最需要的是『確定感』：明確的承諾、穩定的回應、被堅定選擇的感覺。忽冷忽熱會讓你非常焦慮。你的深情很珍貴，找一個願意給承諾、情緒穩定的人會幸福很多。"]};
+
+/* ============ state ============ */
+let cur=null,answers=[],qi=0,timerInt=null,timeLeft=0,lastResult=null;
+const HISTORY_KEY='mindlab_history_v1';
+function ensureReportMeta(r){
+let changed=false;
+if(!r.reportNo){r.reportNo='ML-'+new Date().getFullYear()+String(new Date().getMonth()+1).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);changed=true;}
+if(!r.completedDate){
+const d=r.completedAt?new Date(r.completedAt):new Date();
+if(isNaN(d.getTime())){r.completedDate=new Date().toLocaleDateString('zh-TW');r.completedAt=new Date().toISOString();}
+else{r.completedDate=d.toLocaleDateString('zh-TW');if(!r.completedAt)r.completedAt=d.toISOString();}
+changed=true;
+}
+return changed;
+}
+function loadHistory(){
+try{
+const raw=localStorage.getItem(HISTORY_KEY);
+if(!raw)return[];
+const data=JSON.parse(raw);
+if(!Array.isArray(data))return[];
+return data.filter(h=>h&&typeof h==='object'&&h.id&&h.testTitle&&h.headline&&h.code);
+}catch(e){return[];}
+}
+function saveHistory(){
+try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history));}catch(e){}
+}
+let history=loadHistory();
+let _metaDirty=false;
+history.forEach(h=>{if(ensureReportMeta(h))_metaDirty=true;});
+if(_metaDirty)saveHistory();
+
+/* ============ render home ============ */
+function bankSize(t){return t.id==='iq'?150:t.qs.length;}
+function renderGrid(f){
+$('#testGrid').innerHTML=TESTS.filter(t=>f==='all'||t.cat===f).map(t=>{
+const done=history.find(h=>h.id===t.id);
+return `<article class="card"><span class="tag">${t.cat}量表</span><h3>${t.icon} ${t.title}</h3><p>${t.desc}</p>
+<div class="meta"><span>📝 題庫 ${bankSize(t)} 題</span><span>🎚 可選 12–150 題</span>${t.timed?'<span>⏳ 含限時</span>':''}${done?`<span>✅ 已完成：${done.headline}</span>`:''}</div>
+<button class="btn" onclick="openSetup('${t.id}')">${done?'再次測驗':'開始測驗'} →</button></article>`;}).join('');
+}
+document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderGrid(c.dataset.f);});
+renderGrid('all');
+$('#doneCount').textContent=history.length;
+
+function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
+function show(view){
+/* 離開作答畫面就必須停掉限時計時器，避免在背景跑完後強制跳到結果頁 */
+if(view!=='quiz')stopTimer();
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+$('#view-'+view).classList.add('on');
+document.querySelectorAll('nav.main button').forEach(b=>b.classList.toggle('on',b.dataset.nav===view||(view==='quiz'&&b.dataset.nav==='home')||(view==='setup'&&b.dataset.nav==='home')||(view==='result'&&b.dataset.nav==='history')));
+window.scrollTo({top:0});
+}
+document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>{if(b.dataset.nav==='history')renderHistory();show(b.dataset.nav);});
+
+/* ============ quiz flow ============ */
+/* ============ 精細度（作答題數） ============ */
+const TIERS=[
+{key:'quick',name:'快速版',n:12,note:'抓大方向，適合先體驗看看'},
+{key:'std',name:'標準版',n:-1,note:'經典題數，準確與時間最平衡'},
+{key:'pro',name:'精細版',n:60,note:'題目更多，維度分數更穩定'},
+{key:'deep',name:'深度版',n:100,note:'接近完整量表，分析更細緻'},
+{key:'full',name:'完整版',n:150,note:'題庫全開，最高精細度'}
+];
+let setupId=null,setupTier='std',curTierName='';
+function tierCount(test,tier){
+if(tier.n===-1){/* 標準版＝擴充前的經典題數，避免與 150 題完整版相同 */
+if(test.id==='mbti')return 28;
+if(test.id==='iq')return test.qs.length;
+return 24;
+}
+return Math.min(tier.n,bankSize(test));
+}
+function estMins(test,count){const sec=test.timed?30:18;return Math.max(1,Math.round(count*sec/60));}
+function openSetup(id){
+setupId=id;setupTier='std';
+const test=TESTS.find(t=>t.id===id);
+$('#setupCat').textContent=test.cat+'量表 · '+test.sub;
+$('#setupTitle').textContent=test.title;
+$('#setupDesc').textContent=test.desc;
+renderTiers();
+show('setup');
+}
+function renderTiers(){
+const test=TESTS.find(t=>t.id===setupId);
+$('#tierOpts').innerHTML=TIERS.map((tr,i)=>{
+const c=tierCount(test,tr);
+return `<button class="opt ${setupTier===tr.key?'sel':''}" onclick="pickTier('${tr.key}')"><span class="k">${'ABCDE'[i]}</span><span><b>${tr.name} · ${c} 題</b>（約 ${estMins(test,c)} 分鐘）<br><span style="color:var(--muted);font-size:13.5px">${tr.note}</span></span></button>`;}).join('');
+}
+function pickTier(k){setupTier=k;renderTiers();}
+$('#btnSetupBack').onclick=()=>show('home');
+$('#btnSetupStart').onclick=()=>{
+const test=TESTS.find(t=>t.id===setupId);
+const tier=TIERS.find(t=>t.key===setupTier);
+startTest(setupId,tierCount(test,tier),tier.name);
+};
+function groupKey(test,q){
+if(test.kind==='mbti'){const k=Object.keys(q.opts[0].s)[0];return {E:'EI',I:'EI',S:'SN',N:'SN',T:'TF',F:'TF',J:'JP',P:'JP'}[k]||'x';}
+if(q.dim)return q.dim;
+const ks=Object.keys(q.opts[0].s||{});return ks[0]||'x';
+}
+function pickQs(test,count){
+let bank=test.qs.slice();
+if(test.id==='iq'&&count>bank.length)bank=bank.concat(genIQ(count-bank.length,test.qs.map(q=>q.t)));
+if(count>=bank.length)bank=shuffleArr(bank);
+else{
+const groups={};bank.forEach(q=>{const g=groupKey(test,q);(groups[g]=groups[g]||[]).push(q);});
+Object.keys(groups).forEach(g=>shuffleArr(groups[g]));
+const picked=[];let added=true;
+while(picked.length<count&&added){added=false;for(const g in groups){if(groups[g].length&&picked.length<count){picked.push(groups[g].pop());added=true;}}}
+bank=shuffleArr(picked);
+}
+if(test.kind==='iq')bank=bank.map(q=>({t:q.t,opts:shuffleArr(q.opts.slice())}));
+return bank;
+}
+function startTest(id,count,tierName){
+const test=TESTS.find(t=>t.id===id);
+const qs=pickQs(test,count||test.qs.length);
+cur=Object.assign({},test,{qs:qs});
+curTierName=tierName||'標準版';
+answers=new Array(qs.length).fill(null);qi=0;
+$('#quizCat').textContent=cur.cat+'量表 · '+cur.sub+' · '+curTierName;
+$('#quizTitle').textContent=cur.title;
+show('quiz');
+if(cur.timed){timeLeft=qs.length*30;renderTimer();timerInt=setInterval(()=>{if(!document.querySelector('#view-quiz.on')){stopTimer();return;}timeLeft--;renderTimer();if(timeLeft<=0){stopTimer();toast('時間到，自動交卷');finish();}},1000);}else{$('#quizTimer').textContent='';}
+renderQ();
+}
+function renderTimer(){const m=Math.floor(timeLeft/60),s=String(timeLeft%60).padStart(2,'0');$('#quizTimer').textContent='⏳ 剩餘 '+m+':'+s;$('#quizTimer').style.color=timeLeft<60?'var(--red)':'';}
+function renderQ(){
+const q=cur.qs[qi];
+$('#quizProgText').textContent='第 '+(qi+1)+' / '+cur.qs.length+' 題';
+$('#progBar').style.width=((qi)/cur.qs.length*100)+'%';
+$('#qNum').textContent='QUESTION '+(qi+1);
+$('#qText').textContent=q.t;
+const keys=['A','B','C','D','E'];
+$('#qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt ${answers[qi]===i?'sel':''}" onclick="pick(${i})"><span class="k">${keys[i]}</span><span>${o.t}</span></button>`).join('');
+$('#btnPrev').disabled=qi===0;
+$('#btnNext').textContent=qi===cur.qs.length-1?'送出並產生報告 ✓':'下一題 →';
+$('#btnNext').disabled=answers[qi]===null;
+}
+function pick(i){answers[qi]=i;renderQ();}
+$('#btnPrev').onclick=()=>{if(qi>0){qi--;renderQ();}};
+$('#btnNext').onclick=()=>{if(qi<cur.qs.length-1){qi++;renderQ();}else finish();};
+$('#btnQuit').onclick=()=>{stopTimer();show('home');toast('已放棄本次測驗');};
+
+/* ============ scoring ============ */
+function finish(){
+stopTimer();
+const un=answers.findIndex(a=>a===null);
+if(un!==-1 &&!cur.timed){qi=un;renderQ();toast('還有題目未作答');return;}
+let res;
+if(cur.kind==='mbti')res=scoreMBTI();
+else if(cur.kind==='iq')res=scoreIQ();
+else if(cur.kind==='stress')res=scoreStress();
+else res=scoreDims();
+lastResult=res;
+res.count=answers.length;res.tier=curTierName;
+ensureReportMeta(res);
+const idx=history.findIndex(h=>h.id===cur.id);
+if(idx>=0)history[idx]=res;else history.push(res);
+saveHistory();
+$('#doneCount').textContent=history.length;
+renderGrid(document.querySelector('#filters .chip.on').dataset.f);
+renderReport(res);
+show('result');
+}
+function tally(){const s={};answers.forEach((a,i)=>{if(a===null)return;const sc=cur.qs[i].opts[a].s;for(const k in sc)s[k]=(s[k]||0)+sc[k];});return s;}
+function barsHTML(rows){return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="tr"><div class="fl" style="width:${Math.max(3,Math.min(100,r[1]))}%"></div></div><b>${r[2]}</b></div>`).join('')}</div>`;}
+
+function scoreMBTI(){
+const s=tally();
+const pairs=[['E','I'],['S','N'],['T','F'],['J','P']];
+const type=pairs.map(p=> (s[p[0]]||0)>=(s[p[1]]||0)?p[0]:p[1]).join('');
+const rows=pairs.map(p=>{const a=s[p[0]]||0,b=s[p[1]]||0,tot=Math.max(1,a+b);const win=a>=b?p[0]:p[1];return [win===p[0]?p[0]+' 傾向':p[1]+' 傾向',Math.round(Math.max(a,b)/tot*100),Math.round(Math.max(a,b)/tot*100)+'%'];});
+const clarity=Math.round(pairs.reduce((acc,p)=>{const a=s[p[0]]||0,b=s[p[1]]||0;return acc+Math.abs(a-b)/Math.max(1,a+b);},0)/4*100);
+const info=MBTI_TYPES[type];
+return {id:'mbti',testTitle:cur.title,headline:type+' · '+info[0],code:'MBTI-'+type+'-'+clarity,scoreLabel:'傾向清晰度',score:clarity+'%',
+barsTitle:'四維度傾向強度',bars:barsHTML(rows),
+summary:info[1],
+detail:`你的作答呈現 ${type} 的典型模式。傾向清晰度 ${clarity}% 代表你的偏好${clarity>=65?'相當明確，生活中的選擇與行為模式高度一致':clarity>=45?'中等明確，多數情境有穩定傾向，但仍會依情境彈性切換':'相對均衡，你在兩端之間切換自如，類型結果僅供參考方向'}。請注意：MBTI 描述的是「偏好」而非「能力」——偏好內向不等於不擅社交，偏好情感也不等於不理性。`,
+strengths:['在符合自身偏好的環境中，能穩定發揮專長與熱情','自我認知清晰，能主動選擇適合自己的工作與相處方式','理解自己的決策風格後，可有意識地補強較弱的一端'],
+watch:['避免把類型當成限制自己的標籤（「我是 I 人所以不行」）','壓力大時容易過度使用慣用模式，忽略另一端的觀點','與相反類型的人合作時，先假設對方只是風格不同，而非故意找碴'],
+advice:['挑一個你較弱的維度，每週做一次小練習（例如 I 人主動約一次飯局）','重大決定時，刻意用另一端視角檢查一次：數據派看感受、感受派看數據','把這份結果和朋友交換看，討論彼此眼中的你是否一致']};
+}
+function scoreIQ(){
+const s=tally();const correct=s.correct||0;const total=cur.qs.length;
+const iq=Math.round(70+ (correct/total)*70);
+const pct=Math.min(99,Math.max(1,Math.round((correct/total)*100*0.95+ (correct>total/2?4:0))));
+const level=iq>=130?'非常優秀（約前 2%）':iq>=115?'優秀':iq>=100?'中上':iq>=85?'平均範圍':'低於平均，建議放慢速度重測';
+return {id:'iq',testTitle:cur.title,headline:'IQ '+iq,code:'IQ-'+iq+'-'+correct,scoreLabel:'換算 IQ 分數',score:iq,
+barsTitle:'作答表現',bars:barsHTML([['答對題數',correct/total*100,correct+' / '+total],['正確率',correct/total*100,Math.round(correct/total*100)+'%'],['百分位（估）',pct,'PR '+pct]]),
+summary:`你答對 ${correct} / ${total} 題，換算 IQ 約 ${iq}，落在「${level}」。本測驗涵蓋數列、邏輯、類比與機率推理，反映的是當下的邏輯推理表現，會受睡眠、專注與臨場狀態影響，不等於固定的智力高低。`,
+detail:`從題型來看，數列題考查你抓取規律的速度，邏輯題考查條件推理的嚴謹度，類比題則反映詞彙關係的理解。一般而言，正確率在限時壓力下會比不限時低 10–15%，若你本次未用完時間或被打斷，實際表現可能更高。百分位 PR ${pct} 表示你的表現約優於 ${pct}% 的參考作答者（本站自編常模，僅供娛樂對照）。`,
+strengths:['能完成多步驟推理題，顯示工作記憶與邏輯鏈維持能力不錯','在限時條件下仍保持作答節奏，抗壓性佳','規律辨識速度是你的相對優勢題型'],
+watch:['檢查題目條件時容易漏看「必然」「至少」等關鍵詞','機率與組合題需要寫下計算過程，純心算容易出錯','後段題目若疲勞，建議先跳過難題再回頭'],
+advice:['每天 10 分鐘數獨或邏輯謎題，維持推理敏銳度','做推理題時把條件逐條寫下，避免在腦中打結','保持充足睡眠再重測一次，比較兩次分數差距']};
+}
+function scoreStress(){
+const s=tally();const raw=s.stress||0;const max=cur.qs.length*4;const idx=Math.round(raw/max*100);
+const band=idx<30?['低壓區','身心狀態大致穩定']:idx<55?['中度壓力','已有可察覺的負荷']:idx<75?['高壓警戒','壓力已影響身心']:['過載區','請認真考慮尋求協助'];
+return {id:'stress',testTitle:cur.title,headline:band[0]+' · 指數 '+idx,code:'STR-'+idx,scoreLabel:'壓力指數（0–100）',score:idx,
+barsTitle:'壓力評估',bars:barsHTML([['整體壓力指數',idx,idx+' / 100']]),
+summary:`你的壓力指數為 ${idx}，落在「${band[0]}」——${band[1]}。本量表統計近一個月你感受到失控、緊張與身心症狀的頻率，分數越高代表主觀壓力負荷越大。`,
+detail:idx<30?'你目前對生活的掌控感良好，偶爾的緊張多半能自行消化。請維持現有的作息與紓壓習慣，並留意壓力是累積型的，定期用本測驗自我檢查。':idx<55?'你已經累積了可察覺的壓力，常見訊號包括睡眠品質下降、容易不耐煩與專注力變差。這是身體在提醒你調整節奏的階段，若放著不管，容易往高壓區移動。':idx<75?'你的作答顯示壓力已開始影響睡眠、情緒或身體狀態。請優先處理最可控的一兩個壓力源，並刻意安排恢復時間；若症狀持續兩週以上，建議諮詢專業人員。':'你的分數顯示身心處於明顯過載狀態。這不是意志力的問題，而是負荷真的太大了。請盡快減少非必要負擔，並考慮向學校輔導室、心理師或醫療專業求助，必要時撥打安心專線 1925（台灣）。',
+strengths:['你願意停下來檢視自己的狀態，這是壓力管理的第一步','能覺察身心訊號的人，通常也較能及早調整','壓力反應代表你在乎正在做的事，適度壓力本身不是壞事'],
+watch:['睡眠是最先被犧牲、也最該守住的一項','用咖啡因、糖分或滑手機硬撐會讓恢復更慢','把情緒發在親近的人身上，會讓支持系統也受損'],
+advice:['本週先做一件最小行動：固定睡覺時間，連續三天','每天留 15 分鐘完全不碰手機的放空或散步時間','把煩惱寫下來並分類：能控制的排進行程，不能控制的練習放下','若指數 ≥75 或症狀持續，請尋求專業協助（安心專線 1925）']};
+}
+function scoreDims(){
+const s=tally();const dims=cur.dims;
+const entries=Object.keys(dims).map(k=>{
+let max=0;cur.qs.forEach(q=>{let m=0;q.opts.forEach(o=>{if(o.s[k])m=Math.max(m,o.s[k]);});max+=m;});
+return {k,label:dims[k],val:s[k]||0,max:Math.max(1,max),pct:Math.round((s[k]||0)/Math.max(1,max)*100)};
+}).sort((a,b)=>b.pct-a.pct);
+const top=entries[0],second=entries[1];
+let headline,code,summary,detail,jobs='';
+if(cur.id==='eq'){headline='EQ 總評 '+Math.round(entries.reduce((a,e)=>a+e.pct,0)/entries.length)+' 分';code='EQ-'+entries.map(e=>e.k.slice(0,2).toUpperCase()).join('')+'-'+Math.round(entries.reduce((a,e)=>a+e.pct,0)/entries.length);
+summary=`你的情緒智商整體表現以「${top.label}」最突出（${top.pct} 分），相對待加強的是「${entries[entries.length-1].label}」（${entries[entries.length-1].pct} 分）。EQ 不是天生的固定值，而是可以透過練習改變的習慣組合。`;
+detail='高 EQ 的核心不是「脾氣好」，而是能準確辨識情緒、理解情緒背後的訊息，並在不壓抑的前提下選擇合適的表達方式。你的強項維度代表你最自然的情緒策略；弱項維度則是你最容易在壓力下「當機」的環節，針對弱項做小練習，整體提升最明顯。';}
+else if(cur.id==='love'){const info=LOVE_DESC[top.k];headline=info[0];code='LOVE-'+top.k.toUpperCase();
+summary=info[1];
+detail=`你的次要傾向是「${LOVE_DESC[second.k][0]}」，這代表你在關係中除了核心需求之外，也重視${LOVE_DESC[second.k][0].replace('型','')}的元素。理想伴侶通常是能滿足你首要需求、同時不排斥次要需求的人。相處摩擦多半發生在：你的首要需求長期沒被滿足時。把這份結果給伴侶看，直接討論彼此的需求排序，是最有效的用法。`;}
+else {headline=top.label+' + '+second.label;code='JOB-'+top.k+second.k;
+summary=`你的 Holland 興趣組合以「${top.label}」（${top.pct} 分）為首，其次是「${second.label}」（${second.pct} 分），組合代碼為 ${top.k}${second.k}。這類組合的人在同時需要這兩種元素的環境中表現最好。`;
+jobs=CAREER_JOBS[top.k];
+detail=`首要類型「${top.label}」適合的方向包括：${jobs}。次要類型「${second.label}」適合：${CAREER_JOBS[second.k]}。選科系或工作時，優先找同時包含兩者元素的選項（例如 ${top.k} 為主、${second.k} 為輔的職位），滿意度通常最高。興趣不等于能力，但興趣決定你願意投入多少時間，而時間正是能力累積的來源。`;}
+return {id:cur.id,testTitle:cur.title,headline:headline,code:code,
+scoreLabel:cur.id==='eq'?'整體 EQ 評分':'最高維度得分',score:cur.id==='eq'?Math.round(entries.reduce((a,e)=>a+e.pct,0)/entries.length):top.pct,
+barsTitle:'各維度分數（0–100）',bars:barsHTML(entries.map(e=>[e.label,e.pct,e.pct])),
+summary:summary,detail:detail,
+strengths:[`「${top.label}」是你的明顯優勢，在相關情境中表現穩定且自然`,`「${second.label}」也有不錯基礎，能與首要傾向互相搭配`,'你對自己的偏好有清楚的覺察，這是做出好選擇的前提'],
+watch:[`相對弱項是「${entries[entries.length-1].label}」，在壓力或疲勞時最容易出狀況`,'避免只用優勢模式應付所有情境，彈性才是成熟的表現','本結果反映目前的偏好與習慣，會隨經驗與階段改變'],
+advice:cur.id==='career'?['找一份同時包含前兩類元素的實習、社團或專案驗證興趣','訪談一位正在做目標工作的前輩，確認日常與你的想像是否一致','先補強目標方向最需要的一項技能，再談轉換跑道']:cur.id==='love'?['把你的需求排序直接告訴伴侶，不要期待對方用猜的','吵架時先確認：是事件本身，還是核心需求沒被滿足？','每季和伴侶做一次「關係盤點」，聊聊彼此的滿意度']:['針對弱項維度，每天做一個 5 分鐘小練習（命名情緒、深呼吸、先聽後說）','情緒上頭時先離開現場 10 分鐘再回應，避免說出無法收回的話','記錄一週的情緒日記，找出你最常出現的觸發點']};
+}
+
+/* ============ report render ============ */
+function renderReport(r){
+/* 報告編號與完成日期只在第一次產生時建立，重看歷史報告時沿用已保存的值 */
+const _changed=ensureReportMeta(r);
+if(_changed&&history.includes(r))saveHistory();
+const no=r.reportNo;
+$('#resultBox').innerHTML=`<div class="report">
+<div class="report-top"><div class="rno">測驗報告 · REPORT NO. ${no}</div><h2>${r.headline}</h2><p>${r.testTitle} ｜ 完成日期：${r.completedDate}${r.count?` ｜ 本次作答 ${r.count} 題（${r.tier||'標準版'}）`:''}</p></div>
+<div class="report-body">
+<div class="score-row"><div class="big-score"><b>${r.score}</b><span>${r.scoreLabel}</span></div><div style="flex:1;min-width:260px"><div style="font-weight:800;margin-bottom:8px">${r.barsTitle}</div>${r.bars}</div></div>
+<h3>結果摘要</h3><p>${r.summary}</p>
+<h3>深度分析</h3><p>${r.detail}</p>
+<div class="two"><div class="box"><h4>✅ 優勢表現</h4><ul>${r.strengths.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="box"><h4>⚠ 需要留意</h4><ul>${r.watch.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+<h3>行動建議</h3><div class="box"><ul>${r.advice.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<h3>結果代碼（分享與比較用）</h3>
+<div class="codebox"><code>${r.code}</code><button class="btn" onclick="copyText('${r.code}','代碼已複製')">複製代碼</button><span style="font-size:13px;color:var(--muted)">把代碼給朋友，到「結果比較」頁面貼上即可並排對照。</span></div>
+<p style="font-size:12.5px;color:var(--muted);margin-top:18px">本報告由 MindLab 心理測量中心自動產生，題目與常模為本站自編，僅供娛樂與自我探索，不構成醫療或臨床診斷。</p>
+</div></div>`;
+}
+function copyText(txt,msg){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(msg||'已複製'));else toast(txt);}
+$('#btnCopyResult').onclick=()=>{if(!lastResult)return;copyText(`我的結果：${lastResult.headline}（代碼 ${lastResult.code}）— ${lastResult.summary}`,'結果摘要已複製，去貼給朋友吧');};
+$('#btnDownload').onclick=()=>{if(!lastResult)return;const r=lastResult;ensureReportMeta(r);const txt=`MindLab 心理測量中心 — 測驗報告\n報告編號：${r.reportNo||''}\n完成日期：${r.completedDate||''}\n測驗：${r.testTitle}\n結果：${r.headline}\n結果代碼：${r.code}\n\n\n${r.summary}\n\n\n${r.detail}\n\n\n${r.strengths.map(x=>'・'+x).join('\n')}\n\n\n${r.watch.map(x=>'・'+x).join('\n')}\n\n\n${r.advice.map(x=>'・'+x).join('\n')}\n\n※ 僅供娛樂與自我探索，非專業診斷。`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='MindLab報告-'+r.code+'.txt';a.click();toast('報告已下載');};
+$('#btnAgain').onclick=()=>{if(lastResult)openSetup(lastResult.id);};
+$('#btnHome2').onclick=()=>show('home');
+
+/* ============ history ============ */
+function renderHistory(){
+$('#histBox').innerHTML=history.length?`<table class="hist"><tr><th>測驗</th><th>結果</th><th>代碼</th><th></th></tr>${history.map(h=>`<tr><td>${h.testTitle}<br><span style="font-size:12.5px;color:var(--muted)">${h.completedDate||''}${h.reportNo?' · '+h.reportNo:''}</span></td><td><b>${h.headline}</b></td><td><code>${h.code}</code></td><td><button class="btn ghost" style="padding:6px 12px" onclick="viewHist('${h.id}')">查看</button></td></tr>`).join('')}</table>`
+:`<div class="empty">你還沒有完成任何測驗。<br><button class="btn" style="margin-top:12px" onclick="show('home')">去做第一個測驗 →</button></div>`;
+}
+function viewHist(id){const r=history.find(h=>h.id===id);if(r){lastResult=r;renderReport(r);show('result');}}
+
+/* ============ compare ============ */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function parseCode(c){
+c=(c||'').trim().toUpperCase();if(!c)return null;
+const map={MBTI:'MBTI 16 型人格',IQ:'智力測驗 IQ',EQ:'情緒智商 EQ',LOVE:'愛情類型',JOB:'職業適性',STR:'壓力指數'};
+const parts=c.split('-');
+if(!map[parts[0]])return null;
+const num=(v,lo,hi)=>/^\d+$/.test(v||'')&&+v>=lo&&+v<=hi;
+let ok=false;
+/* 依各測驗實際產生的代碼格式逐項驗證明細，格式對但內容不存在的假代碼一律拒絕 */
+if(parts[0]==='MBTI')ok=parts.length===3&&!!MBTI_TYPES[parts[1]]&&num(parts[2],0,100);
+else if(parts[0]==='IQ')ok=parts.length===3&&num(parts[1],70,140)&&num(parts[2],0,150);
+else if(parts[0]==='EQ'){
+if(parts.length===3&&/^[A-Z]{8}$/.test(parts[1]||'')&&num(parts[2],0,100)){
+const chunks=[parts[1].slice(0,2),parts[1].slice(2,4),parts[1].slice(4,6),parts[1].slice(6,8)];
+ok=['AW','MA','EM','SO'].every(x=>chunks.includes(x));
+}
+}
+else if(parts[0]==='LOVE')ok=parts.length===2&&!!LOVE_DESC[parts[1].toLowerCase()];
+else if(parts[0]==='JOB')ok=parts.length===2&&/^[RIASEC]{2}$/.test(parts[1]||'')&&parts[1][0]!==parts[1][1];
+else if(parts[0]==='STR')ok=parts.length===2&&num(parts[1],0,100);
+if(!ok)return null;
+return {kind:map[parts[0]],raw:c,detail:parts.slice(1).join('-')};
+}
+$('#btnCmp').onclick=()=>{
+const a=parseCode($('#cmpA').value),b=parseCode($('#cmpB').value);
+if(!a||!b){$('#cmpOut').innerHTML=`<div class="empty" style="margin-top:14px">代碼格式不正確或內容不存在（例如 MBTI 類型、EQ／IQ／壓力分數超出可能範圍），請確認是從報告頁複製的完整代碼（例如 MBTI-INTJ-84）。</div>`;return;}
+const same=a.kind===b.kind;
+$('#cmpOut').innerHTML=`<div class="cmp-grid">
+<div class="box"><h4>👤 我的結果</h4><p style="margin:0"><b>${esc(a.kind)}</b><br>代碼：<code>${esc(a.raw)}</code><br>結果明細：${esc(a.detail||'—')}</p></div>
+<div class="box"><h4>👥 朋友的結果</h4><p style="margin:0"><b>${esc(b.kind)}</b><br>代碼：<code>${esc(b.raw)}</code><br>結果明細：${esc(b.detail||'—')}</p></div></div>
+<div class="box" style="margin-top:14px"><h4>🔍 比較解析</h4><p style="margin:0;font-size:14.5px">${same?`你們做的是同一套「${esc(a.kind)}」，可以直接對照結果明細：相同代表你們在這個面向上非常接近；不同則代表風格互補，適合互相學習對方的做法。建議把兩份完整報告並排看，特別比較「需要留意」的部分，往往能解釋你們相處時的摩擦點。`:`你們做的是不同測驗（${esc(a.kind)} vs ${esc(b.kind)}），分數不能直接相比。想真正比較，請兩人都完成同一套測驗後，再用代碼對照。`}</p></div>`;
+};
+</script>
+</body>
+</html>
