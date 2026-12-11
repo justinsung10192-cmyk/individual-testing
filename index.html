@@ -128,6 +128,14 @@ nav.main button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:6px 13px;font-weight:500;font-size:13.5px;cursor:pointer}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.card-person-picker{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px 14px;background:var(--surface2);border-radius:8px;flex-wrap:wrap}
+.cp-preview{width:62px;height:76px;background:var(--surface);border:1px solid var(--line);border-radius:8px;flex:none}
+.cp-main{flex:1;min-width:230px}
+.cp-title{font-weight:700;font-size:14.5px}
+.cp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.cp-label{font-size:13.5px;color:var(--muted);width:44px;flex:none}
+.cp-opts{display:flex;gap:6px;flex-wrap:wrap}
+.cp-hint{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.55}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
@@ -557,7 +565,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <div class="grid" id="testGrid"></div>
 <div class="load-more-row" id="testMoreRow"></div>
 <div class="sec-title"><h2>和朋友比一比</h2></div>
-<p style="color:var(--muted);font-size:14.5px;max-width:600px;margin:6px 0 0">每份結果都會有一組代碼，像是 MBTI-INTJ-84。結果頁有「分享結果」可以傳連結給朋友（朋友打開連結會自動帶入你的代碼）、「限動圖卡」可以把結果做成直式圖片：測驗結果會形象化成一個人物角色（小遊戲則是遊戲場景），圖上有 QR code 和網址，朋友掃描就能開始測驗；分享時會連同連結一起傳，裝置不支援時會下載圖卡並複製連結，發到限動後在 Instagram 加連結貼紙貼上即可；也可以把代碼傳給朋友，再到「結果比較」貼上兩個人的代碼並排看。不用註冊。</p>
+<p style="color:var(--muted);font-size:14.5px;max-width:600px;margin:6px 0 0">每份結果都會有一組代碼，像是 MBTI-INTJ-84。結果頁有「分享結果」可以傳連結給朋友（朋友打開連結會自動帶入你的代碼）、「限動圖卡」可以把結果做成直式圖片：測驗結果會形象化成一個人物角色（小遊戲則是遊戲場景），圖上有 QR code 和網址，朋友掃描就能開始測驗，圖卡人物還可以在結果頁選年齡層和性別，選了會記住；分享時會連同連結一起傳，裝置不支援時會下載圖卡並複製連結，發到限動後在 Instagram 加連結貼紙貼上即可；也可以把代碼傳給朋友，再到「結果比較」貼上兩個人的代碼並排看。不用註冊。</p>
 </div>
 
 <div class="home-panel" id="panel-friend" role="tabpanel">
@@ -658,6 +666,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <button class="btn ghost" id="btnAgain">再做一次</button>
 <button class="btn ghost" id="btnHome2">回首頁</button>
 </div>
+<div id="resultCardPersonPicker"></div>
 </section>
 
 <section id="view-friend" class="view"><div id="friendBox"></div></section>
@@ -3959,10 +3968,92 @@ function dConfetti(ctx,seed,n,yMax){const rnd=cRand(seed);const cols=['#ff7a59',
 function dStars(ctx,seed,n,c){const rnd=cRand(seed);for(let i=0;i<(n||16);i++)dSpark(ctx,100+rnd()*880,300+rnd()*520,10+rnd()*16,c||'#ffffff');}
 function dCrowd(ctx,y,seed,alpha){const rnd=cRand(seed);for(let i=0;i<7;i++){const x=130+i*140+(rnd()*40-20),r=44+rnd()*16;ctx.globalAlpha=alpha||0.5;cCirc(ctx,x,y,r,'#54677d');cEll(ctx,x,y+r*1.55,r*1.35,r*1.05,'#54677d');}ctx.globalAlpha=1;}
 
-/* --- 人物角色：姿勢／表情／服裝／配件依結果變化 --- */
+/* --- 分享圖卡人物：年齡層／性別選擇（只存這台裝置，產生圖卡時套用；不選也能直接分享） --- */
+const CARD_PERSON_KEY='findmyself-card-person-v1';
+const CARD_AGES=[['kid','小孩'],['teen','青少年'],['young','青年'],['middle','中年'],['elder','長輩']];
+const CARD_GENDERS=[['none','不指定'],['male','男'],['female','女']];
+function cardPersonPref(){
+let p=null;try{p=JSON.parse(localStorage.getItem(CARD_PERSON_KEY)||'null');}catch(e){}
+const age=CARD_AGES.some(function(a){return a[0]===(p&&p.age);})?p.age:'young';
+const gender=CARD_GENDERS.some(function(g){return g[0]===(p&&p.gender);})?p.gender:'none';
+return {age:age,gender:gender};
+}
+function setCardPersonPref(patch){
+const p=Object.assign(cardPersonPref(),patch||{});
+try{localStorage.setItem(CARD_PERSON_KEY,JSON.stringify(p));}catch(e){}
+syncCardPersonPickers();
+}
+function cardPersonPickerHTML(){
+const p=cardPersonPref();
+function row(label,attr,opts,cur){
+return '<div class="cp-row"><span class="cp-label">'+label+'</span><span class="cp-opts">'+opts.map(function(o){
+return '<button type="button" class="chip'+(o[0]===cur?' on':'')+'" data-'+attr+'="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'">'+o[1]+'</button>';
+}).join('')+'</span></div>';
+}
+return '<div class="card-person-picker"><canvas class="cp-preview" width="184" height="224" aria-hidden="true"></canvas><div class="cp-main">'
++'<div class="cp-title">圖卡人物</div>'
++row('年齡層','cp-age',CARD_AGES,p.age)
++row('性別','cp-gender',CARD_GENDERS,p.gender)
++'<div class="cp-hint">限動圖卡裡的人物會照這個樣子畫，左邊小圖即時預覽。選擇只存在這台裝置，下次自動套用；不選也能直接分享。</div>'
++'</div></div>';
+}
+function drawCardPersonPreview(cv){
+if(!cv||!cv.getContext)return;
+const ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);
+const look=personLook('card-preview','#2e9e6b');
+drawPerson(ctx,Object.assign({},look,{x:86,ground:212,h:188,pose:'wave',expr:'grin'}));
+cv.dataset.cpDrawn='1';
+}
+function syncCardPersonPickers(){
+const p=cardPersonPref();
+document.querySelectorAll('[data-cp-age]').forEach(function(b){const on=b.getAttribute('data-cp-age')===p.age;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+document.querySelectorAll('[data-cp-gender]').forEach(function(b){const on=b.getAttribute('data-cp-gender')===p.gender;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+document.querySelectorAll('.cp-preview').forEach(drawCardPersonPreview);
+}
+document.addEventListener('click',function(e){
+const t=(e.target&&e.target.closest)?e.target.closest('[data-cp-age],[data-cp-gender]'):null;
+if(!t)return;
+if(t.hasAttribute('data-cp-age'))setCardPersonPref({age:t.getAttribute('data-cp-age')});
+else setCardPersonPref({gender:t.getAttribute('data-cp-gender')});
+});
+/* 動態產生的分享區（社群測驗／小遊戲結果）一出現就補畫預覽小圖 */
+if(window.MutationObserver&&document.body){
+new MutationObserver(function(){
+const fresh=document.querySelector('.cp-preview:not([data-cp-drawn])');
+if(fresh)syncCardPersonPickers();
+}).observe(document.body,{childList:true,subtree:true});
+}
+
+/* --- 人物角色：姿勢／表情／服裝／配件依結果變化（再疊上使用者選的年齡層／性別） --- */
 const SKIN_TONES=['#ffd9b3','#f7c491','#e8a97e','#c97e52'];
 const HAIR_COLORS=['#3a2a20','#5b3a24','#23231f','#7a4a26','#4a4a52'];
-function personLook(seed,shirt,pants){const h=hashStr(seed);return {skin:SKIN_TONES[h%4],hair:HAIR_COLORS[h%5],hairStyle:['cap','bun','spiky','long'][h%4],shirt:shirt,pants:pants||'#3d4a63'};}
+function personLook(seed,shirt,pants,who){
+const h=hashStr(seed);
+/* who='other' 是場景裡的第二個人，維持中性青年外觀；主要人物跟隨使用者選擇 */
+const pref=(who==='other')?{age:'young',gender:'none'}:cardPersonPref();
+const age=pref.age,gender=pref.gender;
+let hair=HAIR_COLORS[h%5],hairStyle;
+if(gender==='female')hairStyle=(age==='kid')?'pigtails':(age==='elder'?'bun':(h%2?'long':'bun'));
+else if(gender==='male')hairStyle=(age==='elder')?'bald':(age==='middle'?'recede':(h%2?'spiky':'cap'));
+else hairStyle=(age==='elder')?'bun':['cap','bun','spiky','long'][h%4];
+if(age==='elder')hair='#e9e6de';
+else if(age==='middle')hair=(h%2)?'#5d5248':'#7a6a58';
+const look={skin:SKIN_TONES[h%4],hair:hair,hairStyle:hairStyle,shirt:shirt,pants:pants||'#3d4a63',age:age,gender:gender};
+look.hScale={kid:0.72,teen:0.9,young:1,middle:0.97,elder:0.88}[age];
+look.headR={kid:0.265,teen:0.225,young:0.205,middle:0.205,elder:0.215}[age];
+look.hipR=(age==='kid')?0.29:0.335;
+look.belly=(age==='middle')?1.22:(age==='elder'?1.1:1);
+look.beard=(gender==='male')&&(age==='young'||age==='middle'||age==='elder');
+look.beardLen=(age==='elder')?1.25:(age==='middle'?1:0.55);
+look.skirt=(gender==='female');
+look.shorts=(age==='kid')&&(gender!=='female');
+look.wrinkles=(age==='elder')?2:(age==='middle'?1:0);
+look.ageGlasses=(age==='elder');
+look.blushAge=(age==='kid');
+look.hoodie=(age==='teen');
+look.collar=(age==='middle'||age==='elder');
+return look;
+}
 const POSES={
 down:{l:[[-0.10,0.20],[-0.14,0.40]],r:[[0.10,0.20],[0.14,0.40]]},
 wave:{l:[[-0.10,0.20],[-0.14,0.40]],r:[[0.26,-0.14],[0.30,-0.40]]},
@@ -3982,8 +4073,8 @@ highfiveL:{l:[[-0.28,-0.22],[-0.36,-0.46]],r:[[0.10,0.20],[0.14,0.40]]},
 cover:{l:[[-0.24,0.05],[-0.10,-0.16]],r:[[0.24,0.05],[0.10,-0.16]]}
 };
 function drawPerson(ctx,o){
-const h=o.h||520,x=o.x,g=o.ground,skin=o.skin||'#ffd9b3',hair=o.hair||'#3a2a20',shirt=o.shirt||'#2e9e6b',pants=o.pants||'#3d4a63';
-const hr=h*0.205,headCy=g-h+hr+(o.slump?h*0.045:0),neckY=headCy+hr*0.8,shY=neckY+h*0.055,hipY=g-h*0.335,shW=h*0.185;
+const h=(o.h||520)*(o.hScale||1),x=o.x,g=o.ground,skin=o.skin||'#ffd9b3',hair=o.hair||'#3a2a20',shirt=o.shirt||'#2e9e6b',pants=o.pants||'#3d4a63';
+const hr=h*(o.headR||0.205),headCy=g-h+hr+(o.slump?h*0.045:0)+(o.age==='elder'?h*0.03:0),neckY=headCy+hr*0.8,shY=neckY+h*0.055,hipY=g-h*(o.hipR||0.335),shW=h*0.185*(o.gender==='male'?1.07:(o.gender==='female'?0.96:1));
 cEll(ctx,x,g+10,h*0.3,h*0.045,'rgba(0,0,0,0.16)');
 /* 腿 */
 const legW=h*0.088;
@@ -3992,8 +4083,9 @@ if(o.legs==='run'){knees=[[x-h*0.16,g-h*0.2],[x+h*0.2,g-h*0.16]];feet=[[x-h*0.3,
 else if(o.legs==='jump'){knees=[[x-h*0.2,g-h*0.18],[x+h*0.2,g-h*0.18]];feet=[[x-h*0.14,g-h*0.02],[x+h*0.14,g-h*0.02]];}
 else if(o.legs==='wide'){knees=[[x-h*0.15,g-h*0.17],[x+h*0.15,g-h*0.17]];feet=[[x-h*0.2,g-8],[x+h*0.2,g-8]];}
 else{knees=[[x-h*0.1,g-h*0.17],[x+h*0.1,g-h*0.17]];feet=[[x-h*0.12,g-8],[x+h*0.12,g-8]];}
+const legColor=(o.skirt||o.shorts)?skin:pants;
 [[x-h*0.085,hipY,knees[0],feet[0]],[x+h*0.085,hipY,knees[1],feet[1]]].forEach(function(L){
-cLine(ctx,L[0],L[1],L[2][0],L[2][1],legW,pants);cLine(ctx,L[2][0],L[2][1],L[3][0],L[3][1],legW*0.86,pants);
+cLine(ctx,L[0],L[1],L[2][0],L[2][1],legW,legColor);cLine(ctx,L[2][0],L[2][1],L[3][0],L[3][1],legW*0.86,legColor);
 cEll(ctx,L[3][0]+h*0.02,L[3][1]+4,h*0.075,h*0.032,o.shoe||'#23231f');});
 /* 長髮先畫在身體後 */
 if(o.hairStyle==='long'){cRR(ctx,x-hr*1.02,headCy-hr*0.7,hr*2.04,h*0.42,hr*0.8,hair);}
@@ -4011,7 +4103,16 @@ const handL=arm('l',x-shW),handR=arm('r',x+shW);
 /* 軀幹 */
 ctx.fillStyle=shirt;ctx.beginPath();
 ctx.moveTo(x-shW-h*0.045,shY);ctx.quadraticCurveTo(x,shY-h*0.05,x+shW+h*0.045,shY);
-ctx.lineTo(x+h*0.165,hipY+h*0.03);ctx.quadraticCurveTo(x,hipY+h*0.075,x-h*0.165,hipY+h*0.03);ctx.closePath();ctx.fill();
+const belly=o.belly||1;
+ctx.lineTo(x+h*0.165*belly,hipY+h*0.03);ctx.quadraticCurveTo(x,hipY+h*0.075,x-h*0.165*belly,hipY+h*0.03);ctx.closePath();ctx.fill();
+/* 年齡／性別服裝：裙裝（長度依年齡）、小孩短褲、青少年連帽上衣口袋、中年／長輩領口 */
+if(o.skirt){const sb=g-h*({kid:0.20,teen:0.175,young:0.17,middle:0.145,elder:0.10}[o.age]||0.17);
+ctx.fillStyle=pants;ctx.beginPath();ctx.moveTo(x-h*0.155,hipY-h*0.02);ctx.lineTo(x+h*0.155,hipY-h*0.02);ctx.lineTo(x+h*0.24,sb);ctx.quadraticCurveTo(x,sb+h*0.04,x-h*0.24,sb);ctx.closePath();ctx.fill();
+ctx.fillStyle='rgba(255,255,255,0.22)';ctx.beginPath();ctx.moveTo(x-h*0.225,sb-h*0.028);ctx.lineTo(x+h*0.225,sb-h*0.028);ctx.lineTo(x+h*0.24,sb);ctx.quadraticCurveTo(x,sb+h*0.04,x-h*0.24,sb);ctx.closePath();ctx.fill();}
+if(o.shorts){cRR(ctx,x-h*0.175,hipY-h*0.035,h*0.35,h*0.13,h*0.045,pants);}
+if(o.hoodie&&!o.suit&&!o.apron){cRR(ctx,x-h*0.105,hipY-h*0.115,h*0.21,h*0.1,h*0.03,'rgba(0,0,0,0.14)');
+cLine(ctx,x-h*0.035,shY+h*0.03,x-h*0.045,shY+h*0.11,h*0.014,'rgba(255,255,255,0.85)');cLine(ctx,x+h*0.035,shY+h*0.03,x+h*0.045,shY+h*0.11,h*0.014,'rgba(255,255,255,0.85)');}
+if(o.collar&&!o.suit&&!o.tie&&!o.apron){cPoly(ctx,[[x-h*0.055,shY+h*0.005],[x+h*0.055,shY+h*0.005],[x,shY+h*0.085]],'rgba(255,255,255,0.75)');}
 if(o.stripe){cRR(ctx,x-h*0.165,hipY-h*0.02,h*0.33,h*0.045,10,o.stripe);}
 if(o.suit){cPoly(ctx,[[x-h*0.075,shY+4],[x+h*0.075,shY+4],[x,hipY-h*0.1]],'#ffffff');cLine(ctx,x-h*0.075,shY+4,x-h*0.02,hipY-h*0.06,7,'rgba(0,0,0,0.25)');cLine(ctx,x+h*0.075,shY+4,x+h*0.02,hipY-h*0.06,7,'rgba(0,0,0,0.25)');}
 if(o.tie){cPoly(ctx,[[x-13,shY+8],[x+13,shY+8],[x+8,shY+h*0.2],[x,shY+h*0.26],[x-8,shY+h*0.2]],o.tie);cCirc(ctx,x,shY+10,13,o.tie);}
@@ -4032,7 +4133,23 @@ const hs=o.hairStyle||'cap';
 if(hs==='bun'){cCirc(ctx,x,headCy-hr*1.02,hr*0.42,hair);ctx.fillStyle=hair;ctx.beginPath();ctx.arc(x,headCy-hr*0.12,hr*1.0,Math.PI*1.02,Math.PI*1.98);ctx.quadraticCurveTo(x,headCy-hr*0.72,x-hr,headCy-hr*0.12);ctx.fill();}
 else if(hs==='spiky'){for(let i=-2;i<=2;i++)cPoly(ctx,[[x+i*hr*0.38-hr*0.24,headCy-hr*0.62],[x+i*hr*0.38,headCy-hr*1.32],[x+i*hr*0.38+hr*0.24,headCy-hr*0.62]],hair);ctx.fillStyle=hair;ctx.beginPath();ctx.arc(x,headCy-hr*0.18,hr*0.99,Math.PI,0);ctx.quadraticCurveTo(x,headCy-hr*0.66,x-hr*0.99,headCy-hr*0.18);ctx.fill();}
 else if(hs==='long'){ctx.fillStyle=hair;ctx.beginPath();ctx.arc(x,headCy-hr*0.1,hr*1.02,Math.PI*0.98,Math.PI*2.02);ctx.quadraticCurveTo(x+hr*0.4,headCy-hr*0.55,x,headCy-hr*0.42);ctx.quadraticCurveTo(x-hr*0.4,headCy-hr*0.55,x-hr*1.02,headCy-hr*0.1);ctx.fill();}
+else if(hs==='pigtails'){ctx.fillStyle=hair;ctx.beginPath();ctx.arc(x,headCy-hr*0.14,hr*1.01,Math.PI,0);ctx.quadraticCurveTo(x,headCy-hr*0.5,x-hr*1.01,headCy-hr*0.14);ctx.fill();
+cCirc(ctx,x-hr*1.05,headCy+hr*0.3,hr*0.44,hair);cCirc(ctx,x+hr*1.05,headCy+hr*0.3,hr*0.44,hair);
+cCirc(ctx,x-hr*0.92,headCy-hr*0.08,hr*0.15,'#ff6b9d');cCirc(ctx,x+hr*0.92,headCy-hr*0.08,hr*0.15,'#ff6b9d');
+cPoly(ctx,[[x+hr*0.5,headCy-hr*0.92],[x+hr*0.86,headCy-hr*1.12],[x+hr*0.86,headCy-hr*0.72]],'#ff6b9d');
+cPoly(ctx,[[x+hr*0.5,headCy-hr*0.92],[x+hr*0.16,headCy-hr*1.12],[x+hr*0.16,headCy-hr*0.72]],'#ff8fa3');
+cCirc(ctx,x+hr*0.5,headCy-hr*0.92,hr*0.13,'#ffc93c');}
+else if(hs==='recede'){ctx.fillStyle=hair;ctx.beginPath();ctx.arc(x,headCy-hr*0.34,hr*0.99,Math.PI*1.04,Math.PI*1.96);ctx.quadraticCurveTo(x,headCy-hr*0.86,x-hr*0.95,headCy-hr*0.46);ctx.fill();
+cEll(ctx,x-hr*0.92,headCy-hr*0.18,hr*0.22,hr*0.42,hair);cEll(ctx,x+hr*0.92,headCy-hr*0.18,hr*0.22,hr*0.42,hair);}
+else if(hs==='bald'){cEll(ctx,x-hr*0.9,headCy-hr*0.02,hr*0.26,hr*0.52,hair);cEll(ctx,x+hr*0.9,headCy-hr*0.02,hr*0.26,hr*0.52,hair);
+ctx.strokeStyle=hair;ctx.lineWidth=hr*0.05;[-0.3,0,0.3].forEach(function(dx){ctx.beginPath();ctx.moveTo(x+dx*hr-hr*0.16,headCy-hr*0.94);ctx.quadraticCurveTo(x+dx*hr,headCy-hr*1.04,x+dx*hr+hr*0.2,headCy-hr*0.92);ctx.stroke();});}
 else{ctx.fillStyle=hair;ctx.beginPath();ctx.arc(x,headCy-hr*0.14,hr*1.01,Math.PI,0);ctx.quadraticCurveTo(x+hr*0.55,headCy-hr*0.52,x,headCy-hr*0.44);ctx.quadraticCurveTo(x-hr*0.6,headCy-hr*0.58,x-hr*1.01,headCy-hr*0.14);ctx.fill();}
+if(o.gender==='female'&&(o.age==='teen'||o.age==='young')){/* 小花髮夾 */
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2;cCirc(ctx,x+hr*0.64+Math.cos(a)*hr*0.11,headCy-hr*0.58+Math.sin(a)*hr*0.11,hr*0.1,'#ff8fa3');}
+cCirc(ctx,x+hr*0.64,headCy-hr*0.58,hr*0.09,'#ffc93c');}
+/* 鬍子（青年短鬍／中年整鬍／長輩白長鬍），嘴巴留一塊膚色再畫表情 */
+if(o.beard){cEll(ctx,x,headCy+hr*0.62,hr*0.8,hr*0.52*(o.beardLen||1),hair);
+cEll(ctx,x,headCy+hr*0.47,hr*0.44,hr*0.31,skin);}
 /* 表情 */
 const ex=hr*0.37,ey=headCy+hr*0.08,expr=o.expr||'happy';
 ctx.lineCap='round';
@@ -4061,8 +4178,14 @@ else if(expr==='sleep'){cEll(ctx,x,my,hr*0.1,hr*0.13,'#8a4a2b');}
 else if(expr==='tired'||expr==='dizzy'){cLine(ctx,x-hr*0.16,my,x+hr*0.16,my,hr*0.07,'#8a4a2b');}
 else if(expr==='o'){cEll(ctx,x,my,hr*0.14,hr*0.18,'#8a3b2b');}
 else{ctx.beginPath();ctx.arc(x,my-hr*0.14,hr*0.28,Math.PI*0.18,Math.PI*0.82);ctx.stroke();}
-if(o.blush||expr==='love'){cEll(ctx,x-hr*0.62,headCy+hr*0.42,hr*0.17,hr*0.1,'rgba(255,130,150,0.55)');cEll(ctx,x+hr*0.62,headCy+hr*0.42,hr*0.17,hr*0.1,'rgba(255,130,150,0.55)');}
-if(o.glasses){ctx.strokeStyle='#2b2b33';ctx.lineWidth=hr*0.06;cCirc(ctx,x-ex,ey,hr*0.3,'rgba(255,255,255,0.14)');ctx.beginPath();ctx.arc(x-ex,ey,hr*0.3,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x+ex,ey,hr*0.3,0,7);ctx.stroke();cLine(ctx,x-ex+hr*0.3,ey-hr*0.05,x+ex-hr*0.3,ey-hr*0.05,hr*0.06,'#2b2b33');cLine(ctx,x-ex-hr*0.3,ey-hr*0.08,x-hr*0.98,ey-hr*0.16,hr*0.055,'#2b2b33');cLine(ctx,x+ex+hr*0.3,ey-hr*0.08,x+hr*0.98,ey-hr*0.16,hr*0.055,'#2b2b33');}
+if(o.wrinkles){ctx.strokeStyle='rgba(140,95,60,0.55)';ctx.lineWidth=hr*0.04;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(x-hr*0.4,headCy-hr*0.33);ctx.quadraticCurveTo(x,headCy-hr*0.43,x+hr*0.4,headCy-hr*0.33);ctx.stroke();
+if(o.wrinkles>1){[-1,1].forEach(function(sx){
+cLine(ctx,x+sx*hr*0.56,ey-hr*0.05,x+sx*hr*0.7,ey-hr*0.13,hr*0.04,'rgba(140,95,60,0.55)');
+cLine(ctx,x+sx*hr*0.56,ey+hr*0.08,x+sx*hr*0.7,ey+hr*0.14,hr*0.04,'rgba(140,95,60,0.55)');
+ctx.beginPath();ctx.arc(x+sx*hr*0.34,my+hr*0.05,hr*0.2,sx>0?-0.5:Math.PI-0.9,sx>0?0.9:Math.PI+0.5);ctx.stroke();});}}
+if(o.blush||o.blushAge||expr==='love'){cEll(ctx,x-hr*0.62,headCy+hr*0.42,hr*0.17,hr*0.1,'rgba(255,130,150,0.55)');cEll(ctx,x+hr*0.62,headCy+hr*0.42,hr*0.17,hr*0.1,'rgba(255,130,150,0.55)');}
+if(o.glasses||o.ageGlasses){ctx.strokeStyle='#2b2b33';ctx.lineWidth=hr*0.06;cCirc(ctx,x-ex,ey,hr*0.3,'rgba(255,255,255,0.14)');ctx.beginPath();ctx.arc(x-ex,ey,hr*0.3,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x+ex,ey,hr*0.3,0,7);ctx.stroke();cLine(ctx,x-ex+hr*0.3,ey-hr*0.05,x+ex-hr*0.3,ey-hr*0.05,hr*0.06,'#2b2b33');cLine(ctx,x-ex-hr*0.3,ey-hr*0.08,x-hr*0.98,ey-hr*0.16,hr*0.055,'#2b2b33');cLine(ctx,x+ex+hr*0.3,ey-hr*0.08,x+hr*0.98,ey-hr*0.16,hr*0.055,'#2b2b33');}
 if(o.sweat)dSweat(ctx,x+hr*1.25,headCy-hr*0.35,hr*0.34);
 if(o.headphones){ctx.strokeStyle='#2b2b33';ctx.lineWidth=hr*0.13;ctx.beginPath();ctx.arc(x,headCy-hr*0.05,hr*1.12,Math.PI*1.05,Math.PI*1.95);ctx.stroke();cRR(ctx,x-hr*1.28,headCy-hr*0.32,hr*0.34,hr*0.72,hr*0.16,'#ff7a59');cRR(ctx,x+hr*0.94,headCy-hr*0.32,hr*0.34,hr*0.72,hr*0.16,'#ff7a59');}
 if(o.cap){ctx.fillStyle=o.cap;ctx.beginPath();ctx.arc(x,headCy-hr*0.42,hr*1.04,Math.PI,0);ctx.closePath();ctx.fill();cEll(ctx,x+hr*0.95,headCy-hr*0.42,hr*0.55,hr*0.13,o.cap);}
@@ -4071,7 +4194,7 @@ if(o.partyHat){cPoly(ctx,[[x-hr*0.42,headCy-hr*0.78],[x+hr*0.42,headCy-hr*0.78],
 return {head:{x:x,y:headCy,r:hr},shY:shY,hipY:hipY,handL:handL,handR:handR,hold:{x:x,y:shY+h*0.38},h:h};
 }
 function drawLying(ctx,o){
-const x=o.x,y=o.y,s=o.s||1,skin=o.skin||'#ffd9b3',hair=o.hair||'#3a2a20';
+const x=o.x,y=o.y,s=(o.s||1)*(o.age==='kid'?0.85:(o.age==='teen'?0.95:1)),skin=o.skin||'#ffd9b3',hair=o.hair||'#3a2a20';
 /* 沙發／床 */
 cRR(ctx,x-430*s,y-120*s,860*s,240*s,60*s,o.sofa||'#7fb3a3');
 cRR(ctx,x-430*s,y-190*s,190*s,220*s,55*s,o.sofa||'#7fb3a3');
@@ -4086,8 +4209,13 @@ if(o.blanket)cRR(ctx,x-60*s,y-112*s,330*s,128*s,46*s,o.blanket);
 const hx=x-300*s,hy=y-118*s,hr=92*s;
 cCirc(ctx,hx,hy,hr,skin);
 ctx.fillStyle=hair;ctx.beginPath();ctx.arc(hx-hr*0.18,hy-hr*0.14,hr*0.98,Math.PI*0.62,Math.PI*1.72);ctx.quadraticCurveTo(hx-hr*0.1,hy-hr*0.6,hx-hr*0.95,hy+hr*0.55);ctx.fill();
+if(o.gender==='female'&&(o.age==='elder'||o.hairStyle==='bun'))cCirc(ctx,hx-hr*0.82,hy-hr*0.72,hr*0.4,hair);
+if(o.gender==='female'&&o.age==='kid'){cCirc(ctx,hx-hr*0.7,hy-hr*0.85,hr*0.36,hair);cCirc(ctx,hx-hr*0.7,hy-hr*0.85,hr*0.14,'#ff6b9d');}
+if(o.gender==='female'&&o.hairStyle==='long')cEll(ctx,hx-hr*0.85,hy+hr*0.25,hr*0.42,hr*0.85,hair);
+if(o.beard)cEll(ctx,hx+hr*0.58,hy+hr*0.52,hr*0.46,hr*0.4*(o.beardLen||1),hair);
 ctx.strokeStyle='#2b2118';ctx.lineWidth=7*s;ctx.lineCap='round';
 ctx.beginPath();ctx.arc(hx+hr*0.3,hy-hr*0.08,hr*0.16,Math.PI*0.1,Math.PI*0.9);ctx.stroke();
+if(o.ageGlasses){ctx.strokeStyle='#2b2b33';ctx.lineWidth=6*s;ctx.beginPath();ctx.arc(hx+hr*0.3,hy-hr*0.05,hr*0.32,0,7);ctx.stroke();}
 cEll(ctx,hx+hr*0.42,hy+hr*0.38,hr*0.11,hr*0.14,'#8a4a2b');
 cEll(ctx,hx+hr*0.05,hy+hr*0.34,hr*0.18,hr*0.1,'rgba(255,130,150,0.5)');
 /* 手臂垂著 */
@@ -4099,6 +4227,9 @@ const hr=h*0.2,cy=ground-h+hr;
 cCirc(ctx,x,cy,hr,c);
 ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-h*0.24,ground);ctx.quadraticCurveTo(x-h*0.26,cy+hr*1.1,x,cy+hr*0.95);ctx.quadraticCurveTo(x+h*0.26,cy+hr*1.1,x+h*0.24,ground);ctx.closePath();ctx.fill();
 }
+
+/* 結果頁分享區的圖卡人物選擇器 */
+(function(){const el=document.getElementById('resultCardPersonPicker');if(el)el.innerHTML=cardPersonPickerHTML();syncCardPersonPickers();})();
 
 /* --- 心理測驗場景：結果形象化成人物 --- */
 function topDimOf(r){const p=String(r.code||'').split('-');return (p[1]||'').toLowerCase();}
@@ -4186,7 +4317,7 @@ chips=['壓力指數 '+idx,idx>=70?'需要好好休息':(idx>=40?'有點緊繃':
 break;}
 case 'attach':{
 scenePanel(ctx,['#ffe3ec','#e8f0ff'],'#cfe0d8',seed);
-if(dim==='secure'){dHouse(ctx,540,720,460,260,'#fff6ea','#e84a72');const look1=personLook('a'+seed,'#e84a72');drawPerson(ctx,Object.assign({},look1,{x:395,ground:955,h:500,pose:'reachR',expr:'love',blush:true}));const look2=personLook('b'+seed,'#3f7fbf');drawPerson(ctx,Object.assign({},look2,{x:685,ground:955,h:500,pose:'reachL',expr:'love',blush:true}));dHeart(ctx,540,470,54,'#ff3b6b');}
+if(dim==='secure'){dHouse(ctx,540,720,460,260,'#fff6ea','#e84a72');const look1=personLook('a'+seed,'#e84a72');drawPerson(ctx,Object.assign({},look1,{x:395,ground:955,h:500,pose:'reachR',expr:'love',blush:true}));const look2=personLook('b'+seed,'#3f7fbf',undefined,'other');drawPerson(ctx,Object.assign({},look2,{x:685,ground:955,h:500,pose:'reachL',expr:'love',blush:true}));dHeart(ctx,540,470,54,'#ff3b6b');}
 else if(dim==='anxious'){dHeart(ctx,250,520,40,'#ff8fa3');dHeart(ctx,835,500,34,'#ffb3c2');const res=person('#ff8fa3',{pose:'hold',expr:'worried',blush:true,sweat:true});dPhone(ctx,res.hold.x,res.hold.y-16,105,190,-0.08,'#ffe3ec');dBubble(ctx,810,660,215,105,'回我嘛…',42,'#c94f6d');}
 else if(dim==='avoidant'){cRR(ctx,640,380,300,575,16,'#b9c4ce');ctx.strokeStyle='#93a5b5';ctx.lineWidth=6;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(640,475+i*92);ctx.lineTo(940,475+i*92);ctx.stroke();}dHeart(ctx,790,520,42,'#ff8fa3');const look=personLook(r.code,'#54677d');drawPerson(ctx,Object.assign({},look,{x:400,ground:955,h:540,pose:'hug',expr:'calm'}));dBook(ctx,400,720,190,145,'#54677d');}
 else{dStars(ctx,seed,10,'#ffffff');const res=person('#b388ff',{pose:'shrug',expr:'dizzy',sweat:true});dHeart(ctx,250,560,44,'#ff5b7f');cText(ctx,'↔',835,580,96,'#7c5cbf',800);cText(ctx,'?',300,430,92,'#b388ff',800);}
@@ -4850,7 +4981,7 @@ break;}
 case 'charades':{
 scenePanel(ctx,['#ffe9f3','#eaffea'],'#d8e8d0',seed);
 const look1=personLook(id+'a','#ff6b9d');drawPerson(ctx,Object.assign({},look1,{x:380,ground:960,h:540,pose:'armsUp',expr:'grin',legs:'wide'}));
-const look2=personLook(id+'b','#4aa3df');drawPerson(ctx,Object.assign({},look2,{x:740,ground:960,h:520,pose:'think',expr:'o'}));
+const look2=personLook(id+'b','#4aa3df',undefined,'other');drawPerson(ctx,Object.assign({},look2,{x:740,ground:960,h:520,pose:'think',expr:'o'}));
 dBubble(ctx,380,405,300,120,'✕ 不准說話',46,'#c94f6d');
 dBubble(ctx,765,430,215,110,'是貓？',52,'#2c4a63');
 dStar(ctx,560,600,40,'#ffd166');
@@ -4882,7 +5013,7 @@ if(theme==='thisorthat'){cRR(ctx,215,520,170,440,20,'#4aa3df');cRR(ctx,695,520,1
 const shirts={classic:['#2e9e6b','#f28c3c'],couple:['#e84a72','#3f7fbf'],roommate:['#57b06e','#f2b04e'],thisorthat:['#4aa3df','#ff6b9d'],family:['#f28c3c','#e84a72'],bestie:['#ffc93c','#ff6b9d'],travel:['#2e9e6b','#4aa3df'],foodlover:['#f28c3c','#e84a4a'],gamer:['#57d9a3','#b388ff'],dream:['#7c9fd4','#b388ff']}[theme]||['#2e9e6b','#f28c3c'];
 const posePair=(theme==='bestie'||theme==='classic')?['highfiveR','highfiveL']:['reachR','reachL'];
 const look1=personLook('f1'+seed,shirts[0]);drawPerson(ctx,Object.assign({},look1,{x:368,ground:960,h:515,pose:posePair[0],expr:theme==='couple'?'love':'grin',blush:theme==='couple'}));
-const look2=personLook('f2'+seed,shirts[1]);drawPerson(ctx,Object.assign({},look2,{x:712,ground:960,h:515,pose:posePair[1],expr:theme==='couple'?'love':'grin',blush:theme==='couple'}));
+const look2=personLook('f2'+seed,shirts[1],undefined,'other');drawPerson(ctx,Object.assign({},look2,{x:712,ground:960,h:515,pose:posePair[1],expr:theme==='couple'?'love':'grin',blush:theme==='couple'}));
 if(theme==='gamer'){dController(ctx,430,855,135,'#23231f');dController(ctx,650,855,135,'#23231f');}
 /* 默契分數徽章 */
 const hasScore=meta.score!==undefined&&meta.score!==null;
@@ -5617,7 +5748,8 @@ friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 
 +'<button class="btn ghost" id="btnFriendShare">系統分享</button>'
 +'<button class="btn ghost" id="btnFriendCard">限動圖卡</button>'
 +'<button class="btn ghost" onclick="openFriendManage(\''+esc(id)+'\')">看排行榜與答案</button>'
-+'<button class="btn ghost" onclick="show(\'home\');switchHomeTab(\'friend\')">回首頁</button></div>';
++'<button class="btn ghost" onclick="show(\'home\');switchHomeTab(\'friend\')">回首頁</button></div>'
++cardPersonPickerHTML();
 document.getElementById('btnFriendShare').onclick=function(){shareTextLink(name+' 出了一份朋友默契測驗，你有多了解我？來猜猜看，排行榜等你來挑戰。',url);};
 document.getElementById('btnFriendCard').onclick=function(){shareCard('朋友默契測驗','你有多了解'+name+'？',['10 題猜猜看，猜對越多排名越前面','打開連結就能作答，不用註冊'],'朋友默契測驗.png',name+' 的朋友默契測驗，來挑戰排行榜',url,'掃描 QR code 來作答',{icon:(FRIEND_CARD_META[theme]||{}).icon,kicker:'社群測驗 · '+((FRIEND_CARD_META[theme]||{}).tag||'朋友默契'),itemTitle:FRIEND_THEMES[theme].name,desc:FRIEND_THEMES[theme].desc,scene:{type:'friend',theme:theme,creator:name}});};
 show('friend');
@@ -5820,7 +5952,8 @@ return '<div class="box" style="margin-top:10px"><p style="margin:0"><b>'+(i+1)+
 }).join('')
 +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="openFriendCreate(\'classic\')">我也要出題</button>'
 +'<button class="btn ghost" id="btnFriendResShare">分享結果</button><button class="btn ghost" id="btnFriendResCard">限動圖卡</button>'
-+'<button class="btn ghost" onclick="copyText(\''+url+'\',\'連結已複製\')">複製測驗連結</button><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>';
++'<button class="btn ghost" onclick="copyText(\''+url+'\',\'連結已複製\')">複製測驗連結</button><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>'
++cardPersonPickerHTML();
 document.getElementById('btnFriendResShare').onclick=function(){shareTextLink('我在'+p.creator+'的朋友默契測驗猜對 '+score+' / '+total+' 題，稱號「'+title+'」。換你來猜，排行榜見。',url);};
 document.getElementById('btnFriendResCard').onclick=function(){
 const themeKey=FRIEND_THEMES[p.theme]?p.theme:(Object.keys(FRIEND_THEMES).find(function(k){return FRIEND_THEMES[k].name===p.themeName;})||'classic');
@@ -5861,7 +5994,7 @@ let lastGameShareText='';
 let currentGameId='';
 function gameShareBtns(text){
 lastGameShareText=text;
-return '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" onclick="shareTextLink(\''+text.replace(/'/g,'')+'\',\'https://findmyself-testing.pages.dev/\')">分享結果</button><button class="btn ghost" onclick="gameStoryCard()">限動圖卡</button><button class="btn ghost" onclick="backToGames()">回遊戲列表</button></div>';
+return '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" onclick="shareTextLink(\''+text.replace(/'/g,'')+'\',\'https://findmyself-testing.pages.dev/\')">分享結果</button><button class="btn ghost" onclick="gameStoryCard()">限動圖卡</button><button class="btn ghost" onclick="backToGames()">回遊戲列表</button></div>'+cardPersonPickerHTML();
 }
 function gameStoryCard(){
 const t=lastGameShareText||'來玩無厘頭小遊戲，手機就能玩';
