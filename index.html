@@ -132,6 +132,12 @@ nav.main button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .quiz-nav{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
 .quiz-nav .sp{flex:1}
 .timer{font-variant-numeric:tabular-nums;font-weight:600}
+.iqfig{display:block;width:100%;max-width:340px;height:auto;margin:12px 0 4px}
+.iqfig.seq{max-width:470px}
+.opt .iqopt{width:78px;height:78px;flex:none;display:block}
+.opt .iqopt-label{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;text-align:center}
+.diff-badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:12px;color:var(--muted);margin-left:8px;vertical-align:1px}
+.diff-badge.hard{border-color:var(--red);color:var(--red);font-weight:600}
 .report{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;margin-top:24px}
 .report-top{padding:22px;border-bottom:1px solid var(--line)}
 .report-top .rno{font-size:12.5px;color:var(--muted)}
@@ -249,7 +255,7 @@ body.locked{overflow:hidden}
 <section id="view-home" class="view on">
 <div class="intro">
 <h1>花幾分鐘，看看自己是什麼樣子</h1>
-<p>這裡有二十二個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了十個好玩的：性慾純潔、廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。每套測驗的題目都是為它自己寫的，題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。做完會有一份簡單的結果說明，看看就好，不用太認真。</p>
+<p>這裡有二十二個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了十個好玩的：性慾純潔、廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。每套測驗的題目都是為它自己寫的，題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。智力測驗例外：固定 30 題，先選年齡層，題目以圖形幾何為主、難度一路往上爬，最後還有超難題，結果會依答對的難度和花費的時間一起算。做完會有一份簡單的結果說明，看看就好，不用太認真。</p>
 <div class="meta-line">共 <span id="testCountLabel">22</span> 個測驗 · 題庫 <span id="bankCountLabel">11000</span> 題 · 你已完成 <b id="doneCount">0</b> 個<span id="globalStat" style="display:none"> · 全站累計 <b id="globalTotal">0</b> 人次完成測驗</span></div>
 </div>
 <div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
@@ -311,7 +317,7 @@ body.locked{overflow:hidden}
 <button class="btn ghost" id="btnCancelFinish">繼續作答</button>
 </div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">照最近的真實狀態、第一直覺選就好，沒有對錯。不想答或答不出來的題目可以直接跳過，跳過不計分。刻意選「理想答案」，結果反而會不像你。</p>
+<p id="quizNote" style="font-size:13px;color:var(--muted);margin-top:12px">照最近的真實狀態、第一直覺選就好，沒有對錯。不想答或答不出來的題目可以直接跳過，跳過不計分。刻意選「理想答案」，結果反而會不像你。</p>
 </section>
 
 <section id="view-setup" class="view">
@@ -321,8 +327,8 @@ body.locked{overflow:hidden}
 <p id="setupDesc" style="margin:8px 0 0;color:var(--muted);font-size:14px"></p>
 </div>
 <div class="qcard">
-<div class="qnum">要做幾題？</div>
-<div class="qtext" style="font-size:17px">題目越多，結果越穩定；題目越少，越快看到大方向。隨便選一個就好，之後想再做隨時可以重來。</div>
+<div class="qnum" id="setupQLabel">要做幾題？</div>
+<div class="qtext" id="setupHint" style="font-size:17px">題目越多，結果越穩定；題目越少，越快看到大方向。隨便選一個就好，之後想再做隨時可以重來。</div>
 <div class="opts" id="tierOpts"></div>
 <div class="quiz-nav">
 <button class="btn ghost" id="btnSetupBack">← 回去</button>
@@ -951,69 +957,611 @@ const mbtiX4b=[
 ["你的新計畫啟動方式？","J","先寫下步驟和時間表","P","先做第一步，其他邊走邊看"]
 ];
 mbtiX4b.forEach(a=>{mbtiQ.push(choice(a[0],[ [a[2],{[a[1]]:1}], [a[4],{[a[3]]:1}]]));});
-const iqRaw=[
-["數列：2, 6, 12, 20, 30, ？",[["40",0],["42",1],["44",0],["36",0]]],
-["如果所有貓都是動物、有些動物會游泳，那麼下列何者必然正確？",[["有些貓會游泳",0],["貓是動物",1],["所有動物都是貓",0],["不會游泳的不是動物",0]]],
-["3, 5, 9, 17, 33, ？",[["49",0],["57",0],["65",1],["63",0]]],
-["「書」之於「閱讀」，如同「筆」之於？",[["紙張",0],["書寫",1],["墨水",0],["學校",0]]],
-["一個正方形切去一個角，還剩幾個角？",[["3 個",0],["4 個",0],["5 個",1],["6 個",0]]],
-["如果今天是星期五，那麼 10 天後是星期幾？",[["星期一",1],["星期二",0],["星期日",0],["星期五",0]]],
-["7 的倍數中，介於 50 與 70 之間有幾個？",[["2 個",0],["3 個",1],["4 個",0],["1 個",0]]],
-["A 比 B 高，C 比 A 矮但比 B 高，三人由高到矮是？",[["B、C、A",0],["A、C、B",1],["C、A、B",0],["A、B、C",0]]],
-["1, 1, 2, 3, 5, 8, ？",[["11",0],["12",0],["13",1],["15",0]]],
-["時鐘在 3:15 時，時針與分針的夾角約為？",[["0 度",0],["7.5 度",1],["15 度",0],["90 度",0]]],
-["某班 30 人，喜歡數學 18 人、喜歡英文 15 人、兩者都喜歡 8 人，兩者都不喜歡有幾人？",[["3 人",0],["5 人",1],["7 人",0],["10 人",0]]],
-["「鳥」之於「天空」，如同「魚」之於？",[["鱗片",0],["水",1],["漁夫",0],["游泳",0]]],
-["若 5 台機器 5 分鐘做 5 個零件，100 台機器做 100 個零件要幾分鐘？",[["100 分鐘",0],["5 分鐘",1],["20 分鐘",0],["1 分鐘",0]]],
-["正方體有幾個面？",[["4",0],["5",0],["6",1],["8",0]]],
-["甲乙兩人年齡和 40，甲比乙大 8 歲，乙幾歲？",[["14",0],["16",1],["18",0],["24",0]]],
-["下列哪個數字不能被 3 整除？",[["123",0],["456",0],["789",0],["124",1]]],
-["如果雨天地面會濕，現在地面是乾的，可以推論？",[["現在沒下雨",1],["等一下會下雨",0],["地面剛被擦乾",0],["無法推論任何事",0]]],
-["2, 3, 5, 7, 11, ？",[["12",0],["13",1],["15",0],["17",0]]],
-["一條繩子對折三次後剪一刀（在折疊處中央剪），會變成幾段？",[["4 段",0],["8 段",0],["9 段",1],["16 段",0]]],
-["甲說：『乙在說謊』，乙說：『甲和丙都在說謊』，丙說：『甲在說謊』。至少可以確定？",[["甲說謊",0],["丙說實話",0],["三人中至少一人說謊",1],["乙說實話",0]]],
-["36 的因數有幾個？",[["6 個",0],["8 個",0],["9 個",1],["12 個",0]]],
-["若 A=1、B=2…Z=26，CAT 的字母總和是？",[["24",1],["22",0],["26",0],["20",0]]],
-["骰子擲兩次，兩次都是偶數的機率是？",[["1/2",0],["1/4",1],["1/3",0],["1/6",0]]],
-["找規律：△○□、○□△、□△○、下一組是？",[["△○□",1],["○△□",0],["□○△",0],["△□○",0]]],
-["一本書有 120 頁，小明第一天看了全書的 1/4，第二天看了剩下頁數的 1/3，他還剩幾頁沒看？",[["50 頁",0],["55 頁",0],["60 頁",1],["65 頁",0]]]
+const IQ_AGES=[
+{key:'a9',label:'9–11 歲',sub:'小學高年級',band:0,limit:1500,norm:1080,offset:-0.01},
+{key:'a12',label:'12–14 歲',sub:'國中',band:1,limit:1380,norm:960,offset:0},
+{key:'a15',label:'15–17 歲',sub:'高中',band:2,limit:1320,norm:900,offset:0},
+{key:'a18',label:'18–29 歲',sub:'青年成人',band:3,limit:1260,norm:840,offset:0.01},
+{key:'a30',label:'30–49 歲',sub:'成年',band:4,limit:1320,norm:900,offset:0},
+{key:'a50',label:'50 歲以上',sub:'熟齡',band:4,limit:1500,norm:1080,offset:-0.02}
 ];
-const iqQ=iqRaw.map(q=>choice(q[0],q[1].map(o=>({t:o[0],s:{correct:o[1]}})).sort(()=>0)) && choice(q[0],q[1].map(o=>[o[0],{correct:o[1]}])));
-
+const IQ_LEVELS=[
+{lv:1,name:'入門',n:5,w:1},{lv:2,name:'基礎',n:6,w:1.3},{lv:3,name:'進階',n:6,w:1.7},
+{lv:4,name:'困難',n:6,w:2.2},{lv:5,name:'專家',n:4,w:3},{lv:6,name:'超難',n:3,w:4.2}
+];
+const IQ_CAT_NAME={geo:'圖形幾何',math:'數學',logic:'邏輯'};
+const IQ_MIX={1:{geo:3,math:1,logic:1},2:{geo:4,math:1,logic:1},3:{geo:4,math:1,logic:1},4:{geo:3,math:2,logic:1},5:{geo:2,math:1,logic:1},6:{geo:1,math:1,logic:1}};
+function iqAge(key){return IQ_AGES.find(a=>a.key===key)||IQ_AGES[3];}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function mkQ(text,correct,distractors){
-const opts=[{t:String(correct),s:{correct:1}}];
-shuffleArr(distractors.slice()).forEach(d=>{const t=String(d);if(t!==String(correct)&&!opts.some(o=>o.t===t))opts.push({t:t,s:{correct:0}});});
-if(opts.length<4)return null;
-return {t:text,opts:shuffleArr(opts).slice(0,4)};
-}
 function fracStr(n,d){let g=1;for(let i=2;i<=Math.min(n,d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);}
-const IQ_GENS=[
-()=>{const a=rnd(2,20),d=rnd(2,9),s=[0,1,2,3,4].map(i=>a+i*d),ans=a+5*d;return mkQ("數列："+s.join(", ")+", ？",ans,[ans+d,ans-d,ans+1]);},
-()=>{const a=rnd(1,5),r=rnd(2,3),s=[0,1,2,3].map(i=>a*Math.pow(r,i)),ans=a*Math.pow(r,4);return mkQ("數列："+s.join(", ")+", ？",ans,[ans+a*Math.pow(r,3),ans-a*Math.pow(r,3),ans*2]);},
-()=>{const k=rnd(1,6),s=[0,1,2,3].map(i=>(k+i)*(k+i)),ans=(k+4)*(k+4);return mkQ("數列："+s.join(", ")+", ？",ans,[ans+10,ans-10,ans+1]);},
-()=>{const x=rnd(1,6);let y=rnd(1,9);const s=[x,y];while(s.length<5)s.push(s[s.length-1]+s[s.length-2]);const ans=s[4]+s[3];return mkQ("數列："+s.join(", ")+", ？",ans,[ans+y,ans-x,ans+1]);},
-()=>{const a=rnd(2,15),d=rnd(2,6),k=rnd(1,3);const s=[a];let diff=d;for(let i=0;i<4;i++){s.push(s[s.length-1]+diff);diff+=k;}const ans=s[4]+diff;return mkQ("數列："+s.join(", ")+", ？（差值規律）",ans,[ans+k,ans-k,ans+diff]);},
-()=>{const a1=rnd(1,9),d1=rnd(1,5),a2=rnd(10,30),d2=rnd(1,4);const s=[a1,a2,a1+d1,a2+d2,a1+2*d1,a2+2*d2];const ans=a1+3*d1;return mkQ("數列："+s.join(", ")+", ？",ans,[ans+d1,a2+3*d2,ans+1]);},
-()=>{const D=[2,4,6,8,10,12,14,16][rnd(0,7)];let S=rnd(30,60);if((S-D)%2!==0)S++;const b=(S-D)/2,a=S-b;const askA=Math.random()<0.5;return mkQ("甲乙兩人年齡和 "+S+"，甲比乙大 "+D+" 歲，"+(askA?"甲":"乙")+"幾歲？",askA?a:b,[askA?a-2:b+2,askA?b:a,Math.floor(S/2)]);},
-()=>{const k=[3,4,5,6][rnd(0,3)],K=k*rnd(2,5);return mkQ("若 "+k+" 台機器 "+k+" 分鐘做 "+k+" 個零件，"+K+" 台機器做 "+K+" 個零件要幾分鐘？",k,[K,k*2,Math.max(1,Math.round(K/k))]);},
-()=>{const n=[24,30,36,42,48,60,72,84,96,100][rnd(0,9)];let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return mkQ(n+" 的因數有幾個？",c,[c-1,c+1,c+2]);},
-()=>{const words=["CAT","DOG","SUN","BOOK","FISH","BIRD","CAKE","MOON","STAR","APPLE","HOUSE","WATER","HAPPY","MUSIC","TIGER"];const w=words[rnd(0,words.length-1)];const sum=w.split("").reduce((acc,ch)=>acc+ch.charCodeAt(0)-64,0);return mkQ("若 A=1、B=2…Z=26，"+w+" 的字母總和是？",sum,[sum+1,sum-1,sum+5]);},
-()=>{const r=rnd(1,6),b=rnd(1,6),tot=r+b;return mkQ("袋中有紅球 "+r+" 顆、藍球 "+b+" 顆，隨機抽一顆是紅球的機率是？",fracStr(r,tot),[fracStr(b,tot),fracStr(1,tot),fracStr(r+1,tot+1)]);},
-()=>{const H=rnd(1,11),M=[0,15,30,45][rnd(0,3)];let ang=Math.abs(30*H-5.5*M);if(ang>180)ang=360-ang;const f=x=>x+" 度";return mkQ("時鐘在 "+H+":"+String(M).padStart(2,"0")+" 時，時針與分針的夾角約為？",f(ang),[f(Math.min(180,ang+15)),f(Math.max(0,ang-22.5)),f(90)]);},
-()=>{const T=[28,30,32,36,40][rnd(0,4)];const a=rnd(10,18),b=rnd(8,15),c=rnd(3,Math.min(7,a,b));const neither=T-(a+b-c);if(neither<0)return null;return mkQ("某班 "+T+" 人，喜歡數學 "+a+" 人、喜歡英文 "+b+" 人、兩者都喜歡 "+c+" 人，兩者都不喜歡有幾人？",neither,[neither+2,Math.max(0,neither-2),c]);},
-()=>{const f=rnd(2,4),seg=Math.pow(2,f)+1;return mkQ("一條繩子對折 "+f+" 次後在折疊處中央剪一刀，會變成幾段？",seg+" 段",[(seg-1)+" 段",(seg+1)+" 段",(f*2)+" 段"]);},
-()=>{const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43];const i=rnd(0,9);const s=primes.slice(i,i+4),ans=primes[i+4];return mkQ("數列："+s.join(", ")+", ？",ans,[ans+2,ans+4,ans-2]);},
-()=>{const n=[10,15,20,25,30,40,50][rnd(0,6)],sum=n*(n+1)/2;return mkQ("1+2+3+…+"+n+" 的總和是？",sum,[sum+n,sum-n,sum+5]);},
-()=>{const sets=[["蘋果","水果","食物"],["鯨魚","哺乳類","動物"],["玫瑰","花卉","植物"],["企鵝","鳥類","動物"],["小提琴","樂器","物品"]];const st=sets[rnd(0,sets.length-1)];return mkQ("如果所有"+st[0]+"都是"+st[1]+"、所有"+st[1]+"都是"+st[2]+"，下列何者必然正確？","所有"+st[0]+"都是"+st[2],["所有"+st[2]+"都是"+st[0],"有些"+st[0]+"不是"+st[2],"所有"+st[1]+"都是"+st[0]]);},
-()=>{const a=rnd(3,12),b=rnd(3,12);const area=a*b;return mkQ("一個長方形長 "+a+"、寬 "+b+"，面積是？",area,[area+a,area-b,(a+b)*2]);}
+function pickOf(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function iqPolyPts(n,x,y,r,rot){const pts=[];for(let i=0;i<n;i++){const a=(rot-90+i*360/n)*Math.PI/180;pts.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1));}return pts.join(' ');}
+function iqShp(kind,x,y,r,fill,rot){
+rot=rot||0;
+const f=fill===1?'var(--ink)':fill===2?'var(--accent)':fill===3?'var(--muted)':'none';
+const st='style="fill:'+f+';stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"';
+const tr=rot?' transform="rotate('+rot+' '+x+' '+y+')"':'';
+if(kind==='circle'||kind==='dot')return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+st+'/>';
+if(kind==='square')return '<rect x="'+(x-r*0.82)+'" y="'+(y-r*0.82)+'" width="'+(r*1.64)+'" height="'+(r*1.64)+'" '+st+tr+'/>';
+if(kind==='diamond')return '<polygon points="'+x+','+(y-r)+' '+(x+r*0.78)+','+y+' '+x+','+(y+r)+' '+(x-r*0.78)+','+y+'" '+st+tr+'/>';
+if(kind==='tri')return '<polygon points="'+iqPolyPts(3,x,y,r,rot)+'" '+st+'/>';
+if(kind.indexOf('poly')===0)return '<polygon points="'+iqPolyPts(parseInt(kind.slice(4),10),x,y,r,rot)+'" '+st+'/>';
+if(kind==='pent')return '<polygon points="'+iqPolyPts(5,x,y,r,rot)+'" '+st+'/>';
+if(kind==='hex')return '<polygon points="'+iqPolyPts(6,x,y,r,rot)+'" '+st+'/>';
+if(kind==='star'){const pts=[];for(let i=0;i<10;i++){const a=(rot-90+i*36)*Math.PI/180,rr=i%2?r*0.48:r;pts.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1));}return '<polygon points="'+pts.join(' ')+'" '+st+'/>';}
+if(kind==='cross'){const a=r*0.36,b=r;const p=[[-a,-b],[a,-b],[a,-a],[b,-a],[b,a],[a,a],[a,b],[-a,b],[-a,a],[-b,a],[-b,-a],[-a,-a]];return '<polygon points="'+p.map(q=>(x+q[0]).toFixed(1)+','+(y+q[1]).toFixed(1)).join(' ')+'" '+st+tr+'/>';}
+if(kind==='arrow'){const p=[[0,-r],[r*0.62,-r*0.1],[r*0.26,-r*0.1],[r*0.26,r],[ -r*0.26,r],[-r*0.26,-r*0.1],[-r*0.62,-r*0.1]];return '<polygon points="'+p.map(q=>(x+q[0]).toFixed(1)+','+(y+q[1]).toFixed(1)).join(' ')+'" '+st+tr+'/>';}
+if(kind==='semi')return '<path d="M '+(x-r)+' '+y+' A '+r+' '+r+' 0 0 1 '+(x+r)+' '+y+' Z" '+st+tr+'/>';
+if(kind==='arc')return '<path d="M '+(x-r)+' '+(y+r*0.6)+' A '+r+' '+r+' 0 0 1 '+(x+r)+' '+(y+r*0.6)+'" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round"'+tr+'/>';
+if(kind==='zigzag')return '<polyline points="'+(x-r)+','+(y+r*0.5)+' '+(x-r*0.35)+','+(y-r*0.6)+' '+(x+r*0.3)+','+(y+r*0.4)+' '+(x+r)+','+(y-r*0.5)+'" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"'+tr+'/>';
+if(kind==='scalene')return '<polygon points="'+(x-r)+','+(y+r*0.7)+' '+(x+r)+','+(y+r*0.7)+' '+(x-r*0.55)+','+(y-r)+'" '+st+tr+'/>';
+if(kind==='heart')return '<path d="M '+x+' '+(y+r*0.85)+' C '+(x-r*1.2)+' '+(y+r*0.1)+' '+(x-r*0.7)+' '+(y-r)+' '+x+' '+(y-r*0.35)+' C '+(x+r*0.7)+' '+(y-r)+' '+(x+r*1.2)+' '+(y+r*0.1)+' '+x+' '+(y+r*0.85)+' Z" '+st+tr+'/>';
+return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+st+'/>';
+}
+function iqItems(items,cx,cy,scale){return items.map(it=>iqShp(it[0],cx+it[1]*scale,cy+it[2]*scale,it[3]*scale,it[4],it[5]||0)).join('');}
+function iqCellSVG(items){return '<svg class="iqopt" viewBox="0 0 72 72" aria-hidden="true"><rect x="1" y="1" width="70" height="70" style="fill:none;stroke:var(--line);stroke-width:1.5"/>'+iqItems(items,36,36,30)+'</svg>';}
+function iqMatrixSVG(cells,n){n=n||3;const S=64,W=S*n;let s='<svg class="iqfig" viewBox="0 0 '+W+' '+W+'" role="img" aria-label="圖形矩陣">';
+for(let r=0;r<n;r++)for(let c=0;c<n;c++){const cell=cells[r*n+c];
+s+='<rect x="'+(c*S+1)+'" y="'+(r*S+1)+'" width="'+(S-2)+'" height="'+(S-2)+'" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/>';
+if(cell==='?')s+='<text x="'+(c*S+S/2)+'" y="'+(r*S+S/2+11)+'" text-anchor="middle" font-size="30" font-weight="600" style="fill:var(--accent)">?</text>';
+else s+=iqItems(cell,c*S+S/2,r*S+S/2,26);}
+return s+'</svg>';}
+function iqSeqSVG(figs){const S=64,W=S*figs.length;let s='<svg class="iqfig seq" viewBox="0 0 '+W+' '+S+'" role="img" aria-label="圖形序列">';
+figs.forEach((cell,i)=>{s+='<rect x="'+(i*S+1)+'" y="1" width="'+(S-2)+'" height="'+(S-2)+'" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/>';
+if(cell==='?')s+='<text x="'+(i*S+S/2)+'" y="'+(S/2+11)+'" text-anchor="middle" font-size="30" font-weight="600" style="fill:var(--accent)">?</text>';
+else s+=iqItems(cell,i*S+S/2,S/2,26);});
+return s+'</svg>';}
+function iqFigSVG(inner,w,h,label){return '<svg class="iqfig" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(label||'圖形')+'">'+inner+'</svg>';}
+function countPos(n){
+const P={1:[[0,0]],2:[[-0.45,0],[0.45,0]],3:[[-0.45,-0.38],[0.45,-0.38],[0,0.42]],
+4:[[-0.45,-0.45],[0.45,-0.45],[-0.45,0.45],[0.45,0.45]],
+5:[[-0.5,-0.5],[0.5,-0.5],[0,0],[-0.5,0.5],[0.5,0.5]],
+6:[[-0.55,-0.45],[0,-0.45],[0.55,-0.45],[-0.55,0.45],[0,0.45],[0.55,0.45]],
+7:[[-0.55,-0.5],[0,-0.5],[0.55,-0.5],[0,0],[-0.55,0.5],[0,0.5],[0.55,0.5]],
+8:[[-0.55,-0.55],[0,-0.55],[0.55,-0.55],[-0.55,0],[0.55,0],[-0.55,0.55],[0,0.55],[0.55,0.55]],
+9:[[-0.55,-0.55],[0,-0.55],[0.55,-0.55],[-0.55,0],[0,0],[0.55,0],[-0.55,0.55],[0,0.55],[0.55,0.55]]};
+return P[Math.max(1,Math.min(9,n))]||P[9];}
+function cloneItems(items){return items.map(it=>it.slice());}
+function mutateItems(items){
+const out=[];const kinds=['circle','square','tri','diamond','pent','hex','star','cross'];
+function push(mut){const m=cloneItems(items);mut(m);out.push(m);}
+push(m=>{m[0][4]=m[0][4]===1?0:1;});
+push(m=>{let k=pickOf(kinds);if(k===m[0][0])k=k==='circle'?'square':'circle';m[0][0]=k;});
+push(m=>{let k=pickOf(kinds);if(k===m[0][0])k=k==='tri'?'pent':'tri';m[0][0]=k;});
+if(items[0][0]!=='circle'&&items[0][0]!=='dot')push(m=>{m[0][5]=(m[0][5]||0)+45;});
+if(items[0][0]!=='circle'&&items[0][0]!=='dot')push(m=>{m[0][5]=(m[0][5]||0)+90;});
+push(m=>{m[0][3]=Math.max(0.12,m[0][3]*0.68);});
+if(items.length>1)push(m=>{m.pop();});
+const spots=[[0.72,-0.72],[-0.72,-0.72],[0.72,0.72],[-0.72,0.72],[0,-0.78],[0.78,0]];
+const free=spots.filter(s=>!items.some(it=>Math.abs(it[1]-s[0])<0.25&&Math.abs(it[2]-s[1])<0.25));
+if(free.length)push(m=>{m.push(['dot',free[0][0],free[0][1],0.14,1,0]);});
+if(free.length>1)push(m=>{m.push(['dot',free[1][0],free[1][1],0.14,1,0]);});
+push(m=>{if(Math.abs(m[0][1])>0.05)m[0][1]=-m[0][1];else if(Math.abs(m[0][2])>0.05)m[0][2]=-m[0][2];else{m[0][1]=0.42;m[0][2]=-0.42;}});
+if(items.length>1)push(m=>{m[1][4]=m[1][4]===1?0:1;});
+if(items.length>1&&items[1][0]!=='circle'&&items[1][0]!=='dot')push(m=>{m[1][5]=(m[1][5]||0)+60;});
+return out;}
+function figOpts(correctItems){return {correct:{t:'',svg:iqCellSVG(correctItems)},distractors:mutateItems(correctItems).map(m=>({t:'',svg:iqCellSVG(m)}))};}
+
+function mkIQ(cat,lv,band,text,correct,distractors,svg){
+const norm=o=>typeof o==='object'&&o!==null?{t:String(o.t==null?'':o.t),svg:o.svg||''}:{t:String(o),svg:''};
+const c=norm(correct);const seen={};seen[c.t+'|'+c.svg]=1;const ds=[];
+(distractors||[]).forEach(d=>{const o=norm(d);const k=o.t+'|'+o.svg;if(!seen[k]){seen[k]=1;ds.push(o);}});
+if(ds.length<3)return null;
+const opts=shuffleArr([{t:c.t,svg:c.svg,s:{correct:1}}].concat(shuffleArr(ds).slice(0,3).map(o=>({t:o.t,svg:o.svg,s:{correct:0}}))));
+return {t:text,opts:opts,svg:svg||'',diff:lv,band:band,cat:cat,key:text+'|'+(svg||'')+'|'+c.t+'|'+c.svg};
+}
+function numDistractors(ans,steps){const out=[];(steps||[1,-1,2,-2,10,-10]).forEach(s=>{const v=ans+s;if(v!==ans&&out.indexOf(v)<0)out.push(v);});return out;}
+
+const IQ_GENS2=[];
+function iqGen(cat,levels,fn,minBand){IQ_GENS2.push({cat:cat,levels:levels,fn:fn,minBand:minBand||0});}
+const MATRIX_Q='看圖形規律，右下角的「？」應該填入哪一個？';
+const SEQ_Q='看圖形序列的規律，最後一個「？」應該是哪一個？';
+
+iqGen('geo',[1,2],(band,lv)=>{
+const shapes=shuffleArr(['circle','square','tri','diamond','pent','hex','star','cross']).slice(0,3);
+const fills=shuffleArr([0,1,2]);
+const cell=(r,c)=>countPos(c+1).map(p=>[shapes[r],p[0],p[1],c===0?0.4:0.3,fills[r],0]);
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[2,3],(band,lv)=>{
+const shapes=shuffleArr(['circle','square','tri','diamond','pent','hex','star']).slice(0,3);
+const fills=shuffleArr([0,1,2]);
+const cell=(r,c)=>[[shapes[(r+c)%3],0,0,0.62,lv===2?fills[r]:fills[(r+2*c)%3],0]];
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[3,4],(band,lv)=>{
+const base=rnd(3,4),fills=shuffleArr([0,1]);
+const cell=(r,c)=>{const items=[['poly'+(base+r+c),0,0,0.68,(r+c)%2?fills[0]:fills[1],0]];
+if(lv===4)items.push(['dot',0,0,0.15,(r+c)%2?fills[1]:fills[0],0]);return items;};
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[2,3,4],(band,lv)=>{
+const kind=pickOf(['arrow','tri','semi']);const step=lv===2?90:lv===3?45:135;const start=rnd(0,7)*45;
+const cell=(r,c)=>{const i=r*3+c;const items=[[kind,0,0,0.6,1,start+i*step]];
+if(lv===4){const a=(-i*45-90)*Math.PI/180;items.push(['dot',0.78*Math.cos(a),0.78*Math.sin(a),0.13,2,0]);}return items;};
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[4,5],(band,lv)=>{
+const shapes=shuffleArr(['circle','square','tri','diamond','pent']).slice(0,3);
+const fills=shuffleArr([0,1,2]);const a=rnd(1,2),dr=rnd(1,2),dc=rnd(1,2);
+if(a+2*dr+2*dc>9)return null;
+const cell=(r,c)=>countPos(a+r*dr+c*dc).map(p=>[shapes[r],p[0],p[1],0.24,fills[c],0]);
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[3,4,5],(band,lv)=>{
+const outer=shuffleArr(['circle','square','diamond','hex','pent']).slice(0,3);
+const inner=shuffleArr(['tri','star','cross','circle','square']).slice(0,3);
+const cell=(r,c)=>[[outer[c],0,0,0.7,lv===5?(r+c)%3===0?2:0:0,0],[inner[r],0,0,0.34,(r+c)%2?1:0,0]];
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[5,6],(band,lv)=>{
+const grid=[[-0.55,-0.55],[0,-0.55],[0.55,-0.55],[-0.55,0],[0,0],[0.55,0],[-0.55,0.55],[0,0.55],[0.55,0.55]];
+const rowKind=shuffleArr(['dot','square','tri']);
+const rows=[];
+for(let r=0;r<3;r++){let A,B,C,tries=0;
+do{A=new Set(shuffleArr([0,1,2,3,4,5,6,7,8]).slice(0,rnd(2,4)));
+B=new Set(shuffleArr([0,1,2,3,4,5,6,7,8]).slice(0,rnd(2,4)));
+C=new Set();for(let i=0;i<9;i++){const inA=A.has(i),inB=B.has(i);
+if(lv===6?(inA!==inB):(inA&&inB))C.add(i);}tries++;}while((C.size<1||C.size>6)&&tries<40);
+if(C.size<1||C.size>6)return null;rows.push([A,B,C]);}
+const cell=(r,c)=>Array.from(rows[r][c]).sort().map(i=>[lv===6?rowKind[r]:'dot',grid[i][0],grid[i][1],lv===6?0.2:0.16,1,0]);
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[4,5],(band,lv)=>{
+const shapes=shuffleArr(['circle','tri','square','pent','diamond','hex']).slice(0,3);
+const fills=shuffleArr([0,1,2]);
+const cell=(r,c)=>[[shapes[(r+2*c)%3],0,0,0.38+0.16*c,fills[(r+c)%3],0]];
+const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(r===2&&c===2?'?':cell(r,c));
+const o=figOpts(cell(2,2));return mkIQ('geo',lv,band,MATRIX_Q,o.correct,o.distractors,iqMatrixSVG(cells));
+});
+iqGen('geo',[2,3,4],(band,lv)=>{
+const shapes=shuffleArr(['tri','square','pent','diamond','hex','star','cross','circle']);
+const A=shapes[0],C=shapes[1];
+const mode=rnd(0,lv===2?1:2);
+function trans(kind){if(mode===0)return [[kind,0,0,0.62,1,90]];if(mode===1)return [[kind,0,0,0.62,1,0],['dot',0,0,0.16,0,0]];
+return [[kind,0,0,0.5,0,180],['dot',0.62,-0.62,0.14,1,0]];}
+const aItems=[[A,0,0,0.62,0,0]],cItems=[[C,0,0,0.62,0,0]];
+const cells=[aItems,trans(A),cItems,'?'];
+const o=figOpts(trans(C));
+return mkIQ('geo',lv,band,'左上變成右上的方式，套用到左下，右下「？」應該是哪一個？',o.correct,o.distractors,iqMatrixSVG(cells,2));
+});
+
+iqGen('geo',[1,2,3],(band,lv)=>{
+const kind=pickOf(['arrow','tri','semi','star']);const step=lv===1?90:lv===2?45:135;const start=rnd(0,7)*45;
+const fig=i=>[[kind,0,0,0.6,1,start+i*step],['dot',0,-0.82,0.11,2,0]];
+const figs=[0,1,2,3,4].map(fig);figs.push('?');
+const o=figOpts(fig(5));return mkIQ('geo',lv,band,SEQ_Q,o.correct,o.distractors,iqSeqSVG(figs));
+});
+iqGen('geo',[1,2,3],(band,lv)=>{
+const dir=Math.random()<0.5?1:-1;const start=dir>0?rnd(3,5):rnd(7,9);
+const fig=i=>[['poly'+(start+dir*i),0,0,0.64,i%2?1:0,0]];
+const figs=[0,1,2,3,4].map(fig);figs.push('?');
+const o=figOpts(fig(5));return mkIQ('geo',lv,band,SEQ_Q,o.correct,o.distractors,iqSeqSVG(figs));
+});
+iqGen('geo',[1,2,3],(band,lv)=>{
+const kind=pickOf(['circle','square','tri','diamond','star']);
+let counts;if(lv===1){const a=rnd(1,3);counts=[0,1,2,3,4,5].map(i=>a+i);}
+else if(lv===2){const a=rnd(1,2),d=rnd(2,2);counts=[0,1,2,3,4,5].map(i=>a+i*d);if(counts[5]>9)return null;}
+else{counts=[1,2,4,7,11,16];}
+const pos16=n=>{const out=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)out.push([-0.66+c*0.44,-0.66+r*0.44]);return out.slice(0,n);};
+const fig=i=>{const n=counts[i];const pos=n<=9?countPos(n):pos16(n);
+return pos.map(p=>[kind,p[0],p[1],n>9?0.17:0.24,lv>=2&&i%2?1:0,0]);};
+const figs=[0,1,2,3,4].map(fig);figs.push('?');
+const o=figOpts(fig(5));return mkIQ('geo',lv,band,SEQ_Q,o.correct,o.distractors,iqSeqSVG(figs));
+});
+iqGen('geo',[2,3,4,5],(band,lv)=>{
+const dirs=[[0,-1],[0.72,-0.72],[1,0],[0.72,0.72],[0,1],[-0.72,0.72],[-1,0],[-0.72,-0.72]];
+const start=rnd(0,7);const step=rnd(1,3);
+const pos=i=>{let idx;if(lv===5)idx=start+i*(i+1)/2;else idx=start+i*step;return ((idx%8)+8)%8;};
+const fig=i=>[['square',0,0,0.58,0,0],['dot',dirs[pos(i)][0]*0.8,dirs[pos(i)][1]*0.8,0.15,1,0]];
+const figs=[0,1,2,3,4].map(fig);figs.push('?');
+const o=figOpts(fig(5));return mkIQ('geo',lv,band,SEQ_Q,o.correct,o.distractors,iqSeqSVG(figs));
+});
+iqGen('geo',[5,6],(band,lv)=>{
+const dirs=[[0,-1],[0.72,-0.72],[1,0],[0.72,0.72],[0,1],[-0.72,0.72],[-1,0],[-0.72,-0.72]];
+const kind=pickOf(['arrow','tri']);const rotStep=lv===5?45:90,dotStep=lv===5?-1:-2,start=rnd(0,7),r0=rnd(0,7)*45;
+const fig=i=>{const idx=((start+i*dotStep)%8+8)%8;
+return [[kind,0,0,0.52,1,r0+i*rotStep],['dot',dirs[idx][0]*0.82,dirs[idx][1]*0.82,0.14,2,0]];};
+const figs=[0,1,2,3,4].map(fig);figs.push('?');
+const o=figOpts(fig(5));return mkIQ('geo',lv,band,SEQ_Q,o.correct,o.distractors,iqSeqSVG(figs));
+});
+iqGen('geo',[3,4],(band,lv)=>{
+const pair=shuffleArr(['circle','square','tri','diamond','hex','pent']).slice(0,2);
+const fig=i=>{const outer=pair[i%2],inner=pair[(i+1)%2];
+return [[outer,0,0,0.7,i%2?0:2,0],[inner,0,0,0.34,i%2?1:0,0]];};
+const figs=[0,1,2,3,4].map(fig);figs.push('?');
+const o=figOpts(fig(5));return mkIQ('geo',lv,band,SEQ_Q,o.correct,o.distractors,iqSeqSVG(figs));
+});
+iqGen('geo',[4,5,6],(band,lv)=>{
+const s0=rnd(3,4),d0=rnd(0,2);
+const fig=i=>[['poly'+(s0+i),0,0,0.7,0,0]].concat(countPos(Math.min(9,d0+i)).map(p=>['dot',p[0]*0.55,p[1]*0.55,0.11,1,0]));
+const figs=[0,1,2,3,4].map(fig);figs.push('?');
+const o=figOpts(fig(5));return mkIQ('geo',lv,band,SEQ_Q,o.correct,o.distractors,iqSeqSVG(figs));
+});
+
+iqGen('geo',[1,2,3,4],(band,lv)=>{
+const mode=rnd(0,lv<=2?2:4);let odd,same;
+if(mode===0){same=shuffleArr(['square','tri','pent','hex','diamond']).slice(0,3).map(k=>[[k,0,0,0.62,0,0]]);odd=[[pickOf(['circle','semi']),0,0,0.62,0,0]];}
+else if(mode===1){same=shuffleArr(['circle','square','hex','pent','diamond','cross']).slice(0,3).map(k=>[[k,0,0,0.62,1,0]]);odd=[['scalene',0,0,0.62,1,0]];}
+else if(mode===2){same=shuffleArr(['circle','square','tri','diamond']).slice(0,3).map(k=>[[k,0,0,0.62,0,0]]);odd=[[pickOf(['arc','zigzag']),0,0,0.62,0,0]];}
+else if(mode===3){const evens=shuffleArr([4,6,8]).map(n=>[['poly'+n,0,0,0.64,0,0]]);same=evens;odd=[['poly'+pickOf([3,5,7]),0,0,0.64,0,0]];}
+else{const outer=pickOf(['circle','square','hex']);
+same=[0,1,2].map(i=>[[outer,0,0,0.66,0,0],['dot',[ -0.3,0.25,0][i],[0.2,-0.25,0.3][i],0.13,1,0]]);
+odd=[[outer,0,0,0.66,0,0],['dot',0.85,-0.85,0.13,1,0]];}
+return mkIQ('geo',lv,band,'下列哪一個圖形與其他三個不同？',
+{t:'',svg:iqCellSVG(odd)},same.map(s=>({t:'',svg:iqCellSVG(s)})));
+});
+function iqTransform(items,mode,angle){
+return items.map(it=>{let x=it[1],y=it[2],rot=it[5]||0;
+if(mode==='mirror'){x=-x;rot=-rot;}
+const a=angle*Math.PI/180;const nx=x*Math.cos(a)-y*Math.sin(a),ny=x*Math.sin(a)+y*Math.cos(a);
+return [it[0],Math.round(nx*100)/100,Math.round(ny*100)/100,it[3],it[4],rot+angle];});}
+iqGen('geo',[3,4,5,6],(band,lv)=>{
+const kind=pickOf(['arrow','tri','semi']);
+const base=[[kind,-0.15,0.1,0.55,1,rnd(0,7)*45],['dot',0.62,-0.62,0.15,2,0],['square',0.55,0.55,0.2,0,0]];
+const angle=lv===3?90:pickOf([90,180,270]);
+const correct=iqTransform(base,'rot',angle);
+const ds=[iqTransform(base,'mirror',angle),iqTransform(base,'mirror',0),iqTransform(base,'rot',angle+90)];
+const fig='<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 2px"><span style="display:inline-block;width:104px;height:104px">'+iqCellSVG(base).replace('class="iqopt"','width="104" height="104"')+'</span><span style="font-size:15px;color:var(--muted)">將左圖旋轉 '+angle+' 度（不翻面）後，會變成哪一個？</span></div>';
+return mkIQ('geo',lv,band,'圖形旋轉（注意：翻面不算旋轉）',
+{t:'',svg:iqCellSVG(correct)},ds.map(d=>({t:'',svg:iqCellSVG(d)})),fig);
+});
+iqGen('geo',[4,5,6],(band,lv)=>{
+const symbols=shuffleArr(['circle','tri','square','diamond','star','cross']);
+const pos=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]];
+const opp={0:5,5:0,1:3,3:1,2:4,4:2};
+const ask=rnd(0,5);const correct=symbols[opp[ask]];
+const names={circle:'圓形',tri:'三角形',square:'正方形',diamond:'菱形',star:'星形',cross:'十字形'};
+let inner='';pos.forEach((p,i)=>{const x=p[0]*52,y=p[1]*52;
+inner+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="50" height="50" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.8"/>';
+inner+=iqShp(symbols[i],x+26,y+26,15,i===ask?2:0,0);});
+const ds=shuffleArr(symbols.filter(s=>s!==correct)).slice(0,3);
+return mkIQ('geo',lv,band,'下圖是立方體的展開圖。摺成立方體後，與「'+names[symbols[ask]]+'」相對的那一面是哪個圖形？',
+{t:names[correct],svg:iqCellSVG([[correct,0,0,0.55,0,0]])},
+ds.map(s=>({t:names[s],svg:iqCellSVG([[s,0,0,0.55,0,0]])})),
+iqFigSVG(inner,208,156,'立方體展開圖'));
+},1);
+iqGen('geo',[4,5,6],(band,lv)=>{
+const both=lv>=5;const hx=pickOf([0.3,0.42,0.55]),hy=pickOf([0.25,0.4,0.55]);
+const correct=both?[[hx,hy],[-hx,hy],[hx,-hy],[-hx,-hy]]:[[hx,hy],[-hx,hy]];
+const ds=both?[[[hx,hy],[-hx,hy],[hx,-hy]],[[hx,hy],[hx,-hy]],[[hx*0.6,hy],[-hx*0.6,hy],[hx*0.6,-hy],[-hx*0.6,-hy]]]
+:[[[hx,hy]],[[hx,hy],[hx,-hy]],[[hx,-hy],[-hx,-hy]]];
+const cellOf=pts=>iqCellSVG([['square',0,0,0.85,0,0]].concat(pts.map(p=>['dot',p[0]*0.85,p[1]*0.85,0.13,1,0])));
+const text=both?'將一張正方形紙先左右對折、再上下對折，在折疊後的紙上打一個洞（洞不在摺線上）。完全攤開後，洞的位置是哪一個？'
+:'將一張正方形紙左右對折，在折疊後的紙上打一個洞（洞不在摺線上）。完全攤開後，洞的位置是哪一個？';
+return mkIQ('geo',lv,band,text,{t:'',svg:cellOf(correct)},ds.map(d=>({t:'',svg:cellOf(d)})));
+},1);
+iqGen('geo',[2,3,4],(band,lv)=>{
+const n=lv===2?2:lv===3?3:4;const total=n*n;const k=rnd(1,total-1);
+const shaded=new Set(shuffleArr(Array.from({length:total},(_,i)=>i)).slice(0,k));
+let inner='';const S=120/n;
+for(let r=0;r<n;r++)for(let c=0;c<n;c++){const idx=r*n+c;
+inner+='<rect x="'+(c*S)+'" y="'+(r*S)+'" width="'+S+'" height="'+S+'" style="fill:'+(shaded.has(idx)?'var(--accent)':'var(--surface)')+';stroke:var(--ink);stroke-width:1.5"/>';}
+const ans=fracStr(k,total);
+const ds=[fracStr(Math.min(total-1,k+1),total),fracStr(Math.max(1,k-1),total),fracStr(total-k,total),k+'/'+(total+1)];
+return mkIQ('geo',lv,band,'下圖中塗色部分占整個正方形的幾分之幾？',ans,ds,iqFigSVG(inner,120,120,'塗色面積'));
+});
+iqGen('geo',[3,4,5],(band,lv)=>{
+const n=lv===3?2:lv===4?3:4;let total=0;for(let i=1;i<=n;i++)total+=i*i;
+let inner='';const S=128/n;
+for(let i=0;i<=n;i++){inner+='<line x1="'+(i*S)+'" y1="0" x2="'+(i*S)+'" y2="128" style="stroke:var(--ink);stroke-width:1.8"/>';
+inner+='<line x1="0" y1="'+(i*S)+'" x2="128" y2="'+(i*S)+'" style="stroke:var(--ink);stroke-width:1.8"/>';}
+return mkIQ('geo',lv,band,'下圖由小正方形拼成，圖中（大小都算）共有幾個正方形？',total+' 個',
+[(n*n)+' 個',(total+n)+' 個',(total-n)+' 個',(total+2)+' 個'],iqFigSVG(inner,128,128,'正方形格線'));
+});
+iqGen('geo',[4,5],(band,lv)=>{
+const m=lv===4?3:4;const total=m*(m+1)/2;
+let inner='<polygon points="80,6 6,124 154,124" style="fill:none;stroke:var(--ink);stroke-width:2"/>';
+for(let i=1;i<m;i++){const x=6+148*i/m;inner+='<line x1="80" y1="6" x2="'+x+'" y2="124" style="stroke:var(--ink);stroke-width:1.8"/>';}
+return mkIQ('geo',lv,band,'下圖中（大小都算）共有幾個三角形？',total+' 個',
+[m+' 個',(total+2)+' 個',(total-m)+' 個',(2*m)+' 個'],iqFigSVG(inner,160,130,'三角形分割'));
+});
+iqGen('geo',[2,3],(band,lv)=>{
+const n=rnd(3,8);const inner=iqShp('poly'+n,70,70,58,0,0);
+return mkIQ('geo',lv,band,'下圖是正'+n+'邊形，它有幾條對稱軸？',n+' 條',
+numDistractors(n,[1,-1,2]).map(v=>v+' 條'),iqFigSVG(inner,140,140,'正多邊形'));
+});
+iqGen('geo',[3,4,5],(band,lv)=>{
+const templates=[
+{svg:'<circle cx="62" cy="70" r="46" style="fill:none;stroke:var(--ink);stroke-width:2"/><circle cx="108" cy="70" r="46" style="fill:none;stroke:var(--ink);stroke-width:2"/>',ans:3},
+{svg:'<rect x="18" y="18" width="104" height="104" style="fill:none;stroke:var(--ink);stroke-width:2"/><circle cx="70" cy="70" r="40" style="fill:none;stroke:var(--ink);stroke-width:2"/>',ans:2},
+{svg:'<rect x="14" y="34" width="84" height="84" style="fill:none;stroke:var(--ink);stroke-width:2"/><rect x="66" y="18" width="84" height="84" style="fill:none;stroke:var(--ink);stroke-width:2"/>',ans:3},
+{svg:'<circle cx="85" cy="52" r="40" style="fill:none;stroke:var(--ink);stroke-width:2"/><circle cx="58" cy="96" r="40" style="fill:none;stroke:var(--ink);stroke-width:2"/><circle cx="112" cy="96" r="40" style="fill:none;stroke:var(--ink);stroke-width:2"/>',ans:7}
 ];
-function genIQ(n,exclude){
-const out=[],seen={};(exclude||[]).forEach(t=>{seen[t]=1;});let guard=0;
-while(out.length<n&&guard++<n*60){const g=IQ_GENS[Math.floor(Math.random()*IQ_GENS.length)];let q=null;try{q=g();}catch(e){q=null;}
-if(q&&!seen[q.t]){seen[q.t]=1;out.push(q);}}
-return out;
+const t=lv===5?templates[3]:pickOf(templates.slice(0,3));
+return mkIQ('geo',lv,band,'下圖中被線條圍出的區域共有幾個？（不含圖形外側）',t.ans+' 個',
+numDistractors(t.ans,[1,-1,2,-2]).filter(v=>v>0).map(v=>v+' 個'),iqFigSVG(t.svg,170,140,'重疊圖形'));
+});
+iqGen('geo',[3,4],(band,lv)=>{
+const n=rnd(5,9);const ans=(n-2)*180;
+const inner=iqShp('poly'+n,70,70,58,0,0);
+return mkIQ('geo',lv,band,'下圖是正'+n+'邊形，它的內角和是多少度？',ans+' 度',
+[(ans+180)+' 度',(ans-180)+' 度',(n*180)+' 度',((n-1)*180)+' 度'],iqFigSVG(inner,140,140,'正多邊形'));
+});
+
+iqGen('math',[1,2,3,4,5,6],(band,lv)=>{
+const mag=[1,1,2,2,3,3][band]||1;
+if(lv===1){const a=rnd(2,9)*mag,d=rnd(2,6);const s=[0,1,2,3,4].map(i=>a+i*d);const ans=a+5*d;
+return mkIQ('math',lv,band,'數列：'+s.join(', ')+', ？',ans,numDistractors(ans,[d,-d,1]));}
+if(lv===2){const a=rnd(1,5),r=rnd(2,3);const s=[0,1,2,3].map(i=>a*Math.pow(r,i));const ans=a*Math.pow(r,4);
+return mkIQ('math',lv,band,'數列：'+s.join(', ')+', ？',ans,[ans+a*Math.pow(r,3),ans-a*Math.pow(r,3),ans*2]);}
+if(lv===3){const a=rnd(1,6),d=rnd(1,4),k=rnd(1,3);const s=[a];let diff=d;
+for(let i=0;i<4;i++){s.push(s[s.length-1]+diff);diff+=k;}const ans=s[4]+diff;
+return mkIQ('math',lv,band,'數列：'+s.join(', ')+', ？',ans,numDistractors(ans,[k,-k,diff]));}
+if(lv===4){const a=rnd(1,4),m=rnd(2,3),c=rnd(1,5);const s=[a];for(let i=0;i<4;i++)s.push(s[s.length-1]*m+c);
+const ans=s[4]*m+c;return mkIQ('math',lv,band,'數列：'+s.join(', ')+', ？',ans,numDistractors(ans,[c,-c,m*c]));}
+if(lv===5){const a=rnd(1,5),b=rnd(2,7);const s=[a,b];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]+1);
+const ans=s[5]+s[4]+1;return mkIQ('math',lv,band,'數列：'+s.join(', ')+', ？',ans,numDistractors(ans,[1,-1,b]));}
+const a=rnd(0,5);const s=[0,1,2,3,4].map(i=>Math.pow(i+a,3)-(i+a));const ans=Math.pow(5+a,3)-(5+a);
+return mkIQ('math',lv,band,'數列：'+s.join(', ')+', ？（超難提示：想想立方數）',ans,numDistractors(ans,[30,-30,60]));
+});
+iqGen('math',[1,2],(band,lv)=>{
+if(lv===1){const a=rnd(12,89),b=rnd(12,89);return mkIQ('math',lv,band,a+' + '+b+' = ？',a+b,numDistractors(a+b,[10,-10,1]));}
+const total=rnd(4,12)*10,frac=pickOf([[1,2],[1,4],[2,5],[3,5],[3,4]]);const ans=total*frac[0]/frac[1];
+if(!Number.isInteger(ans))return null;
+return mkIQ('math',lv,band,total+' 的 '+frac[0]+'/'+frac[1]+' 是多少？',ans,numDistractors(ans,[5,-5,10]));
+});
+iqGen('math',[2,3],(band,lv)=>{
+const D=pickOf([4,6,8,10,12]),S=rnd(30,64);const SS=(S-D)%2?S+1:S;const b=(SS-D)/2,a=SS-b;
+const askA=Math.random()<0.5;
+return mkIQ('math',lv,band,'甲乙兩人年齡和 '+SS+' 歲，甲比乙大 '+D+' 歲，'+(askA?'甲':'乙')+'幾歲？',
+(askA?a:b)+' 歲',[(askA?a-2:b+2)+' 歲',(askA?b:a)+' 歲',Math.floor(SS/2)+' 歲']);
+});
+iqGen('math',[2,3],(band,lv)=>{
+const days=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+const start=rnd(0,6),add=pickOf([10,17,25,31,45,100]);const ans=days[(start+add)%7];
+const ds=shuffleArr(days.filter(d=>d!==ans)).slice(0,3);
+return mkIQ('math',lv,band,'如果今天是'+days[start]+'，'+add+' 天後是星期幾？',ans,ds);
+});
+iqGen('math',[3,4],(band,lv)=>{
+if(lv===3){const p=pickOf([10,20,25,50]),n=rnd(4,40)*10;const ans=n*p/100;
+return mkIQ('math',lv,band,n+' 的 '+p+'% 是多少？',ans,numDistractors(ans,[10,-5,ans]));}
+const price=pickOf([200,400,500,800,1000]);const up=pickOf([10,20,25]);const down=pickOf([10,20,25]);
+const ans=price*(1+up/100)*(1-down/100);if(!Number.isInteger(ans))return null;
+return mkIQ('math',lv,band,'一件商品原價 '+price+' 元，先漲價 '+up+'%，再降價 '+down+'%，最後價格是多少？',
+ans+' 元',numDistractors(ans,[price/10,-price/10,price-ans||20]).map(v=>v+' 元'));
+});
+iqGen('math',[3,4,5],(band,lv)=>{
+if(lv===3){const r=rnd(2,6),b=rnd(2,6);const ans=fracStr(r,r+b);
+return mkIQ('math',lv,band,'袋中有紅球 '+r+' 顆、藍球 '+b+' 顆，隨機抽一顆是紅球的機率是？',ans,
+[fracStr(b,r+b),fracStr(1,r+b),fracStr(r+1,r+b+1)]);}
+if(lv===4){const r=rnd(3,6),b=rnd(3,6);const ans=fracStr(r*(r-1),(r+b)*(r+b-1));
+return mkIQ('math',lv,band,'袋中有紅球 '+r+' 顆、藍球 '+b+' 顆，不放回連抽兩顆，兩顆都是紅球的機率是？',ans,
+[fracStr(r*r,(r+b)*(r+b)),fracStr(r,r+b),fracStr(r*(r-1),(r+b)*(r+b))]);}
+const win=pickOf([60,90,120,150]),p=pickOf([[1,6],[1,4],[1,3],[1,2]]);
+const ans=win*p[0]/p[1];if(!Number.isInteger(ans))return null;
+return mkIQ('math',lv,band,'一個遊戲有 '+p[0]+'/'+p[1]+' 的機率贏得 '+win+' 元，否則得 0 元。這個遊戲的期望值是多少？',
+ans+' 元',numDistractors(ans,[10,-10,win/2]).map(v=>v+' 元'));
+},1);
+iqGen('math',[3,4],(band,lv)=>{
+const H=rnd(1,11),M=pickOf([0,15,30,45]);let ang=Math.abs(30*H-5.5*M);if(ang>180)ang=360-ang;
+return mkIQ('math',lv,band,'時鐘在 '+H+':'+String(M).padStart(2,'0')+' 時，時針與分針的夾角是多少度？',
+ang+' 度',[Math.min(180,ang+15)+' 度',Math.max(0,ang-22.5)+' 度','90 度']);
+});
+iqGen('math',[4,5,6],(band,lv)=>{
+if(lv===4){const n=rnd(6,10),k=rnd(2,3);let ans=1;for(let i=0;i<k;i++)ans=ans*(n-i)/(i+1);
+return mkIQ('math',lv,band,n+' 個人中選 '+k+' 人組成小組（不分職位），有幾種選法？',ans+' 種',
+numDistractors(ans,[n,-k,k*2]).map(v=>v+' 種'));}
+if(lv===5){const total=pickOf([50,60,80,100]);
+const coins=pickOf([5,10]);const comb=Math.floor((total/coins-1)/2);
+return mkIQ('math',lv,band,'用 '+coins+' 元和 '+(coins*2)+' 元硬幣湊出 '+total+' 元，且兩種都要用到，共有幾種組合？',
+comb+' 種',numDistractors(comb,[1,-1,2]).filter(v=>v>0).map(v=>v+' 種'));}
+const n=rnd(4,6);let fact=1;for(let i=2;i<=n;i++)fact*=i;
+let der=0;for(let k=0;k<=n;k++){let f=1;for(let i=2;i<=k;i++)f*=i;der+=(k%2?-1:1)*fact/f;}
+return mkIQ('math',lv,band,n+' 個人把帽子混在一起隨機各拿一頂，每個人都拿到別人的帽子（沒人拿到自己的），有幾種拿法？',
+der+' 種',numDistractors(der,[fact-der,2,-2]).filter(v=>v>0).map(v=>v+' 種'));
+},1);
+iqGen('math',[4,5,6],(band,lv)=>{
+if(lv===4){const a=rnd(3,9),b=rnd(3,9);const ans=(a*b)%7;
+return mkIQ('math',lv,band,a+' × '+b+' 除以 7 的餘數是？',ans,numDistractors(ans,[1,-1,2]).filter(v=>v>=0&&v<7).concat([0,1,2,3,4,5,6].filter(v=>v!==ans)).slice(0,6));}
+if(lv===5){const base=pickOf([2,3,7,9]),exp=pickOf([10,20,30,40,50]);
+const cycle=[];let v=1;for(let i=0;i<4;i++){v=(v*base)%10;cycle.push(v);}
+const ans=cycle[(exp-1)%4];
+return mkIQ('math',lv,band,base+' 的 '+exp+' 次方，個位數字是？',ans,[0,1,2,3,4,5,6,7,8,9].filter(v=>v!==ans).slice(0,5));}
+const base=pickOf([2,3,5]),exp=pickOf([100,200,300]);const mod=7;
+let ans=1;for(let i=0;i<exp;i++)ans=(ans*base)%mod;
+return mkIQ('math',lv,band,base+' 的 '+exp+' 次方除以 7，餘數是？',ans,[0,1,2,3,4,5,6].filter(v=>v!==ans));
+},1);
+iqGen('math',[2,3,4,5],(band,lv)=>{
+const syms=['○','△','□','☆'];
+const x=rnd(2,9),y=rnd(2,9),z=rnd(2,9);
+if(lv===2)return mkIQ('math',lv,band,syms[0]+' + '+syms[0]+' + '+syms[1]+' = '+(2*x+y)+'，'+syms[1]+' = '+y+'。'+syms[0]+' 是多少？',
+x,numDistractors(x,[1,-1,2]));
+if(lv===3)return mkIQ('math',lv,band,syms[0]+' + '+syms[1]+' = '+(x+y)+'，'+syms[0]+' − '+syms[1]+' = '+(x-y)+'。'+syms[0]+' 是多少？',
+x,numDistractors(x,[1,-1,y]));
+if(lv===4)return mkIQ('math',lv,band,syms[0]+' + '+syms[1]+' = '+(x+y)+'，'+syms[1]+' + '+syms[2]+' = '+(y+z)+'，'+syms[0]+' + '+syms[2]+' = '+(x+z)+'。'+syms[0]+' + '+syms[1]+' + '+syms[2]+' 是多少？',
+x+y+z,numDistractors(x+y+z,[2,-2,x]));
+return mkIQ('math',lv,band,syms[0]+' × '+syms[1]+' = '+(x*y)+'，'+syms[0]+' + '+syms[1]+' = '+(x+y)+'（'+syms[0]+' 比 '+syms[1]+' 大）。'+syms[0]+' − '+syms[1]+' 是多少？',
+Math.abs(x-y),numDistractors(Math.abs(x-y),[1,-1,2]).filter(v=>v>=0));
+});
+iqGen('math',[5,6],(band,lv)=>{
+if(lv===5){const a=rnd(2,5),b=rnd(1,4);const f=v=>a*v+b;const x=rnd(1,4);const ans=f(f(x));
+return mkIQ('math',lv,band,'若 f(x) = '+a+'x + '+b+'，則 f(f('+x+')) 是多少？',ans,numDistractors(ans,[a,-b,b]));}
+const r=rnd(3,5),c=rnd(3,5);let ans=1;for(let i=1;i<=r;i++)ans=ans*(c+i)/i;
+return mkIQ('math',lv,band,'在 '+r+' × '+c+' 的方格街道中，只能往右或往上走，從左下角走到右上角共有幾條路線？',
+ans+' 條',numDistractors(ans,[r*c,-r,c]).map(v=>v+' 條'));
+},1);
+iqGen('math',[3,4,5],(band,lv)=>{
+const T=pickOf([30,36,40,50]),a=rnd(12,22),b=rnd(10,20),c=rnd(3,8);
+const neither=T-(a+b-c);if(neither<0)return null;
+return mkIQ('math',lv,band,'某班 '+T+' 人，喜歡數學 '+a+' 人、喜歡英文 '+b+' 人、兩者都喜歡 '+c+' 人，兩者都不喜歡有幾人？',
+neither+' 人',numDistractors(neither,[2,-2,c]).filter(v=>v>=0).map(v=>v+' 人'));
+});
+iqGen('math',[4,5],(band,lv)=>{
+const v1=pickOf([40,50,60]),v2=pickOf([60,80,100]),dist=pickOf([120,180,240,300]);
+if(lv===4){const t=dist/(v1+v2);if(!Number.isInteger(t*2))return null;
+return mkIQ('math',lv,band,'甲乙兩車相距 '+dist+' 公里相向而行，速度分別是每小時 '+v1+' 與 '+v2+' 公里，幾小時後相遇？',
+t+' 小時',numDistractors(t,[0.5,-0.5,1]).filter(v=>v>0).map(v=>v+' 小時'));}
+const k=rnd(3,6);const ans=k*k;
+return mkIQ('math',lv,band,'若 '+k+' 台機器 '+k+' 分鐘做 '+k+' 個零件，'+(k*10)+' 台機器做 '+(k*100)+' 個零件要幾分鐘？',
+(k*10)+' 分鐘',[k+' 分鐘',(k*5)+' 分鐘','100 分鐘']);
+});
+
+iqGen('math',[6],(band,lv)=>{
+if(Math.random()<0.5){const n=pickOf([20,30,40,50,60,80,100,120]);const ans=n*(n+1)/2;
+return mkIQ('math',lv,band,'1 + 2 + 3 + … + '+n+' 的總和是？',ans,numDistractors(ans,[n,-n,50]));}
+const n=rnd(12,49);const ans=n*(n+1)/2;
+return mkIQ('math',lv,band,'從 1 加到 '+n+'（1+2+…+'+n+'），總和是多少？',ans,numDistractors(ans,[n,-1,10]));
+});
+iqGen('logic',[1,2,3],(band,lv)=>{
+const concrete=[['鳥','天空','魚','水'],['書','閱讀','筆','書寫'],['鑰匙','開鎖','密碼','登入'],['種子','大樹','蛋','小鳥'],['醫生','醫院','老師','學校'],['蜜蜂','蜂蜜','乳牛','牛奶']];
+const abstract=[['原因','結果','種子','果實'],['地圖','領土','模型','現實'],['序言','書籍','前菜','主餐'],['骨骼','身體','鋼筋','建築'],['詞彙','句子','音符','旋律'],['證據','結論','原料','成品']];
+const pool=band<=1||lv===1?concrete:abstract;const p=pickOf(pool);
+const wrongPool=pool.filter(q=>q!==p).map(q=>q[3]);
+return mkIQ('logic',lv,band,'「'+p[0]+'」之於「'+p[1]+'」，如同「'+p[2]+'」之於？',p[3],shuffleArr(wrongPool).slice(0,3));
+});
+iqGen('logic',[1,2,3,4,5],(band,lv)=>{
+const names=shuffleArr(['小明','小華','小美','阿哲','小安','阿凱']).slice(0,lv>=4?5:4);
+const order=shuffleArr(names.slice()); const clues=[];for(let i=0;i<order.length-1;i++)clues.push(order[i]+' 比 '+order[i+1]+' 高');
+const askTallest=Math.random()<0.5;
+const ans=askTallest?order[0]:order[order.length-1];
+return mkIQ('logic',lv,band,shuffleArr(clues).join('；')+'。誰最'+(askTallest?'高':'矮')+'？',
+ans,names.filter(n=>n!==ans));
+});
+iqGen('logic',[2,3],(band,lv)=>{
+const sets=[['蘋果','水果','食物'],['鯨魚','哺乳類','動物'],['玫瑰','花卉','植物'],['企鵝','鳥類','動物'],['小提琴','樂器','物品'],['正方形','四邊形','多邊形']];
+const st=pickOf(sets);
+if(lv===2)return mkIQ('logic',lv,band,'如果所有'+st[0]+'都是'+st[1]+'、所有'+st[1]+'都是'+st[2]+'，下列何者必然正確？',
+'所有'+st[0]+'都是'+st[2],['所有'+st[2]+'都是'+st[0],'有些'+st[0]+'不是'+st[2],'所有'+st[1]+'都是'+st[0]]);
+return mkIQ('logic',lv,band,'「只要下雨，地面就會濕。」現在地面是乾的，可以推論什麼？',
+'現在沒有下雨（就這句話而言）',['等一下一定會下雨','只要地面濕就一定下過雨','下雨時地面不一定會濕']);
+});
+iqGen('logic',[3,4],(band,lv)=>{
+const words=['CAT','DOG','SUN','BOOK','FISH','BIRD','CAKE','MOON','STAR','APPLE','HOUSE','WATER','TIGER','MUSIC'];
+const w=pickOf(words);
+if(lv===3){const sum=w.split('').reduce((a,ch)=>a+ch.charCodeAt(0)-64,0);
+return mkIQ('logic',lv,band,'若 A=1、B=2、…、Z=26，'+w+' 的字母總和是？',sum,numDistractors(sum,[1,-1,5]));}
+const shift=rnd(1,5);
+const coded=w.split('').map(ch=>String.fromCharCode((ch.charCodeAt(0)-65+shift)%26+65)).join('');
+const ds=[1,2,3].map(d=>w.split('').map(ch=>String.fromCharCode((ch.charCodeAt(0)-65+shift+d)%26+65)).join(''));
+return mkIQ('logic',lv,band,'密碼規則：每個字母往後移 '+shift+' 位（A→'+String.fromCharCode(65+shift)+'）。'+w+' 加密後是？',coded,ds);
+});
+iqGen('logic',[4,5,6],(band,lv)=>{
+const nameSets=[['甲','乙','丙'],['小明','小華','小美'],['阿哲','小安','阿凱'],['子涵','子睿','子晴'],['大文','小文','阿文']];
+const names=pickOf(nameSets);
+const templates=[
+{n:2,stmts:[[0,names[1]+'是騎士',a=>a[1]],[1,names[0]+'和'+names[1]+'是不同類型',a=>a[0]!==a[1]]]},
+{n:2,stmts:[[0,names[1]+'是說謊者',a=>!a[1]],[1,names[0]+'和'+names[1]+'是同一類型',a=>a[0]===a[1]]]},
+{n:3,stmts:[[0,names[1]+'和'+names[2]+'都是說謊者',a=>!a[1]&&!a[2]],[1,names[0]+'是說謊者',a=>!a[0]],[2,names[1]+'是說謊者',a=>!a[1]]]},
+{n:3,stmts:[[0,names[1]+'和'+names[2]+'之中恰好一人是騎士',a=>a[1]!==a[2]],[1,names[0]+'是騎士',a=>a[0]],[2,names[0]+'是說謊者',a=>!a[0]]]},
+{n:3,stmts:[[0,'我們三人中至少有一人是說謊者',a=>!(a[0]&&a[1]&&a[2])],[1,names[0]+'是說謊者',a=>!a[0]],[2,names[1]+'是騎士',a=>a[1]]]}
+];
+const t=lv===4?pickOf(templates.slice(0,2)):pickOf(templates.slice(2));
+const n=t.n;const people=names.slice(0,n);const sols=[];
+for(let mask=0;mask<Math.pow(2,n);mask++){const a=[];for(let i=0;i<n;i++)a.push(!!(mask&(1<<i)));
+let ok=true;t.stmts.forEach(s2=>{if(s2[2](a)!==a[s2[0]])ok=false;});if(ok)sols.push(a);}
+if(sols.length!==1)return null;
+const label=a=>{const knights=people.filter((pp,i)=>a[i]);
+return knights.length?('騎士是：'+knights.join('、')):(n===2?'兩人都是說謊者':'三人都是說謊者');};
+const correct=label(sols[0]);const ds=[];
+for(let mask=0;mask<Math.pow(2,n);mask++){const a=[];for(let i=0;i<n;i++)a.push(!!(mask&(1<<i)));
+const l=label(a);if(l!==correct&&ds.indexOf(l)<0)ds.push(l);}
+const text='島上的人不是騎士（永遠說真話）就是說謊者（永遠說假話）。'+
+t.stmts.map(s2=>people[s2[0]]+'說：「'+s2[1]+'。」').join('')+'誰是騎士？';
+return mkIQ('logic',lv,band,text,correct,shuffleArr(ds).slice(0,3));
+});
+iqGen('logic',[5,6],(band,lv)=>{
+const boxes=shuffleArr(['紅盒','藍盒','綠盒','黃盒','紫盒']).slice(0,3);
+const spk=pickOf([['甲','乙','丙'],['小明','小華','小美'],['阿哲','小安','阿凱'],['子涵','子睿','子晴']]);
+const truth=rnd(0,2),other=(truth+rnd(1,2))%3;
+const stmts=[[spk[0],'球在'+boxes[truth]+'裡',i=>i===truth],
+[spk[1],'球不在'+boxes[truth]+'裡',i=>i!==truth],
+[spk[2],'球在'+boxes[other]+'裡',i=>i===other]];
+const sols=[0,1,2].filter(i=>stmts.filter(s2=>s2[2](i)).length===1);
+if(sols.length!==1)return null;
+const ans=boxes[sols[0]];
+const boxList=boxes.map(b=>b.replace('盒','')).join('、');
+return mkIQ('logic',lv,band,'球藏在'+boxList+'三個盒子之一。'+stmts.map(s2=>s2[0]+'說：「'+s2[1]+'。」').join('')+'已知三句話中恰好只有一句是真的，球在哪個盒子？',
+ans,boxes.filter(b=>b!==ans).concat(['無法確定']));
+},1);
+iqGen('logic',[4,5],(band,lv)=>{
+if(lv===4){const n=rnd(13,25);const ans=Math.floor((n-1)/12)+1;
+return mkIQ('logic',lv,band,n+' 個人中，保證至少有幾個人在同一個月份出生？',ans+' 人',
+numDistractors(ans,[1,-1,2]).filter(v=>v>0).map(v=>v+' 人'));}
+const socks=pickOf([[5,5],[4,6],[3,7]]);const ans=Math.max(socks[0],socks[1])+1;
+return mkIQ('logic',lv,band,'抽屜裡有紅襪 '+socks[0]+' 隻、藍襪 '+socks[1]+' 隻，閉著眼睛至少摸出幾隻，才能保證湊成一雙同色襪子？',
+'3 隻',['2 隻','4 隻',(Math.min(socks[0],socks[1])+1)+' 隻']);
+});
+iqGen('logic',[5,6],(band,lv)=>{
+if(lv===5){const n=rnd(8,30);const ans=n*(n-1)/2;
+return mkIQ('logic',lv,band,n+' 個人聚會，每兩個人握手一次，總共握手幾次？',ans+' 次',
+numDistractors(ans,[n,-n,10]).map(v=>v+' 次'));}
+const n=rnd(5,14);const ans=n*(n-3)/2;
+return mkIQ('logic',lv,band,'一個凸 '+n+' 邊形共有幾條對角線？',ans+' 條',
+numDistractors(ans,[n,-2,2]).filter(v=>v>0).map(v=>v+' 條'));
+});
+iqGen('logic',[3,4,5],(band,lv)=>{
+const total=pickOf([40,50,60]);const a=rnd(15,25),b=rnd(12,22),c=rnd(4,9);
+const neither=total-(a+b-c);if(neither<0)return null;
+return mkIQ('logic',lv,band,'調查 '+total+' 人：喜歡茶 '+a+' 人、喜歡咖啡 '+b+' 人、兩者都喜歡 '+c+' 人。兩者都不喜歡的有幾人？',
+neither+' 人',numDistractors(neither,[2,-2,c]).filter(v=>v>=0).map(v=>v+' 人'));
+});
+
+function genIQOne(band,lv,cat,seen){
+const gens=IQ_GENS2.filter(g=>g.cat===cat&&g.levels.indexOf(lv)>=0&&band>=g.minBand);
+if(!gens.length)return null;
+for(let t=0;t<240;t++){const g=pickOf(gens);let q=null;try{q=g.fn(band,lv);}catch(e){q=null;}
+if(q&&!seen[q.key]){seen[q.key]=1;return q;}}
+return null;
+}
+const IQ_POOL_QUOTA={1:{geo:10,math:4,logic:4},2:{geo:13,math:3,logic:4},3:{geo:13,math:3,logic:4},4:{geo:10,math:6,logic:4},5:{geo:6,math:3,logic:3},6:{geo:4,math:3,logic:3}};
+function buildIQPool(){
+const pool=[],seen={};
+for(let band=0;band<5;band++)for(let lv=1;lv<=6;lv++)for(const cat of ['geo','math','logic']){
+const need=IQ_POOL_QUOTA[lv][cat];
+for(let i=0;i<need;i++){const q=genIQOne(band,lv,cat,seen);if(q)pool.push(q);}
+}
+return pool;
+}
+const iqQ=buildIQPool();
+function pickIQ(ageKey){
+const age=iqAge(ageKey);const picked=[],seen={};
+for(let lv=1;lv<=6;lv++){
+const levelQs=[];
+for(const cat of ['geo','math','logic']){
+const need=IQ_MIX[lv][cat];
+const cand=shuffleArr(iqQ.filter(q=>q.band===age.band&&q.diff===lv&&q.cat===cat&&!seen[q.key]));
+let got=0;
+for(const q of cand){if(got>=need)break;seen[q.key]=1;levelQs.push(q);got++;}
+while(got<need){const q=genIQOne(age.band,lv,cat,seen);if(!q)break;levelQs.push(q);got++;}
+}
+shuffleArr(levelQs);picked.push.apply(picked,levelQs);
+}
+return picked.map(q=>({t:q.t,svg:q.svg,diff:q.diff,band:q.band,cat:q.cat,key:q.key,opts:shuffleArr(q.opts.slice())}));
+}
+function iqScoreCalc(qs,answers,age,elapsed){
+const perLevel={};let earned=0,maxW=0,correct=0;
+qs.forEach((q,i)=>{const w=IQ_LEVELS[q.diff-1].w;maxW+=w;
+if(!perLevel[q.diff])perLevel[q.diff]={c:0,n:0};perLevel[q.diff].n++;
+const a=answers[i];if(a!==null&&a!==undefined&&q.opts[a]&&q.opts[a].s.correct){earned+=w;correct++;perLevel[q.diff].c++;}});
+const ratio=maxW?earned/maxW:0;
+const corrected=Math.max(0,(ratio-0.25)/0.75);
+const eff=Math.max(0,Math.min(1,corrected-age.offset));
+const table=[[0,72],[0.05,82],[0.1,90],[0.2,100],[0.3,108],[0.45,118],[0.6,130],[0.75,140],[0.88,150],[1,160]];
+let base=table[table.length-1][1];
+for(let i=1;i<table.length;i++){if(eff<=table[i][0]){const x0=table[i-1][0],y0=table[i-1][1],x1=table[i][0],y1=table[i][1];
+base=y0+(y1-y0)*(eff-x0)/(x1-x0);break;}}
+const timeRatio=age.norm?elapsed/age.norm:1;
+let adjRaw=Math.max(-0.8,Math.min(0.8,1-timeRatio))*10;
+let timeAdj=adjRaw>0?adjRaw*Math.sqrt(corrected):adjRaw*(0.5+0.5*corrected);
+if(elapsed<240&&correct<=10)timeAdj-=3;
+timeAdj=Math.max(-8,Math.min(8,Math.round(timeAdj*10)/10));
+const iq=Math.max(55,Math.min(160,Math.round(base+timeAdj)));
+const z=(iq-100)/15;
+const pr=Math.max(1,Math.min(99,Math.round(100/(1+Math.exp(-1.702*z)))));
+return {iq:iq,base:Math.round(base),timeAdj:timeAdj,correct:correct,total:qs.length,
+earned:Math.round(earned*10)/10,maxW:Math.round(maxW*10)/10,ratio:ratio,corrected:corrected,
+perLevel:perLevel,pr:pr,elapsed:elapsed,timeRatio:timeRatio,
+superCorrect:perLevel[6]?perLevel[6].c:0,superTotal:perLevel[6]?perLevel[6].n:0};
 }
 
 const eqDims={aware:"自我覺察",manage:"情緒管理",empathy:"同理心",social:"社交技巧"};
@@ -1688,21 +2236,11 @@ function enterAdultZone(){pendingAdultId=null;show("gate");}
 const DIM_DESC={attach:ATTACH_DESC,procrast:PROC_DESC,socanx:SOC_DESC,perf:PERF_DESC,happy:HAP_DESC,decision:DEC_DESC,pure:PURE_DESC,waste:WASTE_DESC,worker:WORKER_DESC,prodrag:PRODRAG_DESC,foodie:FOODIE_DESC,sleepy:SLEEPY_DESC,awkward:AWK_DESC,phone:PHONE_DESC,luck:LUCK_DESC,kid:KID_DESC};
 const DIM_PREFIX={attach:'ATT',procrast:'PRO',socanx:'SOC',perf:'PERF',happy:'HAP',decision:'DEC',pure:'PUR',waste:'WAS',worker:'WRK',prodrag:'PDR',foodie:'FOOD',sleepy:'SLP',awkward:'AWK',phone:'PHN',luck:'LUCK',kid:'KID'};
 
-IQ_GENS.push(
-()=>{const a=rnd(11,99),b=rnd(11,99);return mkQ(a+" + "+b+" = ？",a+b,[a+b+10,a+b-10,a+b+1]);},
-()=>{const a=rnd(3,19),b=rnd(3,19);return mkQ(a+" × "+b+" = ？",a*b,[a*b+a,a*b-b,(a+1)*b]);},
-()=>{const a=rnd(20,200),b=rnd(2,9);return mkQ(a+" − "+(a-b)+" = ？",b,[b+1,b+2,Math.max(1,b-1)]);},
-()=>{const p=[10,20,25,50,75][rnd(0,4)],n=rnd(4,40)*10;const ans=n*p/100;return mkQ(n+" 的 "+p+"% 是多少？",ans,[ans+10,Math.max(1,ans-5),ans*2]);},
-()=>{const a=rnd(2,12),b=rnd(2,12);return mkQ("若 x+"+a+"="+ (a+b)+"，則 x = ？",b,[b+1,b+a,Math.max(1,b-1)]);},
-()=>{const n=rnd(3,15);return mkQ("一個正方形邊長 "+n+"，周長是？",4*n,[2*n,n*n,4*n+4]);}
-);
-(function(){let guard=0;while(iqQ.length<500&&guard++<40){const add=genIQ(500-iqQ.length,iqQ.map(q=>q.t));if(!add.length)break;iqQ.push(...add);}})();
-
 const TESTS=[
 {id:"mbti",cat:"人格",icon:"🧭",title:"MBTI 人格測驗",sub:"人格傾向",mins:8,qs:mbtiQ,kind:"mbti",
 desc:"看看你偏外向還是內向、做決定靠邏輯還是感受，最後會得到一個四字母的人格類型。"},
-{id:"iq",cat:"能力",icon:"🧩",title:"智力測驗 IQ",sub:"邏輯與推理",mins:12,qs:iqQ,kind:"iq",timed:720,
-desc:"數列、邏輯、類比這類題目，有限時。做完會換算一個 IQ 分數給你參考。"},
+{id:"iq",cat:"能力",icon:"🧩",title:"智力測驗 IQ",sub:"圖形推理 · 難度遞增",mins:15,qs:iqQ,kind:"iq",timed:1260,
+desc:"門薩式圖形幾何題為主，另有數學與邏輯。固定 30 題，依你選的年齡層出題，難度由入門一路升到超難題；結果依難度加權，並依作答時間調整。"},
 {id:"eq",cat:"能力",icon:"💗",title:"情緒智商 EQ 測驗",sub:"情緒能力",mins:7,qs:eqQ,kind:"dims",dims:eqDims,
 desc:"看看你有多了解自己的情緒、能不能穩住情緒、懂不懂別人的感受。"},
 {id:"love",cat:"情感",icon:"💌",title:"愛情類型測驗",sub:"戀愛風格",mins:7,qs:loveQ,kind:"dims",dims:loveDims,
@@ -1754,6 +2292,7 @@ act:["行動付出型","你不擅長甜言蜜語，但會默默把對方的事�
 guard:["安全感依賴型","你在關係中最需要的是『確定感』：明確的承諾、穩定的回應、被堅定選擇的感覺。忽冷忽熱會讓你非常焦慮。你的深情很珍貴，找一個願意給承諾、情緒穩定的人會幸福很多。"]};
 
 let cur=null,answers=[],skipped=[],qi=0,timerInt=null,timeLeft=0,lastResult=null,pendingList=[];
+let curAgeKey='a18',quizStartAt=0,quizLimitSec=0,quizTimedOut=false;
 let statsCache=null;
 const HISTORY_KEY='mindlab_history_v1';
 function ensureReportMeta(r){
@@ -1794,7 +2333,7 @@ $('#testGrid').innerHTML=TESTS.filter(t=>f==='all'||t.cat===f).map(t=>{
 const done=history.find(h=>h.id===t.id);
 const st=(statsCache&&statsCache.tests&&statsCache.tests[t.id]&&typeof statsCache.tests[t.id].total==='number')?statsCache.tests[t.id].total:null;
 return `<article class="card${t.adult?' adult':''}"><span class="tag">${esc(t.cat)}${t.adult?' · <span class="badge18">18+</span>':''}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>
-<div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12 題起</span>${st!==null?`<span>· 已有 ${Number(st)||0} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${esc(done.headline)}</span>`:''}</div>
+<div class="meta"><span>${t.id==='iq'?'固定 30 題 · 依年齡層出題 · 難度遞增':('題庫 '+bankSize(t)+' 題 · 可選 12 題起')}</span>${st!==null?`<span>· 已有 ${Number(st)||0} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${esc(done.headline)}</span>`:''}</div>
 <button class="btn" ${t.adult?'style="background:var(--red);border-color:var(--red)"':''} onclick="openSetup('${t.id}')">${done?'再做一次':(t.adult?'確認年齡並開始':'開始')}</button></article>`;}).join('');
 }
 document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderGrid(c.dataset.f);});
@@ -1822,13 +2361,13 @@ const TIERS=[
 {key:'deep',name:'深度版',n:100,note:'想認真做一次選這個'},
 {key:'full',name:'完整版',n:200,note:'一次做滿 200 題，最完整，需要多一點時間'}
 ];
-let setupId=null,setupTier='std',curTierName='';
+let setupId=null,setupTier='std',curTierName='',setupAge='a18';
 
 let adultVerified=false,pendingAdultId=null;
 function tierCount(test,tier){
 if(tier.n===-1){
 if(test.id==='mbti')return 28;
-if(test.id==='iq')return 25;
+if(test.id==='iq')return 30;
 return 24;
 }
 return Math.min(tier.n,bankSize(test));
@@ -1849,6 +2388,14 @@ show('setup');
 }
 function renderTiers(){
 const test=TESTS.find(t=>t.id===setupId);
+if(test.id==='iq'){
+$('#setupQLabel').textContent='你是哪個年齡層？';
+$('#setupHint').textContent='智力測驗固定 30 題：圖形幾何 17 題、數學 7 題、邏輯 6 題，難度由 Lv1 入門一路升到 Lv6 超難（最後 3 題）。選你的年齡層，題目難度、用時標準和計分常模都會依年齡層調整。跳過的題目以未答對計。';
+$('#tierOpts').innerHTML=IQ_AGES.map((a,i)=>`<button class="opt ${setupAge===a.key?'sel':''}" onclick="pickAge('${a.key}')"><span class="k">${'ABCDEF'[i]}</span><span><b>${a.label}</b>（${a.sub}）· 固定 30 題 · 限時 ${Math.round(a.limit/60)} 分鐘<br><span style="color:var(--muted);font-size:13.5px">同樣答對，答得越快分數越高；超難題答對加分最多</span></span></button>`).join('');
+return;
+}
+$('#setupQLabel').textContent='要做幾題？';
+$('#setupHint').textContent='題目越多，結果越穩定；題目越少，越快看到大方向。隨便選一個就好，之後想再做隨時可以重來。';
 const seenCounts={};
 const tiers=TIERS.filter(tr=>{const c=tierCount(test,tr);if(seenCounts[c])return false;seenCounts[c]=1;return true;});
 if(!tiers.find(t=>t.key===setupTier))setupTier='std';
@@ -1857,11 +2404,13 @@ const c=tierCount(test,tr);
 return `<button class="opt ${setupTier===tr.key?'sel':''}" onclick="pickTier('${tr.key}')"><span class="k">${'ABCDE'[i]}</span><span><b>${tr.name} · ${c} 題</b>（約 ${estMins(test,c)} 分鐘）<br><span style="color:var(--muted);font-size:13.5px">${tr.note}</span></span></button>`;}).join('');
 }
 function pickTier(k){setupTier=k;renderTiers();}
+function pickAge(k){setupAge=k;renderTiers();}
 $('#btnGateYes').onclick=()=>{adultVerified=true;ensureAdultData();renderAdultZone();const id=pendingAdultId;pendingAdultId=null;const _on=document.querySelector('#filters .chip.on');renderGrid(_on?_on.dataset.f:'all');if(id)openSetup(id);else{show('home');const mz=document.getElementById('adultZoneMount');if(mz)mz.scrollIntoView({behavior:'smooth',block:'start'});}};
 $('#btnGateNo').onclick=()=>{pendingAdultId=null;show('home');toast('已返回首頁');};
 $('#btnSetupBack').onclick=()=>show('home');
 $('#btnSetupStart').onclick=()=>{
 const test=TESTS.find(t=>t.id===setupId);
+if(test.id==='iq'){curAgeKey=setupAge;startTest('iq',30,'固定 30 題 · '+iqAge(setupAge).label);return;}
 const tier=TIERS.find(t=>t.key===setupTier);
 startTest(setupId,tierCount(test,tier),tier.name);
 };
@@ -1871,8 +2420,8 @@ if(q.dim)return q.dim;
 const ks=Object.keys(q.opts[0].s||{});return ks[0]||'x';
 }
 function pickQs(test,count){
+if(test.id==='iq')return pickIQ(curAgeKey);
 let bank=test.qs.slice();
-if(test.id==='iq'&&count>bank.length)bank=bank.concat(genIQ(count-bank.length,test.qs.map(q=>q.t)));
 if(count>=bank.length)bank=shuffleArr(bank);
 else{
 const groups={};bank.forEach(q=>{const g=groupKey(test,q);(groups[g]=groups[g]||[]).push(q);});
@@ -1881,7 +2430,6 @@ const picked=[];let added=true;
 while(picked.length<count&&added){added=false;for(const g in groups){if(groups[g].length&&picked.length<count){picked.push(groups[g].pop());added=true;}}}
 bank=shuffleArr(picked);
 }
-if(test.kind==='iq')bank=bank.map(q=>({t:q.t,opts:shuffleArr(q.opts.slice())}));
 return bank;
 }
 function startTest(id,count,tierName){
@@ -1893,7 +2441,9 @@ answers=new Array(qs.length).fill(null);skipped=new Array(qs.length).fill(false)
 $('#quizCat').textContent=cur.cat+' · '+cur.sub+' · '+curTierName;
 $('#quizTitle').textContent=cur.title;
 show('quiz');
-if(cur.timed){timeLeft=qs.length*30;renderTimer();timerInt=setInterval(()=>{if(!document.querySelector('#view-quiz.on')){stopTimer();return;}timeLeft--;renderTimer();if(timeLeft<=0){stopTimer();toast('時間到了');doFinish();}},1000);}else{$('#quizTimer').textContent='';}
+quizTimedOut=false;quizStartAt=Date.now();
+$('#quizNote').textContent=cur.kind==='iq'?'題目越後面越難，最後 3 題是超難題，答不出來很正常。跳過以未答對計；同樣答對，花的時間越少分數越高，所以不要在一題上卡太久。':'照最近的真實狀態、第一直覺選就好，沒有對錯。不想答或答不出來的題目可以直接跳過，跳過不計分。刻意選「理想答案」，結果反而會不像你。';
+if(cur.timed){quizLimitSec=cur.kind==='iq'?iqAge(curAgeKey).limit:qs.length*30;timeLeft=quizLimitSec;renderTimer();timerInt=setInterval(()=>{if(!document.querySelector('#view-quiz.on')){stopTimer();return;}timeLeft--;renderTimer();if(timeLeft<=0){stopTimer();quizTimedOut=true;toast('時間到了');doFinish();}},1000);}else{quizLimitSec=0;$('#quizTimer').textContent='';}
 renderQ();
 }
 function renderTimer(){const m=Math.floor(timeLeft/60),s=String(timeLeft%60).padStart(2,'0');$('#quizTimer').textContent='剩餘 '+m+':'+s;$('#quizTimer').style.color=timeLeft<60?'var(--red)':'';}
@@ -1903,13 +2453,16 @@ const doneN=answers.filter((a,i)=>a!==null||skipped[i]).length;
 const skipN=skipped.filter(Boolean).length;
 $('#quizProgText').textContent='第 '+(qi+1)+' / '+cur.qs.length+' 題';
 $('#progBar').style.width=(doneN/cur.qs.length*100)+'%';
-$('#qNum').textContent='第 '+(qi+1)+' 題';
-$('#qText').textContent=q.t;
+if(cur.kind==='iq'&&q.diff){const lv=IQ_LEVELS[q.diff-1];
+$('#qNum').innerHTML='第 '+(qi+1)+' 題<span class="diff-badge'+(q.diff>=5?' hard':'')+'">難度 Lv'+q.diff+' '+lv.name+' · '+IQ_CAT_NAME[q.cat]+'</span>';
+}else{$('#qNum').textContent='第 '+(qi+1)+' 題';}
+if(q.svg){$('#qText').innerHTML=esc(q.t)+q.svg;}else{$('#qText').textContent=q.t;}
 const keys=['A','B','C','D','E'];
-$('#qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt ${answers[qi]===i?'sel':''}" onclick="pick(${i})"><span class="k">${keys[i]}</span><span>${esc(o.t)}</span></button>`).join('');
+$('#qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt ${answers[qi]===i?'sel':''}" onclick="pick(${i})"><span class="k">${keys[i]}</span><span>${o.svg?o.svg+(o.t?'<span class="iqopt-label">'+esc(o.t)+'</span>':''):esc(o.t)}</span></button>`).join('');
+$('#skipNote').textContent=cur.kind==='iq'?'這題你跳過了，會以未答對計。想改的話直接點一個答案就好。':'這題你跳過了，不會計分。想改的話直接點一個答案就好。';
 $('#skipNote').style.display=skipped[qi]?'block':'none';
 $('#btnSkip').textContent=skipped[qi]?'已跳過這題':'跳過這題';
-$('#skipCount').textContent='已作答 '+(doneN-skipN)+' 題 · 跳過 '+skipN+' 題（跳過不計分）';
+$('#skipCount').textContent='已作答 '+(doneN-skipN)+' 題 · 跳過 '+skipN+' 題'+(cur.kind==='iq'?'（跳過以未答對計）':'（跳過不計分）');
 $('#btnPrev').disabled=qi===0;
 $('#btnNext').textContent=qi===cur.qs.length-1?'看結果':'下一題 →';
 $('#btnNext').disabled=answers[qi]===null&&!skipped[qi];
@@ -1925,9 +2478,9 @@ $('#btnSubmitAnyway').onclick=()=>{$('#finishBox').style.display='none';doFinish
 function tryFinish(){
 const un=[],sk=[];
 answers.forEach((a,i)=>{if(a===null&&!skipped[i])un.push(i);else if(skipped[i])sk.push(i);});
-if(!cur.timed&&(un.length||sk.length)){
+if((!cur.timed||cur.kind==='iq')&&(un.length||sk.length)){
 pendingList=un.length?un:sk;
-$('#finishMsg').textContent=(un.length?('你還有 '+un.length+' 題沒答'):'題目都看過了')+(sk.length?('，其中 '+sk.length+' 題是跳過的'):'')+'。沒答和跳過的題目都不計分：你可以回去補答，或直接交卷看結果。';
+$('#finishMsg').textContent=(un.length?('你還有 '+un.length+' 題沒答'):'題目都看過了')+(sk.length?('，其中 '+sk.length+' 題是跳過的'):'')+(cur.kind==='iq'?'。智力測驗沒答和跳過都以未答對計，而且交卷時間會影響分數：你可以回去補答，或直接交卷看結果。':'。沒答和跳過的題目都不計分：你可以回去補答，或直接交卷看結果。');
 $('#finishBox').style.display='block';
 $('#finishBox').scrollIntoView({behavior:'smooth',block:'center'});
 return;
@@ -1939,7 +2492,7 @@ function doFinish(){
 stopTimer();
 let res;
 if(cur.kind==='mbti')res=scoreMBTI();
-else if(cur.kind==='iq')res=scoreIQ();
+else if(cur.kind==='iq'){const elapsed=quizTimedOut?quizLimitSec:Math.min(quizLimitSec||86400,Math.max(1,Math.round((Date.now()-quizStartAt)/1000)));res=scoreIQ(elapsed);}
 else if(cur.kind==='stress')res=scoreStress();
 else res=scoreDims();
 lastResult=res;
@@ -1972,18 +2525,39 @@ strengths:['在符合自身偏好的環境中，能穩定發揮專長與熱情',
 watch:['避免把類型當成限制自己的標籤（「我是 I 人所以不行」）','壓力大時容易過度使用慣用模式，忽略另一端的觀點','與相反類型的人合作時，先假設對方只是風格不同，而非故意找碴'],
 advice:['挑一個你較弱的維度，每週做一次小練習（例如 I 人主動約一次飯局）','重大決定時，刻意用另一端視角檢查一次：數據派看感受、感受派看數據','把這份結果和朋友交換看，討論彼此眼中的你是否一致']};
 }
-function scoreIQ(){
-const s=tally();const correct=s.correct||0;const total=Math.max(1,answers.filter(a=>a!==null).length);
-const iq=Math.round(70+ (correct/total)*70);
-const pct=Math.min(99,Math.max(1,Math.round((correct/total)*100*0.95+ (correct>total/2?4:0))));
-const level=iq>=130?'非常優秀（約前 2%）':iq>=115?'優秀':iq>=100?'中上':iq>=85?'平均範圍':'低於平均，建議放慢速度重測';
+function scoreIQ(elapsed){
+const age=iqAge(curAgeKey);
+const r=iqScoreCalc(cur.qs,answers,age,elapsed);
+const iq=r.iq,correct=r.correct,total=r.total;
+const mins=Math.floor(elapsed/60),secs=String(elapsed%60).padStart(2,'0');
+const normMins=Math.round(age.norm/60);
+const level=iq>=145?'極高（約前 0.1%）':iq>=130?'非常優秀（約前 2%）':iq>=115?'優秀':iq>=100?'中上':iq>=85?'平均範圍':'低於平均，建議在精神好的時候重測';
+const adjText=r.timeAdj>0?('+'+r.timeAdj):String(r.timeAdj);
+const levelRows=IQ_LEVELS.map(l=>{const p=r.perLevel[l.lv]||{c:0,n:0};
+return ['Lv'+l.lv+' '+l.name,p.n?p.c/p.n*100:0,p.c+' / '+p.n];});
+const bars=barsHTML(levelRows.concat([
+['難度加權達成率',r.ratio*100,Math.round(r.ratio*100)+'%'],
+['百分位（估）',r.pr,'PR '+r.pr]]));
+let dropLv=null;for(let lv=1;lv<=6;lv++){const p=r.perLevel[lv];if(p&&p.c/p.n<0.5){dropLv=lv;break;}}
+const strengths=[];
+if(r.superCorrect>0)strengths.push('超難題答對 '+r.superCorrect+' / '+r.superTotal+' 題，這是整份測驗鑑別度最高的部分，答對代表抽象推理能跟上最高難度');
+if(r.perLevel[4]&&r.perLevel[5]&&r.perLevel[4].c>=4&&r.perLevel[5].c>=2)strengths.push('困難與專家級題目保持不錯的正確率，多步驟推理與圖形規律抓取是你的強項');
+if(r.timeAdj>0)strengths.push('作答速度比同年齡層的參考時間快，時間調整加了 '+r.timeAdj+' 分，顯示推理速度與準確度兼具');
+if(!strengths.length)strengths.push('你完成了整份 30 題、難度一路上升的測驗，後段題目本來就設計成多數人答不出來');
+strengths.push('圖形幾何題占 17 題，能在矩陣與序列中找規律，反映的是不靠知識、純靠推理的流體智力');
+const watch=[];
+if(dropLv===1)watch.push('連 Lv1 入門題的正確率都不高，可能是太趕、沒看清規律，或當下狀態不好；放慢速度重測一次，結果會比較準');
+else if(dropLv)watch.push('正確率在 Lv'+dropLv+'（'+IQ_LEVELS[dropLv-1].name+'）開始明顯下滑，這大概就是你目前的推理舒適圈邊界，練習時可以主攻這個難度');
+if(r.timeAdj<0&&elapsed>age.norm)watch.push('本次用時 '+mins+' 分 '+secs+' 秒，比同年齡層參考時間（約 '+normMins+' 分鐘）久，時間調整扣了 '+Math.abs(r.timeAdj)+' 分；卡住的題目先跳過、回頭再想，通常比硬撐更划算');
+if(elapsed<240&&correct<=10)watch.push('作答時間很短但答對不多，看起來有點趕；放慢速度、逐題檢查規律，分數通常會明顯不同');
+if(!watch.length)watch.push('分數會受睡眠、專注與臨場狀態影響，單次結果不要看得太絕對');
+watch.push('跳過與沒答的題目都以未答對計，所以遇到超難題，猜一個也比空著好（猜對的期望值高於零）');
 return {id:'iq',testTitle:cur.title,headline:'IQ '+iq,code:'IQ-'+iq+'-'+correct,scoreLabel:'IQ 分數（估計）',score:iq,
-barsTitle:'作答情況',bars:barsHTML([['答對題數',correct/total*100,correct+' / '+total],['正確率',correct/total*100,Math.round(correct/total*100)+'%'],['百分位（估）',pct,'PR '+pct]]),
-summary:`你答對 ${correct} / ${total} 題（已作答題數，跳過不計分），換算 IQ 約 ${iq}，落在「${level}」。本測驗涵蓋數列、邏輯、類比與機率推理，反映的是當下的邏輯推理表現，會受睡眠、專注與臨場狀態影響，不等於固定的智力高低。`,
-detail:`從題型來看，數列題考查你抓取規律的速度，邏輯題考查條件推理的嚴謹度，類比題則反映詞彙關係的理解。一般而言，正確率在限時壓力下會比不限時低 10–15%，若你本次未用完時間或被打斷，實際表現可能更高。百分位 PR ${pct} 表示你的表現約優於 ${pct}% 的參考作答者（本站自編常模，僅供娛樂對照）。`,
-strengths:['能完成多步驟推理題，顯示工作記憶與邏輯鏈維持能力不錯','在限時條件下仍保持作答節奏，抗壓性佳','規律辨識速度是你的相對優勢題型'],
-watch:['檢查題目條件時容易漏看「必然」「至少」等關鍵詞','機率與組合題需要寫下計算過程，純心算容易出錯','後段題目若疲勞，建議先跳過難題再回頭'],
-advice:['每天 10 分鐘數獨或邏輯謎題，維持推理敏銳度','做推理題時把條件逐條寫下，避免在腦中打結','保持充足睡眠再重測一次，比較兩次分數差距']};
+barsTitle:'各難度答對情況',bars:bars,
+summary:'你以「'+age.label+'」年齡層作答，答對 '+correct+' / '+total+' 題，其中超難題答對 '+r.superCorrect+' / '+r.superTotal+' 題；用時 '+mins+' 分 '+secs+' 秒。難度加權後換算 IQ 約 '+iq+'（百分位約 PR '+r.pr+'），落在「'+level+'」。',
+detail:'計分方式：30 題依難度加權，Lv1 入門每題 1 分、Lv6 超難每題 4.2 分，總權重 '+r.maxW+' 分，你拿到 '+r.earned+' 分（達成率 '+Math.round(r.ratio*100)+'%）。先扣除四選一猜測的期望值，再依「'+age.label+'」年齡常模換算出基礎分 '+r.base+'，最後依用時調整 '+adjText+' 分（同年齡層參考時間約 '+normMins+' 分鐘，你用了 '+mins+' 分 '+secs+' 秒；同樣答對，越快分數越高，太慢則扣分）。題目以門薩式圖形幾何為主（17 題），另有數學 7 題、邏輯 6 題，越後面越難。這反映的是當下的推理表現，會受睡眠、專注與狀態影響，不等於固定的智力高低。',
+strengths:strengths,watch:watch,
+advice:['練習圖形矩陣推理（找行列規律：形狀、數量、旋轉、填色），這是本測驗比重最高的題型','做限時推理練習時，養成「卡住超過 1 分鐘先跳過」的節奏，時間也是分數的一部分','保持充足睡眠，隔一段時間用同一個年齡層重測一次，比較各難度答對數的變化']};
 }
 function scoreStress(){
 const s=tally();const raw=s.stress||0;const max=Math.max(1,answers.filter(a=>a!==null).length)*4;const idx=Math.round(raw/max*100);
@@ -2205,7 +2779,7 @@ const num=(v,lo,hi)=>/^\d+$/.test(v||'')&&+v>=lo&&+v<=hi;
 let ok=false;
 
 if(parts[0]==='MBTI')ok=parts.length===3&&!!MBTI_TYPES[parts[1]]&&num(parts[2],0,100);
-else if(parts[0]==='IQ')ok=parts.length===3&&num(parts[1],70,140)&&num(parts[2],0,200);
+else if(parts[0]==='IQ')ok=parts.length===3&&num(parts[1],55,160)&&num(parts[2],0,200);
 else if(parts[0]==='EQ'){
 if(parts.length===3&&/^[A-Z]{8}$/.test(parts[1]||'')&&num(parts[2],0,100)){
 const chunks=[parts[1].slice(0,2),parts[1].slice(2,4),parts[1].slice(4,6),parts[1].slice(6,8)];
