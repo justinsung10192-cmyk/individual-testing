@@ -417,6 +417,14 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 .tissue-roll{width:118px;height:118px;margin:0 auto;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--surface2) 0 16%,#fff 17% 34%,#eef1ee 35% 52%,#fff 53% 70%,#e7ece7 71% 88%,#fff 89%);box-shadow:0 6px 16px rgba(0,0,0,.14);transition:transform .15s}
 .tissue-paper{width:96px;height:26px;margin:-8px auto 0;background:repeating-linear-gradient(180deg,#fff 0 34px,#dfe5df 34px 36px);border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 8px 14px rgba(0,0,0,.1);transition:height .12s ease}
 @media(prefers-reduced-motion:reduce){.cube-shake{animation:none}.g-gauge i,.tissue-paper{transition:none}}
+/* ===== 小遊戲防雙擊縮放：只限遊戲區，測驗與文章頁保留可縮放 ===== */
+#view-game{-webkit-tap-highlight-color:transparent}
+#view-game,#view-game *{touch-action:manipulation}
+#view-game *:not(input):not(textarea):not(select){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#view-game input,#view-game textarea{-webkit-user-select:text;user-select:text}
+#view-game #typingInput{font-size:16px}
+/* 需要拖曳／滑動／按住的遊戲：完全接管觸控，避免捲動與縮放搶手勢（其餘畫布的 inline touch-action:none 不受影響） */
+#view-game .cube-scene,#view-game .hold-btn,#view-game #g2048Board,#view-game #snakeCv,#view-game #tetrisCv,#view-game #breakoutCv,#view-game #bounceCv,#view-game #bounceLeft,#view-game #bounceRight,#view-game #jump3dBtn,#view-game #sleepBtn{touch-action:none}
 </style>
 </head>
 <body>
@@ -3891,27 +3899,56 @@ for(const ch of String(text)){const t=line+ch;if(line&&ctx.measureText(t).width>
 if(line)lines.push(line);return lines;
 }
 function roundRectPath(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-function drawStoryCard(r){
+/* 限動圖卡表頭：項目圖示放大呈現＋分類＋標題＋簡短敘述，讓沒看過的人一看就懂（圖示為 inline SVG 繪到 canvas，不用外部圖片） */
+function loadCardIcon(innerSvg){
+return new Promise(function(resolve){
+if(!innerSvg){resolve(null);return;}
+const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="720" height="720" fill="none" stroke="#3a5f4f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" color="#3a5f4f">'+innerSvg+'</svg>';
+const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+const img=new Image();
+img.onload=function(){URL.revokeObjectURL(url);resolve(img);};
+img.onerror=function(){URL.revokeObjectURL(url);resolve(null);};
+img.src=url;
+});
+}
+function drawCardHeader(ctx,opt,img){
+opt=opt||{};
+const badge=opt.badge||180,x=90,y=105,tx=x+badge+42,tw=990-tx;
+ctx.fillStyle='#e7eee8';roundRectPath(ctx,x,y,badge,badge,38);ctx.fill();
+if(img)ctx.drawImage(img,x+badge*0.15,y+badge*0.15,badge*0.7,badge*0.7);
+let ty=y+44;
+ctx.textAlign='left';
+if(opt.kicker){ctx.fillStyle='#3a5f4f';ctx.font='700 29px "Noto Sans TC",sans-serif';ctx.fillText(opt.kicker,tx,ty);ty+=54;}
+ctx.fillStyle='#23231f';ctx.font='700 45px "Noto Sans TC",sans-serif';
+wrapLines(ctx,opt.title||'',tw).slice(0,2).forEach(function(l){ctx.fillText(l,tx,ty);ty+=56;});
+if(opt.desc){
+ctx.fillStyle='#73716a';ctx.font='400 30px "Noto Sans TC",sans-serif';
+wrapLines(ctx,opt.desc,tw).slice(0,3).forEach(function(l){if(ty<=y+badge+92){ctx.fillText(l,tx,ty);ty+=43;}});
+}
+return Math.max(y+badge,ty-30)+56;
+}
+async function drawStoryCard(r){
 const W=1080,H=1920;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
 ctx.fillStyle='#fcfcfb';ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#3a5f4f';ctx.fillRect(0,0,W,26);
-let y=170;
-ctx.fillStyle='#73716a';ctx.font='500 34px "Noto Sans TC",sans-serif';ctx.fillText(r.testTitle,90,y);
-y+=100;ctx.fillStyle='#23231f';ctx.font='700 68px "Noto Sans TC",sans-serif';
-wrapLines(ctx,r.headline,900).slice(0,3).forEach(l=>{ctx.fillText(l,90,y);y+=94;});
-y+=30;ctx.fillStyle='#3a5f4f';ctx.font='700 140px "Noto Sans TC",sans-serif';ctx.fillText(String(r.score),90,y+105);
-ctx.fillStyle='#73716a';ctx.font='500 32px "Noto Sans TC",sans-serif';ctx.fillText(r.scoreLabel,90,y+158);
-y+=215;
-ctx.fillStyle='#23231f';ctx.font='600 34px "Noto Sans TC",sans-serif';ctx.fillText(r.barsTitle||'各面向分數',90,y);y+=56;
-storyBars(r).forEach(row=>{
-ctx.font='500 32px "Noto Sans TC",sans-serif';ctx.fillStyle='#23231f';ctx.fillText(row.label,90,y+32);
-ctx.fillStyle='#f4f3ef';roundRectPath(ctx,90,y+46,720,20,10);ctx.fill();
-ctx.fillStyle='#3a5f4f';roundRectPath(ctx,90,y+46,Math.max(20,720*Math.min(100,row.pct)/100),20,10);ctx.fill();
-ctx.font='700 32px "Noto Sans TC",sans-serif';ctx.fillStyle='#23231f';ctx.fillText(row.val,836,y+66);
-y+=92;
+const t=TESTS.find(function(x){return x.id===r.id;})||{};
+const img=await loadCardIcon(TEST_ICONS[r.id]);
+let y=drawCardHeader(ctx,{kicker:(t.cat?t.cat+'測驗':'心理測驗')+(t.sub?' · '+t.sub:''),title:r.testTitle,desc:t.desc||'免費線上心理測驗，幾分鐘看看自己是什麼樣子。'},img);
+ctx.fillStyle='#23231f';ctx.font='700 63px "Noto Sans TC",sans-serif';
+wrapLines(ctx,r.headline,900).slice(0,3).forEach(function(l){y+=72;ctx.fillText(l,90,y);y+=14;});
+y+=20;ctx.fillStyle='#3a5f4f';ctx.font='700 124px "Noto Sans TC",sans-serif';ctx.fillText(String(r.score),90,y+108);
+ctx.fillStyle='#73716a';ctx.font='500 32px "Noto Sans TC",sans-serif';ctx.fillText(r.scoreLabel,90,y+154);
+y+=196;
+ctx.fillStyle='#23231f';ctx.font='600 34px "Noto Sans TC",sans-serif';ctx.fillText(r.barsTitle||'各面向分數',90,y+40);y+=64;
+storyBars(r).forEach(function(row){
+ctx.font='500 32px "Noto Sans TC",sans-serif';ctx.fillStyle='#23231f';ctx.fillText(row.label,90,y+30);
+ctx.fillStyle='#f4f3ef';roundRectPath(ctx,90,y+42,720,19,9);ctx.fill();
+ctx.fillStyle='#3a5f4f';roundRectPath(ctx,90,y+42,Math.max(19,720*Math.min(100,row.pct)/100),19,9);ctx.fill();
+ctx.font='700 32px "Noto Sans TC",sans-serif';ctx.fillStyle='#23231f';ctx.fillText(row.val,836,y+60);
+y+=78;
 });
-y+=16;ctx.font='400 36px "Noto Sans TC",sans-serif';ctx.fillStyle='#3d3d38';
-wrapLines(ctx,r.summary,900).slice(0,5).forEach(l=>{if(y<1420){ctx.fillText(l,90,y);y+=58;}});
+y+=34;ctx.font='400 35px "Noto Sans TC",sans-serif';ctx.fillStyle='#3d3d38';
+wrapLines(ctx,r.summary,900).slice(0,4).forEach(function(l){if(y<1410){ctx.fillText(l,90,y);y+=55;}});
 const slug=testSlug(r.id);
 const cardUrl=SITE_URL+(slug?('/'+slug):'/');
 drawCardFooter(ctx,cardUrl,'掃描 QR code 開始測驗',{code:r.code,note:'結果僅供娛樂參考，不是專業診斷'});
@@ -3919,9 +3956,11 @@ return cv;
 }
 $('#btnStory').onclick=()=>{
 if(!lastResult)return;const r=lastResult;ensureReportMeta(r);
-drawStoryCard(r).toBlob(blob=>{
+drawStoryCard(r).then(function(cv){
+cv.toBlob(function(blob){
 shareStoryCard(blob,'測驗結果-'+r.code+'.png','洞心心理測驗Find Myself Testing｜測驗結果',shareText(r),shareLink(r));
 },'image/png');
+}).catch(function(){toast('圖卡產生失敗，請再試一次');});
 };
 
 const STATS_API='https://mindlab-stats-api.justinsung1019-2.workers.dev';
@@ -4487,14 +4526,17 @@ function shareTextLink(text,url){
 if(navigator.share){navigator.share({title:'洞心心理測驗Find Myself Testing',text:text,url:url}).catch(function(e){if(!e||e.name!=='AbortError')copyText(text+'\n'+url,'已複製分享內容');});}
 else copyText(text+'\n'+url,'已複製分享內容，去貼給朋友吧');
 }
-function shareCard(title,big,lines,filename,text,url,caption){
+async function shareCard(title,big,lines,filename,text,url,caption,meta){
+meta=meta||{};
 const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
 ctx.fillStyle='#fcfcfb';ctx.fillRect(0,0,W,H);ctx.fillStyle='#3a5f4f';ctx.fillRect(0,0,W,26);
-let y=200;ctx.fillStyle='#73716a';ctx.font='500 36px "Noto Sans TC",sans-serif';ctx.fillText(title,90,y);y+=120;
-ctx.fillStyle='#23231f';ctx.font='700 76px "Noto Sans TC",sans-serif';
-wrapLines(ctx,big,900).slice(0,3).forEach(function(l){ctx.fillText(l,90,y);y+=104;});
-y+=40;ctx.font='400 40px "Noto Sans TC",sans-serif';ctx.fillStyle='#3d3d38';
-(lines||[]).forEach(function(t){wrapLines(ctx,t,900).slice(0,3).forEach(function(l){if(y<1420){ctx.fillText(l,90,y);y+=62;}});y+=18;});
+const img=await loadCardIcon(meta.icon);
+if(img){ctx.save();ctx.globalAlpha=0.07;ctx.drawImage(img,240,700,600,600);ctx.restore();}
+let y=drawCardHeader(ctx,{badge:200,kicker:meta.kicker||title,title:meta.itemTitle||title,desc:meta.desc||''},img);
+ctx.fillStyle='#23231f';ctx.font='700 74px "Noto Sans TC",sans-serif';
+wrapLines(ctx,big,900).slice(0,3).forEach(function(l){y+=86;ctx.fillText(l,90,y);y+=14;});
+y+=36;ctx.font='400 39px "Noto Sans TC",sans-serif';ctx.fillStyle='#3d3d38';
+(lines||[]).forEach(function(t){wrapLines(ctx,t,900).slice(0,3).forEach(function(l){y+=58;if(y<1400)ctx.fillText(l,90,y);});y+=18;});
 drawCardFooter(ctx,url,caption||'掃描 QR code 直接開始',{});
 cv.toBlob(function(blob){shareStoryCard(blob,filename,title,text,url);},'image/png');
 }
@@ -4579,10 +4621,11 @@ friendMineSave(mine);renderMyFriendList();
 clearFriendCreateDraft(d.theme);
 friendDraft=null;
 renderDraftPrompts();
-renderFriendCreated(data.id,d.name);
+renderFriendCreated(data.id,d.name,d.theme);
 }catch(e){d.busy=false;d.err='建立失敗：'+e.message+'，請檢查網路後再試一次。';renderFriendCreate();}
 }
-function renderFriendCreated(id,name){
+function renderFriendCreated(id,name,theme){
+if(!FRIEND_THEMES[theme])theme='classic';
 const url=friendLink(id);
 friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 建立完成</div><h2 class="view-h2">連結產生好了，傳給朋友來猜</h2><p class="muted-p">朋友打開連結、輸入暱稱就能作答，分數會進排行榜。這個測驗 180 天後過期，你可以在首頁「我的社群測驗」看排行榜、每位朋友的答案，或刪除測驗。管理權限只存在這台裝置的瀏覽器，不要把管理畫面分享出去。</p></div>'
 +'<div class="box" style="margin-top:16px;word-break:break-all"><b>'+esc(url)+'</b></div>'
@@ -4593,7 +4636,7 @@ friendBox().innerHTML='<div class="quiz-head"><div class="qnum">社群測驗 · 
 +'<button class="btn ghost" onclick="openFriendManage(\''+esc(id)+'\')">看排行榜與答案</button>'
 +'<button class="btn ghost" onclick="show(\'home\');switchHomeTab(\'friend\')">回首頁</button></div>';
 document.getElementById('btnFriendShare').onclick=function(){shareTextLink(name+' 出了一份朋友默契測驗，你有多了解我？來猜猜看，排行榜等你來挑戰。',url);};
-document.getElementById('btnFriendCard').onclick=function(){shareCard('朋友默契測驗','你有多了解'+name+'？',['10 題猜猜看，猜對越多排名越前面','打開連結就能作答，不用註冊'],'朋友默契測驗.png',name+' 的朋友默契測驗，來挑戰排行榜',url,'掃描 QR code 來作答');};
+document.getElementById('btnFriendCard').onclick=function(){shareCard('朋友默契測驗','你有多了解'+name+'？',['10 題猜猜看，猜對越多排名越前面','打開連結就能作答，不用註冊'],'朋友默契測驗.png',name+' 的朋友默契測驗，來挑戰排行榜',url,'掃描 QR code 來作答',{icon:(FRIEND_CARD_META[theme]||{}).icon,kicker:'社群測驗 · '+((FRIEND_CARD_META[theme]||{}).tag||'朋友默契'),itemTitle:FRIEND_THEMES[theme].name,desc:FRIEND_THEMES[theme].desc});};
 show('friend');
 }
 function renderMyFriendList(){
@@ -4672,13 +4715,13 @@ friendBox().innerHTML='<div class="draft-box" role="status"><h2>你有未完成�
 document.getElementById('btnFriendPlayContinue').onclick=function(){
 if(activateFriendPlayDraft(draft,fresh)){toast('已回到上次作答進度');return;}
 clearFriendPlayDraft(id);
-if(fresh){friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board||[],idx:0,answers:[],nickname:'',busy:false,draftDone:false};renderFriendStart();toast('測驗題目已更新，請重新作答');}
+if(fresh){friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board||[],themeName:fresh.themeName||'',theme:fresh.theme||'',idx:0,answers:[],nickname:'',busy:false,draftDone:false};renderFriendStart();toast('測驗題目已更新，請重新作答');}
 else{show('home');toast('暫存進度已失效，請重新開啟連結');}
 };
 document.getElementById('btnFriendPlayAbandon').onclick=function(){
 clearFriendPlayDraft(id);
 renderDraftPrompts();
-if(fresh){friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board||[],idx:0,answers:[],nickname:'',busy:false,draftDone:false};renderFriendStart();toast('已放棄舊進度，重新作答');}
+if(fresh){friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board||[],themeName:fresh.themeName||'',theme:fresh.theme||'',idx:0,answers:[],nickname:'',busy:false,draftDone:false};renderFriendStart();toast('已放棄舊進度，重新作答');}
 else{show('home');toast('已放棄未完成作答進度');}
 };
 document.getElementById('btnFriendPlayHome').onclick=function(){show('home');};
@@ -4690,7 +4733,7 @@ show('friend');
 const draft=getFriendDrafts().play[id]||null;
 try{
 const data=await friendApi('/api/friend/quiz?id='+encodeURIComponent(id));
-const fresh={creator:data.creator_name||'朋友',questions:data.questions||[],board:data.board||[]};
+const fresh={creator:data.creator_name||'朋友',questions:data.questions||[],board:data.board||[],themeName:data.theme_name||'',theme:data.theme||''};
 if(draft&&mode==='continue'){
 if(activateFriendPlayDraft(draft,fresh)){toast('已回到上次作答進度');return;}
 clearFriendPlayDraft(id);
@@ -4699,7 +4742,7 @@ toast('測驗題目已更新，請重新作答');
 renderFriendPlayDraftPrompt(id,draft,fresh,null);
 return;
 }
-friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board,idx:0,answers:[],nickname:'',busy:false,draftDone:false};
+friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board,themeName:fresh.themeName||'',theme:fresh.theme||'',idx:0,answers:[],nickname:'',busy:false,draftDone:false};
 renderFriendStart();
 }catch(e){
 if(draft&&mode==='continue'){
@@ -4796,7 +4839,11 @@ return '<div class="box" style="margin-top:10px"><p style="margin:0"><b>'+(i+1)+
 +'<button class="btn ghost" id="btnFriendResShare">分享結果</button><button class="btn ghost" id="btnFriendResCard">限動圖卡</button>'
 +'<button class="btn ghost" onclick="copyText(\''+url+'\',\'連結已複製\')">複製測驗連結</button><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>';
 document.getElementById('btnFriendResShare').onclick=function(){shareTextLink('我在'+p.creator+'的朋友默契測驗猜對 '+score+' / '+total+' 題，稱號「'+title+'」。換你來猜，排行榜見。',url);};
-document.getElementById('btnFriendResCard').onclick=function(){shareCard('朋友默契測驗結果',score+' / '+total+' 題',['稱號：'+title,p.nickname+' 和 '+p.creator+' 的默契測驗'],'默契測驗結果.png','我猜對 '+score+' / '+total+' 題，稱號「'+title+'」',url,'掃描 QR code 來作答');};
+document.getElementById('btnFriendResCard').onclick=function(){
+const themeKey=FRIEND_THEMES[p.theme]?p.theme:(Object.keys(FRIEND_THEMES).find(function(k){return FRIEND_THEMES[k].name===p.themeName;})||'classic');
+const themeMeta=FRIEND_CARD_META[themeKey]||{};
+shareCard('朋友默契測驗結果',score+' / '+total+' 題',['稱號：'+title,p.nickname+' 和 '+p.creator+' 的默契測驗'],'默契測驗結果.png','我猜對 '+score+' / '+total+' 題，稱號「'+title+'」',url,'掃描 QR code 來作答',{icon:themeMeta.icon,kicker:'社群測驗 · '+(themeMeta.tag||'朋友默契'),itemTitle:p.themeName||FRIEND_THEMES[themeKey].name,desc:FRIEND_THEMES[themeKey].desc});
+};
 }
 
 /* ===== 網頁小遊戲 ===== */
@@ -4806,8 +4853,29 @@ function gameLater(fn,ms){const t=setTimeout(fn,ms);gameTimers.push(t);return t;
 function gameEvery(fn,ms){const t=setInterval(fn,ms);gameTimers.push(t);return t;}
 function stopGames(){gameRunId++;gameTimers.forEach(function(t){clearTimeout(t);clearInterval(t);});gameTimers=[];}
 function gameBox(){return document.getElementById('gameBox');}
+/* iOS Safari 雙擊縮放守衛（只限遊戲區）：CSS touch-action:manipulation 已涵蓋所有遊戲元件，
+   這裡再擋連點在非互動區（標題、空白、說明文字）觸發的縮放。
+   按鈕／畫布等互動元件不攔截，否則 touchend preventDefault 會吃掉 click，連點計數會壞掉。 */
+(function(){
+const gv=document.getElementById('view-game');if(!gv)return;
+let lastEnd=0,lastX=0,lastY=0;
+gv.addEventListener('touchend',function(e){
+if(e.touches&&e.touches.length>0)return;
+const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+const now=Date.now(),dt=now-lastEnd,dx=t.clientX-lastX,dy=t.clientY-lastY;
+lastEnd=now;lastX=t.clientX;lastY=t.clientY;
+if(dt>0&&dt<350&&dx*dx+dy*dy<2500){
+const el=e.target;
+const interactive=el&&el.closest&&el.closest('button,a,input,textarea,select,[role="button"],canvas,.catch-area,.dodge-area');
+if(!interactive&&e.cancelable)e.preventDefault();
+}
+},{passive:false});
+/* 遊戲區內擋 iOS 雙指捏合縮放（雙手連點誤觸），離開遊戲區即恢復正常縮放 */
+gv.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+})();
 function gameHead(cat,title,desc){return '<div class="quiz-head"><div class="qnum">小遊戲 · '+esc(cat)+'</div><h2 class="view-h2">'+esc(title)+'</h2><p class="muted-p">'+esc(desc)+'</p></div>';}
 let lastGameShareText='';
+let currentGameId='';
 function gameShareBtns(text){
 lastGameShareText=text;
 return '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" onclick="shareTextLink(\''+text.replace(/'/g,'')+'\',\'https://findmyself-testing.pages.dev/\')">分享結果</button><button class="btn ghost" onclick="gameStoryCard()">限動圖卡</button><button class="btn ghost" onclick="backToGames()">回遊戲列表</button></div>';
@@ -4817,9 +4885,11 @@ const t=lastGameShareText||'來玩無厘頭小遊戲，手機就能玩';
 const idx=t.indexOf('。');
 const big=idx>0?t.slice(0,idx+1):t;
 const rest=idx>0?t.slice(idx+1):'';
-shareCard('小遊戲結果',big,rest?[rest]:[],'小遊戲結果.png',t,'https://findmyself-testing.pages.dev/','掃描 QR code 來玩');
+const g=(typeof GAMES!=='undefined'?GAMES:[]).find(function(x){return x.id===currentGameId;})||{};
+shareCard('小遊戲結果',big,rest?[rest]:[],'小遊戲結果.png',t,'https://findmyself-testing.pages.dev/','掃描 QR code 來玩',{icon:(typeof GAME_ICONS!=='undefined'?GAME_ICONS[currentGameId]:null)||'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor"/><circle cx="18" cy="13.8" r=".9" fill="currentColor"/>',kicker:'小遊戲'+(g.cat?' · '+g.cat:''),itemTitle:g.title||'無厘頭小遊戲',desc:g.desc||'手機就能玩的無厘頭小遊戲，玩完還能分享結果。'});
 }
 function openGame(id){
+currentGameId=id;
 stopGames();
 if(id==='reaction')renderReaction();
 else if(id==='truth')renderWheelGame('truth');
@@ -4889,6 +4959,69 @@ document.querySelectorAll('[data-home-tab]').forEach(function(b){const on=b.data
 ['tests','friend','games'].forEach(function(k){const el=document.getElementById('panel-'+k);if(el)el.classList.toggle('on',k===tab);});
 }
 function backToGames(){show('home');switchHomeTab('games');}
+/* 小遊戲圖示（inline SVG 線條圖，限動圖卡放大呈現，不外連圖片） */
+const GAME_ICONS={
+race3d:'<path d="M6.5 21 9.5 4M17.5 21 14.5 4M12 19v-2.4M12 13.4V11M12 8.4V6"/><rect x="8" y="14.5" width="8" height="4" rx="1.2"/>',
+jump3d:'<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+maze3d:'<path d="M4 4h16v16H4Z"/><path d="M4 9h11M9 9v6h6M15 15v-3.5M15 20v-5"/>',
+cube3d:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="m12 8 1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.4-2.5 1.4.5-2.8-2-2 2.8-.4Z"/>',
+bubble:'<circle cx="8" cy="9" r="4"/><circle cx="16.5" cy="7" r="3"/><circle cx="15" cy="16" r="4.5"/><circle cx="6.5" cy="17" r="2.5"/>',
+mosquito:'<ellipse cx="12" cy="14.5" rx="3" ry="5"/><path d="M10 10.5C6 6.5 3 6.5 3 9.5c0 2 3 2.8 6 1.8M14 10.5c4-4 7-4 7-1 0 2-3 2.8-6 1.8M12 9.5V4M9.5 18.5 6.5 21M14.5 18.5l3 2.5"/>',
+tissue:'<circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1.6"/><path d="M8.5 12.2V21h7v-8.8M8.5 16.5h7"/>',
+shake:'<path d="M7 8h10l-1.2 12H8.2Z"/><path d="M5 8h14M13.5 8 15.5 3"/><circle cx="10" cy="17" r="1" fill="currentColor"/><circle cx="14" cy="18" r="1" fill="currentColor"/><circle cx="12.2" cy="14.8" r="1" fill="currentColor"/>',
+burger:'<path d="M4 10.5a8 5.5 0 0 1 16 0Z"/><path d="M3 14.5h18"/><path d="M4 18a8 3.5 0 0 0 16 0Z"/><circle cx="9" cy="8" r=".8" fill="currentColor"/><circle cx="14.5" cy="7.2" r=".8" fill="currentColor"/>',
+sleep:'<path d="M20 14.8A8.6 8.6 0 1 1 9.2 3.8a7.2 7.2 0 0 0 11 11Z"/><path d="M15.5 3.5H20l-4.5 4.5H20"/>',
+reaction:'<path d="M13 2 4.5 14H10l-1 8 8.5-12H12Z"/>',
+truth:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3.6 7.5l16.8 9M20.4 7.5l-16.8 9"/><circle cx="12" cy="12" r="1.6"/>',
+food:'<path d="M3.5 17.5h17M5.5 17.5a6.5 6.5 0 0 1 13 0"/><circle cx="12" cy="8.2" r="1.4"/><path d="M4.5 21h15"/>',
+whack:'<circle cx="12" cy="11" r="5"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="14" cy="10" r=".9" fill="currentColor"/><path d="M10.5 13.5c.9.8 2.1.8 3 0"/><ellipse cx="12" cy="20" rx="8" ry="2"/>',
+memory:'<rect x="3" y="6" width="11" height="14" rx="2"/><path d="M17 4h1.5A2.5 2.5 0 0 1 21 6.5V18"/><path d="m8.5 9.2 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3Z"/>',
+click:'<path d="M5.5 3v15.5L9.5 14.5l2.4 5.8 2.6-1.1-2.4-5.7h6.4Z"/><path d="M3.5 8.5a7 7 0 0 1 2-4.2"/>',
+guess:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4A2.7 2.7 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".9" fill="currentColor"/>',
+rps:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 9.4 20 19M8.6 14.6 20 5"/>',
+stroop:'<path d="M5 20.5 11.5 4l6.5 16.5M7.4 14.5h8.2"/><circle cx="19" cy="19" r="2.3"/>',
+nummem:'<rect x="4" y="5" width="16" height="14" rx="2"/><text x="12" y="15.8" font-size="8.5" font-weight="700" text-anchor="middle" fill="#3a5f4f" stroke="none">123</text>',
+simon:'<rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="3.5"/>',
+oddone:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/><path d="m10.5 7.4 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3Z"/>',
+catch:'<path d="M4 13.5h16l-2 7H6Z"/><path d="M4 13.5c2.5-2.2 13.5-2.2 16 0"/><circle cx="12" cy="7" r="3"/><path d="M12 4c0-1.6 1-2.6 2.6-2.6"/>',
+dodge:'<circle cx="14.5" cy="4.5" r="2.3"/><path d="M13 8 9.5 12l3 3-1 6M9.5 12 5 10M12.5 15l4 2.5 1 3.5M13 8l4.5 1.5 2.5-2"/>',
+typing:'<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="6.8" cy="11" r=".9" fill="currentColor"/><circle cx="10.3" cy="11" r=".9" fill="currentColor"/><circle cx="13.8" cy="11" r=".9" fill="currentColor"/><circle cx="17.3" cy="11" r=".9" fill="currentColor"/><path d="M7.5 15h9"/>',
+riddle:'<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>',
+fortune:'<path d="M9.5 10V4.5M14.5 10V3.5"/><rect x="6.5" y="10" width="11" height="10.5" rx="1.5"/><path d="M6.5 14h11"/>',
+undercover:'<path d="M3 8c3-2.2 15-2.2 18 0-.8 6-4 9.5-9 9.5S3.8 14 3 8Z"/><circle cx="8.5" cy="11.2" r="1.4"/><circle cx="15.5" cy="11.2" r="1.4"/>',
+rhythm:'<path d="M9.5 18V6.5L19 4.5V15"/><circle cx="6.8" cy="18" r="2.7"/><circle cx="16.3" cy="15" r="2.7"/>',
+g2048:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/><text x="8" y="10.3" font-size="6.5" font-weight="700" text-anchor="middle" fill="#3a5f4f" stroke="none">2</text><text x="16" y="18.3" font-size="6.5" font-weight="700" text-anchor="middle" fill="#3a5f4f" stroke="none">4</text>',
+snake:'<path d="M4.5 19.5h9a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h7.5"/><circle cx="19" cy="3.5" r="1.7" fill="currentColor"/>',
+tetris:'<rect x="3.5" y="13.5" width="7" height="7"/><rect x="10.5" y="13.5" width="7" height="7"/><rect x="7" y="6.5" width="7" height="7"/>',
+mines:'<circle cx="12" cy="12" r="5"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/>',
+sudoku:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>',
+link:'<rect x="3" y="10" width="6.5" height="6.5" rx="1.5"/><rect x="14.5" y="10" width="6.5" height="6.5" rx="1.5"/><path d="M6.2 10V5h11.6v5"/>',
+slide:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7" stroke-dasharray="2.5 2.5"/>',
+breakout:'<path d="M4 5h16M4 9.5h16M9.3 5v4.5M14.7 5v4.5"/><circle cx="12" cy="15" r="2.1"/><path d="M7 20.5h10"/>',
+bounce:'<circle cx="12" cy="6.5" r="3.5"/><path d="M3.5 14h7M13.5 17.5h7M5.5 21h5"/>',
+flappy:'<path d="M3.5 14.5C7 8.5 12.5 6 16.5 8L20 5.5 19 10c.8 5-3.2 9.5-9 9.5-3.2 0-5.8-2-6.5-5Z"/><circle cx="15" cy="11" r="1" fill="currentColor"/><path d="M6.5 14.5c2-1.2 4.2-.8 5.5 1.2"/>',
+race:'<path d="M5.2 15.5 6.7 10A2 2 0 0 1 8.6 8.5h6.8a2 2 0 0 1 1.9 1.5l1.5 5.5"/><rect x="4" y="15.5" width="16" height="4.5" rx="1.2"/><circle cx="8" cy="17.8" r="1" fill="currentColor"/><circle cx="16" cy="17.8" r="1" fill="currentColor"/>',
+archery:'<circle cx="10" cy="14" r="7"/><circle cx="10" cy="14" r="3.4"/><path d="M10 14 20.5 3.5M20.5 3.5h-4.2M20.5 3.5v4.2"/>',
+fishing:'<path d="M3 12c3-4.2 7-6.2 11-6.2 3 0 5 2 7 6.2-2 4.2-4 6.2-7 6.2-4 0-8-2-11-6.2Z"/><circle cx="16.2" cy="11" r="1" fill="currentColor"/><path d="M6.2 7.8c2 2.6 2 5.8 0 8.4"/>',
+flower:'<circle cx="12" cy="5.8" r="2.8"/><circle cx="6.6" cy="9.8" r="2.8"/><circle cx="17.4" cy="9.8" r="2.8"/><circle cx="12" cy="10.6" r="2.1"/><path d="M12 12.8V21M12 17.2c-2.6 0-4.2-1.6-4.7-4.2 2.6 0 4.2 1.6 4.7 4.2Z"/>',
+coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 6.8v10.4M15.1 9.3c-.7-1-1.8-1.5-3.1-1.5-1.7 0-3 .9-3 2.1 0 3 6.1 1.7 6.1 4.1 0 1.2-1.4 2.1-3.1 2.1-1.3 0-2.5-.6-3.2-1.6"/>',
+mix:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+pitch:'<path d="M4 10.5v3M8 7.5v9M12 4.5v15M16 7.5v9M20 10.5v3"/>',
+drum:'<ellipse cx="12" cy="8.5" rx="8" ry="3"/><path d="M4 8.5v7.5c0 1.7 3.6 3 8 3s8-1.3 8-3V8.5"/><path d="M5.5 2.8 9.5 7M18.5 2.8 14.5 7"/>',
+emoji:'<circle cx="12" cy="12" r="9"/><circle cx="8.8" cy="10" r="1" fill="currentColor"/><circle cx="15.2" cy="10" r="1" fill="currentColor"/><path d="M7.5 14.5a6.2 6.2 0 0 0 9 0"/>',
+chain:'<path d="M10.5 13.5a4.2 4.2 0 0 0 6 0l2.8-2.8a4.2 4.2 0 1 0-6-6l-1.4 1.4"/><path d="M13.5 10.5a4.2 4.2 0 0 0-6 0l-2.8 2.8a4.2 4.2 0 1 0 6 6l1.4-1.4"/>',
+ttt:'<path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/><path d="m5.4 5.4 2.6 2.6M8 5.4 5.4 8"/><circle cx="17.3" cy="17.3" r="2.1"/>',
+gomoku:'<rect x="4" y="4" width="16" height="16"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/><circle cx="9.3" cy="9.3" r="2.5" fill="currentColor"/><circle cx="14.7" cy="14.7" r="2.5" fill="#fcfcfb"/>',
+reversi:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/>',
+connect4:'<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="8" cy="8" r="1.7"/><circle cx="12" cy="8" r="1.7"/><circle cx="16" cy="8" r="1.7"/><circle cx="8" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="16" cy="12" r="1.7"/><circle cx="8" cy="16" r="1.7"/><circle cx="12" cy="16" r="1.7"/><circle cx="16" cy="16" r="1.7"/>',
+duel:'<rect x="3" y="7" width="8" height="10" rx="2"/><rect x="13" y="7" width="8" height="10" rx="2"/><path d="M12.7 8.8 10.9 12.6h2.2l-1.8 3.8"/>',
+buzz:'<path d="M5 17.5a7 7 0 0 1 14 0Z"/><path d="M3 20.5h18M12 6.5V3M6.3 7.8 4.2 5.2M17.7 7.8l2.1-2.6"/>',
+bomb:'<circle cx="11" cy="14.5" r="6.5"/><path d="M15 9.8 17.5 6M17.5 6l1.2-2.2M17.5 6l2.7-.6M17.5 6l.6-2.7"/>',
+werewolf:'<path d="M5 3.5 8.2 6.5h7.6L19 3.5l-.9 7.2a7 7 0 0 1-12.2 0Z"/><circle cx="9.5" cy="12" r=".9" fill="currentColor"/><circle cx="14.5" cy="12" r=".9" fill="currentColor"/><path d="M10 16.8h4l-2 2.2Z"/>',
+drawguess:'<path d="M4 20l1-4.2L16.6 4.2a2.1 2.1 0 0 1 3 3L8 18.8Z"/><path d="m14.6 6.2 3 3"/>',
+charades:'<circle cx="12" cy="5.2" r="2.6"/><path d="M12 8v6M4.8 5.8 12 9l7.2-3.2M12 14l-3.6 7M12 14l3.6 7"/>'
+};
 const GAMES=[
 {id:'race3d',cat:'3D遊戲',tags:['北爛專區'],title:'3D 賽車閃避',desc:'透視高速公路往前衝，左右換車道閃開前面的車，越開越快。'},
 {id:'jump3d',cat:'3D遊戲',tags:['北爛專區'],title:'3D 跳跳方塊',desc:'按住蓄力、放開跳到下一個立體平台，跳太短太遠都掉下去。'},
