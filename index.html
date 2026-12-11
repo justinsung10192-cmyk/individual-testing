@@ -4,6 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://mindlab-stats-api.justinsung1019-2.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <link rel="icon" href="data:,"/>
 <title>心理測驗平台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,9 +119,56 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 .gate-box h2{margin:8px 0 8px;font-size:22px;font-weight:600}
 .gate-box p{color:var(--muted);font-size:14.5px;line-height:1.7}
 .gate-box ul{color:var(--muted);font-size:14.5px;line-height:1.7;padding-left:20px}
+.consent-overlay{position:fixed;inset:0;background:rgba(20,20,19,.62);z-index:200;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 14px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px)}
+.consent-overlay.open{display:flex}
+.consent-box{background:var(--surface);color:var(--ink);border-radius:10px;max-width:680px;width:100%;padding:24px;margin:auto 0;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.consent-box h2{margin:0 0 6px;font-size:22px;font-weight:700;line-height:1.35}
+.consent-box p,.consent-box li{font-size:14.5px;line-height:1.7;color:#3d3d38}
+@media(prefers-color-scheme:dark){.consent-box p,.consent-box li{color:#d8d5cd}}
+.consent-box ul{padding-left:20px;margin:8px 0}
+.consent-scroll{max-height:46vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0;background:var(--surface2)}
+.consent-scroll h3{margin:14px 0 4px;font-size:15.5px}.consent-scroll h3:first-child{margin-top:0}
+.consent-scroll p{margin:0 0 8px;font-size:14px}
+.consent-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.legal-body h3{font-size:17px;font-weight:700;margin:28px 0 6px}
+.legal-body h4{font-size:15px;font-weight:700;margin:18px 0 4px}
+.legal-body p,.legal-body li{font-size:14.5px;line-height:1.75;color:#3d3d38}
+@media(prefers-color-scheme:dark){.legal-body p,.legal-body li{color:#d8d5cd}}
+.legal-body ul,.legal-body ol{padding-left:22px}
+.legal-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+footer .legal-links{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+footer .legal-links button{border:0;background:transparent;color:var(--accent);font-size:13.5px;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+body.locked{overflow:hidden}
 </style>
 </head>
 <body>
+<!-- 進站同意彈窗：未同意前鎖定頁面；同意紀錄只存本機，版本變更會重新跳出 -->
+<div class="consent-overlay" id="consentOverlay" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+<div class="consent-box">
+<h2 id="consentTitle">開始前，請先看完並同意</h2>
+<p>歡迎使用心理測驗平台。本站是<strong>娛樂性質</strong>的自我探索工具，不是心理衡鑑、心理諮商、心理治療或醫療診斷。繼續使用前，請閱讀下面的使用者協議、隱私政策與免責聲明重點，並按下「我同意」。</p>
+<ul>
+<li><strong>你的作答不會外流：</strong>作答內容與完整報告只存在你這台裝置的瀏覽器（localStorage），不會送到後端，經營者看不到、也無法從後端取得。</li>
+<li><strong>後端只收匿名計數：</strong>完成測驗時只送「測驗代號＋結果代碼」計 +1，不含姓名、Email、作答內容或原始 IP；分享連結只帶結果代碼。</li>
+<li><strong>18+ 專區：</strong>未滿 18 歲不得進入；每次重新開啟網站都要重新確認年齡，沒有永久免確認。</li>
+</ul>
+<div class="consent-scroll" tabindex="0" aria-label="法律文件重點摘要">
+<h3>使用者協議（重點）</h3>
+<p>使用本站即表示同意本協議。本協議屬《消費者保護法》第 2 條第 7 款的定型化契約；條款如有疑義，依同法第 11 條作有利於你的解釋，顯失公平的條款依第 12 條不生效力。本站免費提供娛樂測驗，得修改、暫停或終止服務；你不得違法使用、冒充年齡進入 18+ 專區、干擾或自動化大量存取本站。本站內容受《著作權法》保護，僅供個人、非商業使用。準據法為中華民國法律，合意以臺灣臺北地方法院為第一審管轄法院，但不影響你依法得主張的其他管轄權益；經營者對故意或重大過失的責任不預先免除（《民法》第 222 條）。完整版請見頁尾「使用者協議」。</p>
+<h3>隱私政策（重點）</h3>
+<p>依《個人資料保護法》第 2 條第 1 款，能直接或間接識別個人的資料才是個人資料。本站不註冊、不蒐集姓名、Email、生日或帳號；涉及性生活、病歷、醫療等特種資料（同法第 6 條）只在你的瀏覽器內計分，絕不傳送到伺服器。唯一送出的資料是匿名統計計數；後端限流時僅將 IP 以 SHA-256 雜湊後保留 1 小時，不保存原始 IP，也不與測驗結果連結。你依同法第 3 條享有查詢、閱覽、複製、補充更正、停止蒐集處理利用及刪除等權利；因本站後端不保存可識別你的資料，你的本機紀錄可隨時清除瀏覽器資料自行刪除。完整版請見頁尾「隱私政策」。</p>
+<h3>免責聲明（重點）</h3>
+<p>依《心理師法》第 13、14 條，心理衡鑑、心理諮商與心理治療屬臨床／諮商心理師業務，非心理師不得執行（第 42 條），非心理治療所或心理諮商所不得為心理治療或諮商廣告（第 27 條第 2 項）；非醫療機構不得為醫療廣告（《醫療法》第 84 條）。本站結果不具臨床效度，不能診斷、篩檢或治療任何疾病或心理問題。如有情緒困擾，請尋求合格臨床心理師、諮商心理師或精神科醫師協助，或撥打衛生福利部安心專線 1925。完整版請見頁尾「免責聲明」。</p>
+<p><strong>本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</strong>版本：2026-12-11 v1。</p>
+</div>
+<div class="consent-actions">
+<button class="btn" id="btnConsentYes" style="flex:1;min-width:180px">我已閱讀並同意，開始使用</button>
+<button class="btn ghost" id="btnConsentNo">不同意</button>
+<button class="btn ghost" id="btnConsentLegal">先看完整法律文件</button>
+</div>
+<p id="consentDenied" style="display:none;margin:12px 0 0;color:var(--red)">你選擇了不同意，因此無法使用本站。你可以關閉這個分頁，或重新閱讀後按下同意。</p>
+</div>
+</div>
 <header class="topbar"><div class="topbar-in">
 <div class="brand">心理測驗</div>
 <nav class="main">
@@ -246,6 +295,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <p>接下來要做的測驗是 18+ 專區的內容，題目會用正確的名稱直接談成年人的性慾、性幻想、性興奮、自慰、性行為、性高潮，以及主導與臣服傾向、界線和知情同意。用健康的角度把名詞講出來，是為了讓你能好好認識和溝通自己的需求，不是渲染情色，但仍不適合未成年人。</p>
 <ul>
 <li>請誠實作答。完成後只會送出一筆匿名計數（哪個測驗、哪種結果），不含姓名、作答內容，也不會公開任何個人資料；完整報告只留在這台裝置。</li>
+<li>這個確認只在本次開啟期間有效，不會永久保存；下次重新開啟網站，進入專區前要重新確認。</li>
 <li>任何性行為或親密探索的大前提都是雙方知情同意、隨時可以喊停；安全性行為請正確使用保險套來避孕並預防性傳播感染。</li>
 <li>不想答的題目一樣可以跳過，跳過不計分。</li>
 </ul>
@@ -273,7 +323,29 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <div id="cmpOut"></div>
 </section>
 
-<footer>心理測驗平台 · 結果僅供娛樂參考，不是專業診斷</footer>
+<!-- LEGAL -->
+<section id="view-legal" class="view">
+<div class="sec-title"><h2 id="legalTitle">法律文件</h2><p>版本：2026-12-11 v1 · 本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</p></div>
+<div class="legal-nav">
+<button class="chip" data-legal="terms">使用者協議</button>
+<button class="chip" data-legal="privacy">隱私政策</button>
+<button class="chip" data-legal="disclaimer">免責聲明</button>
+<button class="chip" data-legal="security">資安說明</button>
+</div>
+<div class="legal-body" id="legalBody"></div>
+<div style="margin-top:24px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnLegalConsent" style="display:none">← 回到同意確認</button><button class="btn ghost" id="btnLegalHome">← 回首頁</button></div>
+</section>
+
+<footer>
+<div class="legal-links">
+<button data-legal-link="terms">使用者協議</button>
+<button data-legal-link="privacy">隱私政策</button>
+<button data-legal-link="disclaimer">免責聲明</button>
+<button data-legal-link="security">資安與資料保護說明</button>
+</div>
+心理測驗平台 · 結果僅供娛樂參考，不是專業診斷<br>
+<span>本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</span>
+</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -286,6 +358,8 @@ function likert(text,dim,opts,rev){return {t:text,dim:dim,opts:(opts||L5).map(o=
 /* EQ 量尺與愛情／職業統一為 0–4 分，避免最低分被墊高到 20 分 */
 function choice(text,opts){return {t:text,opts:opts.map(o=>({t:o[0],s:o[1]}))};}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+/* 所有來自使用者輸入或本機儲存、要放進畫面的文字一律先跳脫；比較頁的代碼另以 textContent 顯示，雙重防範 XSS */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
 /* ============ MBTI ============ */
 const mbtiQ=[];
@@ -1234,8 +1308,8 @@ function renderGrid(f){
 $('#testGrid').innerHTML=TESTS.filter(t=>f==='all'||t.cat===f).map(t=>{
 const done=history.find(h=>h.id===t.id);
 const st=(statsCache&&statsCache.tests&&statsCache.tests[t.id]&&typeof statsCache.tests[t.id].total==='number')?statsCache.tests[t.id].total:null;
-return `<article class="card${t.adult?' adult':''}"><span class="tag">${t.cat}${t.adult?' · <span class="badge18">18+</span>':''}</span><h3>${t.title}</h3><p>${t.desc}</p>
-<div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12–200 題</span>${st!==null?`<span>· 已有 ${st} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${done.headline}</span>`:''}</div>
+return `<article class="card${t.adult?' adult':''}"><span class="tag">${esc(t.cat)}${t.adult?' · <span class="badge18">18+</span>':''}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>
+<div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12–200 題</span>${st!==null?`<span>· 已有 ${Number(st)||0} 人做過</span>`:''}${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${esc(done.headline)}</span>`:''}</div>
 <button class="btn" ${t.adult?'style="background:var(--red);border-color:var(--red)"':''} onclick="openSetup('${t.id}')">${done?'再做一次':(t.adult?'確認年齡並開始':'開始')}</button></article>`;}).join('');
 }
 document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderGrid(c.dataset.f);});
@@ -1244,6 +1318,8 @@ $('#doneCount').textContent=history.length;
 
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
 function show(view){
+/* 未完成進站同意前，只能看法律文件，其餘畫面一律先回到同意彈窗 */
+try{if(view!=='legal'&&typeof hasConsent==='function'&&!hasConsent()){if(typeof showConsent==='function')showConsent();return;}}catch(e){}
 /* 離開作答畫面就必須停掉限時計時器，避免在背景跑完後強制跳到結果頁 */
 if(view!=='quiz')stopTimer();
 document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
@@ -1263,6 +1339,7 @@ const TIERS=[
 {key:'full',name:'完整版',n:200,note:'從題庫抽 200 題，做到最完整，需要多一點時間'}
 ];
 let setupId=null,setupTier='std',curTierName='';
+/* 年齡確認只存在本次開啟的記憶體變數，不寫入 localStorage：每次重新開啟網站都要重新確認，沒有永久免確認 */
 let adultVerified=false,pendingAdultId=null;
 function tierCount(test,tier){
 if(tier.n===-1){/* 標準版＝擴充前的經典題數，避免與 150 題完整版相同 */
@@ -1340,7 +1417,7 @@ $('#progBar').style.width=(doneN/cur.qs.length*100)+'%';
 $('#qNum').textContent='第 '+(qi+1)+' 題';
 $('#qText').textContent=q.t;
 const keys=['A','B','C','D','E'];
-$('#qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt ${answers[qi]===i?'sel':''}" onclick="pick(${i})"><span class="k">${keys[i]}</span><span>${o.t}</span></button>`).join('');
+$('#qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt ${answers[qi]===i?'sel':''}" onclick="pick(${i})"><span class="k">${keys[i]}</span><span>${esc(o.t)}</span></button>`).join('');
 $('#skipNote').style.display=skipped[qi]?'block':'none';
 $('#btnSkip').textContent=skipped[qi]?'已跳過這題':'跳過這題';
 $('#skipCount').textContent='已作答 '+(doneN-skipN)+' 題 · 跳過 '+skipN+' 題（跳過不計分）';
@@ -1390,7 +1467,7 @@ show('result');
 recordResult(res);
 }
 function tally(){const s={};answers.forEach((a,i)=>{if(a===null)return;const sc=cur.qs[i].opts[a].s;for(const k in sc)s[k]=(s[k]||0)+sc[k];});return s;}
-function barsHTML(rows){return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="tr"><div class="fl" style="width:${Math.max(3,Math.min(100,r[1]))}%"></div></div><b>${r[2]}</b></div>`).join('')}</div>`;}
+function barsHTML(rows){return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${esc(r[0])}</span><div class="tr"><div class="fl" style="width:${Math.max(3,Math.min(100,Number(r[1])||0))}%"></div></div><b>${esc(r[2])}</b></div>`).join('')}</div>`;}
 
 function scoreMBTI(){
 const s=tally();
@@ -1468,19 +1545,20 @@ const _changed=ensureReportMeta(r);
 if(_changed&&history.includes(r))saveHistory();
 const no=r.reportNo;
 $('#resultBox').innerHTML=`<div class="report">
-<div class="report-top"><div class="rno">編號 ${no}</div><h2>${r.headline}</h2><p>${r.testTitle} · ${r.completedDate} 完成${r.count?` ｜ 本次作答 ${r.count}${r.total&&r.total!==r.count?' / '+r.total:''} 題（${r.tier||'標準版'}）${r.skipped?'，跳過 '+r.skipped+' 題不計分':''}`:''}</p></div>
+<div class="report-top"><div class="rno">編號 ${esc(no)}</div><h2>${esc(r.headline)}</h2><p>${esc(r.testTitle)} · ${esc(r.completedDate)} 完成${r.count?` ｜ 本次作答 ${Number(r.count)||0}${r.total&&r.total!==r.count?' / '+(Number(r.total)||0):''} 題（${esc(r.tier||'標準版')}）${r.skipped?'，跳過 '+(Number(r.skipped)||0)+' 題不計分':''}`:''}</p></div>
 <div class="report-body">
-<div class="score-row"><div class="big-score"><b>${r.score}</b><span>${r.scoreLabel}</span></div><div style="flex:1;min-width:260px"><div style="font-weight:800;margin-bottom:8px">${r.barsTitle}</div>${r.bars}</div></div>
-<h3>簡單說</h3><p>${r.summary}</p>
-<h3>再多說一點</h3><p>${r.detail}</p>
-<div class="two"><div class="box"><h4>做得不錯的地方</h4><ul>${r.strengths.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-<div class="box"><h4>可以留意的地方</h4><ul>${r.watch.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
-<h3>可以試試看</h3><div class="box"><ul>${r.advice.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="score-row"><div class="big-score"><b>${esc(r.score)}</b><span>${esc(r.scoreLabel)}</span></div><div style="flex:1;min-width:260px"><div style="font-weight:800;margin-bottom:8px">${esc(r.barsTitle)}</div>${r.bars}</div></div>
+<h3>簡單說</h3><p>${esc(r.summary)}</p>
+<h3>再多說一點</h3><p>${esc(r.detail)}</p>
+<div class="two"><div class="box"><h4>做得不錯的地方</h4><ul>${(r.strengths||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="box"><h4>可以留意的地方</h4><ul>${(r.watch||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+<h3>可以試試看</h3><div class="box"><ul>${(r.advice||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
 <h3>結果代碼</h3>
-<div class="codebox"><code>${r.code}</code><button class="btn" onclick="copyText('${r.code}','代碼已複製')">複製代碼</button><span style="font-size:13px;color:var(--muted)">把代碼傳給朋友，到「結果比較」貼上就能並排看。</span></div>
+<div class="codebox"><code>${esc(r.code)}</code><button class="btn" id="btnCopyCode">複製代碼</button><span style="font-size:13px;color:var(--muted)">把代碼傳給朋友，到「結果比較」貼上就能並排看。</span></div>
 <div class="peer-stat" id="peerStat" style="display:none"></div>
-<p style="font-size:12.5px;color:var(--muted);margin-top:18px">這份結果是本站自己編的題目算出來的，僅供娛樂參考，不是正式診斷。</p>
+<p style="font-size:12.5px;color:var(--muted);margin-top:18px">這份結果是本站自己編的題目算出來的，僅供娛樂參考，不是正式診斷。作答內容只留在這台裝置，不會送到後端。</p>
 </div></div>`;
+const _cc=$('#btnCopyCode');if(_cc)_cc.onclick=()=>copyText(r.code,'代碼已複製');
 loadPeerStat(r);
 }
 function copyText(txt,msg){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(msg||'已複製'));else toast(txt);}
@@ -1603,7 +1681,10 @@ const total=(d&&typeof d.total==='number')?d.total:0;
 const list=(d&&Array.isArray(d.results))?d.results:[];
 const mine=list.find(x=>x&&x.result_code===code);
 if(!mine||total<=0){box.style.display='none';return;}
-box.innerHTML='<b>大家的結果</b><br>這個測驗全站累計有 '+total+' 人完成。和你一樣得到「'+r.headline+'」的有 '+mine.count+' 人，佔 '+statPct(mine,total)+'% 。';
+box.textContent='';
+const _b=document.createElement('b');_b.textContent='大家的結果';
+box.appendChild(_b);box.appendChild(document.createElement('br'));
+box.appendChild(document.createTextNode('這個測驗全站累計有 '+(Number(total)||0)+' 人完成。和你一樣得到「'+(r.headline||'')+'」的有 '+(Number(mine.count)||0)+' 人，佔 '+statPct(mine,total)+'% 。'));
 box.style.display='block';
 })
 .catch(()=>{if(seq===_peerSeq)box.style.display='none';});
@@ -1628,13 +1709,13 @@ fetchAllStats();
 
 /* ============ history ============ */
 function renderHistory(){
-$('#histBox').innerHTML=history.length?`<table class="hist"><tr><th>測驗</th><th>結果</th><th>代碼</th><th></th></tr>${history.map(h=>`<tr><td>${h.testTitle}<br><span style="font-size:12.5px;color:var(--muted)">${h.completedDate||''}${h.reportNo?' · '+h.reportNo:''}</span></td><td><b>${h.headline}</b></td><td><code>${h.code}</code></td><td><button class="btn ghost" style="padding:6px 12px" onclick="viewHist('${h.id}')">查看</button></td></tr>`).join('')}</table>`
+$('#histBox').innerHTML=history.length?`<table class="hist"><tr><th>測驗</th><th>結果</th><th>代碼</th><th></th></tr>${history.map((h,hi)=>`<tr><td>${esc(h.testTitle)}<br><span style="font-size:12.5px;color:var(--muted)">${esc(h.completedDate||'')}${h.reportNo?' · '+esc(h.reportNo):''}</span></td><td><b>${esc(h.headline)}</b></td><td><code>${esc(h.code)}</code></td><td><button class="btn ghost" style="padding:6px 12px" onclick="viewHistByIndex(${hi})">查看</button></td></tr>`).join('')}</table>`
 :`<div class="empty">還沒有做過任何測驗。<br><button class="btn" style="margin-top:12px" onclick="show('home')">去做一個</button></div>`;
 }
 function viewHist(id){const r=history.find(h=>h.id===id);if(r){lastResult=r;renderReport(r);show('result');}}
+function viewHistByIndex(i){const r=history[i];if(r){lastResult=r;renderReport(r);show('result');}}
 
 /* ============ compare ============ */
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function parseCode(c){
 c=(c||'').trim().toUpperCase();if(!c)return null;
 const map={MBTI:'MBTI 16 型人格',IQ:'智力測驗 IQ',EQ:'情緒智商 EQ',LOVE:'愛情類型',JOB:'職業適性',STR:'壓力指數',ATT:'依附風格',PRO:'拖延與自律',SOC:'社交焦慮',PERF:'完美主義',HAP:'幸福感',DEC:'決策風格',PUR:'性慾純潔',WAS:'廢柴指數',WRK:'社畜靈魂',PDR:'拖延症末期',FOOD:'吃貨雷達',SLP:'睡覺成癮度',AWK:'尷尬癌晚期',PHN:'手機成癮度',LUCK:'幸運體質',KID:'內心小學生',DES:'慾望測驗（直接版）',BDSM:'主導與臣服傾向'};
@@ -1660,13 +1741,176 @@ return {kind:map[parts[0]],raw:c,detail:parts.slice(1).join('-')};
 }
 $('#btnCmp').onclick=()=>{
 const a=parseCode($('#cmpA').value),b=parseCode($('#cmpB').value);
-if(!a||!b){$('#cmpOut').innerHTML=`<div class="empty" style="margin-top:14px">代碼好像不對，請確認是從結果頁複製的完整代碼，例如 MBTI-INTJ-84。</div>`;return;}
+const out=$('#cmpOut');out.textContent='';
+if(!a||!b){const d=document.createElement('div');d.className='empty';d.style.marginTop='14px';d.textContent='代碼好像不對，請確認是從結果頁複製的完整代碼，例如 MBTI-INTJ-84。';out.appendChild(d);return;}
+/* 貼上的代碼一律以 textContent 以純文字顯示，不經 innerHTML，避免代碼內容被當成 HTML/腳本執行 */
 const same=a.kind===b.kind;
-$('#cmpOut').innerHTML=`<div class="cmp-grid">
-<div class="box"><h4>我的結果</h4><p style="margin:0"><b>${esc(a.kind)}</b><br>代碼：<code>${esc(a.raw)}</code><br>結果明細：${esc(a.detail||'—')}</p></div>
-<div class="box"><h4>朋友的結果</h4><p style="margin:0"><b>${esc(b.kind)}</b><br>代碼：<code>${esc(b.raw)}</code><br>結果明細：${esc(b.detail||'—')}</p></div></div>
-<div class="box" style="margin-top:14px"><h4>看起來如何</h4><p style="margin:0;font-size:14.5px">${same?`你們做的是同一套「${esc(a.kind)}」，可以直接對照結果明細：相同代表你們在這個面向上非常接近；不同則代表風格互補，適合互相學習對方的做法。建議把兩份完整報告並排看，特別比較「需要留意」的部分，往往能解釋你們相處時的摩擦點。`:`你們做的是不同測驗（${esc(a.kind)} vs ${esc(b.kind)}），分數不能直接相比。想真正比較，請兩人都完成同一套測驗後，再用代碼對照。`}</p></div>`;
+function cmpCard(title,obj){
+const box=document.createElement('div');box.className='box';
+const h=document.createElement('h4');h.textContent=title;box.appendChild(h);
+const p=document.createElement('p');p.style.margin='0';
+const bold=document.createElement('b');bold.textContent=obj.kind;p.appendChild(bold);
+p.appendChild(document.createElement('br'));
+p.appendChild(document.createTextNode('代碼：'));
+const code=document.createElement('code');code.textContent=obj.raw;p.appendChild(code);
+p.appendChild(document.createElement('br'));
+p.appendChild(document.createTextNode('結果明細：'+(obj.detail||'—')));
+box.appendChild(p);return box;
+}
+const grid=document.createElement('div');grid.className='cmp-grid';
+grid.appendChild(cmpCard('我的結果',a));grid.appendChild(cmpCard('朋友的結果',b));out.appendChild(grid);
+const note=document.createElement('div');note.className='box';note.style.marginTop='14px';
+const nh=document.createElement('h4');nh.textContent='看起來如何';note.appendChild(nh);
+const np=document.createElement('p');np.style.margin='0';np.style.fontSize='14.5px';
+np.textContent=same?('你們做的是同一套「'+a.kind+'」，可以直接對照結果明細：相同代表你們在這個面向上非常接近；不同則代表風格互補，適合互相學習對方的做法。建議把兩份完整報告並排看，特別比較「需要留意」的部分，往往能解釋你們相處時的摩擦點。'):('你們做的是不同測驗（'+a.kind+' vs '+b.kind+'），分數不能直接相比。想真正比較，請兩人都完成同一套測驗後，再用代碼對照。');
+note.appendChild(np);out.appendChild(note);
 };
+/* ============ 法律文件（使用者協議／隱私政策／免責聲明／資安說明） ============
+   依台灣法律研究報告撰寫（2026-12-11 查閱 law.moj.gov.tw 等正式來源）。
+   本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。 */
+const LEGAL_SRC='<h4>主要法源</h4><ul><li>個人資料保護法（全國法規資料庫 law.moj.gov.tw，條號：I0050021）</li><li>心理師法（條號：L0020098）、醫療法、刑法第 235 條、司法院釋字第 617 號</li><li>兒童及少年性剝削防制條例、兒童及少年福利與權益保障法</li><li>消費者保護法、民法、著作權法</li></ul><p>法規如有修正，以全國法規資料庫公布的現行條文為準。本文件的法源查閱日期為 2026-12-11；個人資料保護法 2025 年修正部分條文的施行日期由行政院定之，正式上線前應再確認。</p>';
+const LEGAL_DOCS={
+terms:{title:'使用者協議',html:`
+<h3>一、同意與契約性質</h3>
+<p>本協議是你與本網站經營者（下稱「經營者」）之間，就使用心理測驗平台（下稱「本站」）的約定。你按下進站彈窗的「我已閱讀並同意」或繼續使用本站，即表示你已在合理期間內審閱並同意本協議。本協議屬《消費者保護法》第 2 條第 7 款所稱定型化契約條款；條款如有疑義，依同法第 11 條作有利於消費者的解釋；條款如違反誠信原則、對消費者顯失公平，依同法第 12 條不生效力。未記載於本協議的「驚訝條款」不構成契約內容。</p>
+<h3>二、使用資格與未成年人</h3>
+<p>依《民法》第 12 條，滿 18 歲為成年；未滿 18 歲者屬限制行為能力人（第 13 條），請在父母或監護人同意或陪同下使用本站非限制級內容。未滿 18 歲者不得進入 18+ 專區；以不實年齡進入 18+ 專區構成違反本協議，經營者得拒絕或終止其使用。</p>
+<h3>三、服務內容與變更</h3>
+<p>本站免費提供娛樂性心理測驗、結果說明、本機歷史紀錄與匿名全站統計顯示。經營者得修改、暫停或終止全部或部分服務、測驗或題庫；重大變更會在本站公告。服務依「現況」提供，不保證不中斷、無錯誤或完全符合你的期待。</p>
+<h3>四、使用者行為</h3>
+<p>你不得：(1) 從事違法行為或侵害他人權利；(2) 上傳、傳送或散布違法、猥褻、暴力或涉及未成年人的性相關內容；(3) 冒充年齡、規避 18+ 年齡確認；(4) 以自動化程式大量存取、爬取、干擾本站或統計後端，或試圖偽造統計數字；(5) 逆向工程或妨礙本站安全措施；(6) 將測驗結果用於診斷、治療他人或作專業判斷。</p>
+<h3>五、智慧財產權</h3>
+<p>本站的題目、文字、結果說明、設計與程式碼等內容，受《著作權法》保護，權利屬於經營者或其合法授權人。你取得的是個人、非商業、不可轉讓的使用權；未經事前書面同意，不得重製、改作、散布、公開傳輸或作商業使用。</p>
+<h3>六、隱私</h3>
+<p>本站的資料處理方式以《隱私政策》為準，該政策是本協議的一部分。重點是：作答只在你的瀏覽器內處理並保存在你的裝置上，後端只接收匿名統計計數。</p>
+<h3>七、責任限制</h3>
+<p>測驗結果僅供娛樂與自我探索參考（詳見《免責聲明》）。在法律允許的最大範圍內，經營者不對你依據測驗結果所作決定，或間接、衍生的損害負責；本站為免費服務，如經營者依法應負賠償責任，以法律強制規定為準。依《民法》第 222 條，經營者對故意或重大過失的責任不預先免除；依《民法》第 247-1 條及《消費者保護法》，顯失公平的免責條款不生效力。</p>
+<h3>八、條款變更</h3>
+<p>經營者得修訂本協議，修訂後會在本站公布版本日期；你在公布後繼續使用，視為同意修訂內容。涉及同意事項的重大變更，會重新跳出同意彈窗請你確認。</p>
+<h3>九、準據法與管轄</h3>
+<p>本協議的解釋及適用，以中華民國法律為準據法。因本協議所生爭議，雙方同意以臺灣臺北地方法院為第一審管轄法院；但不影響消費者依《消費者保護法》得主張的其他法定管轄權益。</p>
+<h3>十、其他</h3>
+<p>本協議任何條款如被認定無效，不影響其他條款的效力。本協議與《隱私政策》《免責聲明》構成你與經營者就本站使用的完整約定。如需聯繫經營者、行使權利或檢舉內容，請依本站頁面公告的聯繫方式辦理。</p>`+LEGAL_SRC},
+privacy:{title:'隱私政策',html:`
+<h3>一、先講結論</h3>
+<p>本站沒有帳號系統，不蒐集你的姓名、Email、電話、生日或身分證字號。你的作答內容與完整報告只在你自己的瀏覽器裡計分和保存，<strong>不會傳送到後端，經營者無法取得、也無法從後端調閱</strong>。後端唯一接收的，是完成測驗時的一筆匿名計數（哪個測驗、哪種結果代碼），用來顯示全站人數與比例。</p>
+<h3>二、什麼是個人資料</h3>
+<p>依《個人資料保護法》第 2 條第 1 款，個人資料是自然人的姓名、出生年月日、國民身分證統一編號、護照號碼、特徵、指紋、婚姻、家庭、教育、職業、病歷、醫療、基因、性生活、健康檢查、犯罪前科、聯絡方式、財務情況、社會活動，以及其他得以直接或間接方式識別該個人的資料。判斷標準是「可否識別到特定個人」，不是有沒有姓名。本站的匿名計數不含任何可識別欄位，也不保存可回溯到個人的對照表，因此不是以個人為單位的紀錄。</p>
+<h3>三、特種資料的特別保護</h3>
+<p>依《個人資料保護法》第 6 條第 1 項，病歷、醫療、基因、性生活、健康檢查及犯罪前科等資料原則上不得蒐集、處理或利用。本站部分測驗會觸及情緒、壓力或性健康等主題，因此設計上<strong>絕不把這類作答傳送或保存到伺服器</strong>：它們只在你的裝置上計分，關閉或清除瀏覽器資料後即由你自行掌控。</p>
+<h3>四、依《個人資料保護法》第 8 條的告知事項</h3>
+<ol>
+<li><strong>蒐集者名稱：</strong>心理測驗平台經營者。</li>
+<li><strong>蒐集目的：</strong>提供娛樂測驗服務、顯示匿名的全站完成人數與結果比例、維持服務運作與安全（例如防止統計灌水）。</li>
+<li><strong>個人資料類別：</strong>本站不蒐集可識別個人的資料。會送到後端的只有匿名計數欄位：測驗代號（test_id）與結果代碼（result_code）。作答內容、姓名、Email、原始 IP 都不在其中。</li>
+<li><strong>利用期間、地區、對象及方式：</strong>匿名計數會以彙總統計形式長期保存並顯示在本站；處理地區為本站託管與後端服務所在的雲端地區；對象僅為經營者與提供託管的服務商；方式為自動化計數與彙總，不作個人剖析、不作廣告追蹤、不出售。</li>
+<li><strong>你的權利（同法第 3 條）：</strong>你得查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集處理或利用、請求刪除你的個人資料，且這些權利不得預先拋棄。因後端不保存可識別你的資料，經營者通常無從以個人為單位查詢或刪除；保存在你裝置上的紀錄，你可隨時清除瀏覽器資料自行刪除（見第六節）。</li>
+<li><strong>不提供資料的影響：</strong>你不需要提供任何個人資料就能作答。若你阻擋本站與統計後端的連線，測驗、計分與本機紀錄仍可使用，只是全站人數與比例可能不顯示，你的完成也不會被計入統計。</li>
+</ol>
+<h3>五、後端到底收到什麼</h3>
+<ul>
+<li><strong>匿名計數：</strong>完成測驗時，前端送出 <code>{"test_id":"…","result_code":"…"}</code> 一筆，後端只把對應結果的計數加 1，不保存作答、不保存裝置識別碼、不建立個人檔案。</li>
+<li><strong>限流用的 IP 雜湊：</strong>為防止灌水，統計後端對每個 IP 每分鐘最多接受 10 次紀錄；判斷限流時只把 IP 經 SHA-256 雜湊後保留 1 小時，不保存原始 IP，也不把雜湊值與測驗結果連結成個人紀錄。</li>
+<li><strong>來源限制：</strong>後端只接受本站正式網域（https://individual-testing.pages.dev 及其子網域部署網址）的跨來源請求，不再開放任意網站呼叫。</li>
+<li><strong>託管的技術紀錄：</strong>網站託管與雲端服務商基於維運與安全，可能在它們的系統中產生一般的連線技術紀錄；經營者不把這類紀錄與測驗作答或結果連結使用。本站不使用廣告追蹤像素，也不使用第三方分析識別工具。</li>
+</ul>
+<h3>六、存在你裝置上的資料（localStorage）</h3>
+<ul>
+<li><strong>測驗歷史（鍵名 mindlab_history_v1）：</strong>保存你做過的測驗、結果、代碼、報告編號與完成日期，只存在這台裝置的瀏覽器，經營者看不到，也無法遠端刪除。</li>
+<li><strong>同意紀錄（鍵名 mindlab_consent_v1）：</strong>只保存你同意的法律文件版本與時間，存在這台裝置，用來避免每次開啟都重複跳出同意彈窗；文件版本變更時會重新請你同意。</li>
+<li><strong>18+ 年齡確認不保存：</strong>年齡確認只在本次開啟期間以記憶體狀態保存，不寫入 localStorage 永久免確認；每次重新開啟網站，進入 18+ 專區前都要重新確認。</li>
+<li><strong>如何刪除：</strong>清除瀏覽器的網站資料／瀏覽紀錄即可刪除上述本機資料；使用共用裝置時，建議做完後清除，避免同裝置的其他人看到你的歷史結果。</li>
+<li><strong>字型載入：</strong>本站頁面會向 Google Fonts 載入字型，你的瀏覽器會因此連線到 Google 的伺服器；本站不藉此蒐集或建立你的個人檔案。</li>
+</ul>
+<h3>七、分享與比較</h3>
+<p>分享連結只帶結果代碼（例如 <code>#r=MBTI-INTJ-84</code>），不帶作答內容、不帶歷史紀錄。朋友打開連結時，代碼只會填入他裝置上的比較欄位。結果比較頁貼上的代碼會先經驗證格式，並以純文字方式顯示，不會被當成網頁程式碼執行。</p>
+<h3>八、未成年人</h3>
+<p>本站不向未成年人蒐集年齡或生日資料來「驗證」年齡（那本身就會變成蒐集個人資料）。未滿 18 歲者請在父母或監護人同意或陪同下使用非限制級內容，且不得進入 18+ 專區（詳見《免責聲明》與《使用者協議》）。</p>
+<h3>九、政策變更</h3>
+<p>本政策如有變更，會在本站公布新版本日期；涉及同意事項的重大變更會重新跳出同意彈窗。</p>`+LEGAL_SRC},
+disclaimer:{title:'免責聲明',html:`
+<h3>一、娛樂性質，不是專業評估</h3>
+<p>本站所有測驗僅供娛樂及自我探索參考，並非心理衡鑑、心理諮商、心理治療或醫療診斷。題目由本站自行編寫，結果不具臨床效度，不能用於診斷、篩檢或治療任何精神疾病、心理問題或身體疾病，也不能取代任何專業意見。</p>
+<h3>二、法律依據</h3>
+<ul>
+<li>《心理師法》第 13 條、第 14 條：一般心理狀態與功能之心理衡鑑、心理諮商、心理治療等，屬臨床心理師／諮商心理師的業務。</li>
+<li>《心理師法》第 42 條：未取得臨床心理師或諮商心理師資格，擅自執行其業務者，依法處罰。本站不執行、也不宣稱執行上述業務。</li>
+<li>《心理師法》第 27 條第 2 項：非心理治療所或心理諮商所，不得為心理治療或心理諮商廣告。本站不是心理治療所或心理諮商所，不提供、也不廣告心理治療或諮商服務。</li>
+<li>《醫療法》第 84 條：非醫療機構，不得為醫療廣告；第 87 條：以暗示或影射醫療業務者，視為醫療廣告。本站不是醫療機構，內容不構成醫療廣告或醫療建議。</li>
+</ul>
+<h3>三、需要幫助時</h3>
+<p>如有情緒困擾或心理健康問題，請尋求合格臨床心理師、諮商心理師或精神科醫師等專業協助；情況緊急或有立即危險時，請撥打 119 或前往就近醫療院所。衛生福利部安心專線：<strong>1925</strong>（24 小時，免付費）。</p>
+<h3>四、結果的使用</h3>
+<p>結果以「傾向／風格／參考」的娛樂方式呈現，分數會受當下狀態、作答題數與隨機抽題影響。請不要只憑本站結果作升學、就業、醫療、投資或其他重大決定；在法律允許的範圍內，經營者不對你依據結果所作決定負責，但對故意或重大過失的責任不預先免除（《民法》第 222 條）。</p>
+<h3>五、18+ 專區</h3>
+<ul>
+<li>18+ 專區只供已滿 18 歲的成年人使用，內容為文字型、健康教育取向的性健康與關係溝通資訊，不含露骨性描寫、裸露影像、性行為畫面、暴力、脅迫或人獸內容，也不連結到色情服務。</li>
+<li>《刑法》第 235 條處罰散布猥褻物品；司法院釋字第 617 號解釋指出，硬蕊猥褻物品禁止散布，其他猥褻資訊則以是否採取適當安全隔絕措施為判斷重點。因此本站把 18+ 內容隔離在獨立專區，進入前須在獨立確認頁明確確認已滿 18 歲，並提供離開選項；本站不以蒐集身分證件等方式驗證年齡，以免反而蒐集敏感個人資料。</li>
+<li>對未成年人零容忍：《兒童及少年性剝削防制條例》第 36、38、39 條嚴禁製造、散布與持有兒童或少年性影像；《兒童及少年福利與權益保障法》第 43 條禁止兒童及少年接觸色情猥褻等有害內容，第 46-1 條要求在網際網路採取明確可行的防護措施。本站絕不製作、保存或散布任何涉及未成年人的性相關內容；如發現違法內容，請立即離開並向警方或權責機關檢舉，經營者知悉後會配合限制瀏覽或移除。</li>
+<li>任何親密互動的前提都是雙方知情同意、可隨時喊停；涉及 BDSM 等探索時，請事前溝通界線、約定安全詞並做好事後照顧，安全性行為請正確使用保險套以避孕並降低性傳播感染風險。</li>
+</ul>`+LEGAL_SRC},
+security:{title:'資安與資料保護說明',html:`
+<h3>一、設計原則：資料不離開你的裝置</h3>
+<ul>
+<li>作答、計分、完整報告與歷史紀錄，全部在你自己的瀏覽器內完成，只存入這台裝置的 localStorage；前端程式不會把作答內容送到任何伺服器。</li>
+<li>沒有帳號、沒有登入、沒有姓名或 Email 欄位，因此沒有帳號資料庫可供外洩或被查詢。</li>
+<li>分享功能只產生「結果代碼」連結與結果摘要文字，不夾帶作答或歷史。</li>
+</ul>
+<h3>二、後端的邊界</h3>
+<ul>
+<li>統計後端只存彙總計數（哪個測驗、哪種結果、各有多少人），不存姓名、Email、作答內容或原始 IP，無法用來查出「某個人做了什麼測驗、答了什麼」。</li>
+<li>跨來源存取（CORS）只允許本站正式網域 https://individual-testing.pages.dev 及其子網域部署網址呼叫，不開放任意網站。</li>
+<li>紀錄端點限流：每個 IP 每分鐘最多 10 次；限流判斷只用 IP 的 SHA-256 雜湊值、保留 1 小時，不保存原始 IP。</li>
+<li>誠實說明：匿名計數沒有登入把關，限流只能降低、不能完全杜絕灌水，因此全站人數與比例是參考數字，不是嚴格的統計調查。</li>
+</ul>
+<h3>三、前端的防護</h3>
+<ul>
+<li>頁面設有 Content-Security-Policy：只允許本站自身、字型服務與統計後端連線，禁止物件嵌入與任意表單送出目標，降低被植入外部腳本的風險。</li>
+<li>結果比較頁貼上的代碼會先驗證格式（假代碼會被拒絕），並以純文字（textContent）方式顯示；歷史與報告中來自本機儲存的文字在顯示前都會跳脫處理，避免儲存型 XSS。</li>
+<li>18+ 年齡確認只保存在本次開啟的記憶體狀態，每次重新開啟都要重新確認，沒有永久免確認設定可被共用裝置沿用。</li>
+</ul>
+<h3>四、你要留意的事</h3>
+<ul>
+<li>localStorage 在同一台裝置、同一瀏覽器的人之間是共用的：在共用或公用裝置做完測驗後，請清除瀏覽器網站資料。</li>
+<li>結果代碼本身就是你主動分享的資訊：把代碼或分享連結給別人，對方就能看到該代碼代表的結果類型與分數，請只分享給你信任的人。</li>
+<li>本站不使用廣告追蹤或第三方分析識別工具；若日後新增，會先更新《隱私政策》並重新取得同意。</li>
+</ul>
+<p><strong>本文件僅供參考，非法律意見，建議請台灣律師審閱後再正式上線。</strong></p>`}
+};
+let legalKey='terms';
+function openLegal(key){
+legalKey=LEGAL_DOCS[key]?key:'terms';
+$('#legalTitle').textContent=LEGAL_DOCS[legalKey].title;
+$('#legalBody').innerHTML=LEGAL_DOCS[legalKey].html;
+document.querySelectorAll('[data-legal]').forEach(c=>c.classList.toggle('on',c.dataset.legal===legalKey));
+show('legal');
+}
+document.querySelectorAll('[data-legal]').forEach(c=>c.onclick=()=>openLegal(c.dataset.legal));
+document.querySelectorAll('[data-legal-link]').forEach(b=>b.onclick=()=>openLegal(b.dataset.legalLink));
+$('#btnLegalHome').onclick=()=>{if(!hasConsent()){showConsent();return;}show('home');};
+$('#btnLegalConsent').onclick=()=>{showConsent();};
+
+/* ============ 進站同意（版本化，本機保存） ============ */
+const CONSENT_KEY='mindlab_consent_v1';
+const CONSENT_VERSION='2026-12-11-v1';
+function hasConsent(){
+try{const v=JSON.parse(localStorage.getItem(CONSENT_KEY)||'null');return !!(v&&v.agreed===true&&v.version===CONSENT_VERSION);}catch(e){return false;}
+}
+function showConsent(){
+$('#consentOverlay').classList.add('open');document.body.classList.add('locked');
+$('#btnLegalConsent').style.display='';
+}
+function hideConsent(){
+$('#consentOverlay').classList.remove('open');document.body.classList.remove('locked');
+}
+$('#btnConsentYes').onclick=()=>{
+try{localStorage.setItem(CONSENT_KEY,JSON.stringify({agreed:true,version:CONSENT_VERSION,at:new Date().toISOString()}));}catch(e){}
+hideConsent();toast('已記錄你的同意，祝你玩得開心');
+};
+$('#btnConsentNo').onclick=()=>{$('#consentDenied').style.display='block';};
+$('#btnConsentLegal').onclick=()=>{hideConsent();openLegal('terms');$('#btnLegalConsent').style.display='';window.scrollTo({top:0});};
+if(!hasConsent())showConsent();
+
 /* 分享連結：網址帶有 #r=代碼 時，自動把代碼填進「結果比較」的朋友欄位並開啟比較頁 */
 (function(){
 const m=(location.hash||'').match(/[#&]r=([^&]+)/);if(!m)return;
