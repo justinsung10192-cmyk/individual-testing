@@ -106,6 +106,15 @@ textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:
 footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;font-weight:500;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.badge18{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:4px;padding:2px 7px;vertical-align:2px}
+.card.adult{border-color:var(--red)}
+.adult-zone{margin-top:36px;border:1px solid var(--red);border-radius:8px;padding:18px;background:var(--surface)}
+.adult-zone h2{margin:0 0 4px;font-size:20px;font-weight:600}
+.adult-zone p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.gate-box{max-width:560px;margin:36px auto 0;border:1px solid var(--red);border-radius:8px;background:var(--surface);padding:24px}
+.gate-box h2{margin:8px 0 8px;font-size:22px;font-weight:600}
+.gate-box p{color:var(--muted);font-size:14.5px;line-height:1.7}
+.gate-box ul{color:var(--muted);font-size:14.5px;line-height:1.7;padding-left:20px}
 </style>
 </head>
 <body>
@@ -123,8 +132,8 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <section id="view-home" class="view on">
 <div class="intro">
 <h1>花幾分鐘，看看自己是什麼樣子</h1>
-<p>這裡有二十二個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了十個好玩的：性慾純潔、廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。做完會有一份簡單的結果說明，看看就好，不用太認真。</p>
-<div class="meta-line">共 22 個測驗 · 題庫 11000 題 · 你已完成 <b id="doneCount">0</b> 個</div>
+<p>這裡有二十四個小測驗：人格、智力、情緒、愛情、職業、壓力，還有依附、自律、社交、完美主義、幸福感和決策風格，另外加了十個好玩的：性慾純潔、廢柴指數、社畜靈魂、拖延症末期、吃貨雷達、睡覺成癮、尷尬癌、手機成癮、幸運體質和內心小學生。頁面下方另有 18+ 專區，收了更直接的慾望測驗和主導／臣服傾向測驗，進入前要先確認年齡。題數可以自己選，從 12 題的快速版到 200 題的完整版都有，不想答的題目可以直接跳過。做完會有一份簡單的結果說明，看看就好，不用太認真。</p>
+<div class="meta-line">共 24 個測驗 · 題庫 12000 題 · 你已完成 <b id="doneCount">0</b> 個</div>
 </div>
 <div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
 
@@ -137,8 +146,18 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <button class="chip" data-f="職涯">職涯</button>
 <button class="chip" data-f="狀態">狀態</button>
 <button class="chip" data-f="趣味">趣味</button>
+<button class="chip" data-f="18+">18+</button>
 </div>
 <div class="grid" id="testGrid"></div>
+
+<div class="adult-zone">
+<h2>18+ 專區 <span class="badge18">18+</span></h2>
+<p>這一區的題目更直接，聊的是成年人的慾望強度、主動表達、主導與臣服傾向，還有界線和同意怎麼談。沒有露骨描寫，重點是了解自己在親密關係裡想要什麼、不要什麼。未滿 18 歲請不要進入；點任一張 18+ 卡片或下面的按鈕，都會先跳出年齡確認。</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<button class="btn" style="background:var(--red);border-color:var(--red)" onclick="openSetup('desire')">慾望測驗（直接版）</button>
+<button class="btn ghost" onclick="openSetup('bdsm')">主導／臣服傾向測驗</button>
+</div>
+</div>
 
 <div class="sec-title"><h2>和朋友比一比</h2></div>
 <p style="color:var(--muted);font-size:14.5px;max-width:600px;margin:6px 0 0">每份結果都會有一組代碼，像是 MBTI-INTJ-84。把代碼傳給朋友，再到「結果比較」貼上兩個人的代碼，就能並排看。不用註冊。</p>
@@ -205,6 +224,24 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
 <button class="btn ghost" id="btnDownload">下載結果 (.txt)</button>
 <button class="btn ghost" id="btnAgain">再做一次</button>
 <button class="btn ghost" id="btnHome2">回首頁</button>
+</div>
+</section>
+
+<!-- ADULT GATE -->
+<section id="view-gate" class="view">
+<div class="gate-box">
+<span class="badge18">18+</span>
+<h2>先確認一下年齡</h2>
+<p>接下來要做的測驗是 18+ 專區的內容，題目會直接談到成年人的慾望、親密互動偏好、主導與臣服傾向，以及界線和同意。沒有露骨的性行為描寫，但不適合未成年人。</p>
+<ul>
+<li>請誠實作答，結果只會留在這台裝置，不會公開。</li>
+<li>任何親密探索的大前提都是雙方清楚同意、隨時可以喊停。</li>
+<li>不想答的題目一樣可以跳過，跳過不計分。</li>
+</ul>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+<button class="btn" style="background:var(--red);border-color:var(--red)" id="btnGateYes">我已滿 18 歲，進入測驗</button>
+<button class="btn ghost" id="btnGateNo">還沒滿，先回去</button>
+</div>
 </div>
 </section>
 
@@ -1003,8 +1040,31 @@ treat:["零食小學生","你內心住著一個看到零食就眼睛發亮的小
 play:["玩心小學生","你的玩心完全沒被大人世界磨掉：遊樂設施想玩、水窪想踩、遊戲贏了開心一整天。這份活力很珍貴，它是你累的時候最快的充電方式。"],
 wonder:["好奇小學生","你對世界的好奇心還停在小學全盛期：為什麼問個不停、看到彩虹會興奮、想拆開東西看構造。好奇心是最好的學習引擎，請不要讓它畢業。"],
 blunt:["直球小學生","你的情緒像小學生一樣直接：開心就笑、委屈就哭、吵完很快和好。在大人世界裡，這份坦率反而稀有。繼續做自己，只是偶爾記得先深呼吸再開口就好。"]};
-const DIM_DESC={attach:ATTACH_DESC,procrast:PROC_DESC,socanx:SOC_DESC,perf:PERF_DESC,happy:HAP_DESC,decision:DEC_DESC,pure:PURE_DESC,waste:WASTE_DESC,worker:WORKER_DESC,prodrag:PRODRAG_DESC,foodie:FOODIE_DESC,sleepy:SLEEPY_DESC,awkward:AWK_DESC,phone:PHONE_DESC,luck:LUCK_DESC,kid:KID_DESC};
-const DIM_PREFIX={attach:'ATT',procrast:'PRO',socanx:'SOC',perf:'PERF',happy:'HAP',decision:'DEC',pure:'PUR',waste:'WAS',worker:'WRK',prodrag:'PDR',foodie:'FOOD',sleepy:'SLP',awkward:'AWK',phone:'PHN',luck:'LUCK',kid:'KID'};
+/* ============ 18+ 專區 ============ */
+const desireDims={drive:"慾望驅力",fantasy:"幻想好奇",active:"主動表達",sensory:"感官敏銳"};
+const desireQ=[
+...dimQs("我對親密接觸的渴望比身邊朋友來得強烈|一天裡我會好幾次想到和喜歡的人親近|壓力大或放鬆下來時，我的慾望反而更容易被喚起|如果好幾天沒有親密互動，我會明顯覺得空空的|我對慾望的態度是想要就承認，不會假裝沒有|只要氣氛對了，我很容易就進入想要親近的狀態|我覺得慾望是感情裡很重要的一部分，缺少了會失落|我會主動創造機會讓彼此更靠近，而不是一直等|比起壓抑，我更傾向和伴侶好好談我們的需求|我的慾望來得快，也很難用理性完全壓下去|被喜歡的人輕輕碰一下，我的反應就很明顯|我對親密的期待不只在特殊日子，日常也常會想要|如果伴侶慾望明顯比我低，我會認真想辦法溝通調整","drive"),
+...dimQs("我常幻想和喜歡的人在獨處時慢慢靠近的畫面|看到電影裡張力很強的曖昧場面，我會忍不住代入自己|我對沒試過的親密相處方式感到好奇，想和信任的人慢慢探索|我會想像自己主動一點或對方主動一點時，故事會怎麼發展|一首歌、一種香味，就能把我帶進親密的幻想裡|我睡前常在腦中排演和對方獨處的情節|我喜歡那種還沒說破、但彼此都懂的拉扯感|我對角色、情境或氛圍的想像會讓我更投入|我覺得幻想是了解自己想要什麼的方式，不是壞事|我會因為一個夢，對某人的渴望直接升溫好幾天|我好奇自己在完全放鬆、被信任的狀態下會有多大膽|我喜歡看探討慾望和關係的作品，會讓我想很多|我的想像力常常跑得比現實快很多步","fantasy"),
+...dimQs("想要親近時，我敢讓對方知道，而不是一直暗示到對方猜到|我會直接說想抱你、想見你，不覺得這樣很丟臉|氣氛對了，我敢先牽手、先靠近、先開口|我不喜歡曖昧拖太久，有感覺就想更明確一點|我敢稱讚喜歡的人很有吸引力、身材很好|我會主動問伴侶喜歡什麼、不喜歡什麼，而不是自己猜|如果對方沒接收到訊號，我願意說得更清楚一點|我覺得主動表達慾望的人很有魅力，不是隨便|被拒絕一次不會讓我從此把需求藏起來，我會好好溝通|我敢在關係裡提出想嘗試的新相處方式|我認為想要被滿足，就要先讓對方知道|就算被朋友笑太大膽，我也不會因此否定自己的感受|我喜歡把想要說出口後，彼此一起決定的感覺","active"),
+...dimQs("我很容易被好聞的味道、低沉的聲音或好看的線條吸引|喜歡的人靠近說話時，我會明顯感覺身體熱起來|我對碰觸特別敏感，輕輕一碰就能記很久|眼神對視太久，會讓我有種被看穿的電流感|我很在意擁抱的力道和溫度，那會影響我投入的程度|音樂、燈光、氣氛對我的狀態影響非常大|我會不自覺注意喜歡的人的嘴唇、脖子和手|被從背後輕輕抱住，會讓我瞬間放鬆又心動|我享受慢慢靠近、呼吸越來越近的那段過程|對方的聲音在我耳邊放低時，我幾乎沒有抵抗力|我覺得感官被打開時，日常的小碰觸都會變得很不一樣|穿著、香水、髮型這些細節很容易點燃我的注意力|只要感官對頻，就算只是牽手也很有感覺","sensory")];
+const DESIRE_DESC={
+drive:["慾望驅力強","你的慾望不是偶爾來訪，是常駐居民：常想到親近、幾天沒有互動就覺得空、氣氛對了很快進入狀態。驅力強本身很健康，關鍵是找到頻率相近、願意溝通的伴侶。需求落差出現時，先談節奏和方式，不要用壓抑或抱怨收場，你會過得舒服很多。"],
+fantasy:["幻想探索型","你的慾望主要活在想像裡：獨處畫面、曖昧拉扯、角色和情境，光想就能讓你投入。你的好奇心是探索的起點，適合和信任的伴侶慢慢把想像說出來、挑能接受的部分小步嘗試。記得幻想和現實之間有溝通這座橋，說出口才有機會落地。"],
+active:["主動直球型","想要什麼你敢說、敢靠近、敢先開口，不靠暗示和猜心。你的坦率在親密關係裡是很大的優勢，因為對方不用猜、你也不用憋。只要同時確認對方願意、節奏合拍，你的直球通常會換來更直接的回應和更少的內耗。"],
+sensory:["感官電流型","點燃你的往往是細節：味道、聲音、眼神、碰觸的力道和慢慢靠近的呼吸。你的身體反應快而明顯，氣氛對了，小互動都很有感覺。選伴侶時，感官合不合拍對你比條件更重要；也要分清是被氛圍電到，還是真的想和這個人更靠近。"]};
+const bdsmDims={dom:"主導傾向",sub:"臣服傾向",switchx:"切換探索",bound:"界線溝通"};
+const bdsmQ=[
+...dimQs("在親密關係裡，我喜歡由我來帶節奏、做決定|對方願意聽我安排時，我會感到很有成就感|我喜歡清楚表達我想怎麼做，並看對方配合|被信任地把主導權交給我，會讓我更投入|我享受掌控氛圍和互動步調的感覺|我會留意對方的反應，並用主導的方式給他安全感|比起被帶領，我更享受引導對方慢慢放鬆|我喜歡訂下小規則，並看對方願意遵守的互動感|當對方表現出順從和信任時，我會更想好好照顧他|我對權力交換的想像感到好奇，而且偏向主導那一邊|我說話的語氣放慢、放低時，很享受對方專注聽我的感覺|我覺得主導不是欺負人，而是清楚帶領和負責|如果伴侶願意嘗試，我想探索更多由我主導的相處方式","dom"),
+...dimQs("在信任的人面前，我喜歡把主導權交出去，讓對方帶我|被清楚地告知下一步要怎麼做，會讓我感到安心又期待|我享受被安排、被照顧，同時帶一點被管束的感覺|對方語氣堅定一點，反而會讓我更放鬆地投入|我喜歡那種不用自己做決定、只要專心感受的狀態|被喜歡的人訂下小規則，我多半會想配合|我對臣服的想像感到好奇，而且偏向被帶領那一邊|當對方很有自信地靠近時，我很容易想順著那個氛圍|我覺得交出控制權是一種信任，不是軟弱|我喜歡被誇獎做得好、很乖這類帶有引導感的話|在關係裡被需要、被堅定選擇，會讓我很有安全感|如果伴侶願意，我想在安全的前提下試著更臣服一點|我享受事後被抱著、被安撫和被照顧的感覺","sub"),
+...dimQs("我覺得主導和臣服都很有趣，想看心情和對象切換|有時候我想帶節奏，有時候又想把自己交出去|我對權力交換的想像不設限，先探索再說|我喜歡和伴侶輪流主導，互相給對方驚喜|我的狀態會隨對方的氣場改變：對方強我就想順從，對方軟我就想主導|我覺得固定的角色太無聊，流動一點更好玩|我好奇自己在不同角色裡會是什麼樣子|我願意和信任的人慢慢試，找出彼此最舒服的比例|比起標籤，我更在意當下的默契和感覺對不對|我喜歡先談好界線，再在界線內自由切換|看到主導或臣服的劇情，我兩邊都能代入|我覺得探索本身就是樂趣，不急著給自己定型|如果只選一邊，我反而會覺得少了點什麼","switchx"),
+...dimQs("不管玩得多投入，事先講好界線和安全詞對我最重要|我認為任何親密探索都要建立在清楚同意上，對方說停就停|我會想先討論哪些可以、哪些絕對不行，再開始嘗試|事後的擁抱、聊天和照顧對我來說不可少|我覺得能坦白談界線的伴侶，比什麼都更讓我安心|如果對方不舒服，我寧可立刻停下來也不想勉強|我喜歡把期待、擔心和底線都說清楚，不玩猜心遊戲|我認為信任是慢慢累積的，不是一次就交出全部|我會留意對方的身體和情緒反應，而不是只顧自己開心|就算氣氛很好，沒確認過的事我也不會直接做|我覺得好的探索是兩個人都享受，而不是一個人忍耐|我願意為安全和尊重放慢速度，甚至延後嘗試|對我來說，溝通做得好，親密才真的放得開","bound")];
+const BDSM_DESC={
+dom:["主導型 · S 傾向","你偏向主導那一邊（俗稱的 S 傾向）：喜歡帶節奏、做決定、訂下小規則，並從對方的信任和配合中獲得滿足。好的主導不是控制慾發作，而是清楚、負責、隨時留意對方狀態。記得主導權是對方給的：事先談好界線和安全詞、事後好好照顧對方，你的主導才會讓人想一再交出信任。"],
+sub:["臣服型 · M 傾向","你偏向臣服那一邊（俗稱的 M 傾向）：在信任的人面前，你享受被帶領、被安排、不用自己做決定只要專心感受的狀態。臣服不是軟弱，而是把控制權有意識地交給值得信任的人。前提永遠是安全和自願：界線先講明、安全詞先約好，事後被好好抱著安撫，你才能真正放鬆地交出去。"],
+switchx:["切換型 · Switch","你不想被單一角色定型：有時想主導、有時想臣服，看心情、看對象、看當下的化學反應。這種流動性讓你的探索空間最大，也最需要溝通：每次開始前先確認今天想當哪一邊、界線在哪，默契對了，切換才會好玩而不是混亂。"],
+bound:["界線溝通型","比起角色，你最在意的是規則本身：同意要清楚、安全詞要先講好、對方不舒服就停、事後照顧不能少。這不是掃興，而是讓所有探索能安心進行的地基。你的謹慎會讓伴侶更敢對你敞開；等界線談穩了，再慢慢決定想往主導還是臣服多走一點也不遲。"]};
+const DIM_DESC={attach:ATTACH_DESC,procrast:PROC_DESC,socanx:SOC_DESC,perf:PERF_DESC,happy:HAP_DESC,decision:DEC_DESC,pure:PURE_DESC,waste:WASTE_DESC,worker:WORKER_DESC,prodrag:PRODRAG_DESC,foodie:FOODIE_DESC,sleepy:SLEEPY_DESC,awkward:AWK_DESC,phone:PHONE_DESC,luck:LUCK_DESC,kid:KID_DESC,desire:DESIRE_DESC,bdsm:BDSM_DESC};
+const DIM_PREFIX={attach:'ATT',procrast:'PRO',socanx:'SOC',perf:'PERF',happy:'HAP',decision:'DEC',pure:'PUR',waste:'WAS',worker:'WRK',prodrag:'PDR',foodie:'FOOD',sleepy:'SLP',awkward:'AWK',phone:'PHN',luck:'LUCK',kid:'KID',desire:'DES',bdsm:'BDSM'};
 
 /* ============ 題庫擴充至 500 題（情境變化題，計分與原題相同） ============ */
 const CTX=["在學校或課堂上，","在工作或實習時，","和家人相處時，","和朋友相處時，","在團隊合作中，","獨處的時候，","最近一個月，","面對壓力時，","在新的環境裡，","和伴侶或喜歡的人相處時，","在社群媒體上，","週末休息時，","遇到突發狀況時，","做重要決定時，","和陌生人互動時，","在比賽或考試前，","日常生活中，","睡前回想一天時，","被別人評價時，","面對截止日期時，","在聚會場合中，","處理金錢相關的事時，","學習新事物時，","和長輩相處時，","在網路上互動時，","身體疲累時，","心情低落時，","被交付新任務時，","計畫被打亂時，","需要向人求助時，"];
@@ -1022,7 +1082,7 @@ IQ_GENS.push(
 ()=>{const a=rnd(2,12),b=rnd(2,12);return mkQ("若 x+"+a+"="+ (a+b)+"，則 x = ？",b,[b+1,b+a,Math.max(1,b-1)]);},
 ()=>{const n=rnd(3,15);return mkQ("一個正方形邊長 "+n+"，周長是？",4*n,[2*n,n*n,4*n+4]);}
 );
-[mbtiQ,eqQ,loveQ,carQ,strQ,attachQ,procQ,socQ,perfQ,hapQ,decQ,pureQ,wasteQ,workerQ,prodragQ,foodieQ,sleepyQ,awkQ,phoneQ,luckQ,kidQ].forEach(b=>expandBank(b,500));
+[mbtiQ,eqQ,loveQ,carQ,strQ,attachQ,procQ,socQ,perfQ,hapQ,decQ,pureQ,wasteQ,workerQ,prodragQ,foodieQ,sleepyQ,awkQ,phoneQ,luckQ,kidQ,desireQ,bdsmQ].forEach(b=>expandBank(b,500));
 (function(){let guard=0;while(iqQ.length<500&&guard++<40){const add=genIQ(500-iqQ.length,iqQ.map(q=>q.t));if(!add.length)break;iqQ.push(...add);}})();
 
 /* ============ TEST DEFINITIONS ============ */
@@ -1070,7 +1130,11 @@ desc:"你和手機是什麼關係：滑不停、通知焦慮、手機先吃，�
 {id:"luck",cat:"趣味",icon:"🍀",title:"幸運體質測驗",sub:"幸運類型",mins:7,qs:luckQ,kind:"dims",dims:luckDims,
 desc:"你的幸運是哪一種體質：日常小確幸、抽獎手氣、貴人運，還是關鍵時刻逢凶化吉？"},
 {id:"kid",cat:"趣味",icon:"🎒",title:"內心小學生指數",sub:"童心指數",mins:7,qs:kidQ,kind:"dims",dims:kidDims,
-desc:"你心裡住的小學生還在不在：零食童心、玩心、好奇寶寶，還是情緒直球派？"}
+desc:"你心裡住的小學生還在不在：零食童心、玩心、好奇寶寶，還是情緒直球派？"},
+{id:"desire",cat:"18+",icon:"🔥",title:"慾望測驗（直接版）",sub:"成人慾望 · 18+",mins:7,qs:desireQ,kind:"dims",dims:desireDims,adult:true,
+desc:"18+ 專區：不繞彎，直接問你的慾望驅力、親密幻想、主動表達和感官反應有多強。看看你是哪一型，並附上需求落差時怎麼跟伴侶溝通。進入前會先確認年齡。"},
+{id:"bdsm",cat:"18+",icon:"⛓",title:"主導與臣服傾向測驗",sub:"M / S 傾向 · 18+",mins:7,qs:bdsmQ,kind:"dims",dims:bdsmDims,adult:true,
+desc:"18+ 專區：你偏主導（S）、偏臣服（M）、兩邊都能切換，還是最在意界線和安全詞？聚焦權力交換的心理偏好、同意和事後照顧，不寫露骨情節。進入前會先確認年齡。"}
 ];
 const CAREER_JOBS={R:"工程師、技師、廚師、運動教練、農林漁牧、維修與製造業",I:"研究員、數據分析師、醫師、程式設計師、學者",A:"設計師、作家、音樂人、攝影師、行銷創意、演員",S:"教師、社工、心理師、護理師、客服與人資",E:"業務、創業者、主管、律師、政治與公關",C:"會計、行政、銀行員、品管、物流與資料管理"};
 const LOVE_DESC={
@@ -1117,9 +1181,9 @@ function bankSize(t){return t.qs.length;}
 function renderGrid(f){
 $('#testGrid').innerHTML=TESTS.filter(t=>f==='all'||t.cat===f).map(t=>{
 const done=history.find(h=>h.id===t.id);
-return `<article class="card"><span class="tag">${t.cat}</span><h3>${t.title}</h3><p>${t.desc}</p>
+return `<article class="card${t.adult?' adult':''}"><span class="tag">${t.cat}${t.adult?' · <span class="badge18">18+</span>':''}</span><h3>${t.title}</h3><p>${t.desc}</p>
 <div class="meta"><span>題庫 ${bankSize(t)} 題 · 可選 12–200 題</span>${t.timed?'<span>· 有限時</span>':''}${done?`<span>· 上次：${done.headline}</span>`:''}</div>
-<button class="btn" onclick="openSetup('${t.id}')">${done?'再做一次':'開始'}</button></article>`;}).join('');
+<button class="btn" ${t.adult?'style="background:var(--red);border-color:var(--red)"':''} onclick="openSetup('${t.id}')">${done?'再做一次':(t.adult?'確認年齡並開始':'開始')}</button></article>`;}).join('');
 }
 document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderGrid(c.dataset.f);});
 renderGrid('all');
@@ -1146,6 +1210,7 @@ const TIERS=[
 {key:'full',name:'完整版',n:200,note:'從題庫抽 200 題，做到最完整，需要多一點時間'}
 ];
 let setupId=null,setupTier='std',curTierName='';
+let adultVerified=false,pendingAdultId=null;
 function tierCount(test,tier){
 if(tier.n===-1){/* 標準版＝擴充前的經典題數，避免與 150 題完整版相同 */
 if(test.id==='mbti')return 28;
@@ -1156,6 +1221,8 @@ return Math.min(tier.n,bankSize(test));
 }
 function estMins(test,count){const sec=test.timed?30:18;return Math.max(1,Math.round(count*sec/60));}
 function openSetup(id){
+const _t=TESTS.find(t=>t.id===id);
+if(_t&&_t.adult&&!adultVerified){pendingAdultId=id;show('gate');return;}
 setupId=id;setupTier='std';
 const test=TESTS.find(t=>t.id===id);
 $('#setupCat').textContent=test.cat+' · '+test.sub;
@@ -1171,6 +1238,8 @@ const c=tierCount(test,tr);
 return `<button class="opt ${setupTier===tr.key?'sel':''}" onclick="pickTier('${tr.key}')"><span class="k">${'ABCDE'[i]}</span><span><b>${tr.name} · ${c} 題</b>（約 ${estMins(test,c)} 分鐘）<br><span style="color:var(--muted);font-size:13.5px">${tr.note}</span></span></button>`;}).join('');
 }
 function pickTier(k){setupTier=k;renderTiers();}
+$('#btnGateYes').onclick=()=>{adultVerified=true;const id=pendingAdultId;pendingAdultId=null;if(id)openSetup(id);else show('home');};
+$('#btnGateNo').onclick=()=>{pendingAdultId=null;show('home');toast('已返回首頁');};
 $('#btnSetupBack').onclick=()=>show('home');
 $('#btnSetupStart').onclick=()=>{
 const test=TESTS.find(t=>t.id===setupId);
@@ -1376,7 +1445,7 @@ function viewHist(id){const r=history.find(h=>h.id===id);if(r){lastResult=r;rend
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function parseCode(c){
 c=(c||'').trim().toUpperCase();if(!c)return null;
-const map={MBTI:'MBTI 16 型人格',IQ:'智力測驗 IQ',EQ:'情緒智商 EQ',LOVE:'愛情類型',JOB:'職業適性',STR:'壓力指數',ATT:'依附風格',PRO:'拖延與自律',SOC:'社交焦慮',PERF:'完美主義',HAP:'幸福感',DEC:'決策風格',PUR:'性慾純潔',WAS:'廢柴指數',WRK:'社畜靈魂',PDR:'拖延症末期',FOOD:'吃貨雷達',SLP:'睡覺成癮度',AWK:'尷尬癌晚期',PHN:'手機成癮度',LUCK:'幸運體質',KID:'內心小學生'};
+const map={MBTI:'MBTI 16 型人格',IQ:'智力測驗 IQ',EQ:'情緒智商 EQ',LOVE:'愛情類型',JOB:'職業適性',STR:'壓力指數',ATT:'依附風格',PRO:'拖延與自律',SOC:'社交焦慮',PERF:'完美主義',HAP:'幸福感',DEC:'決策風格',PUR:'性慾純潔',WAS:'廢柴指數',WRK:'社畜靈魂',PDR:'拖延症末期',FOOD:'吃貨雷達',SLP:'睡覺成癮度',AWK:'尷尬癌晚期',PHN:'手機成癮度',LUCK:'幸運體質',KID:'內心小學生',DES:'慾望測驗（直接版）',BDSM:'主導與臣服傾向'};
 const parts=c.split('-');
 if(!map[parts[0]])return null;
 const num=(v,lo,hi)=>/^\d+$/.test(v||'')&&+v>=lo&&+v<=hi;
