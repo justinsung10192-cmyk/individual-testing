@@ -4335,9 +4335,9 @@ const _cc=$('#btnCopyCode');if(_cc)_cc.onclick=()=>copyText(r.code,'代碼已複
 loadPeerStat(r);
 }
 function copyText(txt,msg){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(msg||'已複製'));else toast(txt);}
-$('#btnCopyResult').onclick=()=>{if(!lastResult)return;copyText(`我的結果：${lastResult.headline}（代碼 ${lastResult.code}）— ${lastResult.summary}`,'已複製，去貼給朋友吧');};
-$('#btnDownload').onclick=()=>{if(!lastResult)return;const r=lastResult;ensureReportMeta(r);const txt=`洞心心理測驗Find Myself Testing — 結果\n編號：${r.reportNo||''}\n日期：${r.completedDate||''}\n測驗：${r.testTitle}\n結果：${r.headline}\n代碼：${r.code}\n\n${r.summary}\n\n${r.detail}\n\n做得不錯的地方\n${r.strengths.map(x=>'- '+x).join('\n')}\n\n可以留意的地方\n${r.watch.map(x=>'- '+x).join('\n')}\n\n可以試試看\n${r.advice.map(x=>'- '+x).join('\n')}\n\n僅供娛樂參考，不是專業診斷。`;
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='測驗結果-'+r.code+'.txt';a.click();toast('已下載');};
+$('#btnCopyResult').onclick=()=>{if(!lastResult)return;const I=window.__i18n;if(I&&I.lang!=='zh'){const h=I.tr(lastResult.headline),sm=I.tr(lastResult.summary);const txt=I.lang==='ja'?'私の結果：'+h+'（コード '+lastResult.code+'）— '+sm:I.lang==='ko'?'내 결과: '+h+'(코드 '+lastResult.code+') — '+sm:'My result: '+h+' (code '+lastResult.code+') — '+sm;copyText(txt,'已複製，去貼給朋友吧');return;}copyText(`我的結果：${lastResult.headline}（代碼 ${lastResult.code}）— ${lastResult.summary}`,'已複製，去貼給朋友吧');};
+$('#btnDownload').onclick=()=>{if(!lastResult)return;const r=lastResult;ensureReportMeta(r);const I=window.__i18n;let txt;if(I&&I.lang!=='zh'){const L=I.lang==='ja'?['結果','番号','日付','テスト','結果','コード','うまくいっているところ','気をつけたいところ','試してみること','娯楽の参考用であり、専門的な診断ではありません。']:I.lang==='ko'?['결과','번호','날짜','테스트','결과','코드','잘하고 있는 점','유의할 점','시도해 볼 것','오락 참고용이며 전문 진단이 아닙니다.']:['Result','No.','Date','Test','Result','Code','What you do well','Things to watch','Things to try','For entertainment only, not a professional diagnosis.'];txt='Find Myself Testing — '+L[0]+'\n'+L[1]+': '+(r.reportNo||'')+'\n'+L[2]+': '+(r.completedDate||'')+'\n'+L[3]+': '+I.tr(r.testTitle)+'\n'+L[4]+': '+I.tr(r.headline)+'\n'+L[5]+': '+r.code+'\n\n'+I.tr(r.summary)+'\n\n'+I.tr(r.detail)+'\n\n'+L[6]+'\n'+r.strengths.map(x=>'- '+I.tr(x)).join('\n')+'\n\n'+L[7]+'\n'+r.watch.map(x=>'- '+I.tr(x)).join('\n')+'\n\n'+L[8]+'\n'+r.advice.map(x=>'- '+I.tr(x)).join('\n')+'\n\n'+L[9];}else txt=`洞心心理測驗Find Myself Testing — 結果\n編號：${r.reportNo||''}\n日期：${r.completedDate||''}\n測驗：${r.testTitle}\n結果：${r.headline}\n代碼：${r.code}\n\n${r.summary}\n\n${r.detail}\n\n做得不錯的地方\n${r.strengths.map(x=>'- '+x).join('\n')}\n\n可以留意的地方\n${r.watch.map(x=>'- '+x).join('\n')}\n\n可以試試看\n${r.advice.map(x=>'- '+x).join('\n')}\n\n僅供娛樂參考，不是專業診斷。`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=(window.__i18n&&window.__i18n.lang!=='zh'?'test-result-':'測驗結果-')+r.code+'.txt';a.click();toast('已下載');};
 $('#btnAgain').onclick=()=>{if(lastResult)openSetup(lastResult.id);};
 $('#btnHome2').onclick=()=>show('home');
 
@@ -4397,11 +4397,11 @@ toast(copied?'圖卡已下載，連結也複製好了。把圖卡發到限時動
 }
 const SITE_URL='https://findmyself-testing.pages.dev';
 function shareLink(r){return SITE_URL+'/#r='+encodeURIComponent(r.code);}
-function shareText(r){return '我在洞心心理測驗Find Myself Testing 做了「'+r.testTitle+'」，結果是：'+r.headline+'（代碼 '+r.code+'）— '+r.summary;}
+function shareText(r){const I=window.__i18n;if(I&&I.lang!=='zh'){const t=I.tr(r.testTitle),h=I.tr(r.headline),sm=I.tr(r.summary);if(I.lang==='ja')return 'Find Myself Testingで「'+t+'」を受けました。結果は：'+h+'（コード '+r.code+'）— '+sm;if(I.lang==='ko')return 'Find Myself Testing에서 “'+t+'”를 했어요. 결과는: '+h+'(코드 '+r.code+') — '+sm;return 'I took “'+t+'” on Find Myself Testing. My result: '+h+' (code '+r.code+') — '+sm;}return '我在洞心心理測驗Find Myself Testing 做了「'+r.testTitle+'」，結果是：'+r.headline+'（代碼 '+r.code+'）— '+r.summary;}
 $('#btnShare').onclick=async()=>{
 if(!lastResult)return;const r=lastResult;const url=shareLink(r);const text=shareText(r);
 if(navigator.share){
-try{await navigator.share({title:'洞心心理測驗Find Myself Testing｜測驗結果',text:text,url:url});return;}
+try{await navigator.share({title:(window.__i18n&&window.__i18n.lang==='ja'?'Find Myself Testing｜テスト結果':window.__i18n&&window.__i18n.lang==='ko'?'Find Myself Testing｜테스트 결과':window.__i18n&&window.__i18n.lang==='en'?'Find Myself Testing | Test result':'洞心心理測驗Find Myself Testing｜測驗結果'),text:text,url:url});return;}
 catch(e){if(e&&e.name==='AbortError')return;}
 }
 copyText(text+'\n'+url,'已複製分享內容，去貼給朋友吧');
@@ -5832,9 +5832,10 @@ return {cv:cv,ctx:ctx};
 async function drawStoryCard(r){
 const made=newCardCanvas(),cv=made.cv,ctx=made.ctx;
 const t=TESTS.find(function(x){return x.id===r.id;})||{};
-cardHeader(ctx,(t.cat?t.cat+'測驗':'心理測驗')+(t.sub?' · '+t.sub:''),r.testTitle,t.desc||'免費線上心理測驗，幾分鐘看看自己是什麼樣子。');
-testScene(ctx,r,storyBars(r));
-cardResultText(ctx,{headline:r.headline,scoreText:r.score,scoreLabel:r.scoreLabel,lines:[r.summary]});
+const _I=window.__i18n,_tr=function(x){return _I&&_I.lang!=='zh'?_I.tr(x):x;};
+cardHeader(ctx,_tr((t.cat?t.cat+'測驗':'心理測驗')+(t.sub?' · '+t.sub:'')),_tr(r.testTitle),_tr(t.desc||'免費線上心理測驗，幾分鐘看看自己是什麼樣子。'));
+testScene(ctx,r,storyBars(r).map(function(b){return {label:_tr(b.label),pct:b.pct,val:b.val};}));
+cardResultText(ctx,{headline:_tr(r.headline),scoreText:r.score,scoreLabel:_tr(r.scoreLabel),lines:[_tr(r.summary)]});
 const slug=testSlug(r.id);
 const cardUrl=SITE_URL+(slug?('/'+slug):'/');
 drawCardFooter(ctx,cardUrl,'掃描 QR code 開始測驗',{code:r.code,note:'結果僅供娛樂參考，不是專業診斷'});
@@ -5845,7 +5846,7 @@ $('#btnStory').onclick=()=>{
 if(!lastResult)return;const r=lastResult;ensureReportMeta(r);
 drawStoryCard(r).then(function(cv){
 cv.toBlob(function(blob){
-shareStoryCard(blob,'測驗結果-'+r.code+'.png','洞心心理測驗Find Myself Testing｜測驗結果',shareText(r),shareLink(r));
+shareStoryCard(blob,(window.__i18n&&window.__i18n.lang!=='zh'?'test-result-':'測驗結果-')+r.code+'.png',(window.__i18n&&window.__i18n.lang==='ja'?'Find Myself Testing｜テスト結果':window.__i18n&&window.__i18n.lang==='ko'?'Find Myself Testing｜테스트 결과':window.__i18n&&window.__i18n.lang==='en'?'Find Myself Testing | Test result':'洞心心理測驗Find Myself Testing｜測驗結果'),shareText(r),shareLink(r));
 },'image/png');
 }).catch(function(){toast('圖卡產生失敗，請再試一次');});
 };
@@ -17396,7 +17397,7 @@ I18N_PATTERNS2.push(
 [/^(.+) (.+)／(.+)：(.+) (\d+)%（(.+) (\d+)%），代表這一軸偏向 (.+)。$/,'$1 $2 / $3: $4 $5% ($6 $7%), meaning this axis leans to $8.','$1 $2／$3：$4 $5%（$6 $7%）で、この軸が $8 に偏ることを代表します。','$1 $2 / $3: $4 $5% ($6 $7%)이며, 이 축이 $8로 기움을 대표합니다.'],
 [/^傾向清晰度 (\d+)% 代表你的偏好(.+)。$/,'Tendency clarity $1% means your preferences are $2.','傾向明確さ $1% は、あなたの好みが $2 ことを代表します。','성향 명확도 $1%는 당신 취향이 $2임을 대표합니다.'],
 [/^你以「(.+)」年齡層作答，答對 (\d+) \/ (\d+) 題，其中超難題答對 (\d+) \/ (\d+) 題；用時 (\d+) 分 (\d+) 秒。難度加權後換算 IQ 約 (\d+)（百分位約 PR (\d+)），落在「(.+)」。$/,'You answered in the “$1” age band, correct $2 / $3 questions, including super-hard correct $4 / $5; time used $6 min $7 sec. Difficulty-weighted IQ converts to about $8 (percentile about PR $9), falling in “$10.”','あなたは「$1」年齢層で回答し、正答 $2 / $3問、うち超難問題正答 $4 / $5問、使用時間 $6分 $7秒。難易度加重後IQは約 $8（パーセンタイル約 PR $9）で、「$10」にあります。','당신은 “$1” 연령대에서 답해 정답 $2 / $3문항, 그중 초난 문항 정답 $4 / $5문항, 사용 시간 $6분 $7초. 난이도 가중 후 IQ는 약 $8(백분위 약 PR $9)이며, “$10”에 있습니다.'],
-[/^計分方式：30 題依難度加權，Lv1 入門每題 1 分、Lv6 超難每題 4.2 分，總權重 ([\d.]+) 分，你拿到 ([\d.]+) 分（達成率 (\d+)%）。先扣除四選一猜測的期望值，再依「(.+)」年齡常模換算出基礎分 (\d+)，最後依用時調整 ([+-]?\d+) 分（同年齡層參考時間約 (\d+) 分鐘，你用了 (\d+) 分 (\d+) 秒；同樣答對，越快分數越高，太慢則扣分）。題目以門薩式圖形幾何為主（17 題），另有數學 7 題、邏輯 6 題，越後面越難。這反映的是當下的推理表現，會受睡眠、專注與狀態影響，不等於固定的智力高低。$/,'Scoring: 30 questions difficulty-weighted, Lv1 intro 1 point each, Lv6 super-hard 4.2 each, total weight $1 points, you earned $2 points (achievement $3%). First deducting four-choice guessing expectation, then converting by “$4” age norms to base score $5, finally time adjustment $6 points (same age band reference time about $7 minutes, you used $8 min $9 sec; same correct, faster scores higher, too slow deducts). Questions are mainly Mensa-style figure geometry (17), plus math 7 and logic 6, harder toward the end. This reflects current reasoning performance, affected by sleep, focus, and state, not fixed intelligence level.','採点方式：30問は難易度加重で、Lv1入門は各1点、Lv6超難は各4.2点、総加重 $1点、あなたは $2点（達成率 $3%）を取りました。まず四択推測の期待値を差し引き、「$4」年齢常模で基礎分 $5 に換算し、最後に使用時間で $6点 調整します（同年齢層参考時間約 $7分、あなたは $8分 $9秒 使用。同じ正答でも速いほどスコアが高く、遅すぎると減点）。問題はメンサ式図形幾何が中心（17問）で、他に数学7問、論理6問、後ろほど難しくなります。これは現在の推論表現を反映し、睡眠、集中、状態に影響され、固定した知力高低と等しくありません。','채점 방식: 30문항은 난이도 가중으로, Lv1 입문은 각 1점, Lv6 초난은 각 4.2점, 총 가중 $1점, 당신은 $2점(달성률 $3%)을 받았습니다. 먼저 사지선다 추측 기댓값을 빼고, “$4” 연령 규범으로 기초 점수 $5로 환산하며, 마지막에 사용 시간으로 $6점 조정합니다 (같은 연령대 참고 시간 약 $7분, 당신은 $8분 $9초 사용. 같은 정답이라도 빠를수록 점수가 높고, 너무 느리면 감점). 문항은 멘사식 도형 기하가 중심(17문항)이며, 그 외 수학 7문항, 논리 6문항, 뒤로 갈수록 어렵습니다. 이것은 현재 추론 표현을 반영하며, 수면·집중·상태에 영향을 받고, 고정된 지력 높낮이와 같지 않습니다.'],
+[/^計分方式：30 題依難度加權，Lv1 入門每題 1 分、Lv6 超難每題 4.2 分，總權重 ([\d.]+) 分，你拿到 ([\d.]+) 分（達成率 (\d+)%）。先扣除四選一猜測的期望值，再依「(.+)」年齡常模換算出基礎分 (\d+)，最後依用時調整 ([+-]?[\d.]+) 分（同年齡層參考時間約 (\d+) 分鐘，你用了 (\d+) 分 (\d+) 秒；同樣答對，越快分數越高，太慢則扣分）。題目以門薩式圖形幾何為主（17 題），另有數學 7 題、邏輯 6 題，越後面越難。這反映的是當下的推理表現，會受睡眠、專注與狀態影響，不等於固定的智力高低。$/,'Scoring: 30 questions difficulty-weighted, Lv1 intro 1 point each, Lv6 super-hard 4.2 each, total weight $1 points, you earned $2 points (achievement $3%). First deducting four-choice guessing expectation, then converting by “$4” age norms to base score $5, finally time adjustment $6 points (same age band reference time about $7 minutes, you used $8 min $9 sec; same correct, faster scores higher, too slow deducts). Questions are mainly Mensa-style figure geometry (17), plus math 7 and logic 6, harder toward the end. This reflects current reasoning performance, affected by sleep, focus, and state, not fixed intelligence level.','採点方式：30問は難易度加重で、Lv1入門は各1点、Lv6超難は各4.2点、総加重 $1点、あなたは $2点（達成率 $3%）を取りました。まず四択推測の期待値を差し引き、「$4」年齢常模で基礎分 $5 に換算し、最後に使用時間で $6点 調整します（同年齢層参考時間約 $7分、あなたは $8分 $9秒 使用。同じ正答でも速いほどスコアが高く、遅すぎると減点）。問題はメンサ式図形幾何が中心（17問）で、他に数学7問、論理6問、後ろほど難しくなります。これは現在の推論表現を反映し、睡眠、集中、状態に影響され、固定した知力高低と等しくありません。','채점 방식: 30문항은 난이도 가중으로, Lv1 입문은 각 1점, Lv6 초난은 각 4.2점, 총 가중 $1점, 당신은 $2점(달성률 $3%)을 받았습니다. 먼저 사지선다 추측 기댓값을 빼고, “$4” 연령 규범으로 기초 점수 $5로 환산하며, 마지막에 사용 시간으로 $6점 조정합니다 (같은 연령대 참고 시간 약 $7분, 당신은 $8분 $9초 사용. 같은 정답이라도 빠를수록 점수가 높고, 너무 느리면 감점). 문항은 멘사식 도형 기하가 중심(17문항)이며, 그 외 수학 7문항, 논리 6문항, 뒤로 갈수록 어렵습니다. 이것은 현재 추론 표현을 반영하며, 수면·집중·상태에 영향을 받고, 고정된 지력 높낮이와 같지 않습니다.'],
 [/^超難題答對 (\d+) \/ (\d+) 題，這是整份測驗鑑別度最高的部分，答對代表抽象推理能跟上最高難度$/,'Super-hard correct $1 / $2 questions — the highest-discrimination part of the whole test; correct means abstract reasoning keeps up with maximum difficulty','超難問題正答 $1 / $2問。これは全テストで識別度が最も高い部分で、正答は抽象推論が最高難易度についていけることを代表します','초난 문항 정답 $1 / $2문항. 이것은 전체 테스트에서 식별도가 가장 높은 부분이며, 정답은 추상 추론이 최고 난이도를 따라갈 수 있음을 대표합니다'],
 [/^作答速度比同年齡層的參考時間快，時間調整加了 (\d+) 分，顯示推理速度與準確度兼具$/,'Answer speed faster than same age band reference time, time adjustment added $1 points, showing both reasoning speed and accuracy','回答速度が同年齢層参考時間より速く、時間調整で $1点 加わり、推論速度と正確度を兼ね備えることを示します','답변 속도가 같은 연령대 참고 시간보다 빠르고, 시간 조정으로 $1점 더해져 추론 속도와 정확도를 겸비함을 보여 줍니다'],
 [/^正確率在 Lv(\d+)（(.+)）開始明顯下滑，這大概就是你目前的推理舒適圈邊界，練習時可以主攻這個難度$/,'Accuracy starts dropping noticeably at Lv$1 ($2); this is probably your current reasoning comfort-zone boundary — practice can focus on this difficulty','正答率がLv$1（$2）で明らかに下がり始め、これはおそらく現在の推論快適圏境界で、練習時はこの難易度を重点的に練習できます','정답률이 Lv$1($2)에서 눈에 띄게 떨어지기 시작하며, 이것은 아마 현재 추론 편안 구역 경계로, 연습할 때 이 난이도를 집중 연습할 수 있습니다'],
@@ -18877,6 +18878,84 @@ var NOTICE={
  guide:'<strong>빠른 가이드:</strong> 테스트를 고르고 문항 수(빠른 12문항/표준/더 많이)를 선택한 뒤 첫 느낌대로 답하고, 답하기 싫은 문항은 건너뛰세요. 진행 상황은 이 기기에 자동 저장됩니다. 친구 퀴즈는 10문항을 내어 친구가 맞히고 랭킹으로 겨룹니다. 미니게임에는 레벨, 무한 모드, 랭킹이 있습니다. 한 번 온라인으로 열면 오프라인에서도 테스트와 게임을 사용할 수 있습니다. 결과는 오락용이며 진단이 아닙니다.',
  legal:'<strong>알림:</strong> 이것은 참고용 요약 번역입니다. 아래 법률 문서 전문은 번체 중국어이며, <em>차이가 있을 경우 번체 중국어판이 우선</em>합니다. 요점: 테스트는 오락이며 진단이 아닙니다. 일반 답안은 기기에만 저장됩니다. 친구 퀴즈 데이터는 180일 보관됩니다. 랭킹 닉네임과 점수는 제출 후 공개됩니다. “광고”로 표시된 자체 광고가 테스트나 게임 전에 3초간 나올 수 있으며 광고 추적 쿠키나 맞춤 타기팅은 없습니다.'}
 };
+/* i18n batch: test-flow screens (setup/intro/quiz UI/result/history/share) residual fix */
+I18N_ROWS.push(
+['題目越多，結果越穩定；題目越少，越快看到大方向。隨便選一個就好，中途離開會自動暫存，之後可以繼續或放棄重來。','More questions make the result steadier; fewer questions show the big picture faster. Pick any — if you leave midway, progress is auto-saved so you can continue or abandon and restart.','問題が多いほど結果は安定し、少ないほど大まかな傾向が早く分かります。どれを選んでもOK。途中で離れても自動保存され、続きから再開も破棄してやり直しもできます。','문항이 많을수록 결과가 안정적이고, 적을수록 큰 방향을 빨리 볼 수 있어요. 아무거나 고르세요. 중간에 나가도 자동 저장되어 이어 하거나 포기하고 다시 시작할 수 있어요.'],
+['智力測驗固定 30 題：圖形幾何 17 題、數學 7 題、邏輯 6 題，難度由 Lv1 入門一路升到 Lv6 超難（最後 3 題）。選你的年齡層，題目難度、用時標準和計分常模都會依年齡層調整。跳過的題目以未答對計；中途離開會自動暫存題目、答案、年齡層與已用時間，回來可以繼續。','The IQ test is fixed at 30 questions: 17 figure geometry, 7 math, 6 logic, rising from Lv1 intro to Lv6 super-hard (the last 3). Pick your age band — difficulty, time standards, and scoring norms adjust to it. Skipped questions count as wrong. If you leave midway, questions, answers, age band, and elapsed time are auto-saved so you can continue later.','IQテストは固定30問：図形幾何17問、数学7問、論理6問、難易度はLv1入門からLv6超難（最後の3問）まで上がります。年齢層を選ぶと、難易度・時間基準・採点常模が年齢層に合わせて調整されます。スキップした問題は不正解扱い。途中で離れても問題・回答・年齢層・経過時間が自動保存され、戻って続けられます。','IQ 테스트는 고정 30문항: 도형 기하 17문항, 수학 7문항, 논리 6문항, 난이도는 Lv1 입문부터 Lv6 초난(마지막 3문항)까지 올라갑니다. 연령대를 고르면 난이도·시간 기준·채점 규범이 연령대에 맞게 조정돼요. 건너뛴 문항은 오답 처리됩니다. 중간에 나가도 문항·답변·연령대·경과 시간이 자동 저장되어 돌아와 이어 할 수 있어요.'],
+['每答一題都會自動暫存在這台裝置，不小心跳出去或關掉再開都能繼續。照最近的真實狀態、第一直覺選就好，沒有對錯。不想答或答不出來的題目可以直接跳過，跳過不計分。刻意選「理想答案」，結果反而會不像你。','Every answer is auto-saved on this device, so you can continue even if you leave or close and reopen. Answer by your recent real state and first instinct — there are no right or wrong answers. Skip any question you do not want to answer; skips are not scored. Deliberately picking the “ideal answer” makes the result less like you.','回答するたびにこの端末へ自動保存されるので、離れたり閉じて開き直したりしても続けられます。最近の本当の状態と第一印象で選んでください。正解・不正解はありません。答えたくない問題はスキップでき、スキップは採点されません。「理想の答え」をわざと選ぶと、結果があなたらしくなくなります。','답할 때마다 이 기기에 자동 저장되어, 나가거나 닫았다 다시 열어도 이어 할 수 있어요. 최근의 실제 상태와 첫 직감으로 고르세요. 정답과 오답은 없습니다. 답하기 싫은 문항은 건너뛸 수 있고, 건너뛰기는 채점되지 않아요. 일부러 “이상적인 답”을 고르면 결과가 당신답지 않게 됩니다.'],
+['每答一題都會自動暫存在這台裝置，不小心跳出去或關掉再開都能繼續，離開期間不計時。題目越後面越難，最後 3 題是超難題，答不出來很正常。跳過以未答對計；同樣答對，花的時間越少分數越高，所以不要在一題上卡太久。','Every answer is auto-saved on this device, so you can continue even if you leave or close and reopen; time away does not count. Questions get harder toward the end, and the last 3 are super-hard — not solving them is normal. Skips count as wrong; for the same correct answers, less time means a higher score, so do not get stuck on one question.','回答するたびにこの端末へ自動保存されるので、離れたり閉じて開き直したりしても続けられます。離れている間の時間は数えません。問題は後ろほど難しく、最後の3問は超難で、解けなくても普通です。スキップは不正解扱い。同じ正答でも時間が短いほどスコアが高いので、一問に長くこだわらないでください。','답할 때마다 이 기기에 자동 저장되어, 나가거나 닫았다 다시 열어도 이어 할 수 있고, 나가 있는 시간은 세지 않아요. 문항은 뒤로 갈수록 어려워지고 마지막 3문항은 초난이라 못 풀어도 정상입니다. 건너뛰기는 오답 처리되며, 같은 정답이라도 시간이 짧을수록 점수가 높으니 한 문항에 오래 매달리지 마세요.'],
+['已回到上次進度。每答一題都會自動暫存在這台裝置；不想答的題目可以直接跳過，跳過不計分。','Back to where you left off. Every answer is auto-saved on this device; skip any question you do not want to answer — skips are not scored.','前回の続きに戻りました。回答するたびにこの端末へ自動保存されます。答えたくない問題はスキップでき、スキップは採点されません。','지난 진행으로 돌아왔어요. 답할 때마다 이 기기에 자동 저장되며, 답하기 싫은 문항은 건너뛸 수 있고 건너뛰기는 채점되지 않아요.'],
+['已回到上次進度，離開期間不計時。題目越後面越難，最後 3 題是超難題；跳過以未答對計，同樣答對，花的時間越少分數越高。','Back to where you left off; time away does not count. Questions get harder toward the end, and the last 3 are super-hard. Skips count as wrong; for the same correct answers, less time means a higher score.','前回の続きに戻りました。離れている間の時間は数えません。問題は後ろほど難しく、最後の3問は超難です。スキップは不正解扱い。同じ正答でも時間が短いほどスコアが高くなります。','지난 진행으로 돌아왔고, 나가 있던 시간은 세지 않아요. 문항은 뒤로 갈수록 어려워지고 마지막 3문항은 초난입니다. 건너뛰기는 오답 처리되며, 같은 정답이라도 시간이 짧을수록 점수가 높아요.'],
+['同樣答對，答得越快分數越高；超難題答對加分最多','For the same correct answers, faster means a higher score; super-hard questions give the most points','同じ正答でも速いほどスコアが高く、超難問題の正答が最も加点されます','같은 정답이라도 빠를수록 점수가 높고, 초난 문항 정답이 가장 많이 가산돼요'],
+['這份結果是本站自己編的題目算出來的，僅供娛樂參考，不是正式診斷。作答內容與未完成暫存只留在這台裝置，不會送到後端；完成測驗後暫存已清除。','This result is calculated from questions written by this site, for entertainment only — not a formal diagnosis. Your answers and unfinished progress stay on this device and are not sent to the server; saved progress is cleared once you finish.','この結果は本サイトが作った問題から算出されたもので、娯楽の参考用であり正式な診断ではありません。回答内容と未完了の保存はこの端末にのみ残り、サーバーへ送られません。テスト完了後に保存は削除されます。','이 결과는 이 사이트가 직접 만든 문항으로 계산한 것으로, 오락 참고용이며 정식 진단이 아닙니다. 답변 내용과 미완성 저장은 이 기기에만 남고 서버로 보내지지 않으며, 테스트를 마치면 저장은 삭제됩니다.'],
+['已複製，去貼給朋友吧','Copied — go paste it to a friend','コピーしました。友だちに貼って送ってください','복사했어요. 친구에게 붙여넣어 보내세요'],
+['代碼已複製','Code copied','コードをコピーしました','코드를 복사했어요'],
+['已下載','Downloaded','ダウンロードしました','다운로드했어요'],
+['已自動暫存，回到首頁可以繼續或放棄重來','Auto-saved. Back on the home page you can continue or abandon and restart','自動保存しました。ホームに戻ると続きから再開も破棄してやり直しもできます','자동 저장했어요. 홈으로 돌아가면 이어 하거나 포기하고 다시 시작할 수 있어요'],
+['進度已自動暫存在這台裝置，不會送到後端。可以接著做，或放棄重來。','Progress is auto-saved on this device and not sent to the server. Continue where you left off, or abandon and restart.','進捗はこの端末に自動保存され、サーバーへ送られません。続きから再開も、破棄してやり直しもできます。','진행 상황은 이 기기에 자동 저장되며 서버로 보내지지 않아요. 이어 하거나 포기하고 다시 시작할 수 있어요.'],
+['接著上次進度做，或放棄重來','Continue where you left off, or abandon and restart','前回の続きから再開するか、破棄してやり直してください','지난 진행에서 이어 하거나, 포기하고 다시 시작하세요'],
+['繼續會回到原本的題目、答案與進度。','Continuing returns to your original questions, answers, and progress.','続けると、元の問題・回答・進捗に戻ります。','계속하면 원래 문항·답변·진행으로 돌아갑니다.'],
+['進度只暫存在這台裝置','Progress is saved only on this device','進捗はこの端末にのみ保存されます','진행 상황은 이 기기에만 저장됩니다'],
+['還沒有做過任何測驗。','You have not taken any test yet.','まだテストを受けていません。','아직 어떤 테스트도 하지 않았어요.'],
+['去做一個','Take one','ひとつ受けてみる','하나 해보기'],
+['代碼','Code','コード','코드'],
+['查看','View','見る','보기'],
+['難度遞增','Difficulty rises','難易度が上がる','난이도 상승'],
+['固定 30 題','Fixed 30 questions','固定30問','고정 30문항'],
+['Lv1 入門','Lv1 Intro','Lv1 入門','Lv1 입문'],
+['Lv2 基礎','Lv2 Basic','Lv2 基礎','Lv2 기초'],
+['Lv3 進階','Lv3 Advanced','Lv3 応用','Lv3 심화'],
+['Lv4 困難','Lv4 Hard','Lv4 困難','Lv4 어려움'],
+['Lv5 專家','Lv5 Expert','Lv5 専門家','Lv5 전문가'],
+['Lv6 超難','Lv6 Super-hard','Lv6 超難','Lv6 초난'],
+['E 外向','E Extraversion','E 外向','E 외향'],
+['I 內向','I Introversion','I 内向','I 내향'],
+['S 感覺','S Sensing','S 感覚','S 감각'],
+['S 感覺（實感）','S Sensing','S 感覚（実感）','S 감각(실감)'],
+['N 直覺','N Intuition','N 直感','N 직관'],
+['T 思考','T Thinking','T 思考','T 사고'],
+['F 感情','F Feeling','F 感情','F 감정'],
+['J 判斷','J Judging','J 判断','J 판단'],
+['P 感知','P Perceiving','P 知覚','P 인식'],
+['提醒一下：這裡說的是偏好，不是能力','A reminder: this is about preference, not ability','念のため：ここで言うのは好みであって、能力ではありません','참고로, 여기서 말하는 것은 선호이지 능력이 아닙니다'],
+['I 內向不代表不擅長社交，F 情感也不代表不理性；S 感覺（實感）重視事實細節，N 直覺重視整體與可能性；J 判斷喜歡有計畫，P 感知喜歡保留彈性','I Introversion does not mean being bad at socializing, and F Feeling does not mean being irrational; S Sensing values facts and details, N Intuition values the whole picture and possibilities; J Judging likes plans, P Perceiving likes keeping flexibility','I内向は社交が苦手という意味ではなく、F感情は非合理的という意味でもありません。S感覚（実感）は事実と細部を重視し、N直感は全体と可能性を重視します。J判断は計画を好み、P知覚は柔軟さを残すのを好みます','I 내향은 사교를 못한다는 뜻이 아니고, F 감정은 비이성적이라는 뜻도 아닙니다. S 감각(실감)은 사실과 세부사항을 중시하고, N 직관은 전체와 가능성을 중시합니다. J 판단은 계획을 좋아하고, P 인식은 유연함을 남기는 것을 좋아합니다'],
+['每一軸的百分比，是你在該軸相關題目中選到兩邊答案的比例；哪一邊比較高，就代表比較偏向那一邊','Each axis percentage is the share of answers you picked on each side for that axis; the higher side is the side you lean toward','各軸の割合は、その軸の問題で両側の答えを選んだ割合です。高い側が、あなたが傾いている側です','각 축의 백분율은 해당 축 문항에서 양쪽 답을 고른 비율이며, 더 높은 쪽이 당신이 기우는 쪽입니다'],
+['百分比不是能力分數，也不是人口比例','The percentage is not an ability score, nor a population share','割合は能力スコアでも人口比でもありません','백분율은 능력 점수도, 인구 비율도 아닙니다'],
+['愛情類型','Love style','恋愛タイプ','연애 유형'],
+['職業適性','Career aptitude','適職','직업 적성'],
+['情緒智商','Emotional intelligence','感情知能','감정 지능'],
+['智力測驗','IQ test','知能テスト','지능 테스트'],
+['喜歡動手操作、工具、機器與具體成果','Likes hands-on work, tools, machines, and concrete results','手を動かす作業・道具・機械・具体的な成果が好き','손으로 하는 작업·도구·기계·구체적인 성과를 좋아함'],
+['喜歡分析、探索原理與解決複雜問題','Likes analyzing, exploring principles, and solving complex problems','分析・原理の探求・複雑な問題の解決が好き','분석·원리 탐구·복잡한 문제 해결을 좋아함'],
+['喜歡創作、美感與自由表達','Likes creating, aesthetics, and free expression','創作・美しさ・自由な表現が好き','창작·미감·자유로운 표현을 좋아함'],
+['喜歡幫助、教學、照顧與與人合作','Likes helping, teaching, caring, and working with people','助けること・教えること・世話・人との協力が好き','돕기·가르치기·돌보기·사람들과 협력을 좋아함'],
+['喜歡領導、說服、競爭與推動事情','Likes leading, persuading, competing, and moving things forward','リード・説得・競争・物事を進めることが好き','이끌기·설득·경쟁·일을 추진하기를 좋아함'],
+['喜歡秩序、資料、流程與穩定執行','Likes order, data, processes, and steady execution','秩序・資料・手順・安定した実行が好き','질서·자료·절차·안정적인 실행을 좋아함'],
+['Holland 的 E、I、S 意義和 MBTI 不同','Holland E, I, and S mean something different from MBTI','HollandのE・I・SはMBTIとは意味が異なります','Holland의 E·I·S는 MBTI와 의미가 다릅니다'],
+['依你做過的測驗排的：還沒做、可能有興趣的排前面，做過的排後面。','Ordered by tests you have taken: not-yet-taken ones you may like come first, taken ones last.','受けたテストをもとに並べています。まだ受けていない興味がありそうなものが前、受けたものが後です。','해본 테스트를 기준으로 정렬했어요. 아직 안 했고 관심 있을 만한 것이 앞, 해본 것이 뒤입니다.'],
+['上午','AM','午前','오전'],
+['下午','PM','午後','오후'],
+['相當明確，生活中的選擇與行為模式高度一致','is quite clear, and your choices and behavior patterns in life are highly consistent','はかなり明確で、生活での選択と行動パターンが高度に一致しています','은 상당히 분명하며, 생활 속 선택과 행동 패턴이 매우 일관됩니다'],
+['中等明確，多數情境有穩定傾向，但仍會依情境彈性切換','is moderately clear, with a stable tendency in most situations but flexible switching by context','は中程度に明確で、多くの場面で安定した傾向がありますが、状況に応じて柔軟に切り替わります','은 중간 정도로 분명하며, 대부분 상황에서 안정적인 경향이 있지만 상황에 따라 유연하게 바뀝니다'],
+['相對均衡，你在兩端之間切換自如，類型結果僅供參考方向','is relatively balanced, and you switch freely between the two ends, so treat the type result as a reference direction only','は比較的均衡していて、両端を自由に切り替えられるため、タイプ結果は参考方向として見てください','은 비교적 균형 잡혀 있어 양쪽을 자유롭게 오가므로, 유형 결과는 참고 방향으로만 보세요'],
+['分數是依你實際作答的題目計算的（跳過的題目不計分），反映的是你目前最明顯的模式，而不是固定標籤；不同人生階段，排序也可能改變','Scores are calculated from the questions you actually answered (skips are not scored) and reflect your most obvious current pattern, not a fixed label; the order may change at different life stages','スコアは実際に回答した問題から計算され（スキップは採点されません）、現在の最も目立つパターンを反映するもので、固定したラベルではありません。人生の段階によって順序が変わることもあります','점수는 실제로 답한 문항으로 계산되며(건너뛰기는 채점되지 않음), 현재 가장 두드러진 패턴을 반영할 뿐 고정된 꼬리표가 아닙니다. 인생 단계에 따라 순서가 바뀔 수도 있어요'],
+['理想伴侶通常是能滿足你首要需求、同時不排斥次要需求的人','An ideal partner usually meets your primary need while not rejecting your secondary need','理想の相手は通常、あなたの第一のニーズを満たしつつ、第二のニーズも拒まない人です','이상적인 상대는 보통 당신의 1차 욕구를 채우면서 2차 욕구도 거부하지 않는 사람입니다'],
+['相處摩擦多半發生在：你的首要需求長期沒被滿足時','Relationship friction mostly happens when your primary need goes unmet for a long time','関係の摩擦は主に、あなたの第一のニーズが長く満たされないときに起こります','관계의 마찰은 주로 당신의 1차 욕구가 오래 채워지지 않을 때 생깁니다'],
+['把這份結果給伴侶看，直接討論彼此的需求排序，是最有效的用法','Showing this result to your partner and discussing each other’s need rankings directly is the most effective use','この結果を相手に見せて、お互いのニーズの順位を直接話し合うのが最も効果的な使い方です','이 결과를 상대에게 보여주고 서로의 욕구 순위를 직접 이야기하는 것이 가장 효과적인 활용법입니다'],
+['題目以門薩式圖形幾何為主（17 題），另有數學 7 題、邏輯 6 題，越後面越難','Questions are mainly Mensa-style figure geometry (17), plus 7 math and 6 logic, getting harder toward the end','問題はメンサ式図形幾何が中心（17問）で、他に数学7問、論理6問、後ろほど難しくなります','문항은 멘사식 도형 기하가 중심(17문항)이며, 그 외 수학 7문항, 논리 6문항으로 뒤로 갈수록 어려워집니다'],
+['這反映的是當下的推理表現，會受睡眠、專注與狀態影響，不等於固定的智力高低','This reflects your current reasoning performance, affected by sleep, focus, and state — not a fixed level of intelligence','これは現在の推論パフォーマンスを反映し、睡眠・集中・状態に影響されます。固定した知力の高低ではありません','이는 현재 추론 수행을 반영하며 수면·집중·상태에 영향을 받습니다. 고정된 지능 수준이 아닙니다']
+);
+I18N_ROWS.push(
+['圖卡已下載，連結也複製好了。把圖卡發到限時動態後，在 Instagram 加「連結」貼紙貼上連結；圖卡上的 QR code 也能直接掃。','Card downloaded and link copied. After posting the card to your story, add a link sticker in Instagram and paste the link; the QR code on the card also scans directly.','カードをダウンロードし、リンクもコピーしました。カードをストーリーに投稿したら、Instagramでリンクステッカーを追加してリンクを貼ってください。カード上のQRコードも直接読み取れます。','카드를 다운로드했고 링크도 복사했어요. 카드를 스토리에 올린 뒤 Instagram에서 링크 스티커를 추가해 링크를 붙여넣으세요. 카드의 QR 코드도 바로 스캔할 수 있어요.'],
+['圖卡已下載。把圖卡發到限時動態後，在 Instagram 加「連結」貼紙貼上圖卡上的網址；QR code 也能直接掃。','Card downloaded. After posting the card to your story, add a link sticker in Instagram and paste the URL on the card; the QR code also scans directly.','カードをダウンロードしました。カードをストーリーに投稿したら、Instagramでリンクステッカーを追加してカード上のURLを貼ってください。QRコードも直接読み取れます。','카드를 다운로드했어요. 카드를 스토리에 올린 뒤 Instagram에서 링크 스티커를 추가해 카드에 있는 URL을 붙여넣으세요. QR 코드도 바로 스캔할 수 있어요.'],
+['人格測驗','Personality test','性格テスト','성격 테스트'],
+['能力測驗','Ability test','能力テスト','능력 테스트'],
+['情感測驗','Relationship test','恋愛・感情テスト','감정 테스트'],
+['職涯測驗','Career test','キャリアテスト','직업 테스트'],
+['狀態測驗','State test','状態テスト','상태 테스트'],
+['趣味測驗','Fun test','おもしろテスト','재미 테스트'],
+['洞心心理測驗','Find Myself Testing','Find Myself Testing','Find Myself Testing']
+);
 var MAPS={en:{},ja:{},ko:{}};
 I18N_ROWS.forEach(function(r){if(r[1])MAPS.en[r[0]]=r[1];if(r[2])MAPS.ja[r[0]]=r[2];if(r[3])MAPS.ko[r[0]]=r[3];});
 /* Batch 2 aligned maps: friend questions, funny games, endless rules */
@@ -18935,6 +19014,56 @@ try{
   I18N_INTRO_UI.forEach(function(r){var v=l==='en'?r[1]:l==='ja'?r[2]:r[3];if(v&&!MAPS[l][r[0]])MAPS[l][r[0]]=v;});
  });
 }catch(e){}
+/* i18n batch: test-flow dynamic sentence patterns */
+const I18N_PATTERNS5=[
+[/^（約 (\d+) 分鐘）$/,'(about $1 min)','（約$1分）','(약 $1분)'],
+[/^（(.+)）· 固定 30 題 · 限時 (\d+) 分鐘$/,'($1) · Fixed 30 questions · $2 min limit','（$1）・固定30問・制限$2分','($1) · 고정 30문항 · 제한 $2분'],
+[/^題目都看過了，其中 (\d+) 題是跳過的。沒答和跳過的題目都不計分：你可以回去補答，或直接交卷看結果。$/,'You have seen every question; $1 were skipped. Unanswered and skipped questions are not scored: go back and answer them, or submit anyway.','全ての問題を見ました。うち$1問はスキップです。未回答とスキップは採点されません。戻って答えるか、このまま結果を見てください。','모든 문항을 봤고, 그중 $1문항을 건너뛰었어요. 답하지 않은 문항과 건너뛴 문항은 채점되지 않습니다. 돌아가서 답하거나 바로 제출하고 결과를 보세요.'],
+[/^你還有 (\d+) 題沒答，其中 (\d+) 題是跳過的。沒答和跳過的題目都不計分：你可以回去補答，或直接交卷看結果。$/,'You still have $1 unanswered questions, including $2 skipped. Unanswered and skipped questions are not scored: go back and answer them, or submit anyway.','まだ$1問未回答で、うち$2問はスキップです。未回答とスキップは採点されません。戻って答えるか、このまま結果を見てください。','아직 답하지 않은 문항이 $1개 있고, 그중 $2개를 건너뛰었어요. 답하지 않은 문항과 건너뛴 문항은 채점되지 않습니다. 돌아가서 답하거나 바로 제출하고 결과를 보세요.'],
+[/^你還有 (\d+) 題沒答。沒答和跳過的題目都不計分：你可以回去補答，或直接交卷看結果。$/,'You still have $1 unanswered questions. Unanswered and skipped questions are not scored: go back and answer them, or submit anyway.','まだ$1問未回答です。未回答とスキップは採点されません。戻って答えるか、このまま結果を見てください。','아직 답하지 않은 문항이 $1개 있어요. 답하지 않은 문항과 건너뛴 문항은 채점되지 않습니다. 돌아가서 답하거나 바로 제출하고 결과를 보세요.'],
+[/^題目都看過了，其中 (\d+) 題是跳過的。智力測驗沒答和跳過都以未答對計，而且交卷時間會影響分數：你可以回去補答，或直接交卷看結果。$/,'You have seen every question; $1 were skipped. In the IQ test, unanswered and skipped questions count as wrong, and submission time affects the score: go back and answer them, or submit anyway.','全ての問題を見ました。うち$1問はスキップです。IQテストでは未回答とスキップは不正解扱いで、提出時間もスコアに影響します。戻って答えるか、このまま結果を見てください。','모든 문항을 봤고, 그중 $1문항을 건너뛰었어요. IQ 테스트에서는 답하지 않은 문항과 건너뛴 문항이 오답 처리되고 제출 시간도 점수에 영향을 줍니다. 돌아가서 답하거나 바로 제출하고 결과를 보세요.'],
+[/^你還有 (\d+) 題沒答，其中 (\d+) 題是跳過的。智力測驗沒答和跳過都以未答對計，而且交卷時間會影響分數：你可以回去補答，或直接交卷看結果。$/,'You still have $1 unanswered questions, including $2 skipped. In the IQ test, unanswered and skipped questions count as wrong, and submission time affects the score: go back and answer them, or submit anyway.','まだ$1問未回答で、うち$2問はスキップです。IQテストでは未回答とスキップは不正解扱いで、提出時間もスコアに影響します。戻って答えるか、このまま結果を見てください。','아직 답하지 않은 문항이 $1개 있고, 그중 $2개를 건너뛰었어요. IQ 테스트에서는 답하지 않은 문항과 건너뛴 문항이 오답 처리되고 제출 시간도 점수에 영향을 줍니다. 돌아가서 답하거나 바로 제출하고 결과를 보세요.'],
+[/^你還有 (\d+) 題沒答。智力測驗沒答和跳過都以未答對計，而且交卷時間會影響分數：你可以回去補答，或直接交卷看結果。$/,'You still have $1 unanswered questions. In the IQ test, unanswered and skipped questions count as wrong, and submission time affects the score: go back and answer them, or submit anyway.','まだ$1問未回答です。IQテストでは未回答とスキップは不正解扱いで、提出時間もスコアに影響します。戻って答えるか、このまま結果を見てください。','아직 답하지 않은 문항이 $1개 있어요. IQ 테스트에서는 답하지 않은 문항과 건너뛴 문항이 오답 처리되고 제출 시간도 점수에 영향을 줍니다. 돌아가서 답하거나 바로 제출하고 결과를 보세요.'],
+[/^(.+) · (\d{4}\/\d{1,2}\/\d{1,2}) 完成 ｜ 本次作答 (\d+) \/ (\d+) 題（(.+)），跳過 (\d+) 題不計分$/,'$1 · Completed $2 | Answered $3 / $4 questions ($5), $6 skipped (not scored)','$1・$2 完了｜今回$3 / $4問回答（$5）、$6問スキップ（採点なし）','$1 · $2 완료 | 이번에 $3 / $4문항 답변($5), $6문항 건너뜀(채점 없음)'],
+[/^(.+) · (\d{4}\/\d{1,2}\/\d{1,2}) 完成 ｜ 本次作答 (\d+) \/ (\d+) 題（(.+)）$/,'$1 · Completed $2 | Answered $3 / $4 questions ($5)','$1・$2 完了｜今回$3 / $4問回答（$5）','$1 · $2 완료 | 이번에 $3 / $4문항 답변($5)'],
+[/^(.+) · (\d{4}\/\d{1,2}\/\d{1,2}) 完成 ｜ 本次作答 (\d+) 題（(.+)），跳過 (\d+) 題不計分$/,'$1 · Completed $2 | Answered $3 questions ($4), $5 skipped (not scored)','$1・$2 完了｜今回$3問回答（$4）、$5問スキップ（採点なし）','$1 · $2 완료 | 이번에 $3문항 답변($4), $5문항 건너뜀(채점 없음)'],
+[/^(.+) · (\d{4}\/\d{1,2}\/\d{1,2}) 完成 ｜ 本次作答 (\d+) 題（(.+)）$/,'$1 · Completed $2 | Answered $3 questions ($4)','$1・$2 完了｜今回$3問回答（$4）','$1 · $2 완료 | 이번에 $3문항 답변($4)'],
+[/^(.+) · (\d{4}\/\d{1,2}\/\d{1,2}) 完成$/,'$1 · Completed $2','$1・$2 完了','$1 · $2 완료'],
+[/^你的四個字母依序是 (.+)$/,'Your four letters in order are $1','あなたの4文字は順に $1 です','당신의 네 글자는 순서대로 $1 입니다'],
+[/^(.+?) (.+?)／(.+?)：(.+?) (\d+)%（(.+?) (\d+)%），代表這一軸偏向 (.+)$/,'$1 $2 / $3: $4 $5% ($6 $7%), meaning this axis leans to $8','$1 $2／$3：$4 $5%（$6 $7%）で、この軸は$8に傾いています','$1 $2 / $3: $4 $5%($6 $7%)로, 이 축은 $8 쪽으로 기울어 있습니다'],
+[/^(.+?) (.+?)／(.+?)：兩邊各 50%，偏向不明顯，代碼暫列 (.+?)，實際上你可能依情境切換$/,'$1 $2 / $3: 50% on both sides, no clear lean; the code provisionally lists $4, and you may switch by situation','$1 $2／$3：両側とも50%で傾きは明確でなく、コードは暫定で$4、実際は状況で切り替わるかもしれません','$1 $2 / $3: 양쪽 모두 50%로 기울기가 분명하지 않아 코드는 임시로 $4이며, 실제로는 상황에 따라 바뀔 수 있습니다'],
+[/^傾向清晰度 (\d+)% 代表你的偏好(.+)$/,'Tendency clarity $1% means your preference $2','傾向の明確さ$1%は、あなたの好み$2','경향 선명도 $1%는 당신의 선호$2'],
+[/^四個字母依序代表能量來源、接收資訊、做決定與生活態度；結果代碼最後的 (\d+) 是傾向清晰度$/,'The four letters stand for energy source, receiving information, making decisions, and life attitude in order; the final $1 in the result code is tendency clarity','4文字は順にエネルギー源・情報受信・意思決定・生活態度を表します。結果コード最後の$1は傾向の明確さです','네 글자는 순서대로 에너지 원천·정보 수신·의사결정·생활 태도를 나타내며, 결과 코드 마지막 $1은 경향 선명도입니다'],
+[/^結果代碼最後的 (\d+) 是傾向清晰度，數字越高，四個面向的偏向越明確$/,'The final $1 in the result code is tendency clarity; the higher the number, the clearer the lean on all four dimensions','結果コード最後の$1は傾向の明確さで、数字が高いほど4つの側面の傾きが明確です','결과 코드 마지막 $1은 경향 선명도이며, 숫자가 높을수록 네 측면의 기울기가 분명합니다'],
+[/^：IQ 代表智力測驗，(\d+) 是估計 IQ 分數，(\d+) 是答對題數（共 (\d+) 題）$/,': IQ stands for the IQ test, $1 is the estimated IQ score, and $2 is the number correct (out of $3)','：IQは知能テストを表し、$1は推定IQスコア、$2は正答数（全$3問）です','：IQ는 지능 테스트를 나타내고, $1은 추정 IQ 점수, $2는 정답 수(총 $3문항)입니다'],
+[/^：IQ 代表智力測驗，(\d+) 是估計 IQ 分數，(\d+) 是答對題數$/,': IQ stands for the IQ test, $1 is the estimated IQ score, and $2 is the number correct','：IQは知能テストを表し、$1は推定IQスコア、$2は正答数です','：IQ는 지능 테스트를 나타내고, $1은 추정 IQ 점수, $2는 정답 수입니다'],
+[/^：STR 代表壓力指數，(\d+) 是 0–100 的壓力分數，數字越高代表壓力越大$/,': STR stands for stress index; $1 is the 0–100 stress score, and higher means more stress','：STRはストレス指数を表し、$1は0–100のストレススコアで、高いほどストレスが大きいです','：STR은 스트레스 지수를 나타내고, $1은 0–100 스트레스 점수이며 높을수록 스트레스가 큽니다'],
+[/^：EQ 代表情緒智商；([A-Z]{2}) 是(.+?)（(\d+) 分）、([A-Z]{2}) 是(.+?)（(\d+) 分）、([A-Z]{2}) 是(.+?)（(\d+) 分）、([A-Z]{2}) 是(.+?)（(\d+) 分），四組字母依分數由高到低排序；最後的數字是整體分數$/,': EQ stands for emotional intelligence; $1 is $2 ($3 pts), $4 is $5 ($6 pts), $7 is $8 ($9 pts), $10 is $11 ($12 pts). The four letter pairs are ordered by score from high to low; the final number is the overall score','：EQは感情知能を表します。$1は$2（$3点）、$4は$5（$6点）、$7は$8（$9点）、$10は$11（$12点）で、4組の文字はスコアの高い順に並び、最後の数字は総合スコアです','：EQ는 감정 지능을 나타냅니다. $1은 $2($3점), $4는 $5($6점), $7은 $8($9점), $10은 $11($12점)이며, 네 글자 쌍은 점수 높은 순으로 정렬되고 마지막 숫자는 전체 점수입니다'],
+[/^：EQ 代表情緒智商；([A-Z]{2}) 是(.+?)、([A-Z]{2}) 是(.+?)、([A-Z]{2}) 是(.+?)、([A-Z]{2}) 是(.+?)，四組字母依分數由高到低排序；最後的 (\d+) 是整體分數$/,': EQ stands for emotional intelligence; $1 is $2, $3 is $4, $5 is $6, $7 is $8. The four letter pairs are ordered by score from high to low; the final $9 is the overall score','：EQは感情知能を表します。$1は$2、$3は$4、$5は$6、$7は$8で、4組の文字はスコアの高い順に並び、最後の$9は総合スコアです','：EQ는 감정 지능을 나타냅니다. $1은 $2, $3은 $4, $5는 $6, $7은 $8이며, 네 글자 쌍은 점수 높은 순으로 정렬되고 마지막 $9는 전체 점수입니다'],
+[/^：JOB 代表職業適性；([A-Z]) 是(.+?)（第一名，(.+?)），([A-Z]) 是(.+?)（第二名，(.+?)）$/,': JOB stands for career aptitude; $1 is $2 (1st, $3), $4 is $5 (2nd, $6)','：JOBは適職を表します。$1は$2（1位、$3）、$4は$5（2位、$6）です','：JOB은 직업 적성을 나타냅니다. $1은 $2(1위, $3), $4는 $5(2위, $6)입니다'],
+[/^：([A-Z]+) 代表(.+?)，([A-Z]+) 代表「(.+?)」，是你最高分的愛情類型$/,': $1 stands for $2, and $3 stands for “$4”, your highest-scoring love style','：$1は$2を表し、$3は「$4」で、あなたの最高スコアの恋愛タイプです','：$1은 $2를 나타내고, $3은 “$4”로 당신의 최고 점수 연애 유형입니다'],
+[/^：([A-Z]+) 代表《(.+?)》，([A-Z]+) 代表「(.+?)」，是你最高分的面向$/,': $1 stands for “$2”, and $3 stands for “$4”, your highest-scoring dimension','：$1は『$2』を表し、$3は「$4」で、あなたの最高スコアの側面です','：$1은 “$2”를 나타내고, $3은 “$4”로 당신의 최고 점수 측면입니다'],
+[/^：([A-Z]+) 代表《(.+?)》，([A-Z]+) 代表「(.+?)」$/,': $1 stands for “$2”, and $3 stands for “$4”','：$1は『$2』を表し、$3は「$4」です','：$1은 “$2”를 나타내고, $3은 “$4”입니다'],
+[/^：LOVE 代表愛情類型，([A-Z]+) 代表「(.+?)」$/,': LOVE stands for love style, and $1 stands for “$2”','：LOVEは恋愛タイプを表し、$1は「$2」です','：LOVE는 연애 유형을 나타내고, $1은 “$2”입니다'],
+[/^「(.+)」也有不錯基礎，能與首要傾向互相搭配$/,'“$1” also has a good foundation and can complement your primary tendency','「$1」も良い基礎があり、第一の傾向と補い合えます','“$1”도 좋은 기반이 있어 주요 경향과 서로 보완할 수 있습니다'],
+[/^「(.+)」是你的明顯優勢，在相關情境中表現穩定且自然$/,'“$1” is your clear strength, stable and natural in related situations','「$1」はあなたの明確な強みで、関連する場面で安定して自然に発揮されます','“$1”은 당신의 분명한 강점으로, 관련 상황에서 안정적이고 자연스럽게 나타납니다'],
+[/^相對弱項是「(.+)」，在壓力或疲勞時最容易出狀況$/,'Your relative weak spot is “$1”, most likely to cause trouble under stress or fatigue','相対的な弱みは「$1」で、ストレスや疲労のときに最も問題が出やすいです','상대적 약점은 “$1”로, 스트레스나 피로할 때 가장 문제가 생기기 쉽습니다'],
+[/^你的次要傾向是「(.+?)」（(\d+) 分），相對最低的是「(.+?)」（(\d+) 分）$/,'Your secondary tendency is “$1” ($2 pts), and the relatively lowest is “$3” ($4 pts)','あなたの第二の傾向は「$1」（$2点）で、相対的に最も低いのは「$3」（$4点）です','당신의 2차 경향은 “$1”($2점)이고, 상대적으로 가장 낮은 것은 “$3”($4점)입니다'],
+[/^你的次要傾向是「(.+?)」，這代表你在關係中除了核心需求之外，也重視(.+?)的元素$/,'Your secondary tendency is “$1”, meaning that besides your core need in relationships, you also value the $2 element','あなたの第二の傾向は「$1」で、関係における核心的ニーズのほかに、$2の要素も重視しています','당신의 2차 경향은 “$1”로, 관계에서 핵심 욕구 외에도 $2 요소를 중시한다는 뜻입니다'],
+[/^作答速度比同年齡層的參考時間快，時間調整加了 ([\d.]+) 分，顯示推理速度與準確度兼具$/,'Your answering speed was faster than the reference time for your age band; the time adjustment added $1 points, showing both reasoning speed and accuracy','回答速度が同年齢層の参考時間より速く、時間調整で$1点加算されました。推論速度と正確さの両方を示しています','답변 속도가 같은 연령대 참고 시간보다 빨라 시간 조정으로 $1점이 더해졌으며, 추론 속도와 정확도를 모두 보여줍니다'],
+[/^本次用時 (\d+) 分 (\d+) 秒，比同年齡層參考時間（約 (\d+) 分鐘）久，時間調整扣了 ([\d.]+) 分；卡住的題目先跳過、回頭再想，通常比硬撐更划算$/,'This time you used $1 min $2 sec, longer than the reference time for your age band (about $3 minutes); the time adjustment deducted $4 points. Skipping stuck questions and coming back usually pays off more than pushing through','今回は$1分$2秒かかり、同年齢層の参考時間（約$3分）より長く、時間調整で$4点減点されました。詰まった問題は先にスキップして後で考えるほうが、粘るより得なことが多いです','이번에는 $1분 $2초를 써서 같은 연령대 참고 시간(약 $3분)보다 길었고, 시간 조정으로 $4점이 차감됐어요. 막힌 문항은 먼저 건너뛰고 나중에 다시 생각하는 편이 버티는 것보다 보통 이득입니다'],
+[/^正確率在 Lv(\d+)（(.+?)）開始明顯下滑，這大概就是你目前的推理舒適圈邊界，練習時可以主攻這個難度$/,'Accuracy starts dropping noticeably at Lv$1 ($2); that is roughly the edge of your current reasoning comfort zone, so focus practice on this difficulty','正答率はLv$1（$2）から明らかに下がり始めます。そこが現在の推論の快適圏の境界あたりなので、練習ではこの難易度を主攻してください','정답률이 Lv$1($2)부터 눈에 띄게 떨어지기 시작합니다. 그곳이 현재 추론 편안함의 경계쯤이니 연습할 때 이 난이도를 집중하세요'],
+[/^這個測驗全站累計有 (\d+) 人完成。和你一樣得到「(.+?)」的有 (\d+) 人，佔 ([\d.]+)% 。$/,'Site-wide, $1 people have completed this test. $3 people got “$2” like you, making up $4%.','このテストはサイト全体で累計$1人が完了しています。あなたと同じ「$2」は$3人で、$4%を占めます。','이 테스트는 사이트 전체에서 누적 $1명이 완료했어요. 당신과 같은 “$2”를 받은 사람은 $3명으로 $4%를 차지합니다.'],
+[/^目前離線，全站統計需要網路；你的結果已存在這台裝置，照樣看得到。$/,'Currently offline; site-wide stats need internet. Your result is saved on this device and still viewable.','現在オフラインです。サイト全体の統計にはネットが必要です。あなたの結果はこの端末に保存され、そのまま見られます。','현재 오프라인이라 사이트 전체 통계에는 네트워크가 필요합니다. 당신의 결과는 이 기기에 저장되어 그대로 볼 수 있어요.'],
+[/^你有未完成的《(.+)》$/,'You have an unfinished “$1”','未完了の『$1』があります','미완성 “$1”이 있어요'],
+[/^你最近做了《(.+?)》，還沒做、又和它相關的先排前面，做過的排後面。$/,'You recently took “$1”, so related tests you have not taken come first and taken ones last.','最近『$1』を受けたので、まだ受けていない関連テストが前、受けたものが後です。','최근 “$1”를 했으므로, 아직 안 한 관련 테스트가 앞, 해본 것이 뒤입니다.'],
+[/^因為你做過《(.+)》$/,'Because you took “$1”','『$1』を受けたから','“$1”를 했기 때문'],
+[/^已回到上次進度：第 (\d+) \/ (\d+) 題$/,'Back to where you left off: question $1 / $2','前回の続きに戻りました：第$1 / $2問','지난 진행으로 돌아왔어요: $1 / $2문항'],
+[/^第 (\d+) \/ (\d+) 題 · 已答 (\d+) 題 · 跳過 (\d+) 題 · (.+?) · 年齡層 (.+?) · 已用 (\d+) 分 (\d+) 秒 · 上次暫存 (\d+)\/(\d+) (上午|下午)(\d+):(\d+)$/,'Question $1 / $2 · Answered $3 · Skipped $4 · $5 · Age band $6 · Used $7 min $8 sec · Last saved $9/$10 $11 $12:$13','第$1 / $2問・回答済み$3問・スキップ$4問・$5・年齢層$6・使用$7分$8秒・前回保存 $9/$10 $11$12:$13','$1 / $2문항 · 답변 $3 · 건너뜀 $4 · $5 · 연령대 $6 · 사용 $7분 $8초 · 마지막 저장 $9/$10 $11 $12:$13'],
+[/^第 (\d+) \/ (\d+) 題 · 已答 (\d+) 題 · (.+?) · 年齡層 (.+?) · 已用 (\d+) 分 (\d+) 秒 · 上次暫存 (\d+)\/(\d+) (上午|下午)(\d+):(\d+)$/,'Question $1 / $2 · Answered $3 · $4 · Age band $5 · Used $6 min $7 sec · Last saved $8/$9 $10 $11:$12','第$1 / $2問・回答済み$3問・$4・年齢層$5・使用$6分$7秒・前回保存 $8/$9 $10$11:$12','$1 / $2문항 · 답변 $3 · $4 · 연령대 $5 · 사용 $6분 $7초 · 마지막 저장 $8/$9 $10 $11:$12'],
+[/^第 (\d+) \/ (\d+) 題 · 已答 (\d+) 題 · 跳過 (\d+) 題 · (.+?) · 上次暫存 (\d+)\/(\d+) (上午|下午)(\d+):(\d+)$/,'Question $1 / $2 · Answered $3 · Skipped $4 · $5 · Last saved $6/$7 $8 $9:$10','第$1 / $2問・回答済み$3問・スキップ$4問・$5・前回保存 $6/$7 $8$9:$10','$1 / $2문항 · 답변 $3 · 건너뜀 $4 · $5 · 마지막 저장 $6/$7 $8 $9:$10'],
+[/^第 (\d+) \/ (\d+) 題 · 已答 (\d+) 題 · (.+?) · 上次暫存 (\d+)\/(\d+) (上午|下午)(\d+):(\d+)$/,'Question $1 / $2 · Answered $3 · $4 · Last saved $5/$6 $7 $8:$9','第$1 / $2問・回答済み$3問・$4・前回保存 $5/$6 $7$8:$9','$1 / $2문항 · 답변 $3 · $4 · 마지막 저장 $5/$6 $7 $8:$9']
+];
 var PHRASES={};
 ['en','ja','ko'].forEach(function(l){PHRASES[l]=Object.keys(MAPS[l]).filter(function(k){return k.length>=3&&k.length<=40;}).sort(function(a,b){return b.length-a.length;});});
 /* Dynamic sentence patterns: [regex, en, ja, ko] with $1.. placeholders */
@@ -18984,6 +19113,7 @@ var PATTERNS=[ [/^你常做(.+)類測驗$/,'You often take $1 tests','$1系の�
 ];
 if(typeof I18N_PATTERNS2!=='undefined')PATTERNS=I18N_PATTERNS2.concat(PATTERNS);
 if(typeof I18N_PATTERNS4!=='undefined')PATTERNS=I18N_PATTERNS4.concat(PATTERNS);
+if(typeof I18N_PATTERNS5!=='undefined')PATTERNS=I18N_PATTERNS5.concat(PATTERNS);
 function detect(){
  try{var q=new URLSearchParams(location.search).get('lang');if(q){q=q.toLowerCase();if(q.indexOf('zh')===0)return 'zh';if(LANGS.indexOf(q)>=0)return q;}}catch(e){}
  try{var s=localStorage.getItem('mindlab_lang');if(LANGS.indexOf(s)>=0)return s;}catch(e){}
@@ -18994,17 +19124,35 @@ function detect(){
  return 'en';
 }
 var lang=detect();
+function residualCount(t){
+ if(lang==='ja'){var mm=t.match(/[麼這們裡還沒給讓說會來個為與於後點開關的了嗎呢吧]|測驗|題目|暫存|跳過|作答|分鐘|裝置|繼續|年齡層/g);return mm?mm.length:0;}
+ var m2=t.match(/[\u4e00-\u9fff]/g);return m2?m2.length:0;
+}
 function tr(s){
  if(lang==='zh'||typeof s!=='string')return s;
  var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m||!m[2])return s;
  var core=m[2],map=MAPS[lang];
  if(map[core])return m[1]+map[core]+m[3];
+ var cand=null;
  for(var i=0;i<PATTERNS.length;i++){var p=PATTERNS[i];var mm=core.match(p[0]);
   if(mm){var tpl=lang==='en'?p[1]:lang==='ja'?p[2]:p[3];
-   var out=tpl.replace(/\$(\d)/g,function(_,n){var v=mm[Number(n)]||'';return map[v]||tr(v);});
-   return m[1]+out+m[3];}}
- if(core.indexOf(' · ')>=0){var parts=core.split(' · ');var tp=parts.map(function(x){return tr(x);});
-  if(tp.join(' · ')!==core)return m[1]+tp.join(' · ')+m[3];}
+   cand=tpl.replace(/\$(\d+)/g,function(_,n){var v=mm[Number(n)]||'';return map[v]||tr(v);});
+   break;}}
+ if(cand!==null&&residualCount(cand)===0)return m[1]+cand+m[3];
+ if(core.indexOf('。')>=0){
+  var pieces=core.split('。');
+  var tp=pieces.map(function(x){return x?tr(x):x;});
+  if(tp.join('。')!==core){
+   var trail=pieces[pieces.length-1]==='';
+   if(trail)tp.pop();
+   var sent=lang==='ja'?tp.map(function(x){return x.replace(/。\s*$/,'');}).join('。')+(trail?'。':'')
+    :tp.map(function(x){return x.replace(/\.\s*$/,'');}).join('. ')+(trail?'.':'');
+   if(cand===null||residualCount(sent)<residualCount(cand))return m[1]+sent+m[3];
+  }
+ }
+ if(cand!==null)return m[1]+cand+m[3];
+ if(core.indexOf(' · ')>=0){var parts=core.split(' · ');var tp2=parts.map(function(x){return tr(x);});
+  if(tp2.join(' · ')!==core)return m[1]+tp2.join(' · ')+m[3];}
  if(core.length<=90){
   var out2=core,keys=PHRASES[lang];
   for(var j=0;j<keys.length;j++){var k=keys[j];
@@ -19122,7 +19270,7 @@ try{
  ['fillText','strokeText'].forEach(function(fn){
   var orig=proto[fn];
   proto[fn]=function(text){var args=Array.prototype.slice.call(arguments);
-   if(typeof text==='string')args[0]=tr(text);
+   if(typeof text==='string'&&!(lang==='ja'&&/[\u3040-\u30ff]/.test(text))&&!(lang==='ko'&&/[\uac00-\ud7a3]/.test(text)))args[0]=tr(text);
    return orig.apply(this,args);};
  });
 }catch(e){}
