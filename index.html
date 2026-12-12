@@ -84,7 +84,7 @@
         { "@type": "Question", "name": "沒網路也能用嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。先在有網路時打開網站並加入主畫面，之後離線也能做心理測驗、玩小遊戲、看歷史紀錄與續做暫存進度；社群測驗、排行榜、統計與後台需要網路。" } },
         { "@type": "Question", "name": "我的紀錄存在哪裡？", "acceptedAnswer": { "@type": "Answer", "text": "一般測驗的作答、暫存進度與歷史結果只存在這台裝置的瀏覽器，不會傳到後端；換裝置或清除瀏覽器資料就會消失。社群測驗的名稱、題目、答案與朋友分數會存在後端 180 天，排行榜暱稱與分數在你主動送出後公開顯示，請不要填真實個資。" } },
         { "@type": "Question", "name": "題目有問題可以回報嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。作答時點「這題有問題？回報錯題」，選原因並可補充說明，匿名送出；只會送出題目、原因與補充，不會送出你的姓名、答案或年齡。" } },
-        { "@type": "Question", "name": "進入測驗或遊戲前為什麼會出現廣告？", "acceptedAnswer": { "@type": "Answer", "text": "進入心理測驗、社群測驗或小遊戲時，可能會先顯示一則本站自製廣告，3 秒後就能關閉，關閉後才開始計時與作答。離線或沒有啟用廣告時會直接進入，不會被擋住。" } },
+        { "@type": "Question", "name": "進入測驗或遊戲前為什麼會出現廣告？", "acceptedAnswer": { "@type": "Answer", "text": "第一次進入某個心理測驗、社群測驗或小遊戲時，可能會先顯示一則本站自製廣告，3 秒後就能關閉，關閉後才開始計時與作答。同一個項目在同一次瀏覽只顯示一次，重玩、切換關卡或無限模式、切換題數、續做進度都不再顯示；兩次廣告至少間隔 3 分鐘。離線或沒有啟用廣告時會直接進入，不會被擋住。" } },
         { "@type": "Question", "name": "這些測驗結果可以當成心理診斷嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不行。本站測驗是娛樂與自我探索性質，不是正式心理評估，也不能作為診斷、篩檢或治療依據。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。" } }
       ]
     }
@@ -834,7 +834,7 @@ a.ad-media{text-decoration:none}
 </details>
 <details>
 <summary>進入測驗或遊戲前為什麼會出現廣告？</summary>
-<p>進入心理測驗、社群測驗或小遊戲時，可能會先顯示一則本站自製廣告，3 秒後就能關閉，關閉後才開始計時與作答。離線或沒有啟用廣告時會直接進入，不會被擋住。</p>
+<p>第一次進入某個心理測驗、社群測驗或小遊戲時，可能會先顯示一則本站自製廣告，3 秒後就能關閉，關閉後才開始計時與作答。同一個項目在同一次瀏覽只顯示一次，重玩、切換關卡或無限模式、切換題數、續做進度都不再顯示；兩次廣告至少間隔 3 分鐘。離線或沒有啟用廣告時會直接進入，不會被擋住。</p>
 </details>
 <details>
 <summary>這些測驗結果可以當成心理診斷嗎？</summary>
@@ -963,7 +963,7 @@ a.ad-media{text-decoration:none}
 <div class="sec-title"><h2>後台數據</h2><p>各測驗完成人數與結果比例；錯題回報已依同一題合併整理，可標記題目正確或直接移除題目。廣告管理在頁面下方。</p></div>
 <div id="adminContent"></div>
 <section class="admin-ads" id="adminAdsSection" aria-labelledby="adminAdsTitle">
-<div class="sec-title"><h2 id="adminAdsTitle">廣告管理</h2><p>上傳圖片或影片作為本站自製廣告。啟用的廣告會在使用者進入心理測驗、社群測驗或小遊戲時彈出，3 秒後可關閉；多支啟用時輪流顯示。停用或刪除後立即不再顯示。</p></div>
+<div class="sec-title"><h2 id="adminAdsTitle">廣告管理</h2><p>上傳圖片或影片作為本站自製廣告。啟用的廣告會在使用者第一次進入某個心理測驗、社群測驗或小遊戲時彈出，3 秒後可關閉；同一個項目同一次瀏覽只顯示一次，兩次廣告至少間隔 3 分鐘，重玩或切換模式不顯示；多支啟用時輪流顯示。停用或刪除後立即不再顯示。</p></div>
 <form class="ad-form" id="adUploadForm">
 <div>
 <label for="adFile">廣告檔案（圖片或影片）</label>
@@ -3382,9 +3382,7 @@ toast('已放棄未完成進度，可以重新開始');
 function continueQuizDraft(id){
 const draft=getQuizDrafts()[id];
 if(!draft){renderDraftPrompts();renderSetupDraft(id);toast('找不到未完成進度，請重新開始');return;}
-const fromSetup=!!document.querySelector('#view-setup.on');
-const go=function(){continueQuizDraftNow(id);};
-if(fromSetup)gateAdOnce('test:'+id,go);else gateAd('test:'+id,go);
+gateAdOnce('test:'+id,function(){continueQuizDraftNow(id);});
 }
 function continueQuizDraftNow(id){
 const draft=getQuizDrafts()[id];
@@ -3511,9 +3509,7 @@ if(drafts.play[id]){delete drafts.play[id];writeDraftMap(FRIEND_DRAFT_KEY,drafts
 function continueFriendCreateDraft(theme){
 const draft=getFriendDrafts().create[theme];
 if(!draft){renderDraftPrompts();toast('找不到未完成出題進度');return;}
-const fromPrompt=!!document.querySelector('#view-friend.on');
-const go=function(){continueFriendCreateDraftNow(theme);};
-if(fromPrompt)gateAdOnce('fc:'+theme,go);else gateAd('fc:'+theme,go);
+gateAdOnce('friend:'+theme,function(){continueFriendCreateDraftNow(theme);});
 }
 function continueFriendCreateDraftNow(theme){
 const draft=getFriendDrafts().create[theme];
@@ -3818,7 +3814,9 @@ function estMins(test,count){const sec=test.timed?30:18;return Math.max(1,Math.r
 function openSetup(id,keepUrl){
 const test=TESTS.find(t=>t.id===id);
 if(!test)return;
-gateAd('test:'+id,function(){openSetupNow(test,keepUrl);});
+const go=function(){openSetupNow(test,keepUrl);};
+if(typeof getQuizDrafts==='function'&&getQuizDrafts()[id])gateAdOnce('test:'+id,go);
+else gateAd('test:'+id,go);
 }
 function openSetupNow(test,keepUrl){
 const id=test.id;
@@ -5701,7 +5699,35 @@ fetchRemoved();
    離線、後端失敗或沒有啟用廣告時直接進入，不擋住使用。 */
 let publicAds=[],publicAdsLoaded=false,publicAdsPromise=null;
 let adRotateIdx=Math.floor(Math.random()*1000);
-const adPass={};
+/* 廣告頻率：同一個項目（同一個小遊戲／心理測驗／社群測驗主題）在同一次瀏覽
+   session 只顯示一次；重玩、切換關卡或無限模式、切換題數、續做、從結果頁重玩、
+   返回再進入同一個項目都不再顯示。全站兩次廣告至少間隔 3 分鐘，冷卻內進入的
+   新項目直接開始且視為已看過，之後重玩不補跳。記錄只放 sessionStorage（不可用
+   時退回記憶體），關閉分頁後重置，不做永久記錄。 */
+const AD_COOLDOWN_MS=3*60*1000;
+const AD_SEEN_KEY='mindlab-ad-seen-v1',AD_LAST_KEY='mindlab-ad-last-shown-v1';
+let adSeenItems={},adLastShownAt=0,adGateSeq=0;
+(function(){
+try{
+const seen=JSON.parse(sessionStorage.getItem(AD_SEEN_KEY)||'[]');
+if(Array.isArray(seen))seen.forEach(function(k){if(typeof k==='string'&&k)adSeenItems[k]=1;});
+const last=Number(sessionStorage.getItem(AD_LAST_KEY)||0);
+if(isFinite(last)&&last>0&&last<=Date.now())adLastShownAt=last;
+}catch(e){}
+})();
+function saveAdSession(){
+try{
+sessionStorage.setItem(AD_SEEN_KEY,JSON.stringify(Object.keys(adSeenItems)));
+if(adLastShownAt)sessionStorage.setItem(AD_LAST_KEY,String(adLastShownAt));
+}catch(e){}
+}
+function markAdSeen(key){
+if(key&&!adSeenItems[key]){adSeenItems[key]=1;saveAdSession();}
+}
+function adInCooldown(){
+const now=Date.now();
+return adLastShownAt>0&&now>=adLastShownAt&&now-adLastShownAt<AD_COOLDOWN_MS;
+}
 let adOverlayOpen=false,adPendingProceed=null,adCountdownTimer=null,adReturnFocus=null,adCloseReady=false;
 function safeAdUrl(u){
 if(typeof u!=='string')return '';
@@ -5739,22 +5765,38 @@ adRotateIdx++;
 return ad;
 }
 function gateAd(key,proceed){
-const done=function(){if(key)adPass[key]=Date.now();if(proceed)proceed();};
-if(adOverlayOpen){adPendingProceed=done;return;}
-if(isOffline()){done();return;}
+const seq=++adGateSeq;
+const done=function(){if(proceed)proceed();};
+/* 已看過同一個項目、冷卻中、離線或沒有啟用廣告：直接開始，不等廣告載入。
+   冷卻內進入的項目標記為已看過，之後重玩也不補跳。 */
+if(adOverlayOpen){markAdSeen(key);adPendingProceed=done;return;}
+if((key&&adSeenItems[key])||adInCooldown()||isOffline()||(publicAdsLoaded&&!publicAds.length)){
+markAdSeen(key);done();return;
+}
 const decide=function(){
-if(adOverlayOpen){adPendingProceed=done;return;}
-if(isOffline()||!publicAds.length){done();return;}
-showAdOverlay(pickNextAd(),done);
+if(seq!==adGateSeq)return; /* 已被後續點擊取代，只處理最後一次進入 */
+if(adOverlayOpen){markAdSeen(key);adPendingProceed=done;return;}
+if((key&&adSeenItems[key])||adInCooldown()||isOffline()||!publicAds.length){
+markAdSeen(key);done();return;
+}
+const ad=pickNextAd();
+if(!ad){markAdSeen(key);done();return;}
+markAdSeen(key);
+adLastShownAt=Date.now();saveAdSession();
+showAdOverlay(ad,done);
 };
 if(publicAdsLoaded){decide();return;}
 let settled=false;
 const timer=setTimeout(function(){if(!settled){settled=true;decide();}},1500);
 preloadAds().then(function(){if(!settled){settled=true;clearTimeout(timer);decide();}});
 }
+/* 續做進度、已在項目內切換等路徑：一律不顯示廣告，並標記該項目已看過，
+   之後重玩或返回再進入也不會補跳。 */
 function gateAdOnce(key,proceed){
-if(key&&adPass[key]&&Date.now()-adPass[key]<15*60*1000){delete adPass[key];if(proceed)proceed();return;}
-gateAd(key,proceed);
+adGateSeq++;
+markAdSeen(key);
+if(adOverlayOpen){adPendingProceed=proceed||null;return;}
+if(proceed)proceed();
 }
 function replayGame(){openGame(currentGameId);}
 function showAdOverlay(ad,proceed){
@@ -6595,9 +6637,10 @@ return '<ol class="board">'+rows.map(function(r,i){return '<li><span class="boar
 }
 function openFriendCreate(theme,mode){
 if(!FRIEND_THEMES[theme])theme='classic';
-const fromPrompt=mode==='new'&&!!document.querySelector('#view-friend.on');
 const go=function(){openFriendCreateNow(theme,mode);};
-if(fromPrompt)gateAdOnce('fc:'+theme,go);else gateAd('fc:'+theme,go);
+const hasDraft=typeof getFriendDrafts==='function'&&!!getFriendDrafts().create[theme];
+if(hasDraft||(mode==='new'&&document.querySelector('#view-friend.on')))gateAdOnce('friend:'+theme,go);
+else gateAd('friend:'+theme,go);
 }
 function openFriendCreateNow(theme,mode){
 const draft=getFriendDrafts().create[theme];
@@ -6788,7 +6831,8 @@ const draft=getFriendDrafts().play[id]||null;
 try{
 const data=await friendApi('/api/friend/quiz?id='+encodeURIComponent(id));
 const fresh={creator:data.creator_name||'朋友',questions:data.questions||[],board:data.board||[],themeName:data.theme_name||'',theme:data.theme||''};
-gateAd('fp:'+id,function(){
+const playGate=(draft&&mode!=='new')?gateAdOnce:gateAd;
+playGate(fresh.theme?'friend:'+fresh.theme:'fp:'+id,function(){
 if(draft&&mode==='continue'){
 if(activateFriendPlayDraft(draft,fresh)){toast('已回到上次作答進度');return;}
 clearFriendPlayDraft(id);
