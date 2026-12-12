@@ -447,6 +447,36 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 #view-game *:not(input):not(textarea):not(select){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #view-game input,#view-game textarea{-webkit-user-select:text;user-select:text}
 #view-game #typingInput{font-size:16px}
+
+/* ===== 無限模式、排行榜、離線與安裝提示 ===== */
+.offline-bar{display:none;background:#8a5a1d;color:#fff;text-align:center;padding:9px 16px;font-size:14px;font-weight:600}
+.offline-bar.on{display:block}
+.install-banner,.queue-bar{display:none;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:var(--art-soft);border-radius:10px;padding:12px 16px;margin:18px 0 0;font-size:14.5px}
+.install-banner.on,.queue-bar.on{display:flex}
+.install-banner p,.queue-bar p{margin:0;flex:1;min-width:200px}
+.mode-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.mode-bar .mode-label{font-weight:700;font-size:14.5px}
+.mode-btn{min-height:40px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--ink);font-size:14.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.mode-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.mode-btn.on{color:#10201a}}
+.mode-rule{flex-basis:100%;color:var(--muted);font-size:13.5px;line-height:1.6}
+.lb-panel{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 18px}
+.lb-panel h3{margin:0 0 4px;font-size:17px}
+.lb-best{color:var(--muted);font-size:14.5px;margin:2px 0 0}
+.lb-best b{color:var(--ink)}
+.lb-submit{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.lb-submit p{margin:0 0 10px;font-size:15px}
+.lb-submit-row{display:flex;gap:10px;flex-wrap:wrap}
+.lb-submit-row input{flex:1;min-width:160px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;background:var(--surface);color:var(--ink);font-family:inherit}
+.lb-note{color:var(--muted);font-size:13px;margin:8px 0 0;line-height:1.6}
+.lb-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.lb-list li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14.5px;background:var(--surface2)}
+.lb-rank{font-weight:800;color:var(--accent);min-width:26px;text-align:center}
+.lb-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-msg{color:var(--muted);font-size:14px;margin:12px 0 0}
+.g-grid.c6{grid-template-columns:repeat(6,1fr)}
+.game-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.game-badge{font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 9px}
 /* 需要拖曳／滑動／按住的遊戲：完全接管觸控，避免捲動與縮放搶手勢（其餘畫布的 inline touch-action:none 不受影響） */
 #view-game .cube-scene,#view-game .hold-btn,#view-game #g2048Board,#view-game #snakeCv,#view-game #tetrisCv,#view-game #breakoutCv,#view-game #bounceCv,#view-game #bounceLeft,#view-game #bounceRight,#view-game #jump3dBtn,#view-game #sleepBtn{touch-action:none}
 </style>
@@ -458,17 +488,17 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <h2 id="consentTitle">使用者協議、隱私政策及免責聲明同意聲明</h2>
 <p>歡迎使用洞心心理測驗Find Myself Testing（以下簡稱「本平台」）。本平台所提供之各項測驗，均屬娛樂性質之自我探索服務，不構成心理衡鑑、心理諮商、心理治療或醫療診斷。您於繼續使用本平台服務前，應詳閱下列《使用者協議》、《隱私政策》及《免責聲明》之重點摘要；點選「本人已詳閱並同意」即視為您已審閱、理解並同意受該等文件之拘束。</p>
 <ul>
-<li><strong>作答資料之處理方式：</strong>一般測驗之作答內容、未完成測驗之暫時存檔及完整報告，僅儲存於您所使用裝置之瀏覽器中，不傳輸至後端伺服器；暫時存檔於完成測驗或選擇放棄重來時清除。社群測驗出題與作答之未完成進度亦先暫存於本機，送出後才傳輸至後端。社群測驗（朋友默契）例外：出題者名稱、題目、答案，以及作答朋友之暱稱、答案與分數，會傳輸至後端保存 180 天並顯示於排行榜，出題者得隨時刪除，請勿填寫真實個資。</li>
-<li><strong>後端系統接收資料之範圍：</strong>後端系統接收匿名統計計數（測驗代號及結果代碼）、匿名錯題回報，以及社群測驗之出題者名稱、題目、答案與作答者暱稱、答案及分數（保存 180 天，出題者可刪除）。除社群測驗由使用者自行填寫之名稱與暱稱外，後端不接收電子郵件地址或原始 IP 位址。</li>
+<li><strong>作答資料之處理方式：</strong>一般測驗之作答內容、未完成測驗之暫時存檔及完整報告，僅儲存於您所使用裝置之瀏覽器中，不傳輸至後端伺服器；暫時存檔於完成測驗或選擇放棄重來時清除。社群測驗出題與作答之未完成進度亦先暫存於本機，送出後才傳輸至後端。社群測驗（朋友默契）例外：出題者名稱、題目、答案，以及作答朋友之暱稱、答案與分數，會傳輸至後端保存 180 天並顯示於排行榜，出題者得隨時刪除，請勿填寫真實個資。小遊戲排行榜亦同：僅於您主動按下送出時，您填寫之暱稱與該次分數才會傳輸至後端保存並公開顯示於排行榜，請勿填寫真實姓名。</li>
+<li><strong>後端系統接收資料之範圍：</strong>後端系統接收匿名統計計數（測驗代號及結果代碼）、匿名錯題回報、社群測驗之出題者名稱、題目、答案與作答者暱稱、答案及分數（保存 180 天，出題者可刪除），以及小遊戲排行榜之暱稱與分數（僅於使用者主動送出時接收，並公開顯示）。除使用者自行填寫之名稱與暱稱外，後端不接收電子郵件地址或原始 IP 位址。</li>
 </ul>
 <div class="consent-scroll" tabindex="0" aria-label="法律文件重點摘要">
 <h3>《使用者協議》摘要</h3>
 <p>您使用本平台，即視為同意本協議之全部條款。本協議屬《消費者保護法》第 2 條第 7 款所定之定型化契約；其條款如有疑義，應依同法第 11 條為有利於消費者之解釋；條款如違反誠信原則、對消費者顯失公平者，依同法第 12 條不生效力。本平台免費提供娛樂性測驗服務，經營者得修改、暫停或終止全部或一部服務。使用者不得為違法使用、不得干擾本平台之運作，亦不得以自動化程式大量存取本平台。本平台之內容受《著作權法》保護，僅供個人、非商業目的之使用。本協議之準據法為中華民國法律，雙方合意以臺灣臺北地方法院為第一審管轄法院，惟不影響消費者依法得主張之其他管轄權益；經營者就故意或重大過失所生之責任，不預先免除（《民法》第 222 條）。完整條款請參閱頁尾《使用者協議》。</p>
 <h3>《隱私政策》摘要</h3>
-<p>依《個人資料保護法》第 2 條第 1 款規定，個人資料係指得以直接或間接方式識別特定個人之資料。本平台不設帳號註冊機制，不蒐集電子郵件地址、出生年月日等資料；一般測驗涉及情緒、壓力等較私密主題之作答內容，僅於您之瀏覽器內進行計分，不傳輸至伺服器。本平台傳輸至後端之資料為匿名統計計數、匿名錯題回報，以及社群測驗之出題者名稱、題目、答案與作答者暱稱、答案及分數（保存 180 天，出題者可刪除，請勿填寫真實個資）；後端系統不保存您之原始 IP 位址，亦不將連線資訊與測驗結果連結。您依同法第 3 條規定，享有查詢、閱覽、請求製給複製本、請求補充或更正、請求停止蒐集、處理或利用及請求刪除等權利。因後端系統不保存得以識別您個人之資料，您儲存於本機之紀錄，得隨時以清除瀏覽器資料之方式自行刪除。完整條款請參閱頁尾《隱私政策》。</p>
+<p>依《個人資料保護法》第 2 條第 1 款規定，個人資料係指得以直接或間接方式識別特定個人之資料。本平台不設帳號註冊機制，不蒐集電子郵件地址、出生年月日等資料；一般測驗涉及情緒、壓力等較私密主題之作答內容，僅於您之瀏覽器內進行計分，不傳輸至伺服器。本平台傳輸至後端之資料為匿名統計計數、匿名錯題回報、社群測驗之出題者名稱、題目、答案與作答者暱稱、答案及分數（保存 180 天，出題者可刪除，請勿填寫真實個資），以及小遊戲排行榜之暱稱與分數（僅於使用者主動送出時傳輸並公開顯示，請勿填寫真實姓名）；後端系統不保存您之原始 IP 位址，亦不將連線資訊與測驗結果連結。您依同法第 3 條規定，享有查詢、閱覽、請求製給複製本、請求補充或更正、請求停止蒐集、處理或利用及請求刪除等權利。因後端系統不保存得以識別您個人之資料，您儲存於本機之紀錄，得隨時以清除瀏覽器資料之方式自行刪除。完整條款請參閱頁尾《隱私政策》。</p>
 <h3>《免責聲明》摘要</h3>
 <p>依《心理師法》第 13 條及第 14 條規定，心理衡鑑、心理諮商及心理治療屬臨床心理師及諮商心理師之業務，非領有心理師證書者不得執行之（同法第 42 條）；非心理治療所或心理諮商所，不得為心理治療或心理諮商廣告（同法第 27 條第 2 項）；非醫療機構，不得為醫療廣告（《醫療法》第 84 條）。本平台之測驗結果不具臨床效度，不得作為診斷、篩檢或治療任何疾病或心理問題之依據。如您有情緒困擾或心理健康之疑慮，應尋求合格臨床心理師、諮商心理師或精神科醫師之專業協助，或撥打衛生福利部安心專線 1925。完整條款請參閱頁尾《免責聲明》。</p>
-<p>最後更新日期：2026 年 12 月 11 日。</p>
+<p>最後更新日期：2026 年 12 月 12 日。</p>
 </div>
 <div class="consent-actions">
 <button class="btn" id="btnConsentYes" style="flex:1;min-width:180px">本人已詳閱並同意，開始使用</button>
@@ -487,7 +517,10 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </nav>
 </div></header>
 
+<div class="offline-bar" id="offlineBar" role="status">目前離線：測驗、小遊戲、歷史紀錄與暫存續做都能用；排行榜、社群測驗、統計與後台需要網路。</div>
 <div class="wrap">
+<div class="install-banner" id="installBanner" role="status"><p id="installText"></p><button class="btn small" type="button" id="installBtn">加入主畫面</button><button class="btn ghost small" type="button" id="installDismiss">先不要</button></div>
+<div class="queue-bar" id="queueBar" role="status"><p id="queueText"></p><button class="btn small" type="button" id="queueBtn">送出暫存分數</button></div>
 
 <section id="view-home" class="view on">
 <div id="draftBox"></div>
@@ -562,7 +595,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <div class="home-tabs" role="tablist" aria-label="主頁分頁">
 <button class="home-tab on" role="tab" aria-selected="true" data-home-tab="tests" onclick="switchHomeTab('tests')">心理測驗<small>21 種 · 題庫 21000 題</small></button>
 <button class="home-tab" role="tab" aria-selected="false" data-home-tab="friend" onclick="switchHomeTab('friend')">社群測驗<small>10 種 · 朋友排行榜</small></button>
-<button class="home-tab" role="tab" aria-selected="false" data-home-tab="games" onclick="switchHomeTab('games')">小遊戲<small>80 種 · 含 3D 與北爛專區</small></button>
+<button class="home-tab" role="tab" aria-selected="false" data-home-tab="games" onclick="switchHomeTab('games')">小遊戲<small>80 種 · 無限模式與排行榜</small></button>
 </div>
 
 <div class="home-panel on" id="panel-tests" role="tabpanel">
@@ -600,7 +633,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </div>
 
 <div class="home-panel" id="panel-games" role="tabpanel">
-<div class="sec-title"><h2>小遊戲</h2><p>80 種小遊戲，含 10 種多人同樂（同裝置輪流／同畫面對戰）、北爛專區和 24 種 3D 遊戲（製作食物、日常小事、透視賽車、第一人稱迷宮），多款遊戲有 5 個關卡可以一關一關過，手機就能玩，結果可以分享。</p></div>
+<div class="sec-title"><h2>小遊戲</h2><p>80 種小遊戲，含 10 種多人同樂（同裝置輪流／同畫面對戰）、北爛專區和 24 種 3D 遊戲（製作食物、日常小事、透視賽車、第一人稱迷宮）。多款遊戲有 5 個關卡可以一關一關過；能計分的遊戲都有排行榜（我的最高紀錄＋全服前十名），多數還能切換「無限模式」：沒有關卡上限，玩越久越難，挑戰破紀錄。網站加入主畫面後，沒網路也能做測驗和玩遊戲。</p></div>
 <div class="search-row"><input type="text" id="gameSearch" placeholder="搜尋 80 種遊戲，例如：3D、泡泡紙、拍蚊子、2048…" aria-label="搜尋遊戲" autocomplete="off"></div>
 <div class="toolbar" id="gameFilters">
 <button class="chip on" data-gf="all">全部</button>
@@ -707,7 +740,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </section>
 
 <section id="view-legal" class="view">
-<div class="sec-title"><h2 id="legalTitle">法律文件</h2><p>版本：2026-12-11-v2 ｜ 最後更新日期：2026 年 12 月 11 日</p></div>
+<div class="sec-title"><h2 id="legalTitle">法律文件</h2><p>版本：2026-12-12-v4 ｜ 最後更新日期：2026 年 12 月 12 日</p></div>
 <div class="legal-nav">
 <button class="chip" data-legal="terms">使用者協議</button>
 <button class="chip" data-legal="privacy">隱私政策</button>
@@ -5334,7 +5367,7 @@ return Math.round(p*10)/10;
 function recordResult(r){
 const code=statsResultCode(r);if(!code)return;
 try{
-fetch(STATS_API+'/api/record',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test_id:r.id,result_code:code}),keepalive:true})
+netFetch(STATS_API+'/api/record',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test_id:r.id,result_code:code}),keepalive:true})
 .then(res=>{if(!res.ok)throw new Error('record failed');fetchAllStats();loadPeerStat(r);})
 .catch(()=>{});
 }catch(e){}
@@ -5345,7 +5378,7 @@ const box=$('#peerStat');if(!box||!r)return;
 const code=statsResultCode(r);if(!code)return;
 const seq=++_peerSeq;
 try{
-fetch(STATS_API+'/api/stats?test='+encodeURIComponent(r.id))
+netFetch(STATS_API+'/api/stats?test='+encodeURIComponent(r.id))
 .then(res=>res.ok?res.json():Promise.reject(new Error('stats failed')))
 .then(d=>{
 if(seq!==_peerSeq)return;
@@ -5359,12 +5392,12 @@ box.appendChild(_b);box.appendChild(document.createElement('br'));
 box.appendChild(document.createTextNode('這個測驗全站累計有 '+(Number(total)||0)+' 人完成。和你一樣得到「'+(r.headline||'')+'」的有 '+(Number(mine.count)||0)+' 人，佔 '+statPct(mine,total)+'% 。'));
 box.style.display='block';
 })
-.catch(()=>{if(seq===_peerSeq)box.style.display='none';});
+.catch(()=>{if(seq!==_peerSeq)return;if(isOffline()){box.textContent='目前離線，全站統計需要網路；你的結果已存在這台裝置，照樣看得到。';box.style.display='block';}else box.style.display='none';});
 }catch(e){box.style.display='none';}
 }
 function fetchAllStats(){
 try{
-fetch(STATS_API+'/api/stats/all')
+netFetch(STATS_API+'/api/stats/all')
 .then(res=>res.ok?res.json():Promise.reject(new Error('stats all failed')))
 .then(d=>{
 if(!d||!d.tests)return;
@@ -5408,7 +5441,7 @@ removedKeys=new Set(removedList.map(x=>removedKey(x.test_id,x.question_text)));
 }
 function fetchRemoved(){
 try{
-fetch(STATS_API+'/api/removed')
+netFetch(STATS_API+'/api/removed')
 .then(res=>res.ok?res.json():Promise.reject(new Error('removed failed')))
 .then(d=>{if(d&&Array.isArray(d.removed))setRemovedList(d.removed);})
 .catch(()=>{});
@@ -5477,14 +5510,14 @@ if(!reportReason){err.textContent='請先選一個回報原因。';err.style.dis
 reportSending=true;
 const btn=$('#btnReportSubmit');btn.disabled=true;btn.textContent='送出中…';err.style.display='none';
 try{
-const res=await fetch(STATS_API+'/api/report',{method:'POST',headers:{'Content-Type':'application/json'},
+const res=await netFetch(STATS_API+'/api/report',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({test_id:cur.id,question_text:reportQuestionText(),reason:reportReason,detail:$('#reportDetail').value.trim().slice(0,500)})});
 if(!res.ok)throw new Error('report failed '+res.status);
 reportedKeys.add(currentQuestionKey());
 closeReport();updateReportBtn();
 toast('已收到你的回報，謝謝幫忙抓錯');
 }catch(e){
-err.textContent='送出失敗，可能是網路或後端暫時無法連線，請稍後再試一次。';
+err.textContent=isOffline()?'目前離線，錯題回報需要網路。你的作答進度已暫存在這台裝置，連線後再回報就好。':'送出失敗，可能是網路或後端暫時無法連線，請稍後再試一次。';
 err.style.display='block';
 }finally{reportSending=false;btn.disabled=false;btn.textContent='送出回報';}
 };
@@ -5519,7 +5552,7 @@ if(!pw){err.textContent='請輸入管理密碼。';err.style.display='block';ret
 adminBusy=true;
 const btn=$('#btnAdminLogin');btn.disabled=true;btn.textContent='驗證中…';err.style.display='none';
 try{
-const res=await fetch(STATS_API+'/api/admin/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+const res=await netFetch(STATS_API+'/api/admin/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
 $('#adminPw').value='';
 if(res.status===401){err.textContent='密碼不正確，請再確認一次。';err.style.display='block';return;}
 if(res.status===503){err.textContent='後台尚未設定管理密碼，請先完成後端設定。';err.style.display='block';return;}
@@ -5532,7 +5565,7 @@ $('#adminData').style.display='';
 window.scrollTo({top:0});
 }catch(e){
 $('#adminPw').value='';
-err.textContent='連不上後端，請檢查網路後再試一次。';
+err.textContent=isOffline()?'目前離線，後台需要網路才能使用。':'連不上後端，請檢查網路後再試一次。';
 err.style.display='block';
 }finally{adminBusy=false;btn.disabled=false;btn.textContent='進入後台';}
 };
@@ -5681,7 +5714,7 @@ if(!adminPwMem){adminActionErr={key:key,msg:'登入狀態已清除，請關閉�
 adminBusyKey=key;adminActionErr=null;
 if(adminDataCache)renderAdminData(adminDataCache);
 try{
-const res=await fetch(STATS_API+(remove?'/api/admin/remove':'/api/admin/restore'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem,test_id:testId,question_text:questionText})});
+const res=await netFetch(STATS_API+(remove?'/api/admin/remove':'/api/admin/restore'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem,test_id:testId,question_text:questionText})});
 if(res.status===401)throw new Error('密碼驗證失敗，請關閉後台後重新登入再試。');
 if(!res.ok)throw new Error('操作失敗（'+res.status+'），請稍後再試。');
 if(remove){
@@ -5707,7 +5740,7 @@ if(!adminPwMem){adminActionErr={key:key,msg:'登入狀態已清除，請關閉�
 adminBusyKey=key;adminActionErr=null;
 if(adminDataCache)renderAdminData(adminDataCache);
 try{
-const res=await fetch(STATS_API+(dismiss?'/api/admin/dismiss':'/api/admin/undismiss'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem,test_id:testId,question_text:questionText})});
+const res=await netFetch(STATS_API+(dismiss?'/api/admin/dismiss':'/api/admin/undismiss'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem,test_id:testId,question_text:questionText})});
 if(res.status===401)throw new Error('密碼驗證失敗，請關閉後台後重新登入再試。');
 if(!res.ok)throw new Error('操作失敗（'+res.status+'），請稍後再試。');
 if(adminDataCache){
@@ -5918,7 +5951,7 @@ function friendMineSave(a){try{localStorage.setItem(FRIEND_MINE_KEY,JSON.stringi
 function friendLink(id){return 'https://findmyself-testing.pages.dev/?friend='+encodeURIComponent(id);}
 async function friendApi(path,body){
 const opt=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};
-const res=await fetch(FRIEND_API+path,opt);
+const res=await netFetch(FRIEND_API+path,opt);
 let data=null;try{data=await res.json();}catch(e){}
 if(!res.ok||!data||data.ok===false)throw new Error((data&&(data.error||data.message))||('連線失敗（'+res.status+'）'));
 return data;
@@ -6155,7 +6188,7 @@ if(draft&&mode!=='new'){
 renderFriendPlayDraftPrompt(id,draft,null,e);
 return;
 }
-friendBox().innerHTML='<div class="quiz-head"><h2 class="view-h2">這個測驗打不開</h2><p class="muted-p">'+esc(e.message)+'。連結可能已過期（180 天）或測驗已被出題者刪除。</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" onclick="openFriendCreate(\'classic\')">我也要出題</button><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>';
+friendBox().innerHTML='<div class="quiz-head"><h2 class="view-h2">'+(isOffline()?'目前離線，社群測驗需要網路':'這個測驗打不開')+'</h2><p class="muted-p">'+esc(e.message)+(isOffline()?'。測驗、小遊戲和你的歷史紀錄離線都能用，連線後再打開這個連結就好。':'。連結可能已過期（180 天）或測驗已被出題者刪除。')+'</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" onclick="openFriendCreate(\'classic\')">我也要出題</button><button class="btn ghost" onclick="show(\'home\')">回首頁</button></div>';
 }
 }
 function renderFriendStart(){
@@ -6248,6 +6281,343 @@ shareCard('朋友默契測驗結果',score+' / '+total+' 題',['稱號：'+title
 };
 }
 
+
+/* ===== 無限模式、排行榜與離線支援 =====
+   無限模式：沒有關卡上限，難度隨進度上升，直到失敗結束；分數用獨立的 <id>-endless 排行榜。
+   一般模式用 <id> 排行榜。送分要使用者自己按送出，不自動上傳。 */
+const GAME_SCORE_META={
+click:{unit:'下',endless:true,rule:'時間會一直流失、流失速度越來越快，每點一下補一點時間，撐到時間歸零為止。'},
+guess:{unit:'分',endless:true,rule:'一輪一輪猜，數字範圍越來越大、可用次數越來越少，猜不中就結束，分數累計。'},
+rps:{unit:'連勝',endless:true,rule:'輸了或太久沒出拳就結束，出拳時限會越來越短，拚最高連勝。'},
+stroop:{unit:'題',endless:true,rule:'答對加時間、答錯扣時間，時間流失越來越快，撐到歸零為止。'},
+nummem:{unit:'位數',endless:true,rule:'數字越來越長、顯示時間越來越短，輸入也有時限，答錯或逾時結束。'},
+simon:{unit:'關',endless:true,rule:'順序越來越長，燈亮速度也越來越快，按錯結束。'},
+oddone:{unit:'次',endless:true,rule:'找對加時間、找錯扣時間，格子越來越多，時間流失越來越快。'},
+catch:{unit:'個',endless:true,rule:'食物掉得越來越快、越來越密，漏接 3 次結束，沒有目標上限。'},
+dodge:{unit:'分',endless:true,rule:'障礙越來越快、越來越密，被砸到結束，活越久分數越高。'},
+typing:{unit:'分',endless:true,rule:'一句接一句打，每句時限越來越短，逾時結束，分數是打對的總字數。'},
+riddle:{unit:'題',endless:true,rule:'答錯或逾時就結束，每題時限越來越短，拚連續答對題數。'},
+dice:{unit:'點'},
+whack:{unit:'分',endless:true,rule:'敲中加時間、敲空扣時間，地鼠冒頭越來越快，撐到時間歸零。'},
+memory:{unit:'分',endless:true,rule:'一盤接一盤，配對數越來越多、每盤時限越來越短，逾時結束，分數累計。'},
+reaction:{unit:'回合',endless:true,rule:'一回合接一回合，變綠後必須在時限內點到，時限越來越短，太早點或太慢都結束。'},
+rhythm:{unit:'分',endless:true,rule:'一輪 16 拍，節拍越來越快，跟不上就結束，分數累計。'},
+g2048:{unit:'分',endless:true,rule:'棋盤塞滿結束；分數越高，新出現的 4 越多，棋盤越來越擠。'},
+snake:{unit:'分',endless:true,rule:'吃越多蛇越長、速度越快，撞牆或咬到自己結束，沒有目標上限。'},
+tetris:{unit:'分',endless:true,rule:'方塊一開始就比較快，消除越多排掉得越快，堆到頂結束。'},
+mines:{unit:'分',endless:true,rule:'一盤接一盤，棋盤越來越大、地雷越來越密，踩到地雷結束，分數累計。'},
+sudoku:{unit:'分',endless:true,rule:'一題接一題，空格越來越多，同一題衝突 3 次就結束，分數累計。'},
+link:{unit:'分',endless:true,rule:'一盤接一盤，棋盤越來越大、每盤時限越來越短，逾時結束，分數累計。'},
+slide:{unit:'分',endless:true,rule:'一盤接一盤，洗牌越來越亂、可用步數越來越少，超步結束，分數累計。'},
+breakout:{unit:'分',endless:true,rule:'磚塊打光就換下一波，磚塊更多、球更快，生命用完結束，分數累計。'},
+bounce:{unit:'高度',endless:true,rule:'跳越高，平台越窄、間距越大，掉下去結束。'},
+flappy:{unit:'根',endless:true,rule:'穿過越多水管，洞口越窄、飛得越快，撞到結束，沒有目標上限。'},
+race:{unit:'分',endless:true,rule:'速度越來越快、車越來越密，撞到結束，沒有目標上限。'},
+archery:{unit:'分',endless:true,rule:'箭不限量，準心晃得越來越快，射太偏扣一條命，三條命用完結束。'},
+fishing:{unit:'分',endless:true,rule:'竿數不限，魚咬餌後能反應的時間越來越短，失手 3 次結束。'},
+flower:{unit:'成長值',endless:true,rule:'沒有 45 秒上限，但水分、陽光、養分消耗越來越快，三個數值同時掉出舒適區太久花就枯了。'},
+coin:{unit:'連勝',endless:true,rule:'猜錯或太久沒選就結束，選擇時限越來越短，拚最高連勝。'},
+mix:{unit:'題',endless:true,rule:'答錯或逾時就結束，每題時限越來越短，拚連續答對題數。'},
+pitch:{unit:'題',endless:true,rule:'答錯就結束，兩個音的差距越來越小，拚連續答對題數。'},
+drum:{unit:'關',endless:true,rule:'鼓點越來越長、示範速度越來越快，敲錯結束。'},
+emoji:{unit:'分',endless:true,rule:'一盤接一盤，配對數越來越多、每盤時限越來越短，逾時結束，分數累計。'},
+chain:{unit:'分',endless:true,rule:'接對加時間，時間流失越來越快，撐到歸零為止。'},
+race3d:{unit:'公尺',endless:true,rule:'速度越來越快、車越來越密，撞到結束，沒有距離上限。'},
+jump3d:{unit:'分',endless:true,rule:'平台距離越來越遠、落點容錯越來越小、蓄力越來越快，掉下去結束。'},
+maze3d:{unit:'分',endless:true,rule:'一座接一座，迷宮越來越大，走得越快分數越高，分數累計。'},
+cube3d:{unit:'分',endless:true,rule:'一面接一面，每面時限越來越短，按錯扣時間，逾時結束，分數累計。'},
+bubble:{unit:'顆',endless:true,rule:'時間流失越來越快，捏完一張補的時間越來越少，撐到歸零為止。'},
+mosquito:{unit:'分',endless:true,rule:'拍中加時間、拍空扣時間，蚊子越來越多、飛得越來越快。'},
+tissue:{unit:'公分',endless:true,rule:'每抽一下補一點時間，時間流失越來越快、紙也越來越容易斷。'},
+shake:{unit:'分',endless:true,rule:'一杯接一杯，壓力消退越來越快、每杯時限越來越短，沒爆就結束，分數累計。'},
+burger:{unit:'層',endless:true,rule:'食材滑得越來越快，漢堡越疊越窄，完全沒疊到就倒塌。'},
+sleep:{unit:'分',endless:true,rule:'老師轉頭越來越快、警告時間越來越短，被抓到結束，偷睡秒數換成分數。'},
+burger3d:{unit:'分',endless:true,rule:'訂單一張接一張，階段越高訂單越多、食材越長、時間越緊，時間到結束，分數累計。'},
+ramen3d:{unit:'分',endless:true,rule:'拉麵一碗接一碗，階段越高碗數越多、配料越複雜、時間越緊，時間到結束，分數累計。'},
+sushi3d:{unit:'分',endless:true,rule:'壽司一貫接一貫，階段越高數量越多、時間越緊，時間到結束，分數累計。'},
+cake3d:{unit:'分',endless:true,rule:'蛋糕一個接一個，階段越高圖案越長、時間越緊，時間到結束，分數累計。'},
+boba3d:{unit:'分',endless:true,rule:'珍奶一杯接一杯，階段越高杯數越多、刻度越精準、時間越緊，時間到結束，分數累計。'},
+gyoza3d:{unit:'分',endless:true,rule:'煎餃一顆接一顆，階段越高火力越大、數量越多，時間到結束，分數累計。'},
+fruit3d:{unit:'分',endless:true,rule:'水果一顆接一顆，階段越高飛得越快、目標越多，三條命用完或時間到結束，分數累計。'},
+bbq3d:{unit:'分',endless:true,rule:'肉串一串接一串，階段越高數量越多、烤得越快，時間到結束，分數累計。'},
+coffee3d:{unit:'分',endless:true,rule:'咖啡一杯接一杯，階段越高圖案越複雜、時間越緊，時間到結束，分數累計。'},
+dumpling3d:{unit:'分',endless:true,rule:'水餃一顆接一顆，階段越高數量越多、時間越緊，時間到結束，分數累計。'},
+fold3d:{unit:'分',endless:true,rule:'衣服一件接一件，階段越高折法越長、時間越緊，時間到結束，分數累計。'},
+tidy3d:{unit:'分',endless:true,rule:'東西一樣接一樣，階段越高數量越多、時間越緊，時間到結束，分數累計。'},
+garden3d:{unit:'分',endless:true,rule:'花盆一排接一排，階段越高盆栽越多、時間越緊，時間到結束，分數累計。'},
+cat3d:{unit:'分',endless:true,rule:'小魚乾一條接一條，階段越高貓碗越遠、數量越多，時間到結束，分數累計。'},
+dishes3d:{unit:'分',endless:true,rule:'盤子一個接一個，階段越高越髒、污漬越頑固，時間到結束，分數累計。'},
+laundry3d:{unit:'分',endless:true,rule:'衣服一件接一件，階段越高風越大、數量越多，時間到結束，分數累計。'},
+robot3d:{unit:'分',endless:true,rule:'灰塵一團接一團，階段越高灰塵越多、電量越緊，電量用完結束，分數累計。'},
+parking3d:{unit:'分',endless:true,rule:'停車一次接一次，階段越高次數越多、時間越緊，時間到結束，分數累計。'},
+blocks3d:{unit:'分',endless:true,rule:'積木塔一座接一座，階段越高目標層數越多，塔倒了結束，分數累計。'},
+fishing3d:{unit:'分',endless:true,rule:'魚一條接一條，階段越高數量越多、時間越緊，時間到結束，分數累計。'}
+};
+let gameMode='normal';
+let endlessCarry=null;
+let pendingScore=null;
+let lbBoardCache={};
+let lbBoardState={boardId:'',status:'idle',board:[],total:0,msg:''};
+const LB_BEST_KEY='dongxin-game-best-v1';
+const LB_NICK_KEY='dongxin-game-nickname-v1';
+const LB_QUEUE_KEY='dongxin-game-score-queue-v1';
+function isOffline(){return typeof navigator!=='undefined'&&navigator.onLine===false;}
+function netFetch(url,opt,ms){
+if(isOffline())return Promise.reject(new Error('目前離線，這個功能需要網路'));
+opt=opt||{};
+let timer=null;
+if(typeof AbortController!=='undefined'&&!opt.signal){
+const ctrl=new AbortController();opt.signal=ctrl.signal;
+timer=setTimeout(function(){ctrl.abort();},ms||10000);
+}
+return fetch(url,opt).then(function(res){if(timer)clearTimeout(timer);return res;},function(e){
+if(timer)clearTimeout(timer);
+if(e&&e.name==='AbortError')throw new Error('連線逾時，請檢查網路後再試一次');
+if(isOffline())throw new Error('目前離線，這個功能需要網路');
+throw e;
+});
+}
+function endlessOn(){const m=GAME_SCORE_META[currentGameId];return gameMode==='endless'&&!!(m&&m.endless);}
+function boardIdFor(id){const m=GAME_SCORE_META[id];return id+((gameMode==='endless'&&m&&m.endless)?'-endless':'');}
+function lbBest(boardId){
+try{const m=JSON.parse(localStorage.getItem(LB_BEST_KEY)||'{}');const v=m&&m[boardId];return typeof v==='number'&&isFinite(v)?v:null;}catch(e){return null;}
+}
+function lbSaveBest(boardId,score){
+try{const m=JSON.parse(localStorage.getItem(LB_BEST_KEY)||'{}');m[boardId]=score;localStorage.setItem(LB_BEST_KEY,JSON.stringify(m));}catch(e){}
+}
+function lbNickname(){try{return localStorage.getItem(LB_NICK_KEY)||'';}catch(e){return '';}}
+function lbQueueLoad(){try{const a=JSON.parse(localStorage.getItem(LB_QUEUE_KEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&x.game_id&&typeof x.score==='number';}):[];}catch(e){return [];}}
+function lbQueueSave(a){try{localStorage.setItem(LB_QUEUE_KEY,JSON.stringify(a.slice(-20)));}catch(e){}updateQueueBar();}
+function lbQueueAdd(item){
+const q=lbQueueLoad();
+const dup=q.some(function(x){return x.game_id===item.game_id&&x.score===item.score&&x.nickname===item.nickname;});
+if(!dup){q.push(item);lbQueueSave(q);}else updateQueueBar();
+}
+function updateQueueBar(){
+const bar=document.getElementById('queueBar');if(!bar)return;
+const q=lbQueueLoad();
+if(q.length&&!isOffline()){
+document.getElementById('queueText').textContent='你有 '+q.length+' 筆暫存的遊戲分數還沒送到排行榜（離線或送出失敗時存的）。';
+bar.classList.add('on');
+}else bar.classList.remove('on');
+}
+async function lbPostScore(item){
+const res=await netFetch(STATS_API+'/api/game/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:item.game_id,nickname:item.nickname,score:item.score})});
+let data=null;try{data=await res.json();}catch(e){}
+if(!res.ok||!data||data.ok===false)throw new Error((data&&(data.error||data.message))||('送分失敗（'+res.status+'）'));
+return data;
+}
+async function lbFlushQueue(){
+let q=lbQueueLoad();if(!q.length)return;
+if(isOffline()){toast('目前離線，這個功能需要網路');return;}
+const btn=document.getElementById('queueBtn');if(btn)btn.disabled=true;
+let sent=0;const rest=[];
+for(const item of q){
+try{await lbPostScore(item);sent++;delete lbBoardCache[item.game_id];}
+catch(e){rest.push(item);}
+}
+lbQueueSave(rest);
+if(btn)btn.disabled=false;
+if(sent)toast('已送出 '+sent+' 筆暫存分數到排行榜');
+if(rest.length)toast('還有 '+rest.length+' 筆送不出去，稍後再試');
+if(currentGameId&&GAME_SCORE_META[currentGameId])lbLoadBoard(boardIdFor(currentGameId),true);
+}
+function reportScore(score,label){
+const meta=GAME_SCORE_META[currentGameId];if(!meta)return;
+score=Math.max(0,Math.round(Number(score)||0));
+const bid=boardIdFor(currentGameId);
+const prev=lbBest(bid);
+const isBest=prev===null||score>prev;
+if(isBest)lbSaveBest(bid,score);
+pendingScore={boardId:bid,gameId:currentGameId,score:score,label:label||'',isBest:isBest,submitted:false,rank:null,queued:false};
+endlessCarry=null;
+lbRefreshPanel();
+lbLoadBoard(bid,true);
+const panel=document.getElementById('lbPanel');
+if(panel&&panel.parentNode)panel.parentNode.appendChild(panel);
+}
+function lbPanelHTML(id){
+const meta=GAME_SCORE_META[id];if(!meta)return '';
+const bid=boardIdFor(id);
+const best=lbBest(bid);
+const modeName=bid.endsWith('-endless')?'無限模式':'一般模式';
+let html='<h3>排行榜 · '+modeName+'</h3>';
+html+='<p class="lb-best">我的最高紀錄：<b>'+(best===null?'還沒有紀錄，玩完一場就有了':best+' '+esc(meta.unit))+'</b></p>';
+if(pendingScore&&pendingScore.gameId===id&&pendingScore.boardId===bid){
+if(pendingScore.submitted){
+html+='<div class="lb-submit"><p>這次成績 <b>'+pendingScore.score+' '+esc(meta.unit)+'</b>'+(pendingScore.isBest?'（新紀錄！）':'')+' 已送到排行榜'+(pendingScore.rank?'，目前全服第 <b>'+pendingScore.rank+'</b> 名':'')+'。</p></div>';
+}else{
+html+='<div class="lb-submit"><p>這次成績 <b>'+pendingScore.score+' '+esc(meta.unit)+'</b>'+(pendingScore.isBest?'，是你的新紀錄！':'')+' 要送到全服排行榜嗎？</p>'
++'<div class="lb-submit-row"><input type="text" id="lbNick" maxlength="20" placeholder="暱稱（最多 20 字）" aria-label="排行榜暱稱" value="'+esc(lbNickname())+'">'
++'<button class="btn" type="button" id="lbSubmitBtn" onclick="lbSubmitScore()">送出到排行榜</button></div>'
++'<p class="lb-note">暱稱與分數會儲存在後端並公開顯示在排行榜，請勿填真實姓名。'+(pendingScore.queued?'目前離線或送出失敗，這筆分數已暫存在這台裝置，連線後可以再送。':'')+'</p></div>';
+}
+}
+html+='<p class="lb-best" style="margin-top:14px"><b>全服前十名</b>'+(lbBoardState.boardId===bid&&lbBoardState.total?'（共 '+lbBoardState.total+' 筆成績）':'')+'</p>';
+if(lbBoardState.boardId!==bid||lbBoardState.status==='loading'){
+html+='<p class="lb-msg">載入排行榜中…</p>';
+}else if(lbBoardState.status==='error'){
+html+='<p class="lb-msg">'+esc(lbBoardState.msg||'無法載入排行榜')+' <button class="btn ghost small" type="button" onclick="lbLoadBoard(\''+bid+'\',true)">再試一次</button></p>';
+}else if(!lbBoardState.board.length){
+html+='<p class="lb-msg">還沒有人上榜，第一名寶座空著。</p>';
+}else{
+html+='<ol class="lb-list">'+lbBoardState.board.slice(0,10).map(function(r,i){
+return '<li><span class="lb-rank">'+(i+1)+'</span><span class="lb-name">'+esc(r.nickname||'匿名玩家')+'</span><b>'+Math.max(0,Math.round(Number(r.score)||0))+' '+esc(meta.unit)+'</b></li>';
+}).join('')+'</ol>';
+}
+return html;
+}
+function lbRefreshPanel(){
+const panel=document.getElementById('lbPanel');if(!panel||!currentGameId)return;
+const nickEl=document.getElementById('lbNick');
+const typed=nickEl?nickEl.value:null;
+panel.innerHTML=lbPanelHTML(currentGameId);
+if(typed!==null){const n2=document.getElementById('lbNick');if(n2)n2.value=typed;}
+}
+async function lbLoadBoard(bid,force){
+const now=Date.now();
+const cached=lbBoardCache[bid];
+if(!force&&cached&&now-cached.at<20000){
+lbBoardState={boardId:bid,status:'ok',board:cached.board,total:cached.total,msg:''};
+lbRefreshPanel();return;
+}
+if(isOffline()){
+lbBoardState={boardId:bid,status:'error',board:[],total:0,msg:'目前離線，無法載入排行榜。你的最高紀錄存在這台裝置，照樣可以玩。'};
+lbRefreshPanel();return;
+}
+lbBoardState={boardId:bid,status:'loading',board:[],total:0,msg:''};
+lbRefreshPanel();
+try{
+const res=await netFetch(STATS_API+'/api/game/board?game='+encodeURIComponent(bid));
+let data=null;try{data=await res.json();}catch(e){}
+if(!res.ok||!data||data.ok===false)throw new Error('bad board');
+const board=Array.isArray(data.board)?data.board:[];
+lbBoardCache[bid]={at:Date.now(),board:board,total:Number(data.total)||board.length};
+if(lbBoardState.boardId===bid){
+lbBoardState={boardId:bid,status:'ok',board:board,total:Number(data.total)||board.length,msg:''};
+lbRefreshPanel();
+}
+}catch(e){
+if(lbBoardState.boardId===bid){
+lbBoardState={boardId:bid,status:'error',board:[],total:0,msg:isOffline()?'目前離線，無法載入排行榜。':'無法載入排行榜，可能是網路或後端暫時無法連線。'};
+lbRefreshPanel();
+}
+}
+}
+async function lbSubmitScore(){
+if(!pendingScore||pendingScore.submitted)return;
+const nickEl=document.getElementById('lbNick');
+const nickname=((nickEl?nickEl.value:'')||'').trim().slice(0,20)||'匿名玩家';
+try{localStorage.setItem(LB_NICK_KEY,nickname);}catch(e){}
+const item={game_id:pendingScore.boardId,nickname:nickname,score:pendingScore.score};
+if(isOffline()){
+pendingScore.queued=true;lbQueueAdd(item);lbRefreshPanel();
+toast('目前離線，分數已暫存，連線後再送');
+return;
+}
+const btn=document.getElementById('lbSubmitBtn');if(btn){btn.disabled=true;btn.textContent='送出中…';}
+try{
+const data=await lbPostScore(item);
+pendingScore.submitted=true;pendingScore.queued=false;
+pendingScore.rank=typeof data.rank==='number'?data.rank:null;
+const board=Array.isArray(data.board)?data.board:[];
+lbBoardCache[item.game_id]={at:Date.now(),board:board,total:Math.max(board.length,pendingScore.rank||0)};
+lbBoardState={boardId:item.game_id,status:'ok',board:board,total:lbBoardCache[item.game_id].total,msg:''};
+lbRefreshPanel();
+toast('已送到排行榜'+(pendingScore.rank?'，目前全服第 '+pendingScore.rank+' 名':''));
+}catch(e){
+pendingScore.queued=true;lbQueueAdd(item);lbRefreshPanel();
+toast('送分失敗，分數已暫存，連線後可以再送');
+}
+}
+function setGameMode(mode){
+gameMode=mode==='endless'?'endless':'normal';
+endlessCarry=null;pendingScore=null;
+openGame(currentGameId);
+}
+function injectGameChrome(id){
+const box=gameBox();if(!box)return;
+const meta=GAME_SCORE_META[id];
+if(meta&&meta.endless){
+const bar=document.createElement('div');
+bar.className='mode-bar';
+bar.innerHTML='<span class="mode-label">模式</span>'
++'<button type="button" class="mode-btn'+(gameMode!=='endless'?' on':'')+'" onclick="setGameMode(\'normal\')">一般模式</button>'
++'<button type="button" class="mode-btn'+(gameMode==='endless'?' on':'')+'" onclick="setGameMode(\'endless\')">無限模式</button>'
++'<span class="mode-rule">'+(gameMode==='endless'?('無限模式：'+esc(meta.rule)+' 挑戰破自己的紀錄，也可以送分上全服排行榜。'):'一般模式照原本規則玩；切到無限模式會越玩越難，挑戰破紀錄。')+'</span>';
+box.insertBefore(bar,box.firstChild);
+}
+if(meta){
+const panel=document.createElement('div');
+panel.className='lb-panel';panel.id='lbPanel';
+panel.innerHTML=lbPanelHTML(id);
+box.appendChild(panel);
+lbLoadBoard(boardIdFor(id));
+}
+}
+/* ===== 離線提示、加入主畫面與 service worker ===== */
+let deferredInstallPrompt=null;
+function updateOfflineBar(){
+const bar=document.getElementById('offlineBar');
+if(bar)bar.classList.toggle('on',isOffline());
+updateQueueBar();
+}
+window.addEventListener('offline',function(){updateOfflineBar();toast('目前離線，測驗和小遊戲照樣能用');});
+window.addEventListener('online',function(){
+updateOfflineBar();toast('已恢復連線');
+if(lbQueueLoad().length)toast('有暫存的遊戲分數可以送到排行榜了');
+if(currentGameId&&GAME_SCORE_META[currentGameId])lbLoadBoard(boardIdFor(currentGameId),true);
+fetchAllStats();fetchRemoved();
+});
+function installDismissedRecently(){
+try{const t=Number(localStorage.getItem('dongxin-install-dismissed')||0);return t&&Date.now()-t<30*24*3600*1000;}catch(e){return false;}
+}
+function showInstallBanner(ios){
+if(installDismissedRecently())return;
+if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return;
+if(navigator.standalone)return;
+const banner=document.getElementById('installBanner');if(!banner)return;
+document.getElementById('installText').textContent=ios
+?'把這個網站加入主畫面，之後沒網路也能做測驗、玩小遊戲：點 Safari 下方的分享按鈕，再選「加入主畫面」。'
+:'把這個網站加入主畫面，之後沒網路也能做測驗、玩小遊戲，開啟也更快。';
+document.getElementById('installBtn').style.display=ios?'none':'';
+banner.classList.add('on');
+}
+window.addEventListener('beforeinstallprompt',function(e){
+e.preventDefault();deferredInstallPrompt=e;showInstallBanner(false);
+});
+window.addEventListener('appinstalled',function(){
+deferredInstallPrompt=null;
+const banner=document.getElementById('installBanner');if(banner)banner.classList.remove('on');
+toast('已加入主畫面，離線也能用了');
+});
+(function(){
+const installBtn=document.getElementById('installBtn');
+if(installBtn)installBtn.onclick=function(){
+if(!deferredInstallPrompt)return;
+deferredInstallPrompt.prompt();
+const choice=deferredInstallPrompt.userChoice;
+deferredInstallPrompt=null;
+if(choice&&choice.then)choice.then(function(r){
+if(r&&r.outcome!=='accepted'){try{localStorage.setItem('dongxin-install-dismissed',String(Date.now()));}catch(e){}}
+const banner=document.getElementById('installBanner');if(banner)banner.classList.remove('on');
+});
+};
+const dismiss=document.getElementById('installDismiss');
+if(dismiss)dismiss.onclick=function(){
+try{localStorage.setItem('dongxin-install-dismissed',String(Date.now()));}catch(e){}
+const banner=document.getElementById('installBanner');if(banner)banner.classList.remove('on');
+};
+const queueBtn=document.getElementById('queueBtn');
+if(queueBtn)queueBtn.onclick=lbFlushQueue;
+updateOfflineBar();
+const ua=navigator.userAgent||'';
+if(/iphone|ipad|ipod/i.test(ua)&&!navigator.standalone)setTimeout(function(){showInstallBanner(true);},2500);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+try{navigator.serviceWorker.register('/sw.js').catch(function(){});}catch(e){}
+}
+})();
+
 /* ===== 網頁小遊戲 ===== */
 let gameTimers=[];
 let gameRunId=0;
@@ -6287,6 +6657,7 @@ function lvCur(id){const r=lvRec(id);return Math.min(r.cur,r.unlocked);}
 function lvGo(id,n){const r=lvRec(id);if(n>r.unlocked)return;r.cur=n;lvSave(id,r);openGame(id);}
 function lvPass(id,level){const r=lvRec(id);r.unlocked=Math.max(r.unlocked,Math.min(LV_MAX,level+1));r.cur=level;lvSave(id,r);}
 function lvBar(id,level,goal){
+if(endlessOn())return '<div class="lv-bar"><span class="lv-label">無限模式</span><span id="lvGoal" style="color:var(--muted);font-size:13.5px">'+esc(goal||'越玩越難，挑戰破紀錄')+'</span></div>';
 const r=lvRec(id);
 let chips='';
 for(let n=1;n<=LV_MAX;n++){
@@ -6295,14 +6666,19 @@ chips+='<button class="lv-chip'+(n===level?' on':'')+'" '+(locked?'disabled aria
 }
 return '<div class="lv-bar"><span class="lv-label">關卡</span>'+chips+'</div>'+(goal?'<p class="lv-goal">第 '+level+' 關目標：'+esc(goal)+'</p>':'');
 }
-function lvEnd(resultId,id,level,passed,big,sub,share){
-if(passed)lvPass(id,level);
+function lvEnd(resultId,id,level,passed,big,sub,share,score){
 const el=document.getElementById(resultId);if(!el)return;
 let btns='';
-if(passed&&level<LV_MAX)btns='<button class="btn" onclick="lvGo(\''+id+'\','+(level+1)+')">下一關（第 '+(level+1)+' 關）</button><button class="btn ghost" onclick="openGame(\''+id+'\')">重玩本關</button>';
-else if(passed)btns='<button class="btn" onclick="openGame(\''+id+'\')">再玩一次</button>';
-else btns='<button class="btn" onclick="openGame(\''+id+'\')">重試第 '+level+' 關</button>';
+if(endlessOn()){
+btns='<button class="btn" onclick="openGame(\''+id+'\',\'endless\')">再挑戰無限模式</button><button class="btn ghost" onclick="openGame(\''+id+'\',\'normal\')">回一般模式</button>';
+}else{
+if(passed)lvPass(id,level);
+if(passed&&level<LV_MAX)btns='<button class="btn" onclick="lvGo(\''+id+'\','+(level+1)+')">下一關（第 '+(level+1)+' 關）</button><button class="btn ghost" onclick="openGame(\''+id+'\',\'normal\')">重玩本關</button>';
+else if(passed)btns='<button class="btn" onclick="openGame(\''+id+'\',\'normal\')">再玩一次</button>';
+else btns='<button class="btn" onclick="openGame(\''+id+'\',\'normal\')">重試第 '+level+' 關</button>';
+}
 el.innerHTML=gameResultBox(big,sub)+'<div class="g-btns">'+btns+'</div>'+gameShareBtns(share);
+if(typeof score==='number'&&isFinite(score))reportScore(score,big);
 }
 
 let lastGameShareText='';
@@ -6319,8 +6695,10 @@ const rest=idx>0?t.slice(idx+1):'';
 const g=(typeof GAMES!=='undefined'?GAMES:[]).find(function(x){return x.id===currentGameId;})||{};
 shareCard('小遊戲結果',big,[rest,g.desc].filter(Boolean),'小遊戲結果.png',t,'https://findmyself-testing.pages.dev/','掃描 QR code 來玩',{icon:(typeof GAME_ICONS!=='undefined'?GAME_ICONS[currentGameId]:null)||'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor"/><circle cx="18" cy="13.8" r=".9" fill="currentColor"/>',kicker:'小遊戲'+(g.cat?' · '+g.cat:''),itemTitle:g.title||'無厘頭小遊戲',desc:g.desc||'手機就能玩的無厘頭小遊戲，玩完還能分享結果。',scene:{type:'game',id:currentGameId}});
 }
-function openGame(id){
+function openGame(id,mode){
+if(mode==='endless'||mode==='normal')gameMode=mode;
 currentGameId=id;
+endlessCarry=null;pendingScore=null;
 stopGames();
 if(id==='reaction')renderReaction();
 else if(id==='truth')renderWheelGame('truth');
@@ -6383,6 +6761,7 @@ else if(id==='shake')renderShake();
 else if(id==='burger')renderBurger();
 else if(id==='sleep')renderSleep();
 else if(G3_IDS.indexOf(id)>=0)renderG3(id);
+injectGameChrome(id);
 show('game');
 }
 /* ===== 主頁分頁與遊戲清單 ===== */
@@ -6563,7 +6942,10 @@ const list=GAMES.filter(function(g){return (homeGameState.filter==='all'||g.cat=
 const visible=list.slice(0,homeGameState.shown);
 const grid=document.getElementById('gameGrid');if(!grid)return;
 grid.innerHTML=visible.length?visible.map(function(g){
-return '<article class="card"><div class="card-top"><span class="tag">'+esc(g.cat)+'</span></div><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><div class="card-actions"><button class="btn" onclick="openGame(\''+g.id+'\')">開始玩</button></div></article>';
+const meta=GAME_SCORE_META[g.id];
+const badges=meta?('<div class="game-badges">'+(meta.endless?'<span class="game-badge">無限模式</span>':'')+'<span class="game-badge">排行榜</span></div>'):'';
+const endlessBtn=meta&&meta.endless?'<button class="btn ghost" onclick="openGame(\''+g.id+'\',\'endless\')">無限模式</button>':'';
+return '<article class="card"><div class="card-top"><span class="tag">'+esc(g.cat)+'</span></div><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p>'+badges+'<div class="card-actions"><button class="btn" onclick="openGame(\''+g.id+'\',\'normal\')">開始玩</button>'+endlessBtn+'</div></article>';
 }).join(''):'<div class="empty-note">找不到符合的遊戲，換個關鍵字或分類試試。</div>';
 const moreRow=document.getElementById('gameMoreRow');
 if(moreRow){
@@ -6580,36 +6962,46 @@ function gameResultBox(title,sub){return '<div class="box" style="text-align:cen
 /* 點擊速度 */
 let clickState=null;
 function renderClick(){
-stopGames();clickState={n:0,playing:false,done:false};
-gameBox().innerHTML=gameHead('點擊速度挑戰','10 秒狂點','按下開始後，在大按鈕上狂點 10 秒。點越多下越厲害，手指抽筋不負責。')
+stopGames();clickState={n:0,playing:false,done:false,left:endlessOn()?6:10,elapsed:0};
+gameBox().innerHTML=gameHead('點擊速度挑戰',endlessOn()?'無限狂點，撐住時間':'10 秒狂點',endlessOn()?'時間會一直流失而且越來越快，每點一下補一點時間。撐到時間歸零為止，看你能點幾下。':'按下開始後，在大按鈕上狂點 10 秒。點越多下越厲害，手指抽筋不負責。')
 +'<button class="g-pad" id="clickPad" onclick="clickTap()">點我開始</button><p class="g-info" id="clickInfo">準備好了嗎？</p><div id="clickResult"></div>';
 }
 function clickTap(){
 const s=clickState,pad=document.getElementById('clickPad'),info=document.getElementById('clickInfo');
 if(!s||!pad||s.done)return;
 if(!s.playing){
-s.playing=true;s.n=0;s.left=10;pad.textContent='點！點！點！';
+s.playing=true;s.n=0;s.elapsed=0;s.left=endlessOn()?6:10;pad.textContent='點！點！點！';
+if(endlessOn()){
+gameEvery(function(){s.elapsed+=0.1;s.left-=0.1*(1+s.elapsed*0.035);if(info)info.textContent='剩 '+Math.max(0,s.left).toFixed(1)+' 秒 · 已點 '+s.n+' 下';if(s.left<=0)clickEnd();},100);
+}else{
 gameEvery(function(){s.left--;if(info)info.textContent='剩 '+s.left+' 秒 · 已點 '+s.n+' 下';if(s.left<=0)clickEnd();},1000);
+}
 return;
 }
-s.n++;pad.textContent=s.n+' 下';
-if(info)info.textContent='剩 '+s.left+' 秒 · 已點 '+s.n+' 下';
+s.n++;if(endlessOn())s.left=Math.min(8,s.left+0.12);
+pad.textContent=s.n+' 下';
+if(info)info.textContent='剩 '+(endlessOn()?Math.max(0,s.left).toFixed(1):s.left)+' 秒 · 已點 '+s.n+' 下';
 }
 function clickEnd(){
 const s=clickState;s.playing=false;s.done=true;stopGames();
 const pad=document.getElementById('clickPad');if(pad)pad.textContent='時間到！'+s.n+' 下';
 const per=(s.n/10).toFixed(1);
-const title=s.n>=80?'手指閃電俠':s.n>=60?'點擊高手':s.n>=40?'普通人的手指':s.n>=20?'佛系點擊':'手指在放假';
-document.getElementById('clickResult').innerHTML=gameResultBox(s.n+' 下 · 每秒 '+per+' 下','稱號：'+title)
+const title=endlessOn()?(s.n>=220?'手指永動機':s.n>=150?'無限點擊大師':s.n>=90?'耐力型手指':s.n>=45?'普通人的手指':'手指先投降了'):(s.n>=80?'手指閃電俠':s.n>=60?'點擊高手':s.n>=40?'普通人的手指':s.n>=20?'佛系點擊':'手指在放假');
+document.getElementById('clickResult').innerHTML=gameResultBox(endlessOn()?('無限模式點了 '+s.n+' 下'):(s.n+' 下 · 每秒 '+per+' 下'),'稱號：'+title)
 +'<div class="g-btns"><button class="btn" onclick="renderClick()">再玩一次</button></div>'
-+gameShareBtns('點擊速度挑戰我 10 秒點了 '+s.n+' 下，稱號「'+title+'」。你的手指有多快？');
++gameShareBtns(endlessOn()?('點擊速度無限模式我點了 '+s.n+' 下，稱號「'+title+'」。你的手指撐得住嗎？'):('點擊速度挑戰我 10 秒點了 '+s.n+' 下，稱號「'+title+'」。你的手指有多快？'));
+reportScore(s.n);
 }
 /* 猜數字 */
 let guessState=null;
 function renderGuess(){
-guessState={target:1+Math.floor(Math.random()*100),tries:0,done:false};
-gameBox().innerHTML=gameHead('猜數字 1–100','我心裡想了一個數字','範圍 1 到 100，每猜一次我會告訴你太大還是太小。越少次猜中越神。')
-+'<div class="g-input-row"><input type="text" inputmode="numeric" id="guessInput" placeholder="輸入 1–100" aria-label="你猜的數字"><button class="btn" onclick="guessSubmit()">猜</button></div>'
+const carry=endlessOn()?(endlessCarry||{round:1,total:0}):null;
+if(carry)endlessCarry=carry;
+const range=carry?Math.min(6400,100*Math.pow(2,carry.round-1)):100;
+const limit=carry?Math.max(4,Math.ceil(Math.log2(range))+2-Math.floor((carry.round-1)/3)):0;
+guessState={target:1+Math.floor(Math.random()*range),tries:0,done:false,range:range,limit:limit,round:carry?carry.round:1,total:carry?carry.total:0};
+gameBox().innerHTML=gameHead('猜數字',endlessOn()?('無限模式第 '+guessState.round+' 輪'):'我心裡想了一個數字',endlessOn()?('範圍 1 到 '+range+'，最多猜 '+limit+' 次，猜中進下一輪（範圍變大、次數變少），猜不中就結束。目前累計 '+guessState.total+' 分。'):'範圍 1 到 100，每猜一次我會告訴你太大還是太小。越少次猜中越神。')
++'<div class="g-input-row"><input type="text" inputmode="numeric" id="guessInput" placeholder="輸入 1–'+range+'" aria-label="你猜的數字"><button class="btn" onclick="guessSubmit()">猜</button></div>'
 +'<p class="g-info" id="guessInfo">還沒開始猜，運氣也是實力的一部分。</p><div id="guessResult"></div>';
 const inp=document.getElementById('guessInput');
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')guessSubmit();});
@@ -6618,17 +7010,35 @@ function guessSubmit(){
 const s=guessState,inp=document.getElementById('guessInput'),info=document.getElementById('guessInfo');
 if(!s||s.done||!inp)return;
 const v=parseInt(inp.value,10);
-if(isNaN(v)||v<1||v>100){info.textContent='要輸入 1 到 100 的數字喔。';return;}
+if(isNaN(v)||v<1||v>s.range){info.textContent='要輸入 1 到 '+s.range+' 的數字喔。';return;}
 s.tries++;inp.value='';
 if(v===s.target){
 s.done=true;
-const title=s.tries<=3?'通靈體質，數字自己招供':s.tries<=5?'邏輯大師':s.tries<=8?'穩紮穩打':'慢慢猜也是猜到了';
 info.textContent='猜中了！答案就是 '+s.target+'。';
-document.getElementById('guessResult').innerHTML=gameResultBox(s.tries+' 次猜中','稱號：'+title)
+if(endlessOn()){
+const points=Math.max(10,(s.limit-s.tries+1)*10+s.round*5);
+s.total+=points;
+endlessCarry={round:s.round+1,total:s.total};
+document.getElementById('guessResult').innerHTML=gameResultBox('第 '+s.round+' 輪猜中！+'+points+' 分','累計 '+s.total+' 分 · 下一輪範圍更大、次數更少')
++'<div class="g-btns"><button class="btn" onclick="renderGuess()">下一輪</button></div>';
+}else{
+const title=s.tries<=3?'通靈體質，數字自己招供':s.tries<=5?'邏輯大師':s.tries<=8?'穩紮穩打':'慢慢猜也是猜到了';
+const points=Math.max(0,110-s.tries*10);
+document.getElementById('guessResult').innerHTML=gameResultBox(s.tries+' 次猜中 · '+points+' 分','稱號：'+title)
 +'<div class="g-btns"><button class="btn" onclick="renderGuess()">再玩一次</button></div>'
 +gameShareBtns('猜數字我用了 '+s.tries+' 次猜中，稱號「'+title+'」。你幾次能猜中？');
+reportScore(points);
+}
+}else if(endlessOn()&&s.tries>=s.limit){
+s.done=true;
+const title=s.total>=300?'數字獵人':s.total>=180?'邏輯大師':s.total>=80?'穩紮穩打':'數字表示很會躲';
+info.textContent='次數用完了，答案是 '+s.target+'。';
+document.getElementById('guessResult').innerHTML=gameResultBox('無限模式結束 · 累計 '+s.total+' 分','撐到第 '+s.round+' 輪 · 稱號：'+title)
++'<div class="g-btns"><button class="btn" onclick="renderGuess()">再挑戰一次</button></div>'
++gameShareBtns('猜數字無限模式我累計 '+s.total+' 分，稱號「'+title+'」。你能撐到第幾輪？');
+reportScore(s.total);
 }else{
-info.textContent='第 '+s.tries+' 次：'+v+' 太'+(v<s.target?'小':'大')+'了，再試試。';
+info.textContent='第 '+s.tries+' 次：'+v+' 太'+(v<s.target?'小':'大')+'了，再試試。'+(endlessOn()?('（剩 '+(s.limit-s.tries)+' 次）'):'');
 }
 }
 /* 剪刀石頭布 */
@@ -6636,11 +7046,37 @@ let rpsState=null;
 const RPS_NAMES=['剪刀','石頭','布'];
 const RPS_ICONS=['✌','✊','✋'];
 function renderRps(){
-rpsState={streak:0,best:0,wins:0,rounds:0,done:false};
-gameBox().innerHTML=gameHead('剪刀石頭布連勝','連贏才是真本事','和電腦猜拳，贏了連勝 +1，平手不算、輸了連勝歸零。玩滿 15 回合結算最佳連勝。')
+rpsState={streak:0,best:0,wins:0,rounds:0,done:false,timer:null,token:0};
+gameBox().innerHTML=gameHead('剪刀石頭布連勝','連贏才是真本事',endlessOn()?'無限模式：輸了或太久沒出拳就結束，出拳時限會越來越短。平手不算，拚最高連勝。':'和電腦猜拳，贏了連勝 +1，平手不算、輸了連勝歸零。玩滿 15 回合結算最佳連勝。')
 +'<div class="g-stage"><div class="g-big" id="rpsShow">？ vs ？</div><p class="g-info" id="rpsInfo">選一個出拳吧。</p></div>'
 +'<div class="g-grid c3">'+RPS_NAMES.map(function(n,i){return '<button class="g-cell" onclick="rpsPlay('+i+')" aria-label="'+n+'">'+RPS_ICONS[i]+'</button>';}).join('')+'</div>'
 +'<div id="rpsResult"></div>';
+if(endlessOn())rpsArmTimer();
+}
+function rpsArmTimer(){
+const s=rpsState;if(!s||s.done)return;
+const limit=Math.max(2.5,6-s.streak*0.35);
+s.deadline=Date.now()+limit*1000;
+const token=++s.token;
+if(s.timer)clearInterval(s.timer);
+s.timer=setInterval(function(){
+if(rpsState!==s||s.token!==token||s.done){clearInterval(s.timer);return;}
+const left=(s.deadline-Date.now())/1000;
+const info=document.getElementById('rpsInfo');
+if(left<=0){clearInterval(s.timer);rpsEnd('太慢了，出拳逾時。');return;}
+if(info&&s.rounds>=0)info.textContent='連勝 '+s.streak+' · 請在 '+left.toFixed(1)+' 秒內出拳';
+},200);
+gameTimers.push(s.timer);
+}
+function rpsEnd(reason){
+const s=rpsState;if(!s||s.done)return;
+s.done=true;if(s.timer)clearInterval(s.timer);
+const title=s.best>=8?'猜拳之神':s.best>=5?'連勝高手':s.best>=3?'小有手氣':s.best>=1?'電腦今天運氣比較好':'一拳就下班';
+const info=document.getElementById('rpsInfo');if(info)info.textContent=reason;
+document.getElementById('rpsResult').innerHTML=gameResultBox('無限模式最佳連勝 '+s.best+' · 共贏 '+s.wins+' 回合','稱號：'+title)
++'<div class="g-btns"><button class="btn" onclick="renderRps()">再挑戰一次</button></div>'
++gameShareBtns('剪刀石頭布無限模式我最佳連勝 '+s.best+' 把，稱號「'+title+'」。來挑戰連勝');
+reportScore(s.best);
 }
 function rpsPlay(me){
 const s=rpsState;if(!s||s.done)return;
@@ -6649,8 +7085,17 @@ s.rounds++;
 let msg;
 if(me===cpu){msg='平手，連勝保持 '+s.streak+'。';}
 else if((me===0&&cpu===2)||(me===1&&cpu===0)||(me===2&&cpu===1)){s.streak++;s.wins++;if(s.streak>s.best)s.best=s.streak;msg='贏了！連勝 '+s.streak+'。';}
-else{s.streak=0;msg='輸了，連勝歸零，重新來過。';}
+else{msg='輸了。';}
 document.getElementById('rpsShow').textContent=RPS_ICONS[me]+' vs '+RPS_ICONS[cpu];
+if(endlessOn()){
+if(me!==cpu&&!((me===0&&cpu===2)||(me===1&&cpu===0)||(me===2&&cpu===1))){
+document.getElementById('rpsInfo').textContent='你出'+RPS_NAMES[me]+'，電腦出'+RPS_NAMES[cpu]+'。';
+rpsEnd('輸了，連勝停在 '+s.best+'。');return;
+}
+document.getElementById('rpsInfo').textContent='你出'+RPS_NAMES[me]+'，電腦出'+RPS_NAMES[cpu]+'。'+msg;
+rpsArmTimer();return;
+}
+if(me!==cpu&&!((me===0&&cpu===2)||(me===1&&cpu===0)||(me===2&&cpu===1)))s.streak=0;
 document.getElementById('rpsInfo').textContent='你出'+RPS_NAMES[me]+'，電腦出'+RPS_NAMES[cpu]+'。'+msg+'（第 '+s.rounds+' / 15 回合）';
 if(s.rounds>=15){
 s.done=true;
@@ -6658,14 +7103,15 @@ const title=s.best>=5?'猜拳之神':s.best>=3?'連勝高手':s.best>=2?'小有�
 document.getElementById('rpsResult').innerHTML=gameResultBox('最佳連勝 '+s.best+' · 共贏 '+s.wins+' 回合','稱號：'+title)
 +'<div class="g-btns"><button class="btn" onclick="renderRps()">再玩一次</button></div>'
 +gameShareBtns('剪刀石頭布我最佳連勝 '+s.best+' 把，稱號「'+title+'」。來挑戰連勝');
+reportScore(s.best);
 }
 }
 /* Stroop 顏色文字 */
 let stroopState=null;
 const STROOP_COLORS=[['紅','#c0392b'],['藍','#2471a3'],['綠','#1e8449'],['黃','#b7950b'],['紫','#7d3c98'],['橘','#ca6f1e'],['粉紅','#c94f7c'],['棕','#7a4a2a']];
 function renderStroop(){
-stopGames();stroopState={score:0,total:0,left:30,playing:false,done:false,answer:-1};
-gameBox().innerHTML=gameHead('顏色文字大混亂','選墨水的顏色，不要讀字','畫面會出現一個顏色字，但墨水是別的顏色。請點墨水的顏色，30 秒答對越多越好，答錯扣 1 秒。')
+stopGames();stroopState={score:0,total:0,left:endlessOn()?20:30,playing:false,done:false,answer:-1};
+gameBox().innerHTML=gameHead('顏色文字大混亂','選墨水的顏色，不要讀字',endlessOn()?'無限模式：答對加時間、答錯扣 2 秒，時間流失越來越快。請點墨水的顏色，撐到時間歸零為止。':'畫面會出現一個顏色字，但墨水是別的顏色。請點墨水的顏色，30 秒答對越多越好，答錯扣 1 秒。')
 +'<div class="g-stage"><div class="g-big" id="stroopWord" style="font-size:64px">準備</div><p class="g-info" id="stroopInfo">按下開始後計時 30 秒。</p></div>'
 +'<div class="g-grid" style="grid-template-columns:repeat(4,1fr);max-width:420px" id="stroopBtns"></div><div class="g-btns"><button class="btn" id="stroopStart" onclick="stroopStart()">開始</button></div><div id="stroopResult"></div>';
 }
@@ -6684,15 +7130,16 @@ return '<button class="g-cell" style="font-size:20px;font-weight:700;color:'+c[1
 }
 function stroopStart(){
 const s=stroopState;if(s.playing)return;
-s.playing=true;s.score=0;s.total=0;s.left=30;
+s.playing=true;s.score=0;s.total=0;s.left=endlessOn()?20:30;
 document.getElementById('stroopStart').disabled=true;
 stroopNext();stroopInfo();
-gameEvery(function(){s.left--;stroopInfo();if(s.left<=0)stroopEnd();},1000);
+if(endlessOn())gameEvery(function(){s.left-=0.25*(1+s.score*0.025);stroopInfo();if(s.left<=0)stroopEnd();},250);
+else gameEvery(function(){s.left--;stroopInfo();if(s.left<=0)stroopEnd();},1000);
 }
-function stroopInfo(){const el=document.getElementById('stroopInfo');if(el&&stroopState)el.textContent='剩 '+stroopState.left+' 秒 · 答對 '+stroopState.score+' / '+stroopState.total+' 題';}
+function stroopInfo(){const el=document.getElementById('stroopInfo');if(el&&stroopState)el.textContent='剩 '+Math.max(0,Math.ceil(stroopState.left))+' 秒 · 答對 '+stroopState.score+' / '+stroopState.total+' 題';}
 function stroopPick(i){
 const s=stroopState;if(!s||!s.playing)return;
-s.total++;if(i===s.answer)s.score++;else s.left=Math.max(0,s.left-1);
+s.total++;if(i===s.answer){s.score++;if(endlessOn())s.left=Math.min(25,s.left+1.1);}else s.left=Math.max(0,s.left-(endlessOn()?2:1));
 if(s.left<=0){stroopEnd();return;}
 stroopInfo();stroopNext();
 }
@@ -6704,13 +7151,14 @@ document.getElementById('stroopWord').style.color='';
 document.getElementById('stroopBtns').innerHTML='';
 document.getElementById('stroopResult').innerHTML=gameResultBox('答對 '+s.score+' / '+s.total+' 題','稱號：'+title)
 +'<div class="g-btns"><button class="btn" onclick="renderStroop()">再玩一次</button></div>'
-+gameShareBtns('顏色文字大混亂我 30 秒答對 '+s.score+' 題，稱號「'+title+'」。你的腦袋會被字騙嗎？');
++gameShareBtns(endlessOn()?('顏色文字大混亂無限模式我答對 '+s.score+' 題，稱號「'+title+'」。你的腦袋會被字騙嗎？'):('顏色文字大混亂我 30 秒答對 '+s.score+' 題，稱號「'+title+'」。你的腦袋會被字騙嗎？'));
+reportScore(s.score);
 }
 /* 數字記憶 */
 let nummemState=null;
 function renderNummem(){
 stopGames();nummemState={level:3,best:0,answer:'',phase:'idle'};
-gameBox().innerHTML=gameHead('數字記憶挑戰','記住它，然後打出來','畫面會閃出一串數字，消失後憑記憶輸入。答對就加一位，答錯結束。從 3 位數開始。')
+gameBox().innerHTML=gameHead('數字記憶挑戰','記住它，然後打出來',endlessOn()?'無限模式：畫面會閃出一串數字，消失後憑記憶輸入。數字越來越長、顯示越來越短，輸入也有時限，答錯或逾時結束。':'畫面會閃出一串數字，消失後憑記憶輸入。答對就加一位，答錯結束。從 3 位數開始。')
 +'<div class="g-stage"><div class="g-big" id="nummemShow" style="letter-spacing:.18em">？？？</div><p class="g-info" id="nummemInfo">按下開始，第一串是 3 位數。</p></div>'
 +'<div class="g-input-row" id="nummemRow" style="display:none"><input type="text" inputmode="numeric" id="nummemInput" placeholder="輸入你記住的數字" aria-label="你記住的數字"><button class="btn" onclick="nummemSubmit()">確認</button></div>'
 +'<div class="g-btns"><button class="btn" id="nummemStart" onclick="nummemRound()">開始</button></div><div id="nummemResult"></div>';
@@ -6732,10 +7180,36 @@ document.getElementById('nummemShow').textContent='？'.repeat(s.level);
 document.getElementById('nummemInfo').textContent='剛剛那串數字是什麼？';
 document.getElementById('nummemRow').style.display='flex';
 const inp=document.getElementById('nummemInput');inp.value='';inp.focus();
-},1400+s.level*350);
+if(endlessOn()){
+const limit=Math.max(6,15-s.level);
+s.deadline=Date.now()+limit*1000;
+const token=(s.token=(s.token||0)+1);
+const iv=setInterval(function(){
+if(nummemState!==s||s.token!==token||s.phase!=='input'){clearInterval(iv);return;}
+const left=(s.deadline-Date.now())/1000;
+const info=document.getElementById('nummemInfo');
+if(left<=0){clearInterval(iv);nummemFail('時間到！正確答案是 '+s.answer+'。');return;}
+if(info)info.textContent='剛剛那串數字是什麼？（剩 '+left.toFixed(1)+' 秒）';
+},200);
+gameTimers.push(iv);
+}
+},endlessOn()?Math.max(550,1500+s.level*300-s.best*90):1400+s.level*350);
+}
+function nummemFail(msg){
+const s=nummemState;if(!s||s.phase==='done')return;
+s.phase='done';s.token=(s.token||0)+1;
+const title=s.best>=9?'人形記憶體':s.best>=7?'腦容量驚人':s.best>=5?'記憶力不錯':s.best>=3?'普通人的腦袋':'金魚記憶認證';
+document.getElementById('nummemShow').textContent=s.answer;
+document.getElementById('nummemInfo').textContent=msg;
+document.getElementById('nummemRow').style.display='none';
+document.getElementById('nummemResult').innerHTML=gameResultBox('記住了 '+s.best+' 位數','稱號：'+title)
++'<div class="g-btns"><button class="btn" onclick="renderNummem()">再玩一次</button></div>'
++gameShareBtns('數字記憶挑戰我記住了 '+s.best+' 位數，稱號「'+title+'」。你的腦容量有多大？');
+reportScore(s.best);
 }
 function nummemSubmit(){
 const s=nummemState;if(!s||s.phase!=='input')return;
+s.token=(s.token||0)+1;
 const v=document.getElementById('nummemInput').value.trim();
 if(v===s.answer){
 s.best=s.level;s.level++;
@@ -6744,14 +7218,7 @@ document.getElementById('nummemRow').style.display='none';
 const btn=document.getElementById('nummemStart');btn.style.display='';btn.textContent='繼續挑戰 '+s.level+' 位數';
 s.phase='idle';
 }else{
-s.phase='done';
-const title=s.best>=9?'人形記憶體':s.best>=7?'腦容量驚人':s.best>=5?'記憶力不錯':s.best>=3?'普通人的腦袋':'金魚記憶認證';
-document.getElementById('nummemShow').textContent=s.answer;
-document.getElementById('nummemInfo').textContent='答錯了，正確答案是 '+s.answer+'。';
-document.getElementById('nummemRow').style.display='none';
-document.getElementById('nummemResult').innerHTML=gameResultBox('記住了 '+s.best+' 位數','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderNummem()">再玩一次</button></div>'
-+gameShareBtns('數字記憶挑戰我記住了 '+s.best+' 位數，稱號「'+title+'」。你的腦容量有多大？');
+nummemFail('答錯了，正確答案是 '+s.answer+'。');
 }
 }
 /* Simon 順序記憶 */
@@ -6759,7 +7226,7 @@ let simonState=null;
 const SIMON_COLORS=['#c0392b','#2471a3','#1e8449','#b7950b'];
 function renderSimon(){
 stopGames();simonState={seq:[],input:0,level:0,playing:false,accepting:false};
-gameBox().innerHTML=gameHead('順序記憶 Simon','看燈亮的順序，跟著按','四個色塊會依序亮起，照順序按回去。每過一關順序就多一個，按錯結束。')
+gameBox().innerHTML=gameHead('順序記憶 Simon','看燈亮的順序，跟著按',endlessOn()?'無限模式：四個色塊會依序亮起，照順序按回去。順序越來越長，燈亮也越來越快，按錯結束。':'四個色塊會依序亮起，照順序按回去。每過一關順序就多一個，按錯結束。')
 +'<div class="g-grid c2" style="max-width:320px">'+SIMON_COLORS.map(function(c,i){return '<button class="simon-pad" id="simon'+i+'" style="background:'+c+'" onclick="simonTap('+i+')" aria-label="色塊 '+(i+1)+'"></button>';}).join('')+'</div>'
 +'<p class="g-info" id="simonInfo">按下開始，看好順序。</p>'
 +'<div class="g-btns"><button class="btn" id="simonStart" onclick="simonStart()">開始</button></div><div id="simonResult"></div>';
@@ -6774,19 +7241,20 @@ function simonNext(){
 const s=simonState;s.level++;s.input=0;s.accepting=false;
 s.seq.push(Math.floor(Math.random()*4));
 document.getElementById('simonInfo').textContent='第 '+s.level+' 關，看好順序…';
+const step=endlessOn()?Math.max(280,650-s.level*35):650;
 s.seq.forEach(function(pad,i){
-gameLater(function(){simonFlash(pad);},600+i*650);
+gameLater(function(){simonFlash(pad);},600+i*step);
 });
 gameLater(function(){
 if(simonState!==s||!s.playing)return;
 s.accepting=true;
 document.getElementById('simonInfo').textContent='換你了，照順序按 '+s.seq.length+' 個。';
-},600+s.seq.length*650);
+},600+s.seq.length*step);
 }
 function simonFlash(i){
 const el=document.getElementById('simon'+i);if(!el)return;
 el.classList.add('lit');
-gameLater(function(){el.classList.remove('lit');},380);
+gameLater(function(){el.classList.remove('lit');},endlessOn()?Math.max(150,380-(simonState?simonState.level:0)*20):380);
 }
 function simonTap(i){
 const s=simonState;if(!s||!s.playing||!s.accepting)return;
@@ -6800,6 +7268,7 @@ document.getElementById('simonStart').disabled=false;
 document.getElementById('simonStart').textContent='再玩一次';
 document.getElementById('simonResult').innerHTML=gameResultBox('通過 '+passed+' 關','稱號：'+title)
 +gameShareBtns('順序記憶 Simon 我通過了 '+passed+' 關，稱號「'+title+'」。你能記住多長的順序？');
+reportScore(passed);
 return;
 }
 s.input++;
@@ -6814,9 +7283,9 @@ let oddState=null;
 const ODD_PAIRS=[['●','○'],['■','□'],['▲','△'],['★','☆'],['♥','♡'],['◆','◇'],['✚','✖'],['☀','☁'],['☾','☀'],['♠','♣'],['♦','♥'],['⬟','⬠'],['◐','◑'],['⬢','⬣'],['✿','❀'],['☂','☔']];
 function renderOdd(){
 stopGames();const level=lvCur('oddone');
-oddState={score:0,total:0,left:[30,30,28,26,24][level-1],time:[30,30,28,26,24][level-1],target:[8,11,14,17,20][level-1],level:level,playing:false,answer:-1};
-gameBox().innerHTML=gameHead('找不同大挑戰','找出那個不一樣的','格子裡有一個圖案跟其他人不一樣，點它。答錯扣 1 秒，格子會越來越多。5 個關卡，目標越來越高、時間越來越短。')
-+lvBar('oddone',level,oddState.time+' 秒內找對 '+oddState.target+' 次')
+oddState={score:0,total:0,left:endlessOn()?20:[30,30,28,26,24][level-1],time:endlessOn()?20:[30,30,28,26,24][level-1],target:endlessOn()?Infinity:[8,11,14,17,20][level-1],level:level,playing:false,answer:-1};
+gameBox().innerHTML=gameHead('找不同大挑戰','找出那個不一樣的',endlessOn()?'無限模式：格子裡有一個圖案跟其他人不一樣，點它。找對加時間、找錯扣 2 秒，格子越來越多，時間流失越來越快。':'格子裡有一個圖案跟其他人不一樣，點它。答錯扣 1 秒，格子會越來越多。5 個關卡，目標越來越高、時間越來越短。')
++lvBar('oddone',level,endlessOn()?'找對加時間，撐到時間歸零':oddState.time+' 秒內找對 '+oddState.target+' 次')
 +'<p class="g-info" id="oddInfo">按下開始後計時 '+oddState.time+' 秒。</p><div class="g-grid c4" id="oddGrid"></div>'
 +'<div class="g-btns"><button class="btn" id="oddStart" onclick="oddStart()">開始</button></div><div id="oddResult"></div>';
 }
@@ -6825,24 +7294,25 @@ const s=oddState;if(s.playing)return;
 s.playing=true;s.score=0;s.total=0;s.left=s.time;
 document.getElementById('oddStart').disabled=true;
 oddNext();oddInfo();
-gameEvery(function(){s.left--;oddInfo();if(s.left<=0)oddEnd();},1000);
+if(endlessOn())gameEvery(function(){s.left-=0.25*(1+s.score*0.02);oddInfo();if(s.left<=0)oddEnd();},250);
+else gameEvery(function(){s.left--;oddInfo();if(s.left<=0)oddEnd();},1000);
 }
-function oddInfo(){const el=document.getElementById('oddInfo');if(el&&oddState)el.textContent='剩 '+oddState.left+' 秒 · 找對 '+oddState.score+' / '+oddState.target+' 次（共點 '+oddState.total+' 次）';}
+function oddInfo(){const el=document.getElementById('oddInfo');if(el&&oddState)el.textContent='剩 '+Math.max(0,Math.ceil(oddState.left))+' 秒 · 找對 '+oddState.score+(endlessOn()?' 次':' / '+oddState.target+' 次')+'（共點 '+oddState.total+' 次）';}
 function oddNext(){
 const s=oddState;
-const size=s.score>=10?25:s.score>=5?16:9;
-const cols=size===25?5:size===16?4:3;
+const size=endlessOn()?(s.score>=22?36:s.score>=12?25:s.score>=5?16:9):(s.score>=10?25:s.score>=5?16:9);
+const cols=size===36?6:size===25?5:size===16?4:3;
 const pair=ODD_PAIRS[Math.floor(Math.random()*ODD_PAIRS.length)];
 s.answer=Math.floor(Math.random()*size);
 const grid=document.getElementById('oddGrid');
-grid.className='g-grid '+(cols===5?'c5':cols===4?'c4':'c3');
+grid.className='g-grid '+(cols===6?'c6':cols===5?'c5':cols===4?'c4':'c3');
 grid.innerHTML=Array.from({length:size},function(_,i){
-return '<button class="g-cell" style="font-size:'+(cols===5?20:26)+'px" onclick="oddPick('+i+')" aria-label="格子 '+(i+1)+'">'+(i===s.answer?pair[1]:pair[0])+'</button>';
+return '<button class="g-cell" style="font-size:'+(cols===6?17:cols===5?20:26)+'px" onclick="oddPick('+i+')" aria-label="格子 '+(i+1)+'">'+(i===s.answer?pair[1]:pair[0])+'</button>';
 }).join('');
 }
 function oddPick(i){
 const s=oddState;if(!s||!s.playing)return;
-s.total++;if(i===s.answer)s.score++;else s.left=Math.max(0,s.left-1);
+s.total++;if(i===s.answer){s.score++;if(endlessOn())s.left=Math.min(25,s.left+1);}else s.left=Math.max(0,s.left-(endlessOn()?2:1));
 if(s.left<=0){oddEnd();return;}
 oddInfo();oddNext();
 }
@@ -6850,18 +7320,18 @@ function oddEnd(){
 const s=oddState;s.playing=false;stopGames();
 document.getElementById('oddGrid').innerHTML='';
 const title=s.score>=18?'鷹眼本眼':s.score>=12?'眼力驚人':s.score>=7?'普通人的眼睛':'眼鏡該換了';
-const passed=s.score>=s.target;
-lvEnd('oddResult','oddone',s.level,passed,(passed?'第 '+s.level+' 關過關！':'第 '+s.level+' 關沒過')+' 找對 '+s.score+' / '+s.target+' 次','稱號：'+title+' · 共點 '+s.total+' 次',
-'找不同大挑戰第 '+s.level+' 關我找對 '+s.score+' 次，稱號「'+title+'」。你的眼力有多好？');
+const passed=!endlessOn()&&s.score>=s.target;
+lvEnd('oddResult','oddone',s.level,passed,endlessOn()?('無限模式找對 '+s.score+' 次'):((passed?'第 '+s.level+' 關過關！':'第 '+s.level+' 關沒過')+' 找對 '+s.score+' / '+s.target+' 次'),'稱號：'+title+' · 共點 '+s.total+' 次',
+endlessOn()?('找不同大挑戰無限模式我找對 '+s.score+' 次，稱號「'+title+'」。你的眼力有多好？'):('找不同大挑戰第 '+s.level+' 關我找對 '+s.score+' 次，稱號「'+title+'」。你的眼力有多好？'),s.score);
 }
 /* 接住掉落物 */
 let catchState=null;
 const CATCH_ITEMS=['🍎','🍌','🍇','🍓','🍩','🧀','🍔','🍦','🍕','🥐','🍰','🥑'];
 function renderCatch(){
-stopGames();const level=lvCur('catch');
-catchState={score:0,miss:0,x:50,items:[],playing:false,tick:0,level:level,target:[12,18,25,33,42][level-1],done:false};
-gameBox().innerHTML=gameHead('接住掉落物','接住食物，別讓它落地','用左右按鈕（或點畫面左右半邊）移動籃子，接住掉下來的食物。漏接 3 次失敗，接滿目標就過關。5 個關卡，掉落越來越快。')
-+lvBar('catch',level,'接住 '+catchState.target+' 個食物（漏接 3 次失敗）')
+stopGames();const level=endlessOn()?3:lvCur('catch');
+catchState={score:0,miss:0,x:50,items:[],playing:false,tick:0,level:level,target:endlessOn()?Infinity:[12,18,25,33,42][level-1],done:false};
+gameBox().innerHTML=gameHead('接住掉落物','接住食物，別讓它落地',endlessOn()?'無限模式：用左右按鈕（或點畫面左右半邊）移動籃子。食物掉得越來越快、越來越密，漏接 3 次結束，沒有目標上限。':'用左右按鈕（或點畫面左右半邊）移動籃子，接住掉下來的食物。漏接 3 次失敗，接滿目標就過關。5 個關卡，掉落越來越快。')
++lvBar('catch',level,endlessOn()?'接越多越好（漏接 3 次結束）':'接住 '+catchState.target+' 個食物（漏接 3 次失敗）')
 +'<p class="g-info" id="catchInfo">分數 0 · 漏接 0 / 3</p>'
 +'<div class="catch-area" id="catchArea" onclick="catchTap(event)"><div class="catch-basket" id="catchBasket" style="left:50%">🧺</div></div>'
 +'<div class="g-btns"><button class="btn ghost" onclick="catchMove(-14)">◀ 左移</button><button class="btn" id="catchStart" onclick="catchStart()">開始</button><button class="btn ghost" onclick="catchMove(14)">右移 ▶</button></div>'
@@ -6890,13 +7360,13 @@ function catchTick(){
 const s=catchState,area=document.getElementById('catchArea');
 if(!s||!s.playing||!area)return;
 s.tick++;
-const spawnEvery=Math.max(12,23-s.level-Math.floor(s.score/5));
+const spawnEvery=Math.max(endlessOn()?9:12,23-s.level-Math.floor(s.score/5));
 if(s.tick%spawnEvery===0){
 const el=document.createElement('div');el.className='catch-item';
 el.textContent=CATCH_ITEMS[Math.floor(Math.random()*CATCH_ITEMS.length)];
 const x=8+Math.random()*84;el.style.left=x+'%';el.style.top='-36px';
 area.appendChild(el);
-s.items.push({el:el,x:x,y:-36,speed:Math.min(6.4,2.4+0.18*s.level+Math.random()*1.6+s.score*0.06)});
+s.items.push({el:el,x:x,y:-36,speed:Math.min(endlessOn()?8.2:6.4,2.4+0.18*s.level+Math.random()*1.6+s.score*0.06)});
 }
 const H=area.clientHeight;
 s.items=s.items.filter(function(it){
@@ -6919,16 +7389,16 @@ s.items.forEach(function(it){it.el.remove();});s.items=[];
 document.getElementById('catchStart').disabled=false;
 document.getElementById('catchStart').textContent='再玩一次';
 const title=s.score>=25?'接物大師，籃子成精':s.score>=15?'身手矯健':s.score>=8?'普通人的反應':'食物表示很失望';
-lvEnd('catchResult','catch',s.level,passed,(passed?'第 '+s.level+' 關過關！':'漏接太多次')+' 接住 '+s.score+' 個食物','稱號：'+title,
-'接住掉落物第 '+s.level+' 關我接住了 '+s.score+' 個，稱號「'+title+'」。你能接住幾個？');
+lvEnd('catchResult','catch',s.level,passed,endlessOn()?('無限模式接住 '+s.score+' 個食物'):((passed?'第 '+s.level+' 關過關！':'漏接太多次')+' 接住 '+s.score+' 個食物'),'稱號：'+title,
+endlessOn()?('接住掉落物無限模式我接住了 '+s.score+' 個，稱號「'+title+'」。你能接住幾個？'):('接住掉落物第 '+s.level+' 關我接住了 '+s.score+' 個，稱號「'+title+'」。你能接住幾個？'),s.score);
 }
 /* 躲避障礙 */
 let dodgeState=null;
 function renderDodge(){
-stopGames();const level=lvCur('dodge');
-dodgeState={score:0,lane:1,obs:[],playing:false,tick:0,level:level,target:[40,65,95,130,170][level-1],done:false};
-gameBox().innerHTML=gameHead('躲避障礙大作戰','閃開掉下來的東西','用左右按鈕（或點畫面左右半邊）在三條跑道間移動，躲開障礙物。被砸到就失敗，活到目標分數就過關。5 個關卡，障礙越來越密。')
-+lvBar('dodge',level,'活到 '+dodgeState.target+' 分')
+stopGames();const level=endlessOn()?3:lvCur('dodge');
+dodgeState={score:0,lane:1,obs:[],playing:false,tick:0,level:level,target:endlessOn()?Infinity:[40,65,95,130,170][level-1],done:false};
+gameBox().innerHTML=gameHead('躲避障礙大作戰','閃開掉下來的東西',endlessOn()?'無限模式：用左右按鈕（或點畫面左右半邊）在三條跑道間移動。障礙越來越快、越來越密，被砸到結束，活越久分數越高。':'用左右按鈕（或點畫面左右半邊）在三條跑道間移動，躲開障礙物。被砸到就失敗，活到目標分數就過關。5 個關卡，障礙越來越密。')
++lvBar('dodge',level,endlessOn()?'活越久分數越高':'活到 '+dodgeState.target+' 分')
 +'<p class="g-info" id="dodgeInfo">分數 0</p>'
 +'<div class="dodge-area" id="dodgeArea" onclick="dodgeTap(event)"><div class="dodge-me" id="dodgeMe" style="left:50%">🏃</div></div>'
 +'<div class="g-btns"><button class="btn ghost" onclick="dodgeMove(-1)">◀ 左移</button><button class="btn" id="dodgeStart" onclick="dodgeStart()">開始</button><button class="btn ghost" onclick="dodgeMove(1)">右移 ▶</button></div>'
@@ -6955,9 +7425,9 @@ function dodgeTick(){
 const s=dodgeState,area=document.getElementById('dodgeArea');
 if(!s||!s.playing||!area)return;
 s.tick++;s.score=Math.floor(s.tick/6);
-const info=document.getElementById('dodgeInfo');if(info)info.textContent='分數 '+s.score+' / '+s.target;
+const info=document.getElementById('dodgeInfo');if(info)info.textContent='分數 '+s.score+(endlessOn()?'':' / '+s.target);
 if(s.score>=s.target){dodgeEnd(true);return;}
-const spawnEvery=Math.max(12,25-s.level-Math.floor(s.score/30));
+const spawnEvery=Math.max(endlessOn()?9:12,25-s.level-Math.floor(s.score/30));
 if(s.tick%spawnEvery===0){
 let lane=Math.floor(Math.random()*3);
 /* 防三條跑道同時被封死：上方已有兩路障礙時，新障礙跟在其中一路後面 */
@@ -6968,7 +7438,7 @@ const el=document.createElement('div');el.className='dodge-obs';
 el.textContent=['🧱','🪨','📦','💣'][Math.floor(Math.random()*4)];
 el.style.left=(18+lane*32)+'%';el.style.top='-40px';
 area.appendChild(el);
-s.obs.push({el:el,lane:lane,y:-40,speed:Math.min(5.6,3+0.15*s.level+s.score*0.014)});
+s.obs.push({el:el,lane:lane,y:-40,speed:Math.min(endlessOn()?7.6:5.6,3+0.15*s.level+s.score*0.014)});
 }
 const H=area.clientHeight;
 for(let i=s.obs.length-1;i>=0;i--){
@@ -6983,8 +7453,8 @@ s.obs.forEach(function(o){o.el.remove();});s.obs=[];
 document.getElementById('dodgeStart').disabled=false;
 document.getElementById('dodgeStart').textContent='再玩一次';
 const title=s.score>=120?'閃避大師，身輕如燕':s.score>=70?'身手不錯':s.score>=35?'普通人的反應':'障礙物表示很滿意';
-lvEnd('dodgeResult','dodge',s.level,passed,(passed?'第 '+s.level+' 關過關！':'被砸到了')+' 存活得分 '+s.score,'稱號：'+title,
-'躲避障礙大作戰第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能活多久？');
+lvEnd('dodgeResult','dodge',s.level,passed,endlessOn()?('無限模式存活得分 '+s.score):((passed?'第 '+s.level+' 關過關！':'被砸到了')+' 存活得分 '+s.score),'稱號：'+title,
+endlessOn()?('躲避障礙大作戰無限模式我得了 '+s.score+' 分，稱號「'+title+'」。你能活多久？'):('躲避障礙大作戰第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能活多久？'),s.score);
 }
 /* 打字速度 */
 let typingState=null;
@@ -7022,15 +7492,36 @@ const TYPING_TEXTS=[
 ];
 function renderTyping(){
 stopGames();
+const carry=endlessOn()?(endlessCarry||{round:1,total:0}):null;
+if(carry)endlessCarry=carry;
 const text=TYPING_TEXTS[Math.floor(Math.random()*TYPING_TEXTS.length)];
-typingState={text:text,startAt:0,done:false};
-gameBox().innerHTML=gameHead('打字速度挑戰','照著句子打出來','在下方輸入框照著打，打完自動結算速度與正確率。標點符號也要打喔。')
+typingState={text:text,startAt:0,done:false,round:carry?carry.round:1,total:carry?carry.total:0,deadline:carry?Math.max(18,48-carry.round*3):0};
+gameBox().innerHTML=gameHead('打字速度挑戰',endlessOn()?('無限模式第 '+typingState.round+' 句'):'照著句子打出來',endlessOn()?('在下方輸入框照著打，打完換下一句，每句時限越來越短（這句 '+typingState.deadline+' 秒，從打下第一個字開始算）。逾時結束，目前累計 '+typingState.total+' 分。'):'在下方輸入框照著打，打完自動結算速度與正確率。標點符號也要打喔。')
 +'<div class="box" style="margin-top:16px;font-size:18px;line-height:1.8" id="typingText">'+esc(text)+'</div>'
 +'<div style="margin-top:14px"><input type="text" id="typingInput" placeholder="在這裡開始打字…" aria-label="打字輸入" autocomplete="off"></div>'
 +'<p class="g-info" id="typingInfo">打下第一個字就開始計時。</p><div id="typingResult"></div>';
 const inp=document.getElementById('typingInput');
 inp.addEventListener('input',typingCheck);
 inp.focus();
+if(endlessOn()){
+const s=typingState;
+gameEvery(function(){
+if(typingState!==s||s.done||!s.startAt)return;
+const left=s.deadline-(Date.now()-s.startAt)/1000;
+const info=document.getElementById('typingInfo');
+if(left<=0){typingEndlessEnd();return;}
+if(info)info.textContent='第 '+s.round+' 句 · 剩 '+left.toFixed(1)+' 秒 · 累計 '+s.total+' 分';
+},200);
+}
+}
+function typingEndlessEnd(){
+const s=typingState;if(!s||s.done)return;
+s.done=true;stopGames();
+const title=s.total>=260?'鍵盤俠本俠':s.total>=170?'打字高手':s.total>=90?'普通人的手指':'一指神功傳人';
+document.getElementById('typingResult').innerHTML=gameResultBox('無限模式結束 · 累計 '+s.total+' 分','撐到第 '+s.round+' 句 · 稱號：'+title)
++'<div class="g-btns"><button class="btn" onclick="renderTyping()">再挑戰一次</button></div>'
++gameShareBtns('打字速度無限模式我累計 '+s.total+' 分，稱號「'+title+'」。你的手指有多快？');
+reportScore(s.total);
 }
 function typingCheck(){
 const s=typingState,inp=document.getElementById('typingInput'),info=document.getElementById('typingInfo');
@@ -7045,10 +7536,19 @@ s.done=true;
 const sec=Math.max(1,(Date.now()-s.startAt)/1000);
 const acc=Math.round(correct/s.text.length*100);
 const cpm=Math.round(s.text.length/sec*60);
+if(endlessOn()){
+s.total+=correct;
+endlessCarry={round:s.round+1,total:s.total};
+document.getElementById('typingResult').innerHTML=gameResultBox('第 '+s.round+' 句完成！+'+correct+' 分','正確率 '+acc+'% · 累計 '+s.total+' 分 · 下一句時限更短')
++'<div class="g-btns"><button class="btn" onclick="renderTyping()">下一句</button></div>';
+return;
+}
 const title=cpm>=70&&acc>=95?'鍵盤俠本俠':cpm>=45?'打字高手':cpm>=28?'普通人的手指':'一指神功傳人';
-document.getElementById('typingResult').innerHTML=gameResultBox('每分鐘 '+cpm+' 字 · 正確率 '+acc+'%','用時 '+sec.toFixed(1)+' 秒 · 稱號：'+title)
+const points=Math.round(cpm*acc/100);
+document.getElementById('typingResult').innerHTML=gameResultBox('每分鐘 '+cpm+' 字 · 正確率 '+acc+'% · '+points+' 分','用時 '+sec.toFixed(1)+' 秒 · 稱號：'+title)
 +'<div class="g-btns"><button class="btn" onclick="renderTyping()">再玩一次</button></div>'
 +gameShareBtns('打字速度挑戰我每分鐘打 '+cpm+' 字、正確率 '+acc+'%，稱號「'+title+'」。你的手指有多快？');
+reportScore(points);
 }
 }
 /* 腦筋急轉彎 */
@@ -7167,35 +7667,55 @@ const RIDDLES=[
 '什麼東西冬天最受歡迎，夏天沒人理它？|暖暖包|冰淇淋|電風扇|泳衣|0'
 ];
 function renderRiddle(){
-riddleState={qs:shuffleArr(RIDDLES.slice()).slice(0,10).map(function(s){const p=s.split('|');const opts=shuffleArr(p.slice(1,5).map(function(o,i){return {t:o,ok:i===Number(p[5])};}));return {q:p[0],opts:opts};}),idx:0,score:0,done:false};
-gameBox().innerHTML=gameHead('腦筋急轉彎','想歪一點就對了','題庫 '+RIDDLES.length+' 題，每次抽 10 題四選一，選項順序會隨機。不要想太正經，答案通常很無厘頭。')
+const pool=endlessOn()?shuffleArr(RIDDLES.slice()):shuffleArr(RIDDLES.slice()).slice(0,10);
+riddleState={qs:pool.map(function(s){const p=s.split('|');const opts=shuffleArr(p.slice(1,5).map(function(o,i){return {t:o,ok:i===Number(p[5])};}));return {q:p[0],opts:opts};}),idx:0,score:0,done:false,lock:false,token:0};
+gameBox().innerHTML=gameHead('腦筋急轉彎','想歪一點就對了',endlessOn()?'無限模式：答錯或逾時就結束，每題時限越來越短。不要想太正經，答案通常很無厘頭。':('題庫 '+RIDDLES.length+' 題，每次抽 10 題四選一，選項順序會隨機。不要想太正經，答案通常很無厘頭。'))
 +'<div id="riddleBox"></div>';
 riddleShow();
 }
+function riddleEnd(){
+const s=riddleState,box=document.getElementById('riddleBox');
+s.done=true;s.token=(s.token||0)+1;stopGames();
+const title=endlessOn()?(s.score>=25?'腦筋急轉彎之王':s.score>=15?'反應很快':s.score>=8?'普通人的腦迴路':'太正經了，放輕鬆想'):(s.score>=9?'腦筋急轉彎之王':s.score>=7?'反應很快':s.score>=4?'普通人的腦迴路':'太正經了，放輕鬆想');
+box.innerHTML=gameResultBox(endlessOn()?('無限模式連續答對 '+s.score+' 題'):('答對 '+s.score+' / 10 題'),'稱號：'+title)
++'<div class="g-btns"><button class="btn" onclick="renderRiddle()">再玩一次</button></div>'
++gameShareBtns(endlessOn()?('腦筋急轉彎無限模式我連續答對 '+s.score+' 題，稱號「'+title+'」。來挑戰你的腦迴路'):('腦筋急轉彎我答對 '+s.score+' / 10 題，稱號「'+title+'」。來挑戰你的腦迴路'));
+reportScore(s.score);
+}
 function riddleShow(){
 const s=riddleState,box=document.getElementById('riddleBox');
-if(s.idx>=s.qs.length){
-s.done=true;
-const title=s.score>=9?'腦筋急轉彎之王':s.score>=7?'反應很快':s.score>=4?'普通人的腦迴路':'太正經了，放輕鬆想';
-box.innerHTML=gameResultBox('答對 '+s.score+' / 10 題','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderRiddle()">再玩一次</button></div>'
-+gameShareBtns('腦筋急轉彎我答對 '+s.score+' / 10 題，稱號「'+title+'」。來挑戰你的腦迴路');
-return;
-}
+if(endlessOn()&&s.idx>=s.qs.length){s.qs=shuffleArr(s.qs);s.idx=0;}
+if(!endlessOn()&&s.idx>=s.qs.length){riddleEnd();return;}
 const q=s.qs[s.idx];
-box.innerHTML='<p class="g-info">第 '+(s.idx+1)+' / 10 題 · 目前答對 '+s.score+' 題</p>'
+box.innerHTML='<p class="g-info" id="riddleTop">'+(endlessOn()?('第 '+(s.idx+1)+' 題 · 連續答對 '+s.score+' 題'):('第 '+(s.idx+1)+' / 10 題 · 目前答對 '+s.score+' 題'))+'</p>'
 +'<div class="g-big" style="font-size:24px;text-align:center">'+esc(q.q)+'</div>'
 +'<div class="opts" style="max-width:420px;margin:16px auto 0">'+q.opts.map(function(o,i){
 return '<button class="opt" onclick="riddlePick('+i+')"><span class="k">'+'ABCD'[i]+'</span><span>'+esc(o.t)+'</span></button>';
 }).join('')+'</div><p class="g-info" id="riddleInfo"></p>';
+if(endlessOn()){
+const limit=Math.max(6,15-s.idx*0.4);
+s.deadline=Date.now()+limit*1000;
+const token=++s.token;
+const iv=setInterval(function(){
+if(riddleState!==s||s.token!==token||s.done||s.lock){clearInterval(iv);return;}
+const left=(s.deadline-Date.now())/1000;
+const top=document.getElementById('riddleTop');
+if(left<=0){clearInterval(iv);const info=document.getElementById('riddleInfo');riddleEnd();return;}
+if(top)top.textContent='第 '+(s.idx+1)+' 題 · 連續答對 '+s.score+' 題 · 剩 '+left.toFixed(1)+' 秒';
+},200);
+gameTimers.push(iv);
+}
 }
 function riddlePick(i){
 const s=riddleState;if(!s||s.done||s.lock)return;
-s.lock=true;
+s.lock=true;s.token=(s.token||0)+1;
 const q=s.qs[s.idx];
 const info=document.getElementById('riddleInfo');
 if(q.opts[i].ok){s.score++;if(info)info.textContent='答對了！';}
-else if(info)info.textContent='答錯了，正確答案是「'+q.opts.filter(function(o){return o.ok;})[0].t+'」。';
+else{
+if(info)info.textContent='答錯了，正確答案是「'+q.opts.filter(function(o){return o.ok;})[0].t+'」。';
+if(endlessOn()){gameLater(function(){riddleEnd();},1000);return;}
+}
 s.idx++;
 gameLater(function(){s.lock=false;riddleShow();},900);
 }
@@ -7234,6 +7754,7 @@ const title=win?'骰子之神眷顧你':tie?'勢均力敵，再來一場':'電�
 document.getElementById('diceResult').innerHTML=gameResultBox((win?'你贏了！':tie?'平手！':'電腦贏了')+' '+s.me+' 比 '+s.cpu,'稱號：'+title)
 +'<div class="g-btns"><button class="btn" onclick="renderDice()">再玩一次</button></div>'
 +gameShareBtns('擲骰子比大小我和電腦 '+s.me+' 比 '+s.cpu+'，稱號「'+title+'」。來拚手氣');
+reportScore(s.me);
 }
 /* 抽籤運勢 */
 const FORTUNES=[
@@ -7367,8 +7888,8 @@ document.getElementById('underBox').innerHTML=gameResultBox(caught?'抓到臥底
 /* 節奏點擊 */
 let rhythmState=null;
 function renderRhythm(){
-stopGames();rhythmState={playing:false,beats:[],taps:[],startAt:0,total:16,interval:600};
-gameBox().innerHTML=gameHead('節奏點擊','跟著節拍點下去','圓圈會跟著節拍亮起（每 0.6 秒一拍，共 16 拍）。在每一拍亮起的瞬間點大按鈕，越準分數越高。')
+stopGames();const carry=endlessOn()?(endlessCarry||{round:1,total:0}):null;if(carry)endlessCarry=carry;rhythmState={playing:false,beats:[],taps:[],startAt:0,total:16,interval:carry?Math.max(320,600-(carry.round-1)*40):600,round:carry?carry.round:1,totalScore:carry?carry.total:0};
+gameBox().innerHTML=gameHead('節奏點擊','跟著節拍點下去',endlessOn()?('無限模式第 '+rhythmState.round+' 輪：共 16 拍，每 '+(rhythmState.interval/1000).toFixed(2)+' 秒一拍。跟上至少 10 拍進下一輪（節拍更快），跟不上就結束。目前累計 '+rhythmState.totalScore+' 分。'):'圓圈會跟著節拍亮起（每 0.6 秒一拍，共 16 拍）。在每一拍亮起的瞬間點大按鈕，越準分數越高。')
 +'<div class="rhythm-dot" id="rhythmDot"></div>'
 +'<button class="g-pad" style="min-height:140px" id="rhythmPad" onclick="rhythmTap()">點我開始</button>'
 +'<p class="g-info" id="rhythmInfo">先看兩拍找感覺，再開始跟著點。</p><div id="rhythmResult"></div>';
@@ -7411,18 +7932,27 @@ else if(best<=180){score+=60;hit++;}
 else if(best<=300){score+=30;}
 });
 const max=s.total*100;
-const title=score>=max*0.85?'節拍器本人':score>=max*0.6?'節奏感很好':score>=max*0.35?'普通人的節奏':'你的節拍在另一個時空';
 document.getElementById('rhythmPad').textContent='結束！'+score+' 分';
-document.getElementById('rhythmResult').innerHTML=gameResultBox(score+' / '+max+' 分 · 跟上 '+hit+' 拍','稱號：'+title)
+if(endlessOn()&&hit>=10){
+s.totalScore+=score;
+endlessCarry={round:s.round+1,total:s.totalScore};
+document.getElementById('rhythmResult').innerHTML=gameResultBox('第 '+s.round+' 輪 '+score+' 分 · 跟上 '+hit+' 拍','累計 '+s.totalScore+' 分 · 下一輪節拍更快')
++'<div class="g-btns"><button class="btn" onclick="renderRhythm()">下一輪</button></div>';
+return;
+}
+const finalScore=endlessOn()?s.totalScore+score:score;
+const title=endlessOn()?(finalScore>=3200?'節拍器本人':finalScore>=2000?'節奏感很好':finalScore>=1000?'普通人的節奏':'你的節拍在另一個時空'):(score>=max*0.85?'節拍器本人':score>=max*0.6?'節奏感很好':score>=max*0.35?'普通人的節奏':'你的節拍在另一個時空');
+document.getElementById('rhythmResult').innerHTML=gameResultBox(endlessOn()?('無限模式累計 '+finalScore+' 分 · 本輪跟上 '+hit+' 拍'):(score+' / '+max+' 分 · 跟上 '+hit+' 拍'),'稱號：'+title)
 +'<div class="g-btns"><button class="btn" onclick="renderRhythm()">再玩一次</button></div>'
-+gameShareBtns('節奏點擊我得了 '+score+' 分，稱號「'+title+'」。你的節奏感有多準？');
++gameShareBtns(endlessOn()?('節奏點擊無限模式我累計 '+finalScore+' 分，稱號「'+title+'」。你的節奏感有多準？'):('節奏點擊我得了 '+score+' 分，稱號「'+title+'」。你的節奏感有多準？'));
+reportScore(finalScore);
 }
 
 /* 反應力 */
 let reactState=null;
 function renderReaction(){
 reactState={round:0,results:[],phase:'idle',since:0};
-gameBox().innerHTML=gameHead('反應力測驗','等變綠，立刻點下去','畫面變綠的瞬間點下去，測你的反應速度。共 3 回合取平均，太早點會被抓包。')
+gameBox().innerHTML=gameHead('反應力測驗','等變綠，立刻點下去',endlessOn()?'無限模式：一回合接一回合，變綠後必須在時限內點到，時限越來越短。太早點或太慢都結束，拚撐過的回合數。':'畫面變綠的瞬間點下去，測你的反應速度。共 3 回合取平均，太早點會被抓包。')
 +'<button id="reactPad" class="react-pad" onclick="reactTap()">點我開始第 1 回合</button><p class="muted-p" id="reactInfo" style="margin-top:12px;text-align:center"></p>';
 }
 function reactTap(){
@@ -7431,19 +7961,51 @@ if(!s||!pad)return;
 if(s.phase==='idle'){
 s.phase='wait';pad.className='react-pad wait';pad.textContent='等它變綠…不要偷跑';
 const delay=1500+Math.random()*2500;
-s.timer=gameLater(function(){if(reactState!==s)return;s.phase='go';s.since=performance.now();pad.className='react-pad go';pad.textContent='點！';},delay);
+s.timer=gameLater(function(){
+if(reactState!==s)return;
+s.phase='go';s.since=performance.now();pad.className='react-pad go';pad.textContent='點！';
+if(endlessOn()){
+const limit=Math.max(280,680-s.round*30);
+s.deadlineTimer=gameLater(function(){
+if(reactState!==s||s.phase!=='go')return;
+s.phase='done';
+const survived=s.round;
+const title=survived>=12?'閃電俠本俠':survived>=8?'反應靈敏的正常人':survived>=4?'佛系反應，穩如泰山':'樹懶認證，慢慢來就好';
+pad.className='react-pad done';pad.textContent='太慢了！撐過 '+survived+' 回合';
+info.innerHTML='無限模式結束 · 稱號：<b>'+esc(title)+'</b>';
+gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="renderReaction()">再挑戰一次</button></div>'+gameShareBtns('反應力無限模式我撐過 '+survived+' 回合，稱號「'+title+'」。來測測你的反應速度'));
+reportScore(survived);
+},limit);
+}
+},delay);
 }else if(s.phase==='wait'){
-clearTimeout(s.timer);s.phase='idle';pad.className='react-pad';pad.textContent='太早了！點我重來這一回合';info.textContent='偷跑被抓到，這回合不算。';
+clearTimeout(s.timer);
+if(endlessOn()){
+s.phase='done';
+const survived=s.round;
+const title=survived>=12?'閃電俠本俠':survived>=8?'反應靈敏的正常人':survived>=4?'佛系反應，穩如泰山':'樹懶認證，慢慢來就好';
+pad.className='react-pad done';pad.textContent='偷跑被抓！撐過 '+survived+' 回合';
+info.innerHTML='無限模式結束 · 稱號：<b>'+esc(title)+'</b>';
+gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="renderReaction()">再挑戰一次</button></div>'+gameShareBtns('反應力無限模式我撐過 '+survived+' 回合，稱號「'+title+'」。來測測你的反應速度'));
+reportScore(survived);
+return;
+}
+s.phase='idle';pad.className='react-pad';pad.textContent='太早了！點我重來這一回合';info.textContent='偷跑被抓到，這回合不算。';
 }else if(s.phase==='go'){
+if(s.deadlineTimer)clearTimeout(s.deadlineTimer);
 const ms=Math.round(performance.now()-s.since);
 s.results.push(ms);s.round++;s.phase='idle';
-if(s.round>=3){
+if(endlessOn()){
+pad.className='react-pad';pad.textContent='第 '+s.round+' 回合 '+ms+' 毫秒，點我開始下一回合（時限 '+Math.max(280,680-s.round*30)+' 毫秒）';
+info.textContent='已撐過 '+s.round+' 回合 · 成績：'+s.results.join('、')+' 毫秒';
+}else if(s.round>=3){
 const avg=Math.round(s.results.reduce(function(a,b){return a+b;},0)/s.results.length);
 const best=Math.min.apply(null,s.results);
 const title=avg<220?'閃電俠本俠':avg<300?'反應靈敏的正常人':avg<420?'佛系反應，穩如泰山':'樹懶認證，慢慢來就好';
 pad.className='react-pad done';pad.textContent='平均 '+avg+' 毫秒';
 info.innerHTML='三回合：'+s.results.join('、')+' 毫秒 · 最快 '+best+' 毫秒<br>稱號：<b>'+esc(title)+'</b>';
 gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="renderReaction()">再玩一次</button></div>'+gameShareBtns('我的反應力平均 '+avg+' 毫秒，稱號「'+title+'」。來測測你的反應速度'));
+reportScore(Math.max(0,600-avg));
 s.phase='done';
 }else{
 pad.className='react-pad';pad.textContent='第 '+s.round+' 回合 '+ms+' 毫秒，點我開始下一回合';
@@ -7528,24 +8090,25 @@ el.innerHTML='<div class="box" style="text-align:center"><p class="muted-p">轉�
 let whackState=null;
 function moleSVG(){return '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="40" rx="20" ry="18" fill="#8a6a4f"/><circle cx="25" cy="34" r="3.2" fill="#23231f"/><circle cx="39" cy="34" r="3.2" fill="#23231f"/><ellipse cx="32" cy="43" rx="6" ry="4.5" fill="#e8c9a8"/><circle cx="32" cy="41" r="2.2" fill="#c96f6f"/><path d="M14 26c2-6 8-9 12-7M50 26c-2-6-8-9-12-7" stroke="#8a6a4f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';}
 function renderWhack(){
-whackState={score:0,time:30,playing:false,active:-1};
-gameBox().innerHTML=gameHead('打地鼠無厘頭版','地鼠冒頭，立刻敲下去','30 秒內敲到越多隻分數越高。地鼠會越冒越快，敲空不扣分，但會被地鼠笑。')
+whackState={score:0,time:endlessOn()?20:30,playing:false,active:-1,elapsed:0};
+gameBox().innerHTML=gameHead('打地鼠無厘頭版','地鼠冒頭，立刻敲下去',endlessOn()?'無限模式：敲中加時間、敲空扣 1 秒，地鼠冒頭越來越快，時間流失也越來越快，撐到歸零為止。':'30 秒內敲到越多隻分數越高。地鼠會越冒越快，敲空不扣分，但會被地鼠笑。')
 +'<p class="muted-p" id="whackInfo" style="text-align:center">分數 0 · 剩餘 30 秒</p>'
 +'<div class="whack-grid">'+Array.from({length:9},function(_,i){return '<button class="whack-hole" id="hole'+i+'" onclick="whackHit('+i+')" aria-label="洞 '+(i+1)+'"><span class="mole">'+moleSVG()+'</span></button>';}).join('')+'</div>'
 +'<div style="text-align:center;margin-top:16px"><button class="btn" id="btnWhackStart" onclick="whackStart()">開始打地鼠</button></div><div id="whackResult"></div>';
 }
 function whackStart(){
 stopGames();
-const s=whackState;s.score=0;s.time=30;s.playing=true;s.active=-1;
+const s=whackState;s.score=0;s.time=endlessOn()?20:30;s.elapsed=0;s.playing=true;s.active=-1;
 document.getElementById('whackResult').innerHTML='';
 document.getElementById('btnWhackStart').disabled=true;
 whackInfo();whackSpawn();
-gameEvery(function(){
+if(endlessOn())gameEvery(function(){s.elapsed+=0.25;s.time-=0.25*(1+s.elapsed*0.02);whackInfo();if(s.time<=0)whackEnd();},250);
+else gameEvery(function(){
 s.time--;whackInfo();
 if(s.time<=0)whackEnd();
 },1000);
 }
-function whackInfo(){const el=document.getElementById('whackInfo');if(el&&whackState)el.textContent='分數 '+whackState.score+' · 剩餘 '+whackState.time+' 秒';}
+function whackInfo(){const el=document.getElementById('whackInfo');if(el&&whackState)el.textContent='分數 '+whackState.score+' · 剩餘 '+Math.max(0,Math.ceil(whackState.time))+' 秒';}
 function whackSpawn(){
 const s=whackState;if(!s||!s.playing)return;
 const token=(s.spawnToken=(s.spawnToken||0)+1);
@@ -7554,17 +8117,20 @@ let next=Math.floor(Math.random()*9);
 if(next===s.active)next=(next+1+Math.floor(Math.random()*8))%9;
 s.active=next;
 const hole=document.getElementById('hole'+s.active);if(hole)hole.classList.add('up');
-const speed=Math.max(420,850-(30-s.time)*14);
+const speed=endlessOn()?Math.max(300,850-s.score*18):Math.max(420,850-(30-s.time)*14);
 gameLater(function(){if(whackState===s&&s.spawnToken===token)whackSpawn();},speed);
 }
 function whackHit(i){
 const s=whackState;if(!s||!s.playing)return;
 if(i===s.active){
-s.score++;
+s.score++;if(endlessOn())s.time=Math.min(25,s.time+0.7);
 const hole=document.getElementById('hole'+i);if(hole)hole.classList.remove('up');
 whackInfo();
 const token=(s.spawnToken=(s.spawnToken||0)+1);
 gameLater(function(){if(whackState===s&&s.spawnToken===token&&s.playing)whackSpawn();},170);
+}else if(endlessOn()){
+s.time=Math.max(0,s.time-1);whackInfo();
+if(s.time<=0)whackEnd();
 }
 }
 function whackEnd(){
@@ -7573,18 +8139,39 @@ document.querySelectorAll('.whack-hole').forEach(function(h){h.classList.remove(
 const btn=document.getElementById('btnWhackStart');if(btn){btn.disabled=false;btn.textContent='再打一次';}
 const title=s.score>=28?'地鼠剋星，農夫之光':s.score>=20?'敲擊高手':s.score>=12?'普通農夫':s.score>=5?'地鼠的朋友':'地鼠感謝你的手下留情';
 document.getElementById('whackResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:26px;font-weight:700;margin:4px 0">'+s.score+' 分</p><p class="muted-p">稱號：'+esc(title)+'</p></div>'+gameShareBtns('打地鼠無厘頭版我拿了 '+s.score+' 分，稱號「'+title+'」。來挑戰看看');
+reportScore(s.score);
 }
 /* 記憶翻牌 */
 let memState=null;
 const MEM_SYMBOLS=['●','▲','■','★','♥','♦','♣','♠'];
 function renderMemory(){
 stopGames();
-const memSyms=shuffleArr(MEM_SYMBOLS.slice()).slice(0,8);const cards=shuffleArr(memSyms.concat(memSyms));
-memState={cards:cards,open:[],matched:0,moves:0,lock:false,startAt:Date.now(),done:false};
-gameBox().innerHTML=gameHead('記憶翻牌','翻出所有成對的圖案','點卡片翻開，兩張一樣就配對成功。用越少步數完成越厲害。')
-+'<p class="muted-p" id="memInfo" style="text-align:center">步數 0 · 已配對 0 / 8</p>'
+const carry=endlessOn()?(endlessCarry||{round:1,total:0}):null;
+if(carry)endlessCarry=carry;
+const pairs=carry?Math.min(12,5+carry.round):8;
+const memSyms=shuffleArr(MEM_SYMBOLS.slice()).slice(0,pairs);const cards=shuffleArr(memSyms.concat(memSyms));
+memState={cards:cards,open:[],matched:0,moves:0,lock:false,startAt:Date.now(),done:false,pairs:pairs,round:carry?carry.round:1,total:carry?carry.total:0,deadline:carry?Date.now()+Math.max(25,65-carry.round*5)*1000:0};
+gameBox().innerHTML=gameHead('記憶翻牌','翻出所有成對的圖案',endlessOn()?('無限模式第 '+memState.round+' 盤：'+pairs+' 對，時限 '+Math.max(25,65-memState.round*5)+' 秒。完成進下一盤（配對更多、時限更短），逾時結束。目前累計 '+memState.total+' 分。'):'點卡片翻開，兩張一樣就配對成功。用越少步數完成越厲害。')
++'<p class="muted-p" id="memInfo" style="text-align:center">步數 0 · 已配對 0 / '+pairs+'</p>'
 +'<div class="mem-grid">'+cards.map(function(c,i){return '<button class="mem-card" id="mem'+i+'" onclick="memFlip('+i+')" aria-label="卡片 '+(i+1)+'"><span>'+c+'</span></button>';}).join('')+'</div>'
 +'<div id="memResult"></div>';
+if(endlessOn()){
+const s=memState;
+gameEvery(function(){
+if(memState!==s||s.done)return;
+const left=(s.deadline-Date.now())/1000;
+const info=document.getElementById('memInfo');
+if(left<=0){memEndlessEnd();return;}
+if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / '+s.pairs+' · 剩 '+left.toFixed(1)+' 秒 · 累計 '+s.total+' 分';
+},200);
+}
+}
+function memEndlessEnd(){
+const s=memState;if(!s||s.done)return;
+s.done=true;stopGames();
+const title=s.total>=500?'記憶大師，過目不忘':s.total>=320?'腦力不錯':s.total>=160?'正常人類':'金魚記憶，七秒就忘';
+document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">無限模式結束 · 累計 '+s.total+' 分</p><p class="muted-p">撐到第 '+s.round+' 盤 · 稱號：'+esc(title)+'</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="renderMemory()">再挑戰一次</button></div>'+gameShareBtns('記憶翻牌無限模式我累計 '+s.total+' 分，稱號「'+title+'」。來挑戰你的記憶力');
+reportScore(s.total);
 }
 function memFlip(i){
 const s=memState;if(!s||s.lock||s.done)return;
@@ -7599,12 +8186,23 @@ if(s.cards[a]===s.cards[b]){
 document.getElementById('mem'+a).classList.add('matched');
 document.getElementById('mem'+b).classList.add('matched');
 s.matched++;
-if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / 8';
-if(s.matched>=8){
+if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / '+s.pairs;
+if(s.matched>=s.pairs){
 s.done=true;
 const sec=Math.round((Date.now()-s.startAt)/1000);
+if(endlessOn()){
+const bonus=Math.max(0,Math.round((s.deadline-Date.now())/1000));
+const gained=s.pairs*10+bonus;
+s.total+=gained;
+endlessCarry={round:s.round+1,total:s.total};
+stopGames();
+document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">第 '+s.round+' 盤完成！+'+gained+' 分</p><p class="muted-p">累計 '+s.total+' 分 · 下一盤配對更多、時限更短</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="renderMemory()">下一盤</button></div>';
+}else{
 const title=s.moves<=12?'記憶大師，過目不忘':s.moves<=18?'腦力不錯':s.moves<=26?'正常人類':'金魚記憶，七秒就忘';
-document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">完成！'+s.moves+' 步 · '+sec+' 秒</p><p class="muted-p">稱號：'+esc(title)+'</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="renderMemory()">再玩一次</button></div>'+gameShareBtns('記憶翻牌我用了 '+s.moves+' 步、'+sec+' 秒完成，稱號「'+title+'」。來挑戰你的記憶力');
+const points=Math.max(0,320-s.moves*12-Math.floor(sec/2));
+document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">完成！'+s.moves+' 步 · '+sec+' 秒 · '+points+' 分</p><p class="muted-p">稱號：'+esc(title)+'</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="renderMemory()">再玩一次</button></div>'+gameShareBtns('記憶翻牌我用了 '+s.moves+' 步、'+sec+' 秒完成，稱號「'+title+'」。來挑戰你的記憶力');
+reportScore(points);
+}
 }
 }else{
 s.lock=true;
@@ -7613,7 +8211,7 @@ const ea=document.getElementById('mem'+a),eb=document.getElementById('mem'+b);
 if(ea)ea.classList.remove('open');if(eb)eb.classList.remove('open');
 s.lock=false;
 },750);
-if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / 8';
+if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / '+s.pairs;
 }
 }
 
@@ -7640,11 +8238,12 @@ const f=ctx.createBiquadFilter();f.type=high?'highpass':'bandpass';f.frequency.v
 const g=ctx.createGain();g.gain.setValueAtTime(vol||0.2,t);g.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.15));
 src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(t);
 }
-function gEnd(id,big,sub,share,replay){
+function gEnd(id,big,sub,share,replay,score){
 const el=document.getElementById(id);if(!el)return;
 el.innerHTML=gameResultBox(big,sub)
 +'<div class="g-btns"><button class="btn" onclick="'+replay+'">再玩一次</button></div>'
 +gameShareBtns(share);
+if(typeof score==='number'&&isFinite(score))reportScore(score,big);
 }
 function gDpad(fn,extra){
 return '<div class="g-dpad" role="group" aria-label="方向按鈕">'
@@ -7670,7 +8269,7 @@ function render2048(){
 stopGames();
 g2048State={board:Array(16).fill(0),score:0,moves:0,done:false,won:false};
 g2048Spawn();g2048Spawn();
-gameBox().innerHTML=gameHead('2048','合併數字，衝向 2048','用方向按鈕或在棋盤上滑動，讓相同數字相撞合併。棋盤塞滿又不能動就結束。')
+gameBox().innerHTML=gameHead('2048','合併數字，衝向 2048',endlessOn()?'無限模式：用方向按鈕或在棋盤上滑動合併數字。分數越高，新出現的 4 越多，棋盤越來越擠，塞滿不能動就結束。':'用方向按鈕或在棋盤上滑動，讓相同數字相撞合併。棋盤塞滿又不能動就結束。')
 +'<p class="g-info" id="g2048Info"></p><div class="g-grid c4 g-board" id="g2048Board" style="max-width:380px"></div>'
 +gDpad('g2048Move')
 +'<div class="g-btns"><button class="btn ghost" onclick="g2048Finish()">結算分數</button></div><div id="g2048Result"></div>';
@@ -7680,7 +8279,7 @@ function g2048Spawn(){
 const s=g2048State,empty=[];
 s.board.forEach(function(v,i){if(!v)empty.push(i);});
 if(!empty.length)return;
-s.board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<0.9?2:4;
+s.board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<(endlessOn()?Math.max(0.5,0.9-Math.min(0.4,s.score/25000)):0.9)?2:4;
 }
 function g2048Draw(){
 const s=g2048State,b=document.getElementById('g2048Board');if(!b)return;
@@ -7733,16 +8332,16 @@ const s=g2048State;if(!s||s.done)return;s.done=true;
 const best=Math.max.apply(null,s.board);
 const title=best>=2048?'2048 傳說本人':best>=1024?'數字合併大師':best>=512?'腦力不錯':best>=256?'普通人的棋盤':'棋盤塞滿了，再來一次';
 gEnd('g2048Result','分數 '+s.score+' · 最大數字 '+best,'稱號：'+title+' · 共 '+s.moves+' 步',
-'2048 我得了 '+s.score+' 分，最大數字 '+best+'，稱號「'+title+'」。你能合出 2048 嗎？','render2048()');
+'2048 我得了 '+s.score+' 分，最大數字 '+best+'，稱號「'+title+'」。你能合出 2048 嗎？','render2048()',s.score);
 }
 /* 貪吃蛇 */
 let snakeState=null;
 function renderSnake(){
-stopGames();const level=lvCur('snake');
-snakeState={snake:[{x:9,y:9},{x:8,y:9},{x:7,y:9}],dir:{x:1,y:0},next:{x:1,y:0},food:null,score:0,playing:false,done:false,speed:160-8*level,level:level,target:[50,90,140,200,270][level-1]};
+stopGames();const level=endlessOn()?3:lvCur('snake');
+snakeState={snake:[{x:9,y:9},{x:8,y:9},{x:7,y:9}],dir:{x:1,y:0},next:{x:1,y:0},food:null,score:0,playing:false,done:false,speed:160-8*level,level:level,target:endlessOn()?Infinity:[50,90,140,200,270][level-1]};
 snakeFood();
-gameBox().innerHTML=gameHead('貪吃蛇','吃越多，長越長，別咬到自己','用方向按鈕或在畫面上滑動控制蛇。撞牆或咬到自己就失敗，吃到目標分數就過關。5 個關卡，速度越來越快、目標越來越高。')
-+lvBar('snake',level,'吃到 '+snakeState.target+' 分')
+gameBox().innerHTML=gameHead('貪吃蛇','吃越多，長越長，別咬到自己',endlessOn()?'無限模式：用方向按鈕或在畫面上滑動控制蛇。吃越多蛇越長、速度越快，撞牆或咬到自己結束，沒有目標上限。':'用方向按鈕或在畫面上滑動控制蛇。撞牆或咬到自己就失敗，吃到目標分數就過關。5 個關卡，速度越來越快、目標越來越高。')
++lvBar('snake',level,endlessOn()?'吃越多分數越高':'吃到 '+snakeState.target+' 分')
 +'<p class="g-info" id="snakeInfo">分數 0 · 長度 3</p>'
 +'<canvas id="snakeCv" width="360" height="360" class="g-canvas" aria-label="貪吃蛇遊戲畫面"></canvas>'
 +gDpad('snakeDir')
@@ -7788,11 +8387,11 @@ snakeEnd(false);return;
 }
 s.snake.unshift(head);
 if(eating){
-s.score+=10;s.speed=Math.max(78-3*s.level,s.speed-3);snakeFood();
+s.score+=10;s.speed=endlessOn()?Math.max(45,136-s.score*0.35):Math.max(78-3*s.level,s.speed-3);snakeFood();
 if(s.score>=s.target){snakeDraw();snakeEnd(true);return;}
 }else s.snake.pop();
 const info=document.getElementById('snakeInfo');
-if(info)info.textContent='分數 '+s.score+' / '+s.target+' · 長度 '+s.snake.length;
+if(info)info.textContent='分數 '+s.score+(endlessOn()?'':' / '+s.target)+' · 長度 '+s.snake.length;
 snakeDraw();
 }
 function snakeDraw(){
@@ -7814,8 +8413,8 @@ const s=snakeState;if(s.done)return;s.playing=false;s.done=true;stopGames();
 const btn=document.getElementById('snakeStart');
 if(btn){btn.disabled=false;btn.textContent='再玩一次';}
 const title=s.score>=200?'貪吃蛇之王':s.score>=120?'蛇界高手':s.score>=60?'普通人的蛇':'蛇還沒長大就撞牆了';
-lvEnd('snakeResult','snake',s.level,passed,(passed?'第 '+s.level+' 關過關！':'撞到了')+' 分數 '+s.score+' · 長度 '+s.snake.length,'稱號：'+title,
-'貪吃蛇第 '+s.level+' 關我得了 '+s.score+' 分，長度 '+s.snake.length+'，稱號「'+title+'」。你的蛇能長多長？');
+lvEnd('snakeResult','snake',s.level,passed,endlessOn()?('無限模式分數 '+s.score+' · 長度 '+s.snake.length):((passed?'第 '+s.level+' 關過關！':'撞到了')+' 分數 '+s.score+' · 長度 '+s.snake.length),'稱號：'+title,
+endlessOn()?('貪吃蛇無限模式我得了 '+s.score+' 分，長度 '+s.snake.length+'，稱號「'+title+'」。你的蛇能長多長？'):('貪吃蛇第 '+s.level+' 關我得了 '+s.score+' 分，長度 '+s.snake.length+'，稱號「'+title+'」。你的蛇能長多長？'),s.score);
 }
 /* 俄羅斯方塊簡化版 */
 let tetrisState=null;
@@ -7826,8 +8425,8 @@ const TETRIS_COLORS=['#2471a3','#b7950b','#7d3c98','#1e8449','#c0392b','#ca6f1e'
 function renderTetris(){
 stopGames();
 tetrisState={grid:Array.from({length:16},function(){return Array(10).fill(0);}),
-piece:null,score:0,lines:0,playing:false,done:false,speed:620};
-gameBox().innerHTML=gameHead('俄羅斯方塊','方塊掉下來，排滿一排就消除','用按鈕左右移動、旋轉、加速下落。堆到頂就結束，消除越多排速度越快。')
+piece:null,score:0,lines:0,playing:false,done:false,speed:endlessOn()?480:620};
+gameBox().innerHTML=gameHead('俄羅斯方塊','方塊掉下來，排滿一排就消除',endlessOn()?'無限模式：方塊一開始就比較快，消除越多排掉得越快。用按鈕左右移動、旋轉、加速下落，堆到頂就結束。':'用按鈕左右移動、旋轉、加速下落。堆到頂就結束，消除越多排速度越快。')
 +'<p class="g-info" id="tetrisInfo">分數 0 · 消除 0 排</p>'
 +'<canvas id="tetrisCv" width="300" height="480" class="g-canvas" style="max-width:300px" aria-label="俄羅斯方塊遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn ghost" onclick="tetrisMove(-1)" aria-label="左移">◀</button>'
@@ -7889,7 +8488,7 @@ while(s.grid.length<16)s.grid.unshift(Array(10).fill(0));
 if(cleared){
 s.lines+=cleared;
 s.score+=[0,100,300,500,800][cleared]||cleared*200;
-s.speed=Math.max(180,620-s.lines*22);
+s.speed=endlessOn()?Math.max(110,480-s.lines*26):Math.max(180,620-s.lines*22);
 }
 if(!tetrisSpawn())return;
 }
@@ -7955,17 +8554,19 @@ const btn=document.getElementById('tetrisStart');
 if(btn){btn.disabled=false;btn.textContent='再玩一次';}
 const title=s.lines>=20?'方塊堆疊大師':s.lines>=10?'消除高手':s.lines>=4?'普通人的方塊':'方塊堆太高了';
 gEnd('tetrisResult','分數 '+s.score+' · 消除 '+s.lines+' 排','稱號：'+title,
-'俄羅斯方塊我得了 '+s.score+' 分，消除 '+s.lines+' 排，稱號「'+title+'」。你能消除幾排？','renderTetris()');
+'俄羅斯方塊我得了 '+s.score+' 分，消除 '+s.lines+' 排，稱號「'+title+'」。你能消除幾排？','renderTetris()',s.score);
 }
 /* 掃雷 */
 let minesState=null;
 function renderMines(){
 stopGames();const level=lvCur('mines');
-const cfg=[[8,8],[9,10],[10,15],[11,20],[12,26]][level-1];
-minesState={cells:[],mines:cfg[1],size:cfg[0],level:level,flagMode:false,started:false,done:false,opened:0,startAt:0};
+const carry=endlessOn()?(endlessCarry||{stage:1,total:0}):null;
+if(carry)endlessCarry=carry;
+const cfg=carry?[Math.min(12,7+carry.stage),Math.round(Math.pow(Math.min(12,7+carry.stage),2)*Math.min(0.24,0.12+carry.stage*0.012))]:[[8,8],[9,10],[10,15],[11,20],[12,26]][level-1];
+minesState={cells:[],mines:cfg[1],size:cfg[0],level:level,flagMode:false,started:false,done:false,opened:0,startAt:0,stage:carry?carry.stage:1,total:carry?carry.total:0};
 for(let i=0;i<cfg[0]*cfg[0];i++)minesState.cells.push({mine:false,open:false,flag:false,n:0});
-gameBox().innerHTML=gameHead('掃雷','數字是線索，別踩到地雷',cfg[0]+'×'+cfg[0]+' 棋盤藏了 '+cfg[1]+' 顆地雷。點格子翻開，數字代表周圍地雷數。切換插旗模式可以標記地雷。第一下保證安全。5 個關卡，棋盤越來越大。')
-+lvBar('mines',level,'掃完 '+cfg[0]+'×'+cfg[0]+' 棋盤（'+cfg[1]+' 顆地雷）')
+gameBox().innerHTML=gameHead('掃雷','數字是線索，別踩到地雷',endlessOn()?('無限模式第 '+minesState.stage+' 盤：'+cfg[0]+'×'+cfg[0]+' 棋盤藏了 '+cfg[1]+' 顆地雷。掃完進下一盤（棋盤更大、地雷更密），踩到地雷結束。目前累計 '+minesState.total+' 分。第一下保證安全。'):(cfg[0]+'×'+cfg[0]+' 棋盤藏了 '+cfg[1]+' 顆地雷。點格子翻開，數字代表周圍地雷數。切換插旗模式可以標記地雷。第一下保證安全。5 個關卡，棋盤越來越大。'))
++lvBar('mines',level,endlessOn()?('掃完第 '+minesState.stage+' 盤（'+cfg[1]+' 顆地雷）'):'掃完 '+cfg[0]+'×'+cfg[0]+' 棋盤（'+cfg[1]+' 顆地雷）')
 +'<p class="g-info" id="minesInfo"></p>'
 +'<div class="g-grid g-board" id="minesBoard" style="grid-template-columns:repeat('+cfg[0]+',1fr);max-width:400px;gap:4px"></div>'
 +'<div class="g-btns"><button class="btn ghost" id="minesFlagBtn" onclick="minesToggleFlag()">🚩 插旗模式：關</button>'
@@ -8022,8 +8623,14 @@ s.done=true;
 s.cells.forEach(function(c){if(c.mine)c.open=true;});
 minesDraw();
 const sec=Math.round((Date.now()-s.startAt)/1000);
+if(endlessOn()){
+const total=s.total+s.opened*2;
+lvEnd('minesResult','mines',s.level,false,'踩到地雷了！無限模式累計 '+total+' 分','撐到第 '+s.stage+' 盤 · 本盤翻開 '+s.opened+' 格 · 用時 '+sec+' 秒',
+'掃雷無限模式我累計 '+total+' 分。你能全部掃完嗎？',total);
+}else{
 lvEnd('minesResult','mines',s.level,false,'踩到地雷了！第 '+s.level+' 關失敗','翻開了 '+s.opened+' 格 · 用時 '+sec+' 秒',
-'掃雷第 '+s.level+' 關我翻開 '+s.opened+' 格後踩到地雷。你能全部掃完嗎？');
+'掃雷第 '+s.level+' 關我翻開 '+s.opened+' 格後踩到地雷。你能全部掃完嗎？',s.opened*2);
+}
 return;
 }
 const stack=[i];
@@ -8037,15 +8644,23 @@ minesDraw();
 if(s.opened>=s.size*s.size-s.mines){
 s.done=true;
 const sec=Math.round((Date.now()-s.startAt)/1000);
+if(endlessOn()){
+const gained=s.opened*2+100+s.stage*50;
+s.total+=gained;
+endlessCarry={stage:s.stage+1,total:s.total};
+document.getElementById('minesResult').innerHTML=gameResultBox('第 '+s.stage+' 盤全部掃完！+'+gained+' 分','累計 '+s.total+' 分 · 下一盤棋盤更大、地雷更密')
++'<div class="g-btns"><button class="btn" onclick="renderMines()">下一盤</button></div>';
+}else{
 const title=sec<=90?'掃雷大師':sec<=180?'排雷高手':'成功排雷，了不起';
 lvEnd('minesResult','mines',s.level,true,'第 '+s.level+' 關過關！全部掃完，用時 '+sec+' 秒','稱號：'+title,
-'掃雷第 '+s.level+' 關我用 '+sec+' 秒全部掃完，稱號「'+title+'」。你敢挑戰嗎？');
+'掃雷第 '+s.level+' 關我用 '+sec+' 秒全部掃完，稱號「'+title+'」。你敢挑戰嗎？',s.opened*2+200+Math.max(0,300-sec));
+}
 }
 }
 /* 數獨簡化版 6x6 */
 let sudokuState=null;
 function renderSudoku(){
-stopGames();const level=lvCur('sudoku');const blanks=[12,15,18,21,24][level-1];
+stopGames();const level=lvCur('sudoku');const carry=endlessOn()?(endlessCarry||{stage:1,total:0}):null;if(carry)endlessCarry=carry;const blanks=carry?Math.min(30,9+carry.stage*3):[12,15,18,21,24][level-1];
 const digits=shuffleArr([1,2,3,4,5,6]);
 let sol=[];
 for(let r=0;r<6;r++){sol.push([]);for(let c=0;c<6;c++)sol[r].push(digits[((r%2)*3+Math.floor(r/2)+c)%6]);}
@@ -8068,9 +8683,9 @@ const puzzle=sol.map(function(row){return row.slice();});
 const positions=shuffleArr(Array.from({length:36},function(_,i){return i;}));
 positions.slice(0,blanks).forEach(function(i){puzzle[Math.floor(i/6)][i%6]=0;});
 sudokuState={grid:puzzle,fixed:puzzle.map(function(row){return row.map(function(v){return v!==0;});}),
-sel:-1,mistakes:0,done:false,startAt:Date.now(),hints:0,level:level,blanks:blanks};
-gameBox().innerHTML=gameHead('數獨簡化版','6×6 數獨，數字 1 到 6','每一列、每一行、每個粗框（2×3）都要有 1–6 各一次。先點空格，再點下方數字填入。5 個關卡，空格越來越多。')
-+lvBar('sudoku',level,'完成這題數獨（'+blanks+' 個空格）')
+sel:-1,mistakes:0,done:false,startAt:Date.now(),hints:0,level:level,blanks:blanks,stage:carry?carry.stage:1,total:carry?carry.total:0};
+gameBox().innerHTML=gameHead('數獨簡化版','6×6 數獨，數字 1 到 6',endlessOn()?('無限模式第 '+sudokuState.stage+' 題：'+blanks+' 個空格，同一題衝突 3 次就結束。完成進下一題（空格更多）。目前累計 '+sudokuState.total+' 分。'):'每一列、每一行、每個粗框（2×3）都要有 1–6 各一次。先點空格，再點下方數字填入。5 個關卡，空格越來越多。')
++lvBar('sudoku',level,endlessOn()?('完成第 '+sudokuState.stage+' 題（'+blanks+' 個空格，衝突 3 次結束）'):'完成這題數獨（'+blanks+' 個空格）')
 +'<p class="g-info" id="sudokuInfo"></p>'
 +'<div class="g-grid g-board" id="sudokuBoard" style="grid-template-columns:repeat(6,1fr);max-width:360px;gap:4px"></div>'
 +'<div class="g-grid" style="grid-template-columns:repeat(7,1fr);max-width:400px;gap:6px">'
@@ -8120,16 +8735,30 @@ if(s.fixed[r][c])return;
 if(v&&sudokuConflict(r,c,v)){
 s.mistakes++;sudokuDraw();
 const info=document.getElementById('sudokuInfo');
-if(info)info.textContent='這個數字和同列、同行或同框衝突了，換一個試試。';
+if(endlessOn()&&s.mistakes>=3){
+s.done=true;
+lvEnd('sudokuResult','sudoku',s.level,false,'衝突 3 次，無限模式累計 '+s.total+' 分','撐到第 '+s.stage+' 題',
+'數獨無限模式我累計 '+s.total+' 分。來挑戰你的邏輯',s.total);
+return;
+}
+if(info)info.textContent='這個數字和同列、同行或同框衝突了，換一個試試。'+(endlessOn()?('（已衝突 '+s.mistakes+' / 3 次）'):'');
 return;
 }
 s.grid[r][c]=v;sudokuDraw();
 if(s.grid.every(function(row){return row.every(function(x){return x;});})){
 s.done=true;
 const sec=Math.round((Date.now()-s.startAt)/1000);
+const gained=Math.max(10,s.blanks*10-s.mistakes*15+Math.max(0,180-sec));
+if(endlessOn()){
+s.total+=gained;
+endlessCarry={stage:s.stage+1,total:s.total};
+document.getElementById('sudokuResult').innerHTML=gameResultBox('第 '+s.stage+' 題完成！+'+gained+' 分','用時 '+sec+' 秒 · 衝突 '+s.mistakes+' 次 · 累計 '+s.total+' 分 · 下一題空格更多')
++'<div class="g-btns"><button class="btn" onclick="renderSudoku()">下一題</button></div>';
+}else{
 const title=s.mistakes===0?'數獨大師，零衝突':s.mistakes<=3?'邏輯清晰':s.mistakes<=8?'普通人的腦袋':'跌跌撞撞也完成了';
-lvEnd('sudokuResult','sudoku',s.level,true,'第 '+s.level+' 關過關！用時 '+sec+' 秒','衝突 '+s.mistakes+' 次 · 稱號：'+title,
-'6×6 數獨第 '+s.level+' 關我用 '+sec+' 秒完成，衝突 '+s.mistakes+' 次，稱號「'+title+'」。來挑戰你的邏輯');
+lvEnd('sudokuResult','sudoku',s.level,true,'第 '+s.level+' 關過關！用時 '+sec+' 秒 · '+gained+' 分','衝突 '+s.mistakes+' 次 · 稱號：'+title,
+'6×6 數獨第 '+s.level+' 關我用 '+sec+' 秒完成，衝突 '+s.mistakes+' 次，稱號「'+title+'」。來挑戰你的邏輯',gained);
+}
 }
 }
 /* 連連看 */
@@ -8137,19 +8766,36 @@ let linkState=null;
 const LINK_SYMBOLS=['🍎','🍌','🍇','🍓','🍊','🍋','🍉','🍑','🥝','🍍','🥭','🍒','🍐','🥥','🫐','🍈','🥑','🌽'];
 function renderLink(){
 stopGames();const level=lvCur('link');
-const cfg=[[4,4],[6,4],[6,6],[6,7],[6,8]][level-1],cols=cfg[0],rows=cfg[1],pairsTotal=cols*rows/2;
+const carry=endlessOn()?(endlessCarry||{stage:1,total:0}):null;
+if(carry)endlessCarry=carry;
+const cfg=[[4,4],[6,4],[6,6],[6,7],[6,8]][carry?Math.min(4,carry.stage-1):level-1],cols=cfg[0],rows=cfg[1],pairsTotal=cols*rows/2;
 const symPool=shuffleArr(LINK_SYMBOLS.slice());
 let tiles=[];for(let i=0;i<pairsTotal;i++){const sym=symPool[i%symPool.length];tiles.push(sym,sym);}
 tiles=shuffleArr(tiles);
-linkState={tiles:tiles,sel:-1,pairs:0,moves:0,done:false,startAt:Date.now(),hint:[],level:level,cols:cols,rows:rows,pairsTotal:pairsTotal};
-gameBox().innerHTML=gameHead('連連看','相同圖案，連得起來就消除','點兩個相同圖案，如果中間能用最多兩個轉彎連起來（可以繞到棋盤外圈），就會消除。全部消完就過關。5 個關卡，棋盤越來越大。')
-+lvBar('link',level,'消除全部 '+pairsTotal+' 對')
+linkState={tiles:tiles,sel:-1,pairs:0,moves:0,done:false,startAt:Date.now(),hint:[],level:level,cols:cols,rows:rows,pairsTotal:pairsTotal,stage:carry?carry.stage:1,total:carry?carry.total:0,deadline:carry?Date.now()+Math.max(45,150-carry.stage*15)*1000:0};
+gameBox().innerHTML=gameHead('連連看','相同圖案，連得起來就消除',endlessOn()?('無限模式第 '+linkState.stage+' 盤：消除全部 '+pairsTotal+' 對，時限 '+Math.max(45,150-linkState.stage*15)+' 秒。完成進下一盤（棋盤更大、時限更短），逾時結束。目前累計 '+linkState.total+' 分。'):'點兩個相同圖案，如果中間能用最多兩個轉彎連起來（可以繞到棋盤外圈），就會消除。全部消完就過關。5 個關卡，棋盤越來越大。')
++lvBar('link',level,endlessOn()?('消除第 '+linkState.stage+' 盤全部 '+pairsTotal+' 對'):'消除全部 '+pairsTotal+' 對')
 +'<p class="g-info" id="linkInfo"></p>'
 +'<div class="g-grid g-board" id="linkBoard" style="grid-template-columns:repeat('+cols+',1fr);max-width:400px;gap:5px"></div>'
 +'<div class="g-btns"><button class="btn ghost" onclick="linkHint()">提示</button>'
 +'<button class="btn ghost" onclick="linkShuffle()">洗牌重排</button>'
 +'<button class="btn ghost" onclick="renderLink()">重新開始</button></div><div id="linkResult"></div>';
 linkDraw();
+if(endlessOn()){
+const s=linkState;
+gameEvery(function(){
+if(linkState!==s||s.done)return;
+const left=(s.deadline-Date.now())/1000;
+const info=document.getElementById('linkInfo');
+if(left<=0){
+s.done=true;stopGames();
+lvEnd('linkResult','link',s.level,false,'時間到！無限模式累計 '+s.total+' 分','撐到第 '+s.stage+' 盤 · 本盤消除 '+s.pairs+' / '+s.pairsTotal+' 對',
+'連連看無限模式我累計 '+s.total+' 分。你的眼力有多好？',s.total);
+return;
+}
+if(info)info.textContent='已消除 '+s.pairs+' / '+s.pairsTotal+' 對 · 嘗試 '+s.moves+' 次 · 剩 '+left.toFixed(0)+' 秒 · 累計 '+s.total+' 分';
+},250);
+}
 }
 function linkDraw(){
 const s=linkState,b=document.getElementById('linkBoard');if(!b)return;
@@ -8199,9 +8845,18 @@ linkDraw();
 if(s.pairs>=s.pairsTotal){
 s.done=true;
 const sec=Math.round((Date.now()-s.startAt)/1000);
+const gained=Math.max(10,s.pairsTotal*10+Math.max(0,240-sec)-s.moves*2);
+if(endlessOn()){
+s.total+=gained;
+endlessCarry={stage:s.stage+1,total:s.total};
+stopGames();
+document.getElementById('linkResult').innerHTML=gameResultBox('第 '+s.stage+' 盤全部消除！+'+gained+' 分','用時 '+sec+' 秒 · 累計 '+s.total+' 分 · 下一盤棋盤更大、時限更短')
++'<div class="g-btns"><button class="btn" onclick="renderLink()">下一盤</button></div>';
+}else{
 const title=sec<=90?'連連看大師':sec<=180?'眼明手快':'全部消完，耐心十足';
-lvEnd('linkResult','link',s.level,true,'第 '+s.level+' 關過關！全部消除，用時 '+sec+' 秒','嘗試 '+s.moves+' 次 · 稱號：'+title,
-'連連看第 '+s.level+' 關我用 '+sec+' 秒全部消除，稱號「'+title+'」。你的眼力有多好？');
+lvEnd('linkResult','link',s.level,true,'第 '+s.level+' 關過關！全部消除，用時 '+sec+' 秒 · '+gained+' 分','嘗試 '+s.moves+' 次 · 稱號：'+title,
+'連連看第 '+s.level+' 關我用 '+sec+' 秒全部消除，稱號「'+title+'」。你的眼力有多好？',gained);
+}
 }else if(!linkFindPair()){
 document.getElementById('linkInfo').textContent='沒有可以連的了，按「洗牌重排」繼續。';
 }
@@ -8237,15 +8892,17 @@ s.sel=-1;s.hint=[];s.moves+=3;linkDraw();
 let slideState=null;
 function renderSlide(){
 stopGames();
+const carry=endlessOn()?(endlessCarry||{stage:1,total:0}):null;
+if(carry)endlessCarry=carry;
 let board=[1,2,3,4,5,6,7,8,0],blank=8,last=-1;
-for(let n=0;n<90;n++){
+for(let n=0;n<(carry?90+carry.stage*40:90);n++){
 const opts=slideNeighbors(blank).filter(function(i){return i!==last;});
 const pick=opts[Math.floor(Math.random()*opts.length)];
 board[blank]=board[pick];board[pick]=0;last=blank;blank=pick;
 }
 if(board.every(function(v,k){return v===(k+1)%9;})){board[8]=8;board[7]=0;}
-slideState={board:board,moves:0,done:false,startAt:Date.now()};
-gameBox().innerHTML=gameHead('拼圖滑塊','把數字排回 1 到 8','點空格旁邊的數字滑過去，把 1–8 依序排好，空格回到右下角就完成。')
+slideState={board:board,moves:0,done:false,startAt:Date.now(),stage:carry?carry.stage:1,total:carry?carry.total:0,budget:carry?Math.max(60,170-carry.stage*10):0};
+gameBox().innerHTML=gameHead('拼圖滑塊','把數字排回 1 到 8',endlessOn()?('無限模式第 '+slideState.stage+' 盤：把 1–8 排好，最多用 '+slideState.budget+' 步。完成進下一盤（洗牌更亂、步數更少），超步結束。目前累計 '+slideState.total+' 分。'):'點空格旁邊的數字滑過去，把 1–8 依序排好，空格回到右下角就完成。')
 +'<p class="g-info" id="slideInfo">步數 0</p>'
 +'<div class="g-grid c3 g-board" id="slideBoard" style="max-width:320px"></div>'
 +'<div class="g-btns"><button class="btn ghost" onclick="renderSlide()">重新洗牌</button></div><div id="slideResult"></div>';
@@ -8266,7 +8923,7 @@ return '<button class="g-cell" style="font-size:30px;font-weight:700;background:
 +';color:'+(ok?'var(--accent)':'var(--ink)')
 +'" onclick="slideTap('+i+')" aria-label="格子 '+(i+1)+'">'+(v||'')+'</button>';
 }).join('');
-document.getElementById('slideInfo').textContent='步數 '+s.moves;
+document.getElementById('slideInfo').textContent='步數 '+s.moves+(endlessOn()?(' / '+s.budget+' · 累計 '+s.total+' 分'):'');
 }
 function slideTap(i){
 const s=slideState;if(!s||s.done)return;
@@ -8277,9 +8934,22 @@ slideDraw();
 if(s.board.every(function(v,k){return v===(k+1)%9;})){
 s.done=true;
 const sec=Math.round((Date.now()-s.startAt)/1000);
+if(endlessOn()){
+const gained=Math.max(50,500-s.moves*2+s.stage*50);
+s.total+=gained;
+endlessCarry={stage:s.stage+1,total:s.total};
+document.getElementById('slideResult').innerHTML=gameResultBox('第 '+s.stage+' 盤完成！+'+gained+' 分',s.moves+' 步 · '+sec+' 秒 · 累計 '+s.total+' 分 · 下一盤洗牌更亂、步數更少')
++'<div class="g-btns"><button class="btn" onclick="renderSlide()">下一盤</button></div>'+gameShareBtns('拼圖滑塊無限模式我累計 '+s.total+' 分。你幾步能排好？');
+}else{
 const title=s.moves<=40?'滑塊拼圖大師':s.moves<=80?'腦力不錯':s.moves<=140?'普通人的拼圖':'繞了好大一圈也完成了';
-gEnd('slideResult','完成！'+s.moves+' 步 · '+sec+' 秒','稱號：'+title,
-'拼圖滑塊我用了 '+s.moves+' 步完成，稱號「'+title+'」。你幾步能排好？','renderSlide()');
+const points=Math.max(0,600-s.moves*3-sec);
+gEnd('slideResult','完成！'+s.moves+' 步 · '+sec+' 秒 · '+points+' 分','稱號：'+title,
+'拼圖滑塊我用了 '+s.moves+' 步完成，稱號「'+title+'」。你幾步能排好？','renderSlide()',points);
+}
+}else if(endlessOn()&&s.moves>=s.budget){
+s.done=true;
+gEnd('slideResult','步數用完了！無限模式累計 '+s.total+' 分','撐到第 '+s.stage+' 盤',
+'拼圖滑塊無限模式我累計 '+s.total+' 分。你幾步能排好？','renderSlide()',s.total);
 }
 }
 
@@ -8290,8 +8960,8 @@ function renderBreakout(){
 stopGames();const level=lvCur('breakout');
 const bricks=[];const rows=3+level;
 for(let r=0;r<rows;r++)for(let c=0;c<7;c++)bricks.push({x:8+c*50,y:32+r*21,alive:true,row:r});
-breakoutState={paddleX:150,ball:{x:180,y:360,vx:2.4+0.15*level,vy:-(3.1+0.25*level)},bricks:bricks,score:0,lives:3,playing:false,done:false,run:gameRunId,level:level};
-gameBox().innerHTML=gameHead('打磚塊','接住球，打光所有磚塊','移動手指或滑鼠控制擋板，也可以點畫面左右半邊移動。球掉下去扣一條命，共 3 條命。5 個關卡，磚塊越來越多、球越來越快。')
+breakoutState={paddleX:150,ball:{x:180,y:360,vx:2.4+0.15*level,vy:-(3.1+0.25*level)},bricks:bricks,score:0,lives:3,playing:false,done:false,run:gameRunId,level:level,wave:1};
+gameBox().innerHTML=gameHead('打磚塊','接住球，打光所有磚塊',endlessOn()?'無限模式：移動手指或滑鼠控制擋板。磚塊打光就換下一波（磚塊更多、球更快），球掉下去扣一條命，生命用完結束，分數累計。':'移動手指或滑鼠控制擋板，也可以點畫面左右半邊移動。球掉下去扣一條命，共 3 條命。5 個關卡，磚塊越來越多、球越來越快。')
 +lvBar('breakout',level,'打光 '+bricks.length+' 塊磚')
 +'<p class="g-info" id="breakoutInfo">分數 0 · 生命 3 · 磚塊 '+bricks.length+'</p>'
 +'<canvas id="breakoutCv" width="360" height="420" class="g-canvas" aria-label="打磚塊遊戲畫面"></canvas>'
@@ -8343,7 +9013,17 @@ br.alive=false;s.score+=10;
 /* 從側面撞到就水平反彈，從上下撞到才垂直反彈 */
 if(b.x<=br.x||b.x>=br.x+46)b.vx=-b.vx;else b.vy=-b.vy;
 breakoutInfo();
-if(s.bricks.every(function(x){return !x.alive;})){breakoutEnd(true);return;}
+if(s.bricks.every(function(x){return !x.alive;})){
+if(endlessOn()){
+s.wave++;
+const rows=Math.min(8,3+s.wave);
+s.bricks=[];
+for(let r=0;r<rows;r++)for(let c=0;c<7;c++)s.bricks.push({x:8+c*50,y:32+r*21,alive:true,row:r});
+s.lives=Math.min(5,s.lives+1);
+s.ball={x:180,y:360,vx:(Math.random()<0.5?-1:1)*(2.4+0.15*s.level+s.wave*0.25),vy:-(3.1+0.25*s.level+s.wave*0.35)};
+breakoutInfo();
+}else{breakoutEnd(true);return;}
+}
 break;
 }
 }
@@ -8357,7 +9037,7 @@ requestAnimationFrame(breakoutFrame);
 }
 function breakoutInfo(){
 const s=breakoutState,el=document.getElementById('breakoutInfo');
-if(el&&s)el.textContent='分數 '+s.score+' · 生命 '+s.lives+' · 磚塊 '+s.bricks.filter(function(b){return b.alive;}).length;
+if(el&&s)el.textContent='分數 '+s.score+' · 生命 '+s.lives+' · 磚塊 '+s.bricks.filter(function(b){return b.alive;}).length+(endlessOn()?(' · 第 '+s.wave+' 波'):'');
 }
 function breakoutDraw(){
 const s=breakoutState,cv=document.getElementById('breakoutCv');if(!cv)return;
@@ -8381,18 +9061,18 @@ const btn=document.getElementById('breakoutStart');
 if(btn){btn.disabled=false;btn.textContent='再玩一次';}
 const left=s.bricks.filter(function(b){return b.alive;}).length;
 const title=win?'磚塊全清大師':s.score>=250?'打磚高手':s.score>=120?'普通人的擋板':'球太調皮了';
-lvEnd('breakoutResult','breakout',s.level,win,(win?'第 '+s.level+' 關過關！全部打光':'第 '+s.level+' 關失敗')+' 分數 '+s.score,'剩下 '+left+' 塊磚 · 稱號：'+title,
-'打磚塊第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能打光所有磚塊嗎？');
+lvEnd('breakoutResult','breakout',s.level,win,endlessOn()?('無限模式分數 '+s.score+' · 撐到第 '+s.wave+' 波'):((win?'第 '+s.level+' 關過關！全部打光':'第 '+s.level+' 關失敗')+' 分數 '+s.score),'剩下 '+left+' 塊磚 · 稱號：'+title,
+endlessOn()?('打磚塊無限模式我得了 '+s.score+' 分，稱號「'+title+'」。你能打光所有磚塊嗎？'):('打磚塊第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能打光所有磚塊嗎？'),s.score);
 }
 /* 跳跳球 */
 let bounceState=null;
 function renderBounce(){
 stopGames();
 const plats=[];
-for(let i=0;i<7;i++)plats.push({x:Math.random()*280,y:60+i*58});
-plats.push({x:140,y:396});
+for(let i=0;i<7;i++)plats.push({x:Math.random()*280,y:60+i*58,w:64});
+plats.push({x:140,y:396,w:64});
 bounceState={x:180,y:340,vy:0,plats:plats,score:0,playing:false,done:false,run:gameRunId,dir:0};
-gameBox().innerHTML=gameHead('跳跳球','一直往上跳，別掉下去','球會自己彈跳，你負責左右移動落點。點畫面左右半邊或用按鈕移動，跳得越高分數越高。')
+gameBox().innerHTML=gameHead('跳跳球','一直往上跳，別掉下去',endlessOn()?'無限模式：球會自己彈跳，你負責左右移動落點。跳越高，平台越窄、間距越大，掉下去結束。':'球會自己彈跳，你負責左右移動落點。點畫面左右半邊或用按鈕移動，跳得越高分數越高。')
 +'<p class="g-info" id="bounceInfo">高度 0</p>'
 +'<canvas id="bounceCv" width="360" height="420" class="g-canvas" aria-label="跳跳球遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn ghost" id="bounceLeft">◀ 左移</button>'
@@ -8434,7 +9114,7 @@ s.vy+=0.42;s.y+=s.vy;
 if(s.vy>0){
 for(let i=0;i<s.plats.length;i++){
 const p=s.plats[i];
-if(s.y+14>=p.y&&s.y+14<=p.y+16&&s.x>p.x-8&&s.x<p.x+72){
+if(s.y+14>=p.y&&s.y+14<=p.y+16&&s.x>p.x-8&&s.x<p.x+(p.w||64)+8){
 s.vy=-10.5;s.y=p.y-14;break;
 }
 }
@@ -8446,7 +9126,7 @@ s.plats.forEach(function(p){p.y+=shift;});
 s.plats=s.plats.filter(function(p){return p.y<440;});
 while(s.plats.length<8){
 const topY=Math.min.apply(null,s.plats.map(function(p){return p.y;}));
-s.plats.push({x:Math.random()*280,y:topY-(52+Math.random()*26)});
+s.plats.push({x:Math.random()*280,y:topY-(52+Math.random()*26+(endlessOn()?Math.min(30,s.score/150):0)),w:endlessOn()?Math.max(34,64-s.score/120):64});
 }
 const info=document.getElementById('bounceInfo');
 if(info)info.textContent='高度 '+s.score;
@@ -8462,7 +9142,7 @@ grad.addColorStop(0,'#dcebe2');grad.addColorStop(1,'#f4f3ef');
 ctx.fillStyle=grad;ctx.fillRect(0,0,360,420);
 ctx.fillStyle='#3a5f4f';
 s.plats.forEach(function(p){
-ctx.beginPath();ctx.roundRect(p.x,p.y,64,10,5);ctx.fill();
+ctx.beginPath();ctx.roundRect(p.x,p.y,p.w||64,10,5);ctx.fill();
 });
 ctx.fillStyle='#c96f6f';
 ctx.beginPath();ctx.arc(s.x,s.y,14,0,2*Math.PI);ctx.fill();
@@ -8477,16 +9157,16 @@ const btn=document.getElementById('bounceStart');
 if(btn){btn.disabled=false;btn.textContent='再玩一次';}
 const title=s.score>=3000?'跳跳球登天者':s.score>=1800?'彈跳高手':s.score>=800?'普通人的彈跳':'球掉下去了，再來一次';
 gEnd('bounceResult','高度 '+s.score,'稱號：'+title,
-'跳跳球我跳到了高度 '+s.score+'，稱號「'+title+'」。你能跳多高？','renderBounce()');
+'跳跳球我跳到了高度 '+s.score+'，稱號「'+title+'」。你能跳多高？','renderBounce()',s.score);
 }
 /* 飛翔小鳥簡化版 */
 let flappyState=null;
 function renderFlappy(){
-stopGames();const level=lvCur('flappy');
-flappyState={y:200,vy:0,pipes:[],score:0,playing:false,done:false,run:gameRunId,tick:0,level:level,target:[5,8,12,16,21][level-1],gap:126-4*level};
-gameBox().innerHTML=gameHead('飛翔小鳥','點一下飛高一點，穿過水管','點畫面或按大按鈕讓小鳥往上飛，不點就會往下掉。穿過目標根數水管就過關，撞到就失敗。5 個關卡，水管越來越窄、飛得越來越快。')
-+lvBar('flappy',level,'穿過 '+flappyState.target+' 根水管')
-+'<p class="g-info" id="flappyInfo">分數 0 / '+flappyState.target+'</p>'
+stopGames();const level=endlessOn()?3:lvCur('flappy');
+flappyState={y:200,vy:0,pipes:[],score:0,playing:false,done:false,run:gameRunId,tick:0,level:level,target:endlessOn()?Infinity:[5,8,12,16,21][level-1],gap:126-4*level};
+gameBox().innerHTML=gameHead('飛翔小鳥','點一下飛高一點，穿過水管',endlessOn()?'無限模式：點畫面或按大按鈕讓小鳥往上飛。穿過越多水管，洞口越窄、飛得越快，撞到結束，沒有目標上限。':'點畫面或按大按鈕讓小鳥往上飛，不點就會往下掉。穿過目標根數水管就過關，撞到就失敗。5 個關卡，水管越來越窄、飛得越來越快。')
++lvBar('flappy',level,endlessOn()?'穿過越多根越好':'穿過 '+flappyState.target+' 根水管')
++'<p class="g-info" id="flappyInfo">分數 0'+(endlessOn()?'':' / '+flappyState.target)+'</p>'
 +'<canvas id="flappyCv" width="360" height="420" class="g-canvas" aria-label="飛翔小鳥遊戲畫面"></canvas>'
 +'<button class="g-pad" style="min-height:96px" id="flappyPad" onclick="flappyTap()">點我開始飛</button><div id="flappyResult"></div>';
 flappyDraw();
@@ -8512,10 +9192,11 @@ s.pipes.push({x:380,gapY:90+Math.random()*220,passed:false});
 const gap=s.gap;
 for(let i=s.pipes.length-1;i>=0;i--){
 const p=s.pipes[i];
-p.x-=(2.45+0.12*s.level);
+p.x-=(2.45+0.12*s.level+(endlessOn()?Math.min(1.7,s.score*0.045):0));
 if(!p.passed&&p.x+58<86){p.passed=true;s.score++;
+if(endlessOn())s.gap=Math.max(92,114-s.score*1.1);
 const info=document.getElementById('flappyInfo');
-if(info)info.textContent='分數 '+s.score+' / '+s.target;
+if(info)info.textContent='分數 '+s.score+(endlessOn()?'':' / '+s.target);
 if(s.score>=s.target){flappyDraw();flappyEnd(true);return;}
 }
 if(p.x<-70)s.pipes.splice(i,1);
@@ -8571,17 +9252,17 @@ const s=flappyState;if(s.done)return;s.playing=false;s.done=true;stopGames();
 const pad=document.getElementById('flappyPad');
 if(pad)pad.textContent='撞到了！分數 '+s.score;
 const title=s.score>=15?'飛翔大師':s.score>=8?'飛行高手':s.score>=3?'普通人的小鳥':'小鳥表示水管太窄了';
-lvEnd('flappyResult','flappy',s.level,passed,(passed?'第 '+s.level+' 關過關！':'撞到了')+' 穿過 '+s.score+' 根水管','稱號：'+title,
-'飛翔小鳥第 '+s.level+' 關我穿過了 '+s.score+' 根水管，稱號「'+title+'」。你能飛多遠？');
+lvEnd('flappyResult','flappy',s.level,passed,endlessOn()?('無限模式穿過 '+s.score+' 根水管'):((passed?'第 '+s.level+' 關過關！':'撞到了')+' 穿過 '+s.score+' 根水管'),'稱號：'+title,
+endlessOn()?('飛翔小鳥無限模式我穿過了 '+s.score+' 根水管，稱號「'+title+'」。你能飛多遠？'):('飛翔小鳥第 '+s.level+' 關我穿過了 '+s.score+' 根水管，稱號「'+title+'」。你能飛多遠？'),s.score);
 }
 /* 賽車閃避 */
 let raceState=null;
 function renderRace(){
-stopGames();const level=lvCur('race');
-raceState={lane:1,obs:[],score:0,playing:false,done:false,run:gameRunId,tick:0,speed:4+0.25*level,level:level,target:[90,140,200,270,350][level-1],doneFlag:false};
-gameBox().innerHTML=gameHead('賽車閃避','換車道，閃開所有車','用左右按鈕或點畫面左右半邊換車道。速度會越來越快，撞到就失敗，開到目標分數就過關。5 個關卡。')
-+lvBar('race',level,'開到 '+raceState.target+' 分')
-+'<p class="g-info" id="raceInfo">分數 0 / '+raceState.target+'</p>'
+stopGames();const level=endlessOn()?3:lvCur('race');
+raceState={lane:1,obs:[],score:0,playing:false,done:false,run:gameRunId,tick:0,speed:4+0.25*level,level:level,target:endlessOn()?Infinity:[90,140,200,270,350][level-1],doneFlag:false};
+gameBox().innerHTML=gameHead('賽車閃避','換車道，閃開所有車',endlessOn()?'無限模式：用左右按鈕或點畫面左右半邊換車道。速度越來越快、車越來越密，撞到結束，沒有目標上限。':'用左右按鈕或點畫面左右半邊換車道。速度會越來越快，撞到就失敗，開到目標分數就過關。5 個關卡。')
++lvBar('race',level,endlessOn()?'開越遠分數越高':'開到 '+raceState.target+' 分')
++'<p class="g-info" id="raceInfo">分數 0'+(endlessOn()?'':' / '+raceState.target)+'</p>'
 +'<canvas id="raceCv" width="360" height="420" class="g-canvas" aria-label="賽車閃避遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn ghost" onclick="raceMove(-1)">◀ 左換道</button>'
 +'<button class="btn" id="raceStart" onclick="raceStart()">開始</button>'
@@ -8608,8 +9289,8 @@ function raceFrame(){
 const s=raceState;
 if(!s||!s.playing||s.run!==gameRunId)return;
 s.tick++;s.score=Math.floor(s.tick/5);
-s.speed=4+0.25*s.level+Math.min(4.5,s.tick/900);
-const spawnEvery=Math.max(42,81-3*s.level-Math.floor(s.tick/240));
+s.speed=4+0.25*s.level+Math.min(endlessOn()?7.5:4.5,s.tick/900);
+const spawnEvery=Math.max(endlessOn()?30:42,81-3*s.level-Math.floor(s.tick/240));
 if(s.tick%spawnEvery===0){
 s.obs.push({lane:Math.floor(Math.random()*3),y:-90,
 color:['#2471a3','#b7950b','#7d3c98','#1e8449'][Math.floor(Math.random()*4)]});
@@ -8621,7 +9302,7 @@ if(o.lane===s.lane&&o.y>292&&o.y<392)hit=true;
 if(o.y>460)s.obs.splice(i,1);
 }
 const info=document.getElementById('raceInfo');
-if(info)info.textContent='分數 '+s.score+' / '+s.target;
+if(info)info.textContent='分數 '+s.score+(endlessOn()?'':' / '+s.target);
 raceDraw();
 if(s.score>=s.target){raceEnd(true);return;}
 if(hit){raceEnd(false);return;}
@@ -8659,15 +9340,15 @@ const s=raceState;if(s.done)return;s.playing=false;s.done=true;stopGames();
 const btn=document.getElementById('raceStart');
 if(btn){btn.disabled=false;btn.textContent='再玩一次';}
 const title=s.score>=260?'賽車閃避大師':s.score>=150?'老司機認證':s.score>=70?'普通人的車技':'撞車了，保險公司表示無奈';
-lvEnd('raceResult','race',s.level,passed,(passed?'第 '+s.level+' 關過關！':'撞車了')+' 分數 '+s.score,'稱號：'+title,
-'賽車閃避第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能開多遠不撞車？');
+lvEnd('raceResult','race',s.level,passed,endlessOn()?('無限模式分數 '+s.score):((passed?'第 '+s.level+' 關過關！':'撞車了')+' 分數 '+s.score),'稱號：'+title,
+endlessOn()?('賽車閃避無限模式我得了 '+s.score+' 分，稱號「'+title+'」。你能開多遠不撞車？'):('賽車閃避第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能開多遠不撞車？'),s.score);
 }
 /* 射箭靶心 */
 let archeryState=null;
 function renderArchery(){
 stopGames();
-archeryState={arrows:[],score:0,playing:false,done:false,run:gameRunId,t:0};
-gameBox().innerHTML=gameHead('射箭靶心','準心會晃，抓準時機射','準心會自己左右上下晃動，點畫面或按射箭鈕放箭。越接近靶心分數越高，共 10 支箭。')
+archeryState={arrows:[],score:0,playing:false,done:false,run:gameRunId,t:0,lives:3};
+gameBox().innerHTML=gameHead('射箭靶心','準心會晃，抓準時機射',endlessOn()?'無限模式：箭不限量，準心晃得越來越快。射到 2 分以下扣一條命，三條命用完結束。':'準心會自己左右上下晃動，點畫面或按射箭鈕放箭。越接近靶心分數越高，共 10 支箭。')
 +'<p class="g-info" id="archeryInfo">分數 0 · 箭 0 / 10</p>'
 +'<canvas id="archeryCv" width="360" height="360" class="g-canvas" aria-label="射箭靶心遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn" id="archeryBtn" onclick="archeryShoot()">開始瞄準</button></div><div id="archeryResult"></div>';
@@ -8690,7 +9371,7 @@ requestAnimationFrame(archeryFrame);
 function archeryFrame(){
 const s=archeryState;
 if(!s||!s.playing||s.run!==gameRunId)return;
-s.t++;
+s.t+=endlessOn()?1+s.arrows.length*0.05:1;
 const a=archeryAim();
 archeryDraw(a.x,a.y);
 requestAnimationFrame(archeryFrame);
@@ -8705,9 +9386,10 @@ if(dist<=18)pts=10;else if(dist<=42)pts=8;else if(dist<=72)pts=6;
 else if(dist<=104)pts=4;else if(dist<=138)pts=2;else if(dist<=168)pts=1;
 s.arrows.push({x:a.x,y:a.y,pts:pts});
 s.score+=pts;
-document.getElementById('archeryInfo').textContent='分數 '+s.score+' · 箭 '+s.arrows.length+' / 10 · 這箭 '+pts+' 分';
+if(endlessOn()&&pts<=2)s.lives--;
+document.getElementById('archeryInfo').textContent=endlessOn()?('分數 '+s.score+' · 第 '+s.arrows.length+' 箭 · 這箭 '+pts+' 分 · 生命 '+s.lives):('分數 '+s.score+' · 箭 '+s.arrows.length+' / 10 · 這箭 '+pts+' 分');
 archeryDraw(a.x,a.y);
-if(s.arrows.length>=10)archeryEnd();
+if(endlessOn()?s.lives<=0:s.arrows.length>=10)archeryEnd();
 }
 function archeryDraw(ax,ay){
 const s=archeryState,cv=document.getElementById('archeryCv');if(!cv)return;
@@ -8745,8 +9427,8 @@ const btn=document.getElementById('archeryBtn');
 if(btn)btn.disabled=true;
 const bulls=s.arrows.filter(function(x){return x.pts===10;}).length;
 const title=s.score>=80?'神射手，百步穿楊':s.score>=55?'射箭高手':s.score>=30?'普通人的準頭':'靶表示很安全';
-gEnd('archeryResult','總分 '+s.score+' / 100 · 正中靶心 '+bulls+' 次','稱號：'+title,
-'射箭靶心我得了 '+s.score+' 分，正中靶心 '+bulls+' 次，稱號「'+title+'」。你的準頭有多好？','renderArchery()');
+gEnd('archeryResult',endlessOn()?('無限模式總分 '+s.score+' · 正中靶心 '+bulls+' 次 · 共射 '+s.arrows.length+' 箭'):('總分 '+s.score+' / 100 · 正中靶心 '+bulls+' 次'),'稱號：'+title,
+'射箭靶心我得了 '+s.score+' 分，正中靶心 '+bulls+' 次，稱號「'+title+'」。你的準頭有多好？','renderArchery()',s.score);
 }
 /* 釣魚 */
 let fishingState=null;
@@ -8755,8 +9437,8 @@ const FISH_TYPES=[
 ['螃蟹','🦀',22],['蝦子','🦐',14],['烏龜','🐢',30],['破鞋子','👞',1],['寶箱','🧰',50]];
 function renderFishing(){
 stopGames();
-fishingState={phase:'idle',casts:0,score:0,caught:[],biteAt:0};
-gameBox().innerHTML=gameHead('釣魚','浮標沉下去的瞬間，立刻拉竿','按拋竿後耐心等，浮標下沉出現驚嘆號時立刻拉竿。太早拉會嚇跑魚，太晚魚就跑了。共 10 竿。')
+fishingState={phase:'idle',casts:0,score:0,caught:[],biteAt:0,misses:0};
+gameBox().innerHTML=gameHead('釣魚','浮標沉下去的瞬間，立刻拉竿',endlessOn()?'無限模式：竿數不限，魚咬餌後能反應的時間越來越短。太早或太晚都算失手，失手 3 次結束。':'按拋竿後耐心等，浮標下沉出現驚嘆號時立刻拉竿。太早拉會嚇跑魚，太晚魚就跑了。共 10 竿。')
 +'<div class="fortune-card" id="fishingCard"><div style="font-size:64px" id="fishingIcon">🎣</div>'
 +'<p class="muted-p" id="fishingMsg">池塘很安靜，準備拋竿吧。</p></div>'
 +'<p class="g-info" id="fishingInfo">分數 0 · 竿數 0 / 10</p>'
@@ -8782,7 +9464,7 @@ msg.textContent='浮標沉下去了！快拉竿！';
 gameLater(function(){
 if(fishingState!==s||s.phase!=='bite'||s.castId!==castId)return;
 fishingResolve(null,'太慢了，魚跑掉了。');
-},850);
+},endlessOn()?Math.max(380,850-s.caught.length*40):850);
 },wait);
 }else if(s.phase==='waiting'){
 fishingResolve(null,'太早拉竿，把魚嚇跑了。');
@@ -8796,26 +9478,26 @@ fishingResolve(fish,'拉到了！是'+fish[0]+'，+'+fish[2]+' 分。（反應 '
 function fishingResolve(fish,text){
 const s=fishingState;
 s.casts++;
-if(fish){s.score+=fish[2];s.caught.push(fish[0]);}
+if(fish){s.score+=fish[2];s.caught.push(fish[0]);}else s.misses++;
 s.phase='idle';
 document.getElementById('fishingIcon').textContent=fish?fish[1]:'💨';
 document.getElementById('fishingMsg').textContent=text;
-document.getElementById('fishingInfo').textContent='分數 '+s.score+' · 竿數 '+s.casts+' / 10'
+document.getElementById('fishingInfo').textContent='分數 '+s.score+' · 竿數 '+s.casts+(endlessOn()?(' · 失手 '+s.misses+' / 3'):' / 10')
 +(s.caught.length?' · 釣到：'+s.caught.join('、'):'');
 const btn=document.getElementById('fishingBtn');
-if(s.casts>=10){
+if(endlessOn()?s.misses>=3:s.casts>=10){
 s.phase='done';btn.disabled=true;
 const title=s.score>=160?'釣魚大師':s.score>=100?'釣手高手':s.score>=50?'普通人的漁獲':'魚表示今天很安全';
 gEnd('fishingResult','總分 '+s.score+' · 釣到 '+s.caught.length+' 樣','稱號：'+title,
-'釣魚我得了 '+s.score+' 分，釣到 '+s.caught.length+' 樣東西，稱號「'+title+'」。你能釣到寶箱嗎？','renderFishing()');
+'釣魚我得了 '+s.score+' 分，釣到 '+s.caught.length+' 樣東西，稱號「'+title+'」。你能釣到寶箱嗎？','renderFishing()',s.score);
 }else btn.textContent='再拋一竿';
 }
 /* 種花澆水 */
 let flowerState=null;
 function renderFlower(){
 stopGames();
-flowerState={water:55,sun:55,food:55,growth:0,left:45,playing:false,done:false,weather:'晴天'};
-gameBox().innerHTML=gameHead('種花澆水','45 秒把小苗養開花','水分、陽光、養分都會慢慢下降，太低或太高都不長。用按鈕補充，讓三個數值盡量待在 40–80 之間，天氣還會來攪局。')
+flowerState={water:55,sun:55,food:55,growth:0,left:45,elapsed:0,wilt:0,playing:false,done:false,weather:'晴天'};
+gameBox().innerHTML=gameHead('種花澆水',endlessOn()?'無限照顧，別讓花枯了':'45 秒把小苗養開花',endlessOn()?'無限模式：沒有時間上限，但水分、陽光、養分消耗越來越快。用按鈕補充，讓三個數值待在 40–80；三個同時掉出舒適區太久，花就枯了。':'水分、陽光、養分都會慢慢下降，太低或太高都不長。用按鈕補充，讓三個數值盡量待在 40–80 之間，天氣還會來攪局。')
 +'<div class="fortune-card"><div style="font-size:72px" id="flowerIcon">🌱</div>'
 +'<p class="muted-p" id="flowerMsg">小苗種下去了，按開始照顧它。</p>'
 +'<div id="flowerMeters" style="text-align:left;margin-top:14px"></div></div>'
@@ -8840,7 +9522,7 @@ m.innerHTML=flowerMeter('💧 水分（40–80 最好）',s.water)
 const icon=document.getElementById('flowerIcon');
 if(icon&&!s.done)icon.textContent=s.growth>=70?'🪴':s.growth>=35?'🌿':'🌱';
 const info=document.getElementById('flowerInfo');
-if(info)info.textContent='成長 '+Math.round(s.growth)+' · 剩 '+s.left+' 秒 · 天氣：'+s.weather;
+if(info)info.textContent='成長 '+Math.round(s.growth)+(endlessOn()?(' · 已照顧 '+s.elapsed+' 秒'):(' · 剩 '+s.left+' 秒'))+' · 天氣：'+s.weather;
 }
 function flowerAct(kind){
 const s=flowerState;if(!s||!s.playing)return;
@@ -8855,8 +9537,8 @@ document.getElementById('flowerStart').disabled=true;
 document.getElementById('flowerMsg').textContent='照顧開始！注意三個數值別掉出舒適區。';
 gameEvery(function(){
 if(flowerState!==s||!s.playing)return;
-s.left--;
-if(s.left%9===0){
+s.left--;s.elapsed++;
+if((endlessOn()?s.elapsed:s.left)%9===0){
 const w=['晴天','下雨','陰天','大太陽'][Math.floor(Math.random()*4)];
 s.weather=w;
 const msg=document.getElementById('flowerMsg');
@@ -8865,13 +9547,18 @@ else if(w==='陰天'){s.sun=Math.max(0,s.sun-14);if(msg)msg.textContent='陰天�
 else if(w==='大太陽'){s.water=Math.max(0,s.water-14);s.sun=Math.min(100,s.sun+14);if(msg)msg.textContent='大太陽，水分蒸發很快。';}
 else if(msg)msg.textContent='天氣晴朗，穩定照顧就好。';
 }
-s.water-=2.6;s.sun-=2.2;s.food-=1.7;
+const decay=endlessOn()?1+s.elapsed*0.02:1;
+s.water-=2.6*decay;s.sun-=2.2*decay;s.food-=1.7*decay;
 [s.water,s.sun,s.food].forEach(function(){});
 s.water=Math.max(0,s.water);s.sun=Math.max(0,s.sun);s.food=Math.max(0,s.food);
 const okCount=[s.water,s.sun,s.food].filter(function(v){return v>=40&&v<=80;}).length;
 s.growth+=okCount*1.3;
+if(endlessOn()){
+if(okCount===0)s.wilt++;else s.wilt=0;
+if(s.wilt>=5){flowerDraw();flowerEnd();return;}
+}
 flowerDraw();
-if(s.left<=0)flowerEnd();
+if(!endlessOn()&&s.left<=0)flowerEnd();
 },1000);
 }
 function flowerEnd(){
@@ -8885,11 +9572,11 @@ else if(s.growth>=50){bloom='🌼';title='小花開了，不錯';}
 else if(s.growth>=25){bloom='🌿';title='只長葉子沒開花';}
 else{bloom='🥀';title='植物表示需要更多關愛';}
 document.getElementById('flowerIcon').textContent=bloom;
-document.getElementById('flowerMsg').textContent='45 秒到了，你的花長成了這樣。';
+document.getElementById('flowerMsg').textContent=endlessOn()?'花枯了，你的花長成了這樣。':'45 秒到了，你的花長成了這樣。';
 flowerDraw();
 document.getElementById('flowerIcon').textContent=bloom;
 gEnd('flowerResult','成長值 '+Math.round(s.growth)+' '+bloom,'稱號：'+title,
-'種花澆水我的成長值 '+Math.round(s.growth)+'，開出了 '+bloom+'，稱號「'+title+'」。你的花能開多大？','renderFlower()');
+'種花澆水我的成長值 '+Math.round(s.growth)+'，開出了 '+bloom+'，稱號「'+title+'」。你的花能開多大？','renderFlower()',Math.round(s.growth));
 }
 
 
@@ -8897,14 +9584,38 @@ gEnd('flowerResult','成長值 '+Math.round(s.growth)+' '+bloom,'稱號：'+titl
 let coinState=null;
 function renderCoin(){
 stopGames();
-coinState={streak:0,best:0,wins:0,rounds:0,done:false,flipping:false};
-gameBox().innerHTML=gameHead('擲硬幣連勝','猜正面還是反面，連勝才是真本事','共 15 回合，猜對連勝 +1，猜錯連勝歸零。看看你的直覺有多準。')
+coinState={streak:0,best:0,wins:0,rounds:0,done:false,flipping:false,timer:null,token:0};
+gameBox().innerHTML=gameHead('擲硬幣連勝','猜正面還是反面，連勝才是真本事',endlessOn()?'無限模式：猜錯或太久沒選就結束，選擇時限越來越短，拚最高連勝。':'共 15 回合，猜對連勝 +1，猜錯連勝歸零。看看你的直覺有多準。')
 +'<div class="g-stage"><div style="font-size:84px;line-height:1.2" id="coinShow">🪙</div>'
 +'<p class="g-info" id="coinInfo">選正面或反面，硬幣馬上揭曉。</p></div>'
 +'<div class="g-grid c2" style="max-width:340px">'
 +'<button class="g-cell" style="font-size:21px;font-weight:700" onclick="coinPlay(0)">正面</button>'
 +'<button class="g-cell" style="font-size:21px;font-weight:700" onclick="coinPlay(1)">反面</button></div>'
 +'<div id="coinResult"></div>';
+if(endlessOn())coinArmTimer();
+}
+function coinArmTimer(){
+const s=coinState;if(!s||s.done)return;
+const limit=Math.max(2.5,6-s.streak*0.35);
+s.deadline=Date.now()+limit*1000;
+const token=++s.token;
+if(s.timer)clearInterval(s.timer);
+s.timer=setInterval(function(){
+if(coinState!==s||s.token!==token||s.done||s.flipping){if(s.done)clearInterval(s.timer);return;}
+const left=(s.deadline-Date.now())/1000;
+const info=document.getElementById('coinInfo');
+if(left<=0){clearInterval(s.timer);coinEnd('太慢了，選擇逾時。');return;}
+if(info)info.textContent='連勝 '+s.streak+' · 請在 '+left.toFixed(1)+' 秒內選正面或反面';
+},200);
+gameTimers.push(s.timer);
+}
+function coinEnd(reason){
+const s=coinState;if(!s||s.done)return;
+s.done=true;if(s.timer)clearInterval(s.timer);
+const title=s.best>=8?'硬幣之神眷顧你':s.best>=5?'直覺驚人':s.best>=3?'普通人的運氣':'硬幣今天跟你作對';
+const info=document.getElementById('coinInfo');if(info)info.textContent=reason;
+gEnd('coinResult','無限模式最佳連勝 '+s.best+' · 共猜對 '+s.wins+' 回合','稱號：'+title,
+'擲硬幣連勝無限模式我最佳連勝 '+s.best+' 次，稱號「'+title+'」。你的直覺有多準？','renderCoin()',s.best);
 }
 function coinPlay(me){
 const s=coinState;if(!s||s.done||s.flipping)return;
@@ -8920,16 +9631,21 @@ const face=Math.floor(Math.random()*2);
 s.rounds++;
 const win=me===face;
 if(win){s.streak++;s.wins++;if(s.streak>s.best)s.best=s.streak;}
-else s.streak=0;
 show.textContent=face===0?'😀':'🌸';
+s.flipping=false;
+if(endlessOn()){
+if(!win){document.getElementById('coinInfo').textContent='是'+(face===0?'正面':'反面')+'！你猜錯了。';coinEnd('猜錯了，連勝停在 '+s.best+'。');return;}
+document.getElementById('coinInfo').textContent='是'+(face===0?'正面':'反面')+'！你猜對了，連勝 '+s.streak+'。';
+coinArmTimer();return;
+}
+if(!win)s.streak=0;
 document.getElementById('coinInfo').textContent='是'+(face===0?'正面':'反面')+'！你猜'+(win?'對了，連勝 '+s.streak:'錯了，連勝歸零')
 +'。（第 '+s.rounds+' / 15 回合）';
-s.flipping=false;
 if(s.rounds>=15){
 s.done=true;
 const title=s.best>=6?'硬幣之神眷顧你':s.best>=4?'直覺驚人':s.best>=2?'普通人的運氣':'硬幣今天跟你作對';
 gEnd('coinResult','最佳連勝 '+s.best+' · 共猜對 '+s.wins+' 回合','稱號：'+title,
-'擲硬幣連勝我最佳連勝 '+s.best+' 次，稱號「'+title+'」。你的直覺有多準？','renderCoin()');
+'擲硬幣連勝我最佳連勝 '+s.best+' 次，稱號「'+title+'」。你的直覺有多準？','renderCoin()',s.best);
 }
 }
 },80);
@@ -8958,8 +9674,8 @@ const MIX_Q=[
 ];
 function renderMix(){
 stopGames();
-mixState={qs:shuffleArr(MIX_Q.slice()).slice(0,10),idx:0,score:0,done:false,lock:false};
-gameBox().innerHTML=gameHead('猜顏色','兩種顏色混在一起，會變成什麼？','共 10 題，看色塊選混色結果。顏料混色和光線混色不一樣，這裡是顏料版。')
+mixState={qs:endlessOn()?shuffleArr(MIX_Q.slice()):shuffleArr(MIX_Q.slice()).slice(0,10),idx:0,score:0,done:false,lock:false,token:0};
+gameBox().innerHTML=gameHead('猜顏色','兩種顏色混在一起，會變成什麼？',endlessOn()?'無限模式：答錯或逾時就結束，每題時限越來越短。看色塊選混色結果，拚連續答對題數。':'共 10 題，看色塊選混色結果。顏料混色和光線混色不一樣，這裡是顏料版。')
 +'<div id="mixBox"></div>';
 mixShow();
 }
@@ -8968,20 +9684,23 @@ return '<span style="display:inline-block;text-align:center;margin:0 6px">'
 +'<span style="display:block;width:74px;height:74px;border-radius:12px;background:'+hex+';border:1px solid var(--line)"></span>'
 +'<span style="font-size:14px;color:var(--muted)">'+esc(label)+'</span></span>';
 }
+function mixEnd(){
+const s=mixState,box=document.getElementById('mixBox');
+s.done=true;s.token=(s.token||0)+1;stopGames();
+const title=endlessOn()?(s.score>=25?'色彩大師':s.score>=15?'調色高手':s.score>=8?'普通人的色感':'顏料表示很混亂'):(s.score>=9?'色彩大師':s.score>=7?'調色高手':s.score>=4?'普通人的色感':'顏料表示很混亂');
+box.innerHTML=gameResultBox(endlessOn()?('無限模式連續答對 '+s.score+' 題'):('答對 '+s.score+' / 10 題'),'稱號：'+title)
++'<div class="g-btns"><button class="btn" onclick="renderMix()">再玩一次</button></div>'
++gameShareBtns(endlessOn()?('猜顏色無限模式我連續答對 '+s.score+' 題，稱號「'+title+'」。你的色感有多好？'):('猜顏色混色我答對 '+s.score+' / 10 題，稱號「'+title+'」。你的色感有多好？'));
+reportScore(s.score);
+}
 function mixShow(){
 const s=mixState,box=document.getElementById('mixBox');
-if(s.idx>=s.qs.length){
-s.done=true;
-const title=s.score>=9?'色彩大師':s.score>=7?'調色高手':s.score>=4?'普通人的色感':'顏料表示很混亂';
-box.innerHTML=gameResultBox('答對 '+s.score+' / 10 題','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderMix()">再玩一次</button></div>'
-+gameShareBtns('猜顏色混色我答對 '+s.score+' / 10 題，稱號「'+title+'」。你的色感有多好？');
-return;
-}
+if(endlessOn()&&s.idx>=s.qs.length){s.qs=shuffleArr(s.qs);s.idx=0;}
+if(!endlessOn()&&s.idx>=s.qs.length){mixEnd();return;}
 const q=s.qs[s.idx];
 const opts=shuffleArr([[q[4],q[5],true],q[6].concat(false),q[7].concat(false),q[8].concat(false)]);
 s.opts=opts;s.lock=false;
-box.innerHTML='<p class="g-info">第 '+(s.idx+1)+' / 10 題 · 目前答對 '+s.score+' 題</p>'
+box.innerHTML='<p class="g-info" id="mixTop">'+(endlessOn()?('第 '+(s.idx+1)+' 題 · 連續答對 '+s.score+' 題'):('第 '+(s.idx+1)+' / 10 題 · 目前答對 '+s.score+' 題'))+'</p>'
 +'<div class="g-stage" style="display:flex;justify-content:center;align-items:center;gap:4px">'
 +mixSwatch(q[1],q[0])
 +'<span style="font-size:30px;font-weight:700">+</span>'
@@ -8996,13 +9715,27 @@ return '<button class="g-cell" style="font-size:17px;font-weight:700;aspect-rati
 +'<span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:'+o[1]+';border:1px solid var(--line);vertical-align:-5px;margin-right:8px"></span>'
 +esc(o[0])+'</button>';
 }).join('')+'</div><p class="g-info" id="mixInfo"></p>';
+if(endlessOn()){
+const limit=Math.max(6,15-s.idx*0.4);
+s.deadline=Date.now()+limit*1000;
+const token=++s.token;
+const iv=setInterval(function(){
+if(mixState!==s||s.token!==token||s.done||s.lock){clearInterval(iv);return;}
+const left=(s.deadline-Date.now())/1000;
+const top=document.getElementById('mixTop');
+if(left<=0){clearInterval(iv);mixEnd();return;}
+if(top)top.textContent='第 '+(s.idx+1)+' 題 · 連續答對 '+s.score+' 題 · 剩 '+left.toFixed(1)+' 秒';
+},200);
+gameTimers.push(iv);
+}
 }
 function mixPick(i){
 const s=mixState;if(!s||s.done||s.lock)return;
-s.lock=true;
+s.lock=true;s.token=(s.token||0)+1;
 const q=s.qs[s.idx],ok=s.opts[i][2];
 if(ok)s.score++;
 document.getElementById('mixInfo').textContent=ok?'答對了！':'答錯了，正確答案是「'+q[4]+'」。';
+if(endlessOn()&&!ok){gameLater(mixEnd,1000);return;}
 s.idx++;
 gameLater(mixShow,950);
 }
@@ -9011,7 +9744,7 @@ let pitchState=null;
 function renderPitch(){
 stopGames();
 pitchState={round:0,score:0,done:false,f1:0,f2:0,answer:0,playing:false};
-gameBox().innerHTML=gameHead('聽音辨高低','兩個音，第二個比較高還是低？','共 10 回合，每回合播放兩個音。判斷第二個音比第一個高、低、還是一樣高。建議開聲音玩。')
+gameBox().innerHTML=gameHead('聽音辨高低','兩個音，第二個比較高還是低？',endlessOn()?'無限模式：答錯就結束，兩個音的差距越來越小。判斷第二個音比第一個高、低、還是一樣高。建議開聲音玩。':'共 10 回合，每回合播放兩個音。判斷第二個音比第一個高、低、還是一樣高。建議開聲音玩。')
 +'<div class="g-stage"><div style="font-size:64px" id="pitchIcon">🎵</div>'
 +'<p class="g-info" id="pitchInfo">按下開始，仔細聽兩個音。</p></div>'
 +'<div class="g-btns"><button class="btn" id="pitchStart" onclick="pitchRound()">開始播放</button>'
@@ -9028,7 +9761,7 @@ gAudio();
 s.round++;
 const base=220*Math.pow(2,Math.floor(Math.random()*12)/12);
 const diffs=[0,1,2,3,4,5,7];
-const maxStep=s.round<=3?7:s.round<=6?4:2;
+const maxStep=s.round<=3?7:s.round<=6?4:s.round<=10?2:1;
 let step=diffs[Math.floor(Math.random()*diffs.length)];
 if(step>maxStep)step=maxStep;
 if(Math.random()<0.22)step=0;
@@ -9038,8 +9771,8 @@ s.f2=base*Math.pow(2,dir*step/12);
 s.answer=dir;
 s.playing=true;
 document.getElementById('pitchStart').disabled=true;
-document.getElementById('pitchReplay').disabled=false;
-document.getElementById('pitchInfo').textContent='第 '+s.round+' / 10 回合 · 目前答對 '+s.score+' 題，仔細聽…';
+document.getElementById('pitchReplay').disabled=endlessOn()&&s.round>5;
+document.getElementById('pitchInfo').textContent='第 '+s.round+(endlessOn()?'':' / 10')+' 回合 · 目前答對 '+s.score+' 題，仔細聽…';
 pitchPlay();
 }
 function pitchPlay(){
@@ -9059,13 +9792,13 @@ const ok=v===s.answer;
 if(ok)s.score++;
 const ansText=s.answer>0?'比較高':s.answer<0?'比較低':'一樣高';
 document.getElementById('pitchInfo').textContent=(ok?'答對了！':'答錯了，第二個音其實'+ansText+'。')
-+'（第 '+s.round+' / 10 回合 · 答對 '+s.score+' 題）';
++'（第 '+s.round+(endlessOn()?'':' / 10')+' 回合 · 答對 '+s.score+' 題）';
 document.getElementById('pitchReplay').disabled=true;
-if(s.round>=10){
+if(endlessOn()?!ok:s.round>=10){
 s.done=true;
-const title=s.score>=9?'絕對音感本人':s.score>=7?'耳朵很靈':s.score>=4?'普通人的耳朵':'音高表示很難分';
-gEnd('pitchResult','答對 '+s.score+' / 10 回合','稱號：'+title,
-'聽音辨高低我答對 '+s.score+' / 10 回合，稱號「'+title+'」。你的耳朵有多靈？','renderPitch()');
+const title=endlessOn()?(s.score>=20?'絕對音感本人':s.score>=12?'耳朵很靈':s.score>=6?'普通人的耳朵':'音高表示很難分'):(s.score>=9?'絕對音感本人':s.score>=7?'耳朵很靈':s.score>=4?'普通人的耳朵':'音高表示很難分');
+gEnd('pitchResult',endlessOn()?('無限模式連續答對 '+s.score+' 回合'):('答對 '+s.score+' / 10 回合'),'稱號：'+title,
+endlessOn()?('聽音辨高低無限模式我連續答對 '+s.score+' 回合，稱號「'+title+'」。你的耳朵有多靈？'):('聽音辨高低我答對 '+s.score+' / 10 回合，稱號「'+title+'」。你的耳朵有多靈？'),'renderPitch()',s.score);
 }else{
 const btn=document.getElementById('pitchStart');
 btn.disabled=false;btn.textContent='下一回合';
@@ -9078,7 +9811,7 @@ const DRUM_PADS=[
 function renderDrum(){
 stopGames();
 drumState={seq:[],input:0,level:0,playing:false,accepting:false};
-gameBox().innerHTML=gameHead('節奏打鼓','聽示範，跟著敲出同樣的鼓點','四個鼓墊各有聲音，先聽系統敲一串節奏，再照順序敲回去。每過一關多一個鼓點，敲錯結束。也可以先自由敲敲看。')
+gameBox().innerHTML=gameHead('節奏打鼓','聽示範，跟著敲出同樣的鼓點',endlessOn()?'無限模式：先聽系統敲一串節奏，再照順序敲回去。鼓點越來越長、示範越來越快，敲錯結束。':'四個鼓墊各有聲音，先聽系統敲一串節奏，再照順序敲回去。每過一關多一個鼓點，敲錯結束。也可以先自由敲敲看。')
 +'<div class="g-grid c2" style="max-width:360px">'
 +DRUM_PADS.map(function(p,i){
 return '<button class="simon-pad" id="drum'+i+'" style="background:'+p[2]+';opacity:.85;color:#fff;font-size:19px;font-weight:700" onclick="drumTap('+i+')">'+p[1]+'<br>'+p[0]+'</button>';
@@ -9109,17 +9842,18 @@ const s=drumState;
 s.level++;s.input=0;s.accepting=false;
 s.seq.push(Math.floor(Math.random()*4));
 document.getElementById('drumInfo').textContent='第 '+s.level+' 關，聽好節奏…';
+const step=endlessOn()?Math.max(280,620-s.level*35):620;
 s.seq.forEach(function(pad,i){
 gameLater(function(){
 if(drumState!==s||!s.playing)return;
 drumSound(pad);drumFlash(pad);
-},650+i*620);
+},650+i*step);
 });
 gameLater(function(){
 if(drumState!==s||!s.playing)return;
 s.accepting=true;
 document.getElementById('drumInfo').textContent='換你了，照順序敲 '+s.seq.length+' 下。';
-},650+s.seq.length*620);
+},650+s.seq.length*step);
 }
 function drumTap(i){
 const s=drumState;
@@ -9133,7 +9867,7 @@ document.getElementById('drumInfo').textContent='敲錯了！節奏到這裡結�
 const btn=document.getElementById('drumStart');
 btn.disabled=false;btn.textContent='再玩一次';
 gEnd('drumResult','通過 '+passed+' 關','稱號：'+title,
-'節奏打鼓我通過了 '+passed+' 關，稱號「'+title+'」。你的節奏記憶有多強？','renderDrum()');
+'節奏打鼓我通過了 '+passed+' 關，稱號「'+title+'」。你的節奏記憶有多強？','renderDrum()',passed);
 return;
 }
 s.input++;
@@ -9148,15 +9882,35 @@ let emojiState=null;
 const EMOJI_SET=['😀','😎','🤣','😍','🤔','😴','🥳','😱','🤠','👻','🐶','🐱','🦊','🐼','🦁','🐸'];
 function renderEmoji(){
 stopGames();
-const picks=shuffleArr(EMOJI_SET.slice()).slice(0,6);
+const carry=endlessOn()?(endlessCarry||{round:1,total:0}):null;
+if(carry)endlessCarry=carry;
+const pairs=carry?Math.min(10,5+carry.round):6;
+const picks=shuffleArr(EMOJI_SET.slice()).slice(0,pairs);
 const cards=shuffleArr(picks.concat(picks).slice());
-emojiState={cards:cards,open:[],matched:0,moves:0,lock:false,done:false,startAt:Date.now()};
-gameBox().innerHTML=gameHead('表情符號配對','翻出所有成對的表情','點卡片翻開，兩個相同表情就配對成功。共 6 對，用越少步數完成越厲害。')
-+'<p class="g-info" id="emojiInfo">步數 0 · 已配對 0 / 6</p>'
+emojiState={cards:cards,open:[],matched:0,moves:0,lock:false,done:false,startAt:Date.now(),pairs:pairs,round:carry?carry.round:1,total:carry?carry.total:0,deadline:carry?Date.now()+Math.max(25,60-carry.round*5)*1000:0};
+gameBox().innerHTML=gameHead('表情符號配對','翻出所有成對的表情',endlessOn()?('無限模式第 '+emojiState.round+' 盤：'+pairs+' 對，時限 '+Math.max(25,60-emojiState.round*5)+' 秒。完成進下一盤（配對更多、時限更短），逾時結束。目前累計 '+emojiState.total+' 分。'):'點卡片翻開，兩個相同表情就配對成功。共 6 對，用越少步數完成越厲害。')
++'<p class="g-info" id="emojiInfo">步數 0 · 已配對 0 / '+pairs+'</p>'
 +'<div class="g-grid g-board" style="grid-template-columns:repeat(4,1fr);max-width:400px" id="emojiBoard">'
 +cards.map(function(c,i){
 return '<button class="g-cell" id="emoji'+i+'" style="font-size:34px;background:var(--art-soft)" onclick="emojiFlip('+i+')" aria-label="卡片 '+(i+1)+'">？</button>';
 }).join('')+'</div><div id="emojiResult"></div>';
+if(endlessOn()){
+const s=emojiState;
+gameEvery(function(){
+if(emojiState!==s||s.done)return;
+const left=(s.deadline-Date.now())/1000;
+const info=document.getElementById('emojiInfo');
+if(left<=0){emojiEndlessEnd();return;}
+if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / '+s.pairs+' · 剩 '+left.toFixed(1)+' 秒 · 累計 '+s.total+' 分';
+},200);
+}
+}
+function emojiEndlessEnd(){
+const s=emojiState;if(!s||s.done)return;
+s.done=true;stopGames();
+const title=s.total>=420?'表情記憶大師':s.total>=280?'腦力不錯':s.total>=140?'正常人類':'金魚記憶認證';
+gEnd('emojiResult','無限模式結束 · 累計 '+s.total+' 分','撐到第 '+s.round+' 盤 · 稱號：'+title,
+'表情符號配對無限模式我累計 '+s.total+' 分，稱號「'+title+'」。來挑戰你的記憶力','renderEmoji()',s.total);
 }
 function emojiFlip(i){
 const s=emojiState;if(!s||s.lock||s.done)return;
@@ -9174,13 +9928,24 @@ if(s.cards[a]===s.cards[b]){
 s.matched++;
 document.getElementById('emoji'+a).style.background='var(--art-warm)';
 document.getElementById('emoji'+b).style.background='var(--art-warm)';
-if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / 6';
-if(s.matched>=6){
+if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / '+s.pairs;
+if(s.matched>=s.pairs){
 s.done=true;
 const sec=Math.round((Date.now()-s.startAt)/1000);
+if(endlessOn()){
+const bonus=Math.max(0,Math.round((s.deadline-Date.now())/1000));
+const gained=s.pairs*10+bonus;
+s.total+=gained;
+endlessCarry={round:s.round+1,total:s.total};
+stopGames();
+document.getElementById('emojiResult').innerHTML=gameResultBox('第 '+s.round+' 盤完成！+'+gained+' 分','累計 '+s.total+' 分 · 下一盤配對更多、時限更短')
++'<div class="g-btns"><button class="btn" onclick="renderEmoji()">下一盤</button></div>'+gameShareBtns('表情符號配對無限模式我累計 '+s.total+' 分。來挑戰你的記憶力');
+}else{
 const title=s.moves<=9?'表情記憶大師':s.moves<=13?'腦力不錯':s.moves<=18?'正常人類':'金魚記憶認證';
-gEnd('emojiResult','完成！'+s.moves+' 步 · '+sec+' 秒','稱號：'+title,
-'表情符號配對我用了 '+s.moves+' 步完成，稱號「'+title+'」。來挑戰你的記憶力','renderEmoji()');
+const points=Math.max(0,240-s.moves*12-Math.floor(sec/2));
+gEnd('emojiResult','完成！'+s.moves+' 步 · '+sec+' 秒 · '+points+' 分','稱號：'+title,
+'表情符號配對我用了 '+s.moves+' 步完成，稱號「'+title+'」。來挑戰你的記憶力','renderEmoji()',points);
+}
 }
 }else{
 s.lock=true;
@@ -9191,7 +9956,7 @@ if(e){e.dataset.open='';e.textContent='？';e.style.background='var(--art-soft)'
 });
 s.lock=false;
 },780);
-if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / 6';
+if(info)info.textContent='步數 '+s.moves+' · 已配對 '+s.matched+' / '+s.pairs;
 }
 }
 /* 文字接龍 */
@@ -9216,10 +9981,10 @@ function renderChain(){
 stopGames();
 const starts=CHAIN_WORDS.filter(function(w){return chainStartsWith(w[w.length-1],[w]).length>=2;});
 const first=starts[Math.floor(Math.random()*starts.length)];
-chainState={current:first,used:[first],score:0,rounds:0,done:false,left:90,history:[first]};
-gameBox().innerHTML=gameHead('文字接龍','用上一個詞的最後一個字接下去','90 秒內接越多越好。輸入至少兩個字的詞，要用目前詞的最後一個字開頭，不能重複。電腦接不上來，你就加分換新詞。')
+chainState={current:first,used:[first],score:0,rounds:0,done:false,left:endlessOn()?30:90,history:[first]};
+gameBox().innerHTML=gameHead('文字接龍','用上一個詞的最後一個字接下去',endlessOn()?'無限模式：接對加 6 秒，時間流失越來越快，撐到歸零為止。輸入至少兩個字的詞，要用目前詞的最後一個字開頭，不能重複。':'90 秒內接越多越好。輸入至少兩個字的詞，要用目前詞的最後一個字開頭，不能重複。電腦接不上來，你就加分換新詞。')
 +'<div class="g-stage"><p class="g-info">目前的詞</p><div class="g-big" id="chainCurrent">'+esc(first)+'</div>'
-+'<p class="g-info" id="chainInfo">分數 0 · 剩 90 秒 · 請用「'+esc(first[first.length-1])+'」開頭</p></div>'
++'<p class="g-info" id="chainInfo">分數 0 · 剩 '+chainState.left+' 秒 · 請用「'+esc(first[first.length-1])+'」開頭</p></div>'
 +'<div class="g-input-row"><input type="text" id="chainInput" placeholder="輸入接龍的詞" aria-label="接龍的詞" autocomplete="off">'
 +'<button class="btn" onclick="chainSubmit()">接！</button></div>'
 +'<div class="g-btns"><button class="btn ghost" onclick="chainHint()">提示（扣 1 分）</button>'
@@ -9229,6 +9994,14 @@ const inp=document.getElementById('chainInput');
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')chainSubmit();});
 inp.focus();
 chainHistoryDraw();
+if(endlessOn()){
+gameEvery(function(){
+const s=chainState;
+if(!s||s.done)return;
+s.left-=0.5*(1+s.rounds*0.04);chainInfo();
+if(s.left<=0)chainEnd();
+},500);
+}else{
 gameEvery(function(){
 const s=chainState;
 if(!s||s.done)return;
@@ -9236,10 +10009,11 @@ s.left--;chainInfo();
 if(s.left<=0)chainEnd();
 },1000);
 }
+}
 function chainInfo(extra){
 const s=chainState,el=document.getElementById('chainInfo');
 if(!el||!s)return;
-el.textContent='分數 '+s.score+' · 剩 '+s.left+' 秒 · 請用「'+s.current[s.current.length-1]+'」開頭'+(extra?' · '+extra:'');
+el.textContent='分數 '+s.score+' · 剩 '+Math.max(0,Math.ceil(s.left))+' 秒 · 請用「'+s.current[s.current.length-1]+'」開頭'+(extra?' · '+extra:'');
 }
 function chainHistoryDraw(){
 const s=chainState,el=document.getElementById('chainHistory');
@@ -9260,7 +10034,7 @@ if(word.length<2){chainInfo('至少要兩個字喔');return;}
 if(word[0]!==need){chainInfo('要用「'+need+'」開頭');return;}
 if(s.used.indexOf(word)>=0){chainInfo('這個詞用過了，換一個');return;}
 if(!/^[\u4e00-\u9fff]+$/.test(word)){chainInfo('請輸入中文詞彙');return;}
-s.used.push(word);s.history.push(word);s.rounds++;s.score+=2;
+s.used.push(word);s.history.push(word);s.rounds++;s.score+=2;if(endlessOn())s.left=Math.min(45,s.left+6);
 inp.value='';
 const replies=chainStartsWith(word[word.length-1],s.used);
 if(!replies.length){
@@ -9297,7 +10071,7 @@ const s=chainState;if(!s||s.done)return;
 s.done=true;stopGames();
 const title=s.score>=36?'接龍大師，詞彙如海':s.score>=22?'詞彙高手':s.score>=10?'普通人的詞彙量':'詞彙表示需要充電';
 gEnd('chainResult','分數 '+s.score+' · 成功接龍 '+s.rounds+' 次','稱號：'+title,
-'文字接龍我得了 '+s.score+' 分，成功接龍 '+s.rounds+' 次，稱號「'+title+'」。你的詞彙量有多大？','renderChain()');
+'文字接龍我得了 '+s.score+' 分，成功接龍 '+s.rounds+' 次，稱號「'+title+'」。你的詞彙量有多大？','renderChain()',s.score);
 }
 
 
@@ -9327,11 +10101,11 @@ function tapTouchIsDup(key){return tapPointerAt[key]&&Date.now()-tapPointerAt[ke
 /* 3D 賽車閃避：透視道路 */
 let race3dState=null;
 function renderRace3d(){
-stopGames();const level=lvCur('race3d');
-race3dState={lane:0,x:0,obs:[],dist:0,playing:false,done:false,run:gameRunId,tick:0,spawn:40,level:level,target:[300,450,600,800,1000][level-1]};
-gameBox().innerHTML=gameHead('3D 遊戲','3D 賽車閃避','透視高速公路一路往前衝，用左右按鈕或點畫面左右半邊換車道，閃開前面的車。速度越來越快，撞到就失敗，開到目標距離就過關。5 個關卡。')
-+lvBar('race3d',level,'開到 '+race3dState.target+' 公尺')
-+'<p class="g-info" id="race3dInfo">距離 0 / '+race3dState.target+' 公尺</p>'
+stopGames();const level=endlessOn()?3:lvCur('race3d');
+race3dState={lane:0,x:0,obs:[],dist:0,playing:false,done:false,run:gameRunId,tick:0,spawn:40,level:level,target:endlessOn()?Infinity:[300,450,600,800,1000][level-1]};
+gameBox().innerHTML=gameHead('3D 遊戲','3D 賽車閃避',endlessOn()?'無限模式：透視高速公路一路往前衝，用左右按鈕或點畫面左右半邊換車道。速度越來越快、車越來越密，撞到結束，沒有距離上限。':'透視高速公路一路往前衝，用左右按鈕或點畫面左右半邊換車道，閃開前面的車。速度越來越快，撞到就失敗，開到目標距離就過關。5 個關卡。')
++lvBar('race3d',level,endlessOn()?'開越遠越好':'開到 '+race3dState.target+' 公尺')
++'<p class="g-info" id="race3dInfo">距離 0'+(endlessOn()?'':' / '+race3dState.target)+' 公尺</p>'
 +'<canvas id="race3dCv" width="360" height="420" class="g-canvas" aria-label="3D 賽車閃避遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn ghost" onclick="race3dMove(-1)">◀ 左換道</button>'
 +'<button class="btn" id="race3dStart" onclick="race3dStart()">開始飆車</button>'
@@ -9358,12 +10132,12 @@ function race3dFrame(){
 const s=race3dState;
 if(!s||!s.playing||s.run!==gameRunId)return;
 s.tick++;
-const speed=0.31+0.03*s.level+Math.min(0.5,s.tick/2600);
+const speed=0.31+0.03*s.level+Math.min(endlessOn()?0.95:0.5,s.tick/2600);
 s.dist+=speed*2.4;
 s.x+=(s.lane-s.x)*0.22;
 s.spawn--;
 if(s.spawn<=0){
-s.spawn=Math.max(30,67-5*s.level-Math.floor(s.tick/420))+Math.floor(Math.random()*16);
+s.spawn=Math.max(endlessOn()?20:30,67-5*s.level-Math.floor(s.tick/420))+Math.floor(Math.random()*16);
 s.obs.push({lane:Math.floor(Math.random()*3)-1,z:62,color:['#2471a3','#b7950b','#7d3c98','#1e8449','#ca6f1e'][Math.floor(Math.random()*5)]});
 }
 let hit=false;
@@ -9373,7 +10147,7 @@ if(o.z<3.2&&o.z>-1&&Math.abs(o.lane-s.x)<0.55)hit=true;
 if(o.z<-4)s.obs.splice(i,1);
 }
 const info=document.getElementById('race3dInfo');
-if(info)info.textContent='距離 '+Math.floor(s.dist)+' / '+s.target+' 公尺 · 時速 '+Math.round(60+speed*130)+' 公里';
+if(info)info.textContent='距離 '+Math.floor(s.dist)+(endlessOn()?'':' / '+s.target)+' 公尺 · 時速 '+Math.round(60+speed*130)+' 公里';
 race3dDraw();
 if(s.dist>=s.target){race3dEnd(true);return;}
 if(hit){race3dEnd(false);return;}
@@ -9456,18 +10230,18 @@ const btn=document.getElementById('race3dStart');
 if(btn){btn.disabled=false;btn.textContent='再飆一次';}
 const d=Math.floor(s.dist);
 const title=d>=900?'高速公路之神，測速照相都拍不到':d>=550?'老司機，穩':d>=300?'普通人的車技':d>=120?'剛上路就撞了':'駕照是雞腿換的吧';
-lvEnd('race3dResult','race3d',s.level,passed,(passed?'第 '+s.level+' 關過關！':'撞車了')+' 開了 '+d+' 公尺','稱號：'+title,
-'3D 賽車閃避第 '+s.level+' 關我開了 '+d+' 公尺，稱號「'+title+'」。你能開多遠？');
+lvEnd('race3dResult','race3d',s.level,passed,endlessOn()?('無限模式開了 '+d+' 公尺'):((passed?'第 '+s.level+' 關過關！':'撞車了')+' 開了 '+d+' 公尺'),'稱號：'+title,
+endlessOn()?('3D 賽車閃避無限模式我開了 '+d+' 公尺，稱號「'+title+'」。你能開多遠？'):('3D 賽車閃避第 '+s.level+' 關我開了 '+d+' 公尺，稱號「'+title+'」。你能開多遠？'),d);
 }
 /* 3D 跳跳方塊：等角投影，按住蓄力跳平台 */
 let jump3dState=null;
 const JUMP3D_COLORS=[['#8fb8a3','#6f9c86','#527a66'],['#d0a37c','#b98a5f','#96704c'],['#a3b8d0','#7f97b5','#5f7694'],['#c9a3b8','#ab7f97','#8a5f76'],['#b5c98f','#97ab6f','#768a52']];
 function renderJump3d(){
-stopGames();const level=lvCur('jump3d');
-jump3dState={plats:[{gx:0,gy:0,c:0}],cur:0,dir:'gx',dist:2.2,score:0,perfect:0,power:0,charging:false,jumping:false,done:false,run:gameRunId,camX:0,camY:0,level:level,target:[5,8,11,15,19][level-1],msg:'按住按鈕蓄力，放開就跳'};
+stopGames();const level=endlessOn()?3:lvCur('jump3d');
+jump3dState={plats:[{gx:0,gy:0,c:0}],cur:0,dir:'gx',dist:2.2,score:0,perfect:0,power:0,charging:false,jumping:false,done:false,run:gameRunId,camX:0,camY:0,level:level,target:endlessOn()?Infinity:[5,8,11,15,19][level-1],msg:'按住按鈕蓄力，放開就跳'};
 jump3dNext();
-gameBox().innerHTML=gameHead('3D 遊戲','3D 跳跳方塊','小方塊要跳到下一個立體平台上。按住按鈕蓄力、放開跳出，蓄越久跳越遠（也可以連點備援按鈕蓄力）。跳太短或太遠都會掉下去，落在正中心有完美加分。5 個關卡，平台越來越遠。')
-+lvBar('jump3d',level,'跳到 '+jump3dState.target+' 分')
+gameBox().innerHTML=gameHead('3D 遊戲','3D 跳跳方塊',endlessOn()?'無限模式：按住按鈕蓄力、放開跳出。平台越來越遠、落點容許誤差越來越小、蓄力越來越快，掉下去結束。落在正中心有完美加分。':'小方塊要跳到下一個立體平台上。按住按鈕蓄力、放開跳出，蓄越久跳越遠（也可以連點備援按鈕蓄力）。跳太短或太遠都會掉下去，落在正中心有完美加分。5 個關卡，平台越來越遠。')
++lvBar('jump3d',level,endlessOn()?'跳越遠分數越高':'跳到 '+jump3dState.target+' 分')
 +'<p class="g-info" id="jump3dInfo"></p>'
 +'<canvas id="jump3dCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="3D 跳跳方塊遊戲畫面"></canvas>'
 +'<div class="g-gauge" aria-hidden="true"><i id="jump3dGauge"></i></div>'
@@ -9480,7 +10254,7 @@ jump3dDraw();
 function jump3dNext(){
 const s=jump3dState;
 s.dir=Math.random()<0.55?'gx':'gy';
-s.dist=1.5+0.12*(s.level-1)+Math.random()*1.7;
+s.dist=1.5+0.12*(s.level-1)+Math.random()*1.7+(endlessOn()?Math.min(0.9,s.score*0.035):0);
 const last=s.plats[s.plats.length-1];
 const np={gx:last.gx,gy:last.gy,c:Math.floor(Math.random()*JUMP3D_COLORS.length)};
 np[s.dir]+=s.dist;
@@ -9534,7 +10308,7 @@ requestAnimationFrame(jump3dChargeFrame);
 function jump3dChargeFrame(){
 const s=jump3dState;
 if(!s||!s.charging||s.run!==gameRunId)return;
-if(!s.tapCharge)s.power=Math.min(1,(Date.now()-s.chargeT)/1100);
+if(!s.tapCharge)s.power=Math.min(1,(Date.now()-s.chargeT)/(endlessOn()?Math.max(620,1100-s.score*22):1100));
 const g=document.getElementById('jump3dGauge');
 if(g)g.style.width=Math.round(s.power*100)+'%';
 jump3dDraw();
@@ -9564,7 +10338,7 @@ jump3dDraw();
 if(t<1){requestAnimationFrame(jump3dJumpFrame);return;}
 s.jumping=false;s.cubePos=null;
 const diff=a.jumpDist-s.dist;
-if(Math.abs(diff)<=Math.max(0.36,0.44-0.02*(s.level-1))){
+if(Math.abs(diff)<=(endlessOn()?Math.max(0.24,0.4-s.score*0.008):Math.max(0.36,0.44-0.02*(s.level-1)))){
 s.cur++;s.score++;
 let extra='';
 if(Math.abs(diff)<=0.13){s.perfect++;s.score++;extra='完美落地，額外加 1 分！';gTone(880,0.16,'sine',0.16);gTone(1318,0.22,'sine',0.14,0.09);}
@@ -9619,7 +10393,7 @@ ctx.fillStyle='rgba(255,255,255,.75)';
 ctx.beginPath();ctx.ellipse(c[0],c[1],c[2],c[2]*0.36,0,0,2*Math.PI);ctx.fill();
 });
 const info=document.getElementById('jump3dInfo');
-if(info)info.textContent='分數 '+s.score+' / '+s.target+' · 完美落地 '+s.perfect+' 次 · '+s.msg;
+if(info)info.textContent='分數 '+s.score+(endlessOn()?'':' / '+s.target)+' · 完美落地 '+s.perfect+' 次 · '+s.msg;
 /* 平台由遠而近 */
 const sorted=s.plats.map(function(p,i){return {p:p,i:i};}).sort(function(a,b){return (a.p.gx+a.p.gy)-(b.p.gx+b.p.gy);});
 sorted.forEach(function(o){
@@ -9651,8 +10425,8 @@ ctx.beginPath();ctx.arc(cp.x-5,eyeY,2.2,0,2*Math.PI);ctx.arc(cp.x+5,eyeY,2.2,0,2
 function jump3dEnd(passed){
 const s=jump3dState;if(s.done)return;s.done=true;stopGames();
 const title=s.score>=25?'跳跳方塊之神，平台都怕你':s.score>=15?'彈跳大師':s.score>=8?'穩紮穩打的方塊':s.score>=3?'方塊努力過了':'第一跳就下班';
-lvEnd('jump3dResult','jump3d',s.level,passed,(passed?'第 '+s.level+' 關過關！':'掉下去了')+' 分數 '+s.score,'稱號：'+title+' · 完美落地 '+s.perfect+' 次',
-'3D 跳跳方塊第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能跳幾格不掉下去？');
+lvEnd('jump3dResult','jump3d',s.level,passed,endlessOn()?('無限模式分數 '+s.score):((passed?'第 '+s.level+' 關過關！':'掉下去了')+' 分數 '+s.score),'稱號：'+title+' · 完美落地 '+s.perfect+' 次',
+endlessOn()?('3D 跳跳方塊無限模式我得了 '+s.score+' 分，稱號「'+title+'」。你能跳幾格不掉下去？'):('3D 跳跳方塊第 '+s.level+' 關我得了 '+s.score+' 分，稱號「'+title+'」。你能跳幾格不掉下去？'),s.score);
 }
 /* 3D 迷宮走出：第一人稱光線投射（raycasting） */
 let maze3dState=null;
@@ -9677,17 +10451,24 @@ return grid;
 }
 function renderMaze3d(){
 stopGames();const level=lvCur('maze3d');
-const N=[9,11,13,15,17][level-1];
+const carry=endlessOn()?(endlessCarry||{stage:1,total:0}):null;
+if(carry)endlessCarry=carry;
+const N=carry?Math.min(21,8+carry.stage):[9,11,13,15,17][level-1];
 const mazeGrid=maze3dGen(N);
-maze3dState={grid:mazeGrid,x:1.5,y:1.5,ang:mazeGrid[1][2]===0?0:Math.PI/2,steps:0,turns:0,started:0,done:false,anim:null,run:gameRunId,level:level,n:N,exit:N-2,msg:'找到發光的出口門走出去'};
-gameBox().innerHTML=gameHead('3D 遊戲','3D 迷宮走出','第一人稱走迷宮。用按鈕或在畫面上滑動：左右轉向、上下前進後退。右下角小地圖會顯示你的位置和出口，越快走出去越厲害。5 個關卡，迷宮越來越大。')
-+lvBar('maze3d',level,'走出 '+N+'×'+N+' 迷宮')
+maze3dState={grid:mazeGrid,x:1.5,y:1.5,ang:mazeGrid[1][2]===0?0:Math.PI/2,steps:0,turns:0,started:0,done:false,anim:null,run:gameRunId,level:level,n:N,exit:N-2,msg:'找到發光的出口門走出去',stage:carry?carry.stage:1,total:carry?carry.total:0,limit:carry?Math.max(20,N*6-carry.stage*10+10):0};
+gameBox().innerHTML=gameHead('3D 遊戲','3D 迷宮走出',endlessOn()?('無限模式第 '+maze3dState.stage+' 座迷宮（'+N+'×'+N+'）：第一步開始計時，時限 '+maze3dState.limit+' 秒。走出進下一座（迷宮更大、相對時限更緊），逾時結束。目前累計 '+maze3dState.total+' 分。'):'第一人稱走迷宮。用按鈕或在畫面上滑動：左右轉向、上下前進後退。右下角小地圖會顯示你的位置和出口，越快走出去越厲害。5 個關卡，迷宮越來越大。')
++lvBar('maze3d',level,endlessOn()?('在 '+maze3dState.limit+' 秒內走出第 '+maze3dState.stage+' 座迷宮'):'走出 '+N+'×'+N+' 迷宮')
 +'<p class="g-info" id="maze3dInfo"></p>'
 +'<canvas id="maze3dCv" width="360" height="360" class="g-canvas" style="touch-action:none" aria-label="3D 迷宮遊戲畫面"></canvas>'
 +gDpad('maze3dMove','<button class="btn" onclick="maze3dMove(\'up\')" aria-label="前進">前進</button>')
 +'<div id="maze3dResult"></div>';
 gSwipe(document.getElementById('maze3dCv'),maze3dMove);
-gameEvery(function(){if(maze3dState&&!maze3dState.done&&maze3dState.started)maze3dDraw();},500);
+gameEvery(function(){
+const s=maze3dState;
+if(!s||s.done||!s.started)return;
+if(endlessOn()&&(Date.now()-s.started)/1000>s.limit){maze3dTimeout();return;}
+maze3dDraw();
+},500);
 maze3dDraw();
 }
 function maze3dMove(dir){
@@ -9817,14 +10598,29 @@ ctx.lineTo(mx0+(s.x+Math.cos(s.ang)*0.8)*cell,my0+(s.y+Math.sin(s.ang)*0.8)*cell
 ctx.stroke();
 const secs=s.started?Math.floor((Date.now()-s.started)/1000):0;
 const info=document.getElementById('maze3dInfo');
-if(info)info.textContent='步數 '+s.steps+' · 轉向 '+s.turns+' 次 · 已用 '+secs+' 秒 · '+s.msg;
+if(info)info.textContent='步數 '+s.steps+' · 轉向 '+s.turns+' 次 · 已用 '+secs+' 秒'+(endlessOn()&&s.started?(' · 剩 '+Math.max(0,s.limit-secs)+' 秒'):'')+' · '+s.msg;
+}
+function maze3dTimeout(){
+const s=maze3dState;if(!s||s.done)return;
+s.done=true;stopGames();
+lvEnd('maze3dResult','maze3d',s.level,false,'時間到！無限模式累計 '+s.total+' 分','撐到第 '+s.stage+' 座迷宮',
+'3D 迷宮無限模式我累計 '+s.total+' 分。你的方向感如何？',s.total);
 }
 function maze3dEnd(){
 const s=maze3dState;s.done=true;stopGames();
 const secs=Math.max(1,Math.round((Date.now()-s.started)/1000));
+if(endlessOn()){
+const gained=s.n*20+Math.max(0,(s.limit-secs)*3);
+s.total+=gained;
+endlessCarry={stage:s.stage+1,total:s.total};
+document.getElementById('maze3dResult').innerHTML=gameResultBox(secs+' 秒走出第 '+s.stage+' 座迷宮！+'+gained+' 分','共 '+s.steps+' 步 · 累計 '+s.total+' 分 · 下一座迷宮更大')
++'<div class="g-btns"><button class="btn" onclick="renderMaze3d()">下一座迷宮</button></div>'+gameShareBtns('3D 迷宮無限模式我累計 '+s.total+' 分。你的方向感如何？');
+return;
+}
 const title=secs<=s.n*3.5?'迷宮之神，牆壁都讓路':secs<=s.n*7?'方向感一流':secs<=s.n*12?'慢慢走也是走出來了':'在迷宮裡住了好一陣子';
-lvEnd('maze3dResult','maze3d',s.level,true,'第 '+s.level+' 關過關！'+secs+' 秒走出迷宮','稱號：'+title+' · 共 '+s.steps+' 步、轉向 '+s.turns+' 次',
-'3D 迷宮第 '+s.level+' 關我用 '+secs+' 秒走出來，稱號「'+title+'」。你的方向感如何？');
+const points=s.n*20+Math.max(0,s.n*15-secs*3);
+lvEnd('maze3dResult','maze3d',s.level,true,'第 '+s.level+' 關過關！'+secs+' 秒走出迷宮 · '+points+' 分','稱號：'+title+' · 共 '+s.steps+' 步、轉向 '+s.turns+' 次',
+'3D 迷宮第 '+s.level+' 關我用 '+secs+' 秒走出來，稱號「'+title+'」。你的方向感如何？',points);
 }
 /* 3D 旋轉魔方觀察挑戰：CSS 3D transform，拖曳旋轉找指定面 */
 let cube3dState=null;
@@ -9838,8 +10634,8 @@ const CUBE3D_FACES=[
 ];
 function renderCube3d(){
 stopGames();
-cube3dState={round:0,total:5,rx:-18,ry:24,target:0,penalty:0,started:0,done:false,drag:null,msg:''};
-gameBox().innerHTML=gameHead('3D 遊戲','3D 旋轉方塊找面大賽','立體方塊有六個面，每面顏色和圖案都不同。拖曳方塊旋轉（也可以用方向按鈕），把指定的面轉到正前方，再按「就是這面」。共 5 回合，按錯加 5 秒。')
+cube3dState={round:0,total:5,rx:-18,ry:24,target:0,penalty:0,started:0,done:false,drag:null,msg:'',score:0,faces:0,deadline:0};
+gameBox().innerHTML=gameHead('3D 遊戲','3D 旋轉方塊找面大賽',endlessOn()?'無限模式：一面接一面找，每面時限越來越短，按錯扣 3 秒時限。拖曳方塊旋轉（也可以用方向按鈕），把指定的面轉到正前方，再按「就是這面」。逾時結束。':'立體方塊有六個面，每面顏色和圖案都不同。拖曳方塊旋轉（也可以用方向按鈕），把指定的面轉到正前方，再按「就是這面」。共 5 回合，按錯加 5 秒。')
 +'<p class="g-info" id="cube3dInfo"></p>'
 +'<div class="cube-scene" id="cube3dScene" role="img" aria-label="可拖曳旋轉的立體方塊"><div class="cube3d" id="cube3dBox">'
 +CUBE3D_FACES.map(function(f){
@@ -9851,6 +10647,14 @@ return '<div class="cube-face" style="background:'+f.color+';transform:'+f.css+'
 +'<div id="cube3dResult"></div>';
 cube3dBind();
 cube3dRound();
+if(endlessOn()){
+const s=cube3dState;
+gameEvery(function(){
+if(cube3dState!==s||s.done)return;
+if(Date.now()>s.deadline){cube3dEnd();return;}
+cube3dApply();
+},250);
+}
 }
 function cube3dFrontIndex(rx,ry){
 const ax=rx*Math.PI/180,ay=ry*Math.PI/180;
@@ -9872,7 +10676,9 @@ if(box)box.style.transform='rotateX('+s.rx+'deg) rotateY('+s.ry+'deg)';
 const info=document.getElementById('cube3dInfo');
 if(info&&!s.done){
 const f=CUBE3D_FACES[s.target];
-info.textContent='第 '+(s.round+1)+' / '+s.total+' 回合 · 請把「'+f.name+'（'+f.label+'）」轉到正前方'+(s.msg?' · '+s.msg:'');
+info.textContent=endlessOn()
+?('已找到 '+s.faces+' 面 · 分數 '+s.score+' · 剩 '+Math.max(0,(s.deadline-Date.now())/1000).toFixed(1)+' 秒 · 請把「'+f.name+'（'+f.label+'）」轉到正前方'+(s.msg?' · '+s.msg:''))
+:('第 '+(s.round+1)+' / '+s.total+' 回合 · 請把「'+f.name+'（'+f.label+'）」轉到正前方'+(s.msg?' · '+s.msg:''));
 }
 }
 function cube3dRound(){
@@ -9884,6 +10690,7 @@ s.ry=Math.round(Math.random()*360);
 s.target=Math.floor(Math.random()*6);
 guard++;
 }while(cube3dFrontIndex(s.rx,s.ry)===s.target&&guard<40);
+s.deadline=Date.now()+Math.max(4000,10000-s.faces*600);
 s.msg='';
 cube3dApply();
 }
@@ -9943,36 +10750,46 @@ if(!s.started)s.started=Date.now();
 const front=cube3dFrontIndex(s.rx,s.ry);
 if(front===s.target){
 gTone(760,0.14,'sine',0.15);gTone(1140,0.2,'sine',0.13,0.09);
-s.round++;
-if(s.round>=s.total){cube3dEnd();return;}
+s.round++;s.faces++;
+if(endlessOn())s.score+=10+Math.max(0,Math.ceil((s.deadline-Date.now())/1000));
+else if(s.round>=s.total){cube3dEnd();return;}
 s.msg='答對了，下一面。';
 cube3dRound();
 s.msg='答對了，下一面。';
 cube3dApply();
 }else{
 s.penalty+=5;
+if(endlessOn())s.deadline-=3000;
 gTone(180,0.18,'square',0.09);
-s.msg='這是'+CUBE3D_FACES[front].name+'，不是目標，加 5 秒。';
+s.msg='這是'+CUBE3D_FACES[front].name+'，不是目標，'+(endlessOn()?'扣 3 秒時限。':'加 5 秒。');
 const scene=document.getElementById('cube3dScene');
 if(scene){scene.classList.remove('cube-shake');void scene.offsetWidth;scene.classList.add('cube-shake');}
 cube3dApply();
 }
 }
 function cube3dEnd(){
-const s=cube3dState;s.done=true;stopGames();
+const s=cube3dState;if(s.done)return;s.done=true;stopGames();
+const info=document.getElementById('cube3dInfo');
+if(endlessOn()){
+const title=s.faces>=18?'空間感之神，方塊聽你的':s.faces>=11?'立體思維一流':s.faces>=6?'慢慢轉也是轉到了':'方塊把你轉暈了';
+if(info)info.textContent='時間到了。';
+gEnd('cube3dResult','無限模式找到 '+s.faces+' 面 · '+s.score+' 分','稱號：'+title,
+'3D 旋轉方塊無限模式我找到 '+s.faces+' 面、得了 '+s.score+' 分，稱號「'+title+'」。你的空間感如何？','renderCube3d()',s.score);
+return;
+}
 const secs=Math.max(1,Math.round((Date.now()-s.started)/1000))+s.penalty;
 const title=secs<=25?'空間感之神，方塊聽你的':secs<=45?'立體思維一流':secs<=75?'慢慢轉也是轉到了':'方塊把你轉暈了';
-const info=document.getElementById('cube3dInfo');
 if(info)info.textContent='全部找完了。';
-gEnd('cube3dResult',secs+' 秒找完 5 面','稱號：'+title+(s.penalty?' · 含按錯罰時 '+s.penalty+' 秒':' · 一次都沒按錯'),
-'3D 旋轉方塊找面大賽我用了 '+secs+' 秒找完 5 面，稱號「'+title+'」。你的空間感如何？','renderCube3d()');
+const points=Math.max(0,600-secs*5);
+gEnd('cube3dResult',secs+' 秒找完 5 面 · '+points+' 分','稱號：'+title+(s.penalty?' · 含按錯罰時 '+s.penalty+' 秒':' · 一次都沒按錯'),
+'3D 旋轉方塊找面大賽我用了 '+secs+' 秒找完 5 面，稱號「'+title+'」。你的空間感如何？','renderCube3d()',points);
 }
 /* 捏泡泡紙無限版 */
 let bubbleState=null;
 function renderBubble(){
 stopGames();
-bubbleState={popped:0,sheets:0,left:30,playing:false,done:false,run:gameRunId};
-gameBox().innerHTML=gameHead('北爛專區','捏泡泡紙無限版','30 秒狂捏泡泡，捏完一整張會自動換新的一張，還加 2 秒。聽那個啵啵聲，人生就是這麼簡單。')
+bubbleState={popped:0,sheets:0,left:endlessOn()?20:30,playing:false,done:false,run:gameRunId};
+gameBox().innerHTML=gameHead('北爛專區','捏泡泡紙無限版',endlessOn()?'無限模式：從 20 秒開始狂捏，時間流失越來越快，捏完一整張加的時間越來越少。撐到歸零為止。':'30 秒狂捏泡泡，捏完一整張會自動換新的一張，還加 2 秒。聽那個啵啵聲，人生就是這麼簡單。')
 +'<p class="g-info" id="bubbleInfo">按開始，然後狂捏。</p>'
 +'<div class="bubble-grid" id="bubbleGrid"></div>'
 +'<div class="g-btns"><button class="btn" id="bubbleStart" onclick="bubbleStart()" style="min-width:200px;min-height:52px">開始捏</button></div>'
@@ -9992,7 +10809,7 @@ s.playing=true;s.run=gameRunId;
 document.getElementById('bubbleStart').disabled=true;
 bubbleInfo();
 gameEvery(function(){
-s.left-=0.25;
+s.left-=0.25*(endlessOn()?1+s.sheets*0.12:1);
 if(s.left<=0){s.left=0;bubbleEnd();return;}
 bubbleInfo();
 },250);
@@ -10011,11 +10828,13 @@ gTone(500+Math.random()*700,0.05,'sine',0.08);
 try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}
 const grid=document.getElementById('bubbleGrid');
 if(grid&&grid.querySelectorAll('.bubble:not(.popped)').length===0){
-s.sheets++;s.left+=2;
+s.sheets++;
+const bonus=endlessOn()?Math.max(2,7-s.sheets):2;
+s.left=Math.min(endlessOn()?25:999,s.left+bonus);
 gTone(880,0.16,'sine',0.15);gTone(1174,0.2,'sine',0.13,0.1);
 bubbleSheet();
 const info=document.getElementById('bubbleInfo');
-if(info)info.textContent='整張捏完了，換新的一張，加 2 秒。已捏 '+s.popped+' 顆。';
+if(info)info.textContent='整張捏完了，換新的一張，加 '+bonus+' 秒。已捏 '+s.popped+' 顆。';
 return;
 }
 bubbleInfo();
@@ -10026,14 +10845,14 @@ const btn=document.getElementById('bubbleStart');
 if(btn){btn.disabled=false;btn.textContent='再捏一輪';}
 const title=s.popped>=130?'泡泡紙殺手，工廠都怕你':s.popped>=95?'捏泡泡大師':s.popped>=60?'療癒系玩家':s.popped>=30?'佛系捏泡泡':'你是不是在珍惜泡泡紙';
 gEnd('bubbleResult','捏了 '+s.popped+' 顆','稱號：'+title+' · 完成 '+s.sheets+' 整張',
-'捏泡泡紙無限版我 30 秒捏了 '+s.popped+' 顆，稱號「'+title+'」。啵啵啵，你能捏幾顆？','renderBubble()');
+endlessOn()?('捏泡泡紙無限模式我捏了 '+s.popped+' 顆，稱號「'+title+'」。啵啵啵，你能捏幾顆？'):('捏泡泡紙無限版我 30 秒捏了 '+s.popped+' 顆，稱號「'+title+'」。啵啵啵，你能捏幾顆？'),'renderBubble()',s.popped);
 }
 /* 拍蚊子大賽 */
 let mosquitoState=null;
 function renderMosquito(){
 stopGames();
-mosquitoState={list:[],splats:[],score:0,kills:0,misses:0,playing:false,done:false,run:gameRunId,t0:0,last:0};
-gameBox().innerHTML=gameHead('北爛專區','拍蚊子大賽','30 秒，蚊子在房間裡亂飛，點到牠就拍扁。金色蚊子值 5 分但飛超快。拍空不扣分，但會顯得你很慌。')
+mosquitoState={list:[],splats:[],score:0,kills:0,misses:0,playing:false,done:false,run:gameRunId,t0:0,last:0,leftBase:30};
+gameBox().innerHTML=gameHead('北爛專區','拍蚊子大賽',endlessOn()?'無限模式：從 30 秒開始，拍扁一隻加 0.8 秒、拍空扣 1 秒。蚊子越來越多、飛越來越快，金色蚊子值 5 分。':'30 秒，蚊子在房間裡亂飛，點到牠就拍扁。金色蚊子值 5 分但飛超快。拍空不扣分，但會顯得你很慌。')
 +'<p class="g-info" id="mosquitoInfo">分數 0</p>'
 +'<canvas id="mosquitoCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="拍蚊子遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn" id="mosquitoStart" onclick="mosquitoStart()" style="min-width:200px;min-height:52px">開始拍蚊子</button></div>'
@@ -10068,14 +10887,14 @@ const s=mosquitoState;
 if(!s||!s.playing||s.run!==gameRunId)return;
 const now=Date.now();
 const elapsed=(now-s.t0)/1000;
-const left=Math.max(0,30-elapsed);
-const want=Math.min(8,3+Math.floor(elapsed/6));
+const left=Math.max(0,(endlessOn()?s.leftBase:30)-elapsed);
+const want=endlessOn()?Math.min(12,3+Math.floor(elapsed/6)+Math.floor(s.score/15)):Math.min(8,3+Math.floor(elapsed/6));
 while(s.list.length<want)mosquitoSpawn();
 s.list.forEach(function(m){
 m.phase+=0.35;
 m.vx+=(Math.random()-0.5)*0.55;
 m.vy+=(Math.random()-0.5)*0.55;
-const sp=Math.hypot(m.vx,m.vy),max=m.golden?5.6:3.1;
+const sp=Math.hypot(m.vx,m.vy),max=(m.golden?5.6:3.1)+(endlessOn()?Math.min(m.golden?2:1.6,elapsed/45):0);
 if(sp>max){m.vx=m.vx/sp*max;m.vy=m.vy/sp*max;}
 if(sp<0.9){m.vx*=1.12;m.vy*=1.12;}
 m.x+=m.vx;m.y+=m.vy;
@@ -10105,12 +10924,14 @@ if(best>=0){
 const m=s.list[best];
 s.list.splice(best,1);
 s.kills++;s.score+=m.golden?5:1;
+if(endlessOn())s.leftBase=Math.min(45,s.leftBase+0.8);
 s.splats.push({x:m.x,y:m.y,at:Date.now(),golden:m.golden});
 gNoise(0.09,0.28,0,false);
 try{if(navigator.vibrate)navigator.vibrate(18);}catch(err){}
 mosquitoDraw();
 }else{
 s.misses++;
+if(endlessOn())s.leftBase-=1;
 gNoise(0.05,0.1,0,true);
 }
 }
@@ -10187,14 +11008,14 @@ const total=s.kills+s.misses;
 const acc=total?Math.round(s.kills/total*100):0;
 const title=s.score>=32?'蚊子界的末日，牠們搬家了':s.score>=22?'拍蚊子大師，手起蚊落':s.score>=13?'普通人的手速':s.score>=6?'蚊子表示：就這？':'蚊子在你頭上開派對';
 gEnd('mosquitoResult','分數 '+s.score+' · 拍扁 '+s.kills+' 隻','稱號：'+title+' · 命中率 '+acc+'%',
-'拍蚊子大賽我得了 '+s.score+' 分、拍扁 '+s.kills+' 隻，稱號「'+title+'」。你拍得到幾隻？','renderMosquito()');
+'拍蚊子大賽我得了 '+s.score+' 分、拍扁 '+s.kills+' 隻，稱號「'+title+'」。你拍得到幾隻？','renderMosquito()',s.score);
 }
 /* 抽衛生紙大賽 */
 let tissueState=null;
 function renderTissue(){
 stopGames();
 tissueState={meters:0,pulls:0,tears:0,left:15,playing:false,done:false,torn:false,run:gameRunId};
-gameBox().innerHTML=gameHead('北爛專區','抽衛生紙大賽','15 秒連點狂抽衛生紙，看你能抽出幾公尺。小心，抽太兇紙會斷，斷了要花時間找紙頭。地球在旁邊看著你。')
+gameBox().innerHTML=gameHead('北爛專區','抽衛生紙大賽',endlessOn()?'無限模式：從 15 秒開始，每抽一下加一點時間，但時間流失越來越快、紙也越來越容易斷。看你能抽出幾公尺。':'15 秒連點狂抽衛生紙，看你能抽出幾公尺。小心，抽太兇紙會斷，斷了要花時間找紙頭。地球在旁邊看著你。')
 +'<p class="g-info" id="tissueInfo">按開始，然後狂抽。</p>'
 +'<div class="tissue-wrap"><div class="tissue-roll" id="tissueRoll"></div><div class="tissue-paper" id="tissuePaper"></div></div>'
 +'<div class="g-btns"><button class="btn" id="tissueBtn" onclick="tissuePull()" style="min-width:220px;min-height:58px;font-size:18px">開始抽</button></div>'
@@ -10206,19 +11027,20 @@ if(!s.playing){
 s.playing=true;s.run=gameRunId;
 document.getElementById('tissueBtn').textContent='抽！抽！抽！';
 gameEvery(function(){
-s.left-=0.25;
+s.left-=0.25*(endlessOn()?1+s.meters*0.06:1);
 if(s.left<=0){s.left=0;tissueEnd();return;}
 tissueInfo();
 },250);
 }
 s.pulls++;
+if(endlessOn())s.left=Math.min(20,s.left+0.22);
 s.meters+=0.08+Math.random()*0.09;
 gNoise(0.05,0.1,0,true);
 const paper=document.getElementById('tissuePaper');
 if(paper)paper.style.height=(26+((s.meters*100)%110))+'px';
 const roll=document.getElementById('tissueRoll');
 if(roll)roll.style.transform='rotate('+(s.pulls*24)+'deg) scale('+Math.max(0.72,1-s.meters*0.035)+')';
-const tearChance=Math.min(0.12,0.04+s.pulls*0.0012);
+const tearChance=Math.min(endlessOn()?0.2:0.12,0.04+s.pulls*0.0012+(endlessOn()?s.meters*0.008:0));
 if(Math.random()<tearChance){
 s.torn=true;s.tears++;
 const btn=document.getElementById('tissueBtn');
@@ -10246,14 +11068,16 @@ if(btn){btn.disabled=false;btn.textContent='再抽一輪';}
 const m=s.meters;
 const title=m>=6.5?'衛生紙富翁，廁所之王':m>=4.8?'抽紙大師':m>=3.2?'普通人的手速':m>=1.8?'你是不是怕紙痛':'一張一張慢慢抽，地球謝謝你';
 gEnd('tissueResult','抽出 '+m.toFixed(2)+' 公尺','稱號：'+title+' · 斷了 '+s.tears+' 次',
-'抽衛生紙大賽我 15 秒抽出 '+m.toFixed(2)+' 公尺，稱號「'+title+'」。你能抽幾公尺？','renderTissue()');
+endlessOn()?('抽衛生紙大賽無限模式我抽出 '+m.toFixed(2)+' 公尺，稱號「'+title+'」。你能抽幾公尺？'):('抽衛生紙大賽我 15 秒抽出 '+m.toFixed(2)+' 公尺，稱號「'+title+'」。你能抽幾公尺？'),'renderTissue()',Math.round(m*100));
 }
 /* 搖飲料搖到爆 */
 let shakeState=null;
 function renderShake(){
 stopGames();
-shakeState={pressure:0,max:0,taps:0,playing:false,done:false,exploded:false,run:gameRunId,t0:0,last:0,particles:[]};
-gameBox().innerHTML=gameHead('北爛專區','搖飲料搖到爆','狂點搖飲料，壓力會上升也會慢慢消退。把壓力搖到 100% 讓它爆開，越快爆越厲害。30 秒沒爆就失敗，飲料表示失望。')
+const carry=endlessOn()?(endlessCarry||{round:1,total:0}):null;
+if(carry)endlessCarry=carry;
+shakeState={pressure:0,max:0,taps:0,playing:false,done:false,exploded:false,run:gameRunId,t0:0,last:0,particles:[],round:carry?carry.round:1,total:carry?carry.total:0,limit:carry?Math.max(12,30-carry.round*3):30};
+gameBox().innerHTML=gameHead('北爛專區','搖飲料搖到爆',endlessOn()?('無限模式第 '+shakeState.round+' 杯：壓力消退越來越快，'+shakeState.limit+' 秒內搖爆進下一杯，沒爆結束。目前累計 '+shakeState.total+' 分。'):'狂點搖飲料，壓力會上升也會慢慢消退。把壓力搖到 100% 讓它爆開，越快爆越厲害。30 秒沒爆就失敗，飲料表示失望。')
 +'<p class="g-info" id="shakeInfo">按開始，然後狂搖。</p>'
 +'<canvas id="shakeCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="搖飲料遊戲畫面"></canvas>'
 +'<div class="g-gauge" aria-hidden="true"><i id="shakeGauge" style="background:#c0392b"></i></div>'
@@ -10293,18 +11117,18 @@ shakeEnd(true);
 return;
 }
 if(!s.playing)return;
-s.pressure=Math.max(0,s.pressure-11.5*dt);
+s.pressure=Math.max(0,s.pressure-(11.5+(endlessOn()?(s.round-1)*2.5:0))*dt);
 s.max=Math.max(s.max,s.pressure);
 const elapsed=(now-s.t0)/1000;
 const info=document.getElementById('shakeInfo');
 if(info){
 const stage=s.pressure>=88?'要爆啦！':s.pressure>=65?'快爆了，繼續搖':s.pressure>=38?'開始冒泡了':s.pressure>=15?'有點感覺了':'飲料毫無反應';
-info.textContent='壓力 '+Math.round(s.pressure)+'% · '+stage+' · 已搖 '+elapsed.toFixed(1)+' 秒';
+info.textContent='壓力 '+Math.round(s.pressure)+'% · '+stage+' · 已搖 '+elapsed.toFixed(1)+' 秒'+(endlessOn()?(' / '+s.limit+' 秒 · 累計 '+s.total+' 分'):'');
 }
 const g=document.getElementById('shakeGauge');
 if(g)g.style.width=s.pressure+'%';
 shakeDraw();
-if(elapsed>=30){shakeEnd(false);return;}
+if(elapsed>=s.limit){shakeEnd(false);return;}
 requestAnimationFrame(shakeFrame);
 }
 function shakeExplode(){
@@ -10388,13 +11212,29 @@ const btn=document.getElementById('shakeBtn');
 if(btn){btn.disabled=false;btn.textContent='再搖一杯';}
 if(exploded){
 const t=s.explodeTime;
+if(endlessOn()){
+const gained=Math.max(50,Math.round(600-t*40))+s.round*50;
+s.total+=gained;
+endlessCarry={round:s.round+1,total:s.total};
+if(btn){btn.disabled=false;btn.textContent='下一杯';btn.onclick=function(){renderShake();};}
+document.getElementById('shakeResult').innerHTML=gameResultBox('第 '+s.round+' 杯 '+t.toFixed(1)+' 秒搖爆！+'+gained+' 分','累計 '+s.total+' 分 · 下一杯壓力消退更快、時限更短')
++'<div class="g-btns"><button class="btn" onclick="renderShake()">下一杯</button></div>'+gameShareBtns('搖飲料無限模式我累計 '+s.total+' 分。你幾秒能搖爆？');
+return;
+}
 const title=t<=7.5?'搖飲料界的地震，店員都怕你':t<=10?'搖飲料大師':t<=15?'普通人的臂力':'搖到天荒地老才爆';
-gEnd('shakeResult',t.toFixed(1)+' 秒搖爆','稱號：'+title+' · 共搖 '+s.taps+' 下',
-'搖飲料搖到爆我用 '+t.toFixed(1)+' 秒把飲料搖爆，稱號「'+title+'」。你幾秒能搖爆？','renderShake()');
+const points=Math.max(0,Math.round(600-t*40));
+gEnd('shakeResult',t.toFixed(1)+' 秒搖爆 · '+points+' 分','稱號：'+title+' · 共搖 '+s.taps+' 下',
+'搖飲料搖到爆我用 '+t.toFixed(1)+' 秒把飲料搖爆，稱號「'+title+'」。你幾秒能搖爆？','renderShake()',points);
 }else{
 const title='飲料毫髮無傷，你的手先投降了';
-gEnd('shakeResult','沒爆，最高壓力 '+Math.round(s.max)+'%','稱號：'+title,
-'搖飲料搖到爆我搖了 30 秒還沒爆，最高壓力 '+Math.round(s.max)+'%，稱號「'+title+'」。你搖得爆嗎？','renderShake()');
+if(endlessOn()){
+gEnd('shakeResult','沒爆！無限模式累計 '+s.total+' 分','撐到第 '+s.round+' 杯 · 最高壓力 '+Math.round(s.max)+'% · 稱號：'+title,
+'搖飲料無限模式我累計 '+s.total+' 分。你搖得爆嗎？','renderShake()',s.total);
+return;
+}
+const points=Math.round(s.max*2);
+gEnd('shakeResult','沒爆，最高壓力 '+Math.round(s.max)+'% · '+points+' 分','稱號：'+title,
+'搖飲料搖到爆我搖了 30 秒還沒爆，最高壓力 '+Math.round(s.max)+'%，稱號「'+title+'」。你搖得爆嗎？','renderShake()',points);
 }
 }
 /* 疊漢堡 */
@@ -10411,7 +11251,7 @@ const BURGER_ING=[
 function renderBurger(){
 stopGames();
 burgerState={layers:[],score:0,perfect:0,moving:{x:70,dir:1,speed:2.4},width:150,center:180,playing:false,done:false,falling:null,run:gameRunId,t:0,msg:'按開始，食材會左右滑動'};
-gameBox().innerHTML=gameHead('北爛專區','疊漢堡大賽','食材會在上方左右滑動，點畫面或按放下鈕讓它掉到漢堡上。沒對準的部分會被切掉，漢堡越疊越窄、越疊越晃。完全沒疊到就倒塌。')
+gameBox().innerHTML=gameHead('北爛專區','疊漢堡大賽',endlessOn()?'無限模式：食材滑動速度漲得更快、更快到頂，完美對準補回的寬度也比較少。點畫面或按放下鈕疊上去，完全沒疊到就倒塌。':'食材會在上方左右滑動，點畫面或按放下鈕讓它掉到漢堡上。沒對準的部分會被切掉，漢堡越疊越窄、越疊越晃。完全沒疊到就倒塌。')
 +'<p class="g-info" id="burgerInfo"></p>'
 +'<canvas id="burgerCv" width="360" height="440" class="g-canvas" style="touch-action:none" aria-label="疊漢堡遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn" id="burgerBtn" onclick="burgerAction()" style="min-width:220px;min-height:56px;font-size:17px">開始疊</button></div>'
@@ -10489,7 +11329,7 @@ let newWidth=overlap;
 let newCenter=s.center+dx/2;
 if(Math.abs(dx)<=6){
 s.perfect++;
-newWidth=Math.min(150,s.width+7);
+newWidth=Math.min(150,s.width+(endlessOn()?4:7));
 newCenter=s.center;
 s.msg='完美對準，寬度補回一點。';
 gTone(880,0.14,'sine',0.14);
@@ -10499,7 +11339,7 @@ gTone(420,0.1,'sine',0.1);
 }
 s.layers.push({ing:f.ing,width:newWidth,center:newCenter});
 s.width=newWidth;s.center=newCenter;s.score++;
-s.moving.speed=Math.min(6.4,2.4+s.score*0.24);
+s.moving.speed=Math.min(endlessOn()?9:6.4,2.4+s.score*(endlessOn()?0.34:0.24));
 s.moving.x=Math.random()<0.5?56:304;
 s.moving.dir=s.moving.x<180?1:-1;
 }
@@ -10590,14 +11430,14 @@ const btn=document.getElementById('burgerBtn');
 if(btn)btn.textContent='再疊一次';
 const title=s.score>=18?'漢堡摩天樓建築師':s.score>=12?'疊漢堡大師':s.score>=7?'普通人的漢堡':s.score>=3?'小漢堡也是漢堡':'麵包表示很孤單';
 gEnd('burgerResult','疊了 '+s.score+' 層','稱號：'+title+' · 完美對準 '+s.perfect+' 次',
-'疊漢堡大賽我疊了 '+s.score+' 層才倒，稱號「'+title+'」。你能疊幾層？','renderBurger()');
+'疊漢堡大賽我疊了 '+s.score+' 層才倒，稱號「'+title+'」。你能疊幾層？','renderBurger()',s.score);
 }
 /* 上課偷睡覺 */
 let sleepState=null;
 function renderSleep(){
 stopGames();
 sleepState={phase:'board',phaseEnd:0,sleep:0,holding:false,playing:false,done:false,run:gameRunId,last:0,msg:'按住按鈕開始偷睡'};
-gameBox().innerHTML=gameHead('北爛專區','上課偷睡覺','老師背對黑板寫字時，按住按鈕偷睡累積睡眠秒數。老師快轉頭時會先有動靜，警告時還睡得分加倍，但老師一轉過來你還在睡，就被抓了。也可以隨時按安全下課結算。')
+gameBox().innerHTML=gameHead('北爛專區','上課偷睡覺',endlessOn()?'無限模式：老師轉頭的節奏越來越快、警告時間越來越短。按住按鈕偷睡累積秒數，警告時還睡得分加倍，被抓就結束。也可以隨時按安全下課結算。':'老師背對黑板寫字時，按住按鈕偷睡累積睡眠秒數。老師快轉頭時會先有動靜，警告時還睡得分加倍，但老師一轉過來你還在睡，就被抓了。也可以隨時按安全下課結算。')
 +'<p class="g-info" id="sleepInfo"></p>'
 +'<canvas id="sleepCv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="上課偷睡覺遊戲畫面"></canvas>'
 +'<div class="g-btns"><button class="btn" id="sleepBtn" onclick="sleepClickFallback(event)" style="min-width:220px;min-height:58px;font-size:17px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">按住偷睡</button>'
@@ -10661,7 +11501,7 @@ if(!s||!s.playing||s.run!==gameRunId)return;
 const now=Date.now();
 const dt=Math.min(0.05,(now-s.last)/1000);
 s.last=now;
-const speedUp=Math.min(0.45,s.sleep/90);
+const speedUp=endlessOn()?Math.min(0.7,s.sleep/60):Math.min(0.45,s.sleep/90);
 if(s.holding){
 if(s.phase==='board')s.sleep+=dt;
 else if(s.phase==='warn')s.sleep+=dt*2;
@@ -10671,7 +11511,7 @@ if(now>=s.phaseEnd){
 if(s.phase==='board'){
 s.phase='warn';
 s.fake=Math.random()<0.3;
-s.phaseEnd=now+(760+Math.random()*420)*(1-speedUp*0.5);
+s.phaseEnd=now+(760+Math.random()*420)*(1-speedUp*(endlessOn()?0.7:0.5));
 s.msg='老師好像要轉頭了…';
 gTone(660,0.1,'sine',0.08);
 }else if(s.phase==='warn'){
@@ -10797,8 +11637,8 @@ if(quit)quit.disabled=true;
 const sec=s.sleep;
 const title=sec>=45?'睡神轉世，老師都佩服':sec>=28?'偷睡大師，膽大心細':sec>=16?'普通人的偷睡功力':sec>=7?'睡得很淺，隨時驚醒':'根本沒睡著，太乖了';
 const head=caught?'被老師抓到了，偷睡 '+sec.toFixed(1)+' 秒':'安全下課，偷睡 '+sec.toFixed(1)+' 秒';
-gEnd('sleepResult',head,'稱號：'+title,
-'上課偷睡覺我偷睡了 '+sec.toFixed(1)+' 秒'+(caught?'才被老師抓到':'，還安全下課')+'，稱號「'+title+'」。你敢睡幾秒？','renderSleep()');
+gEnd('sleepResult',head+' · '+Math.round(sec*10)+' 分','稱號：'+title,
+'上課偷睡覺我偷睡了 '+sec.toFixed(1)+' 秒'+(caught?'才被老師抓到':'，還安全下課')+'，稱號「'+title+'」。你敢睡幾秒？','renderSleep()',Math.round(sec*10));
 }
 /* ===== 3D 製作食物與日常小事（20 種，canvas 等角／透視投影自製，無外部套件） =====
    共用引擎：關卡、計時、觸控（pointer 為主、touch 備援去重）、結算與分享。
@@ -10853,17 +11693,17 @@ return '分數 '+s.score+(s.cfg.time(s)>0?' · 剩 '+Math.max(0,Math.ceil(s.left
 function g3Penalty(s,sec,msg){s.left=Math.max(0.05,s.left-sec);s.msg=msg;gTone(180,0.14,'square',0.08);}
 function renderG3(id){
 stopGames();
-const cfg=G3_GAMES[id],level=lvCur(id);
-const s={id:id,cfg:cfg,level:level,score:0,playing:false,done:false,run:gameRunId,left:0,t:0,msg:'',hold:false,holdAction:'',btnDirty:false};
+const cfg=G3_GAMES[id],level=endlessOn()?1:lvCur(id);
+const s={id:id,cfg:cfg,level:level,score:0,playing:false,done:false,run:gameRunId,left:0,t:0,msg:'',hold:false,holdAction:'',btnDirty:false,looping:false};
 g3State=s;
 cfg.setup(s);
 s.left=cfg.time(s);
-gameBox().innerHTML=gameHead('3D 遊戲 · '+cfg.tag,cfg.title,cfg.desc)
-+lvBar(id,level,cfg.goal(s))
+gameBox().innerHTML=gameHead('3D 遊戲 · '+cfg.tag,cfg.title,endlessOn()?('無限模式：階段沒有上限，每完成一階段目標更高、時間更緊，失敗結束，分數累計。'+cfg.desc):cfg.desc)
++lvBar(id,level,endlessOn()?('第 1 階段：'+cfg.goal(s)):cfg.goal(s))
 +'<p class="g-info" id="g3Info"></p>'
 +'<canvas id="g3Cv" width="360" height="400" class="g-canvas" style="touch-action:none" aria-label="'+esc(cfg.title)+'遊戲畫面"></canvas>'
 +'<div class="g3-opts" id="g3Opts"></div>'
-+'<div class="g-btns"><button class="btn" id="g3Start" onclick="g3Start()" style="min-width:200px;min-height:52px">開始第 '+level+' 關</button></div>'
++'<div class="g-btns"><button class="btn" id="g3Start" onclick="g3Start()" style="min-width:200px;min-height:52px">'+(endlessOn()?'開始無限模式':'開始第 '+level+' 關')+'</button></div>'
 +'<div id="g3Result"></div>';
 g3BindCanvas();
 g3RefreshOpts();
@@ -10904,7 +11744,7 @@ function g3OptBtn(action,label,sel){return '<button class="g3-opt'+(sel?' sel':'
 function g3HoldBtn(action,label){return '<button class="g3-opt" style="min-width:190px;min-height:54px;font-size:16px" onpointerdown="g3Hold(\''+action+'\',true)" onpointerup="g3Hold(\''+action+'\',false)" onpointerleave="g3Hold(\''+action+'\',false)" oncontextmenu="return false">'+esc(label)+'</button>';}
 function g3Start(){
 const s=g3State;if(!s||s.playing||s.done)return;
-s.playing=true;s.run=gameRunId;s.last=Date.now();
+s.playing=true;s.run=gameRunId;s.last=Date.now();s.looping=true;
 const btn=document.getElementById('g3Start');if(btn){btn.disabled=true;btn.textContent='進行中…';}
 if(s.cfg.onStart)s.cfg.onStart(s);
 g3RefreshOpts();g3Draw();g3Info();
@@ -10919,23 +11759,42 @@ if(s.cfg.tick)s.cfg.tick(s,dt);
 if(s.done)return;
 if(s.btnDirty){s.btnDirty=false;g3RefreshOpts();}
 g3Draw();g3Info();
-if(s.cfg.time(s)>0&&s.left<=0){g3TimeUp();return;}
+if(s.cfg.time(s)>0&&s.left<=0){s.looping=false;g3TimeUp();return;}
 requestAnimationFrame(g3Frame);
 }
 function g3TimeUp(){
 const s=g3State;
 if(s.cfg.timeUp){const r=s.cfg.timeUp(s);g3Finish(r[0],r[1],r[2]);return;}
-g3Finish(false,'時間到！第 '+s.level+' 關沒過','分數 '+s.score+'，再試一次就過了。');
+g3Finish(false,endlessOn()?'時間到！':'時間到！第 '+s.level+' 關沒過','分數 '+s.score+'，再試一次就過了。');
 }
 function g3Finish(passed,big,sub){
 const s=g3State;if(!s||s.done)return;
-s.done=true;s.playing=false;s.hold=false;stopGames();
+if(endlessOn()&&passed){
+gTone(760,0.15,'sine',0.15);gTone(1140,0.22,'sine',0.13,0.1);
+s.level++;
+s.hold=false;
+s.cfg.setup(s);
+const base=s.cfg.time(s);
+s.left=base>0?Math.max(8,base*Math.max(0.45,1-0.07*(s.level-1))):0;
+s.msg='階段完成！進入第 '+s.level+' 階段，目標更高、時間更緊。累計 '+s.score+' 分。';
+const goalEl=document.getElementById('lvGoal');
+if(goalEl)goalEl.textContent='第 '+s.level+' 階段：'+s.cfg.goal(s);
+g3RefreshOpts();g3Draw();g3Info();
+if(!s.looping&&s.playing){s.looping=true;s.last=Date.now();requestAnimationFrame(g3Frame);}
+return;
+}
+s.done=true;s.playing=false;s.hold=false;s.looping=false;stopGames();
 if(passed){gTone(760,0.15,'sine',0.15);gTone(1140,0.22,'sine',0.13,0.1);}
 else gTone(200,0.25,'square',0.08);
 g3Draw();g3Info();
 const btn=document.getElementById('g3Start');if(btn)btn.style.display='none';
+if(endlessOn()){
+lvEnd('g3Result',s.id,s.level,false,'無限模式結束 · 撐到第 '+s.level+' 階段 · 分數 '+s.score,big+' '+sub,
+s.cfg.title+'無限模式我撐到第 '+s.level+' 階段，得了 '+s.score+' 分。來挑戰看看',s.score);
+return;
+}
 const share=s.cfg.share(s,passed,big);
-lvEnd('g3Result',s.id,s.level,passed,big,sub,share);
+lvEnd('g3Result',s.id,s.level,passed,big,sub,share,s.score);
 }
 function g3Draw(){const s=g3State,cv=document.getElementById('g3Cv');if(!s||!cv)return;s.cfg.draw(cv.getContext('2d'),s);}
 function g3Info(){const s=g3State,el=document.getElementById('g3Info');if(!s||!el)return;el.textContent=s.cfg.info?s.cfg.info(s):g3InfoBase(s,'');}
@@ -12390,7 +13249,7 @@ terms:{title:'使用者協議',html:`
 <h3>第五條　智慧財產權</h3>
 <p>本平台之題目、文字、結果說明、設計及程式碼等內容，均受《著作權法》之保護，其權利歸屬於經營者或其合法授權人。使用者取得者，僅為個人、非商業且不可轉讓之使用權；非經經營者事前書面同意，不得重製、改作、散布、公開傳輸，或為商業目的之使用。</p>
 <h3>第六條　個人資料之保護</h3>
-<p>本平台關於資料之處理方式，以《隱私政策》之規定為準，該政策構成本協議之一部。依其規定，使用者之一般測驗作答內容僅於其瀏覽器內處理，並保存於其裝置之上；後端系統接收匿名統計計數、匿名錯題回報及社群測驗資料（出題者名稱、題目、答案與作答者暱稱、答案及分數，保存 180 天，出題者可刪除）。</p>
+<p>本平台關於資料之處理方式，以《隱私政策》之規定為準，該政策構成本協議之一部。依其規定，使用者之一般測驗作答內容僅於其瀏覽器內處理，並保存於其裝置之上；後端系統接收匿名統計計數、匿名錯題回報、社群測驗資料（出題者名稱、題目、答案與作答者暱稱、答案及分數，保存 180 天，出題者可刪除），以及使用者主動送出之小遊戲排行榜暱稱與分數（公開顯示於排行榜）。</p>
 <h3>第七條　責任之限制</h3>
 <p>測驗結果僅供娛樂及自我探索之參考，其範圍詳見《免責聲明》。於法律所允許之最大範圍內，經營者對於使用者依據測驗結果所為之決定，或因此所生之間接、衍生損害，不負賠償責任；本平台為免費服務，經營者依法應負賠償責任者，以法律強制規定為準。依《民法》第 222 條規定，經營者就故意或重大過失所生之責任，不預先免除；依《民法》第 247 條之 1 及《消費者保護法》之規定，顯失公平之免責條款不生效力。</p>
 <h3>第八條　條款之修訂</h3>
@@ -12402,7 +13261,7 @@ terms:{title:'使用者協議',html:`
 privacy:{title:'隱私政策',html:`
 <p class="doc-preamble">洞心心理測驗Find Myself Testing 經營者（以下簡稱「經營者」）為保障使用者之個人資料及隱私權益，特依《個人資料保護法》及其他相關法令，訂定本《隱私政策》（以下簡稱「本政策」），以說明本平台蒐集、處理及利用資料之範圍與方式。</p>
 <h3>第一條　總則</h3>
-<p>本平台不設帳號註冊機制，不蒐集使用者之電子郵件地址、電話號碼、出生年月日或國民身分證統一編號。使用者之一般測驗作答內容及完整報告，僅於其自身瀏覽器內進行計分及保存，不傳輸至後端伺服器。後端系統接收之資料，包括使用者完成測驗時所傳輸之一筆匿名統計計數、匿名錯題回報，以及社群測驗之出題者名稱、題目、答案與作答者暱稱、答案及分數（保存 180 天，出題者可刪除，請勿填寫真實個資），其內容為測驗代號及結果代碼，用以顯示全站完成人數及結果比例。</p>
+<p>本平台不設帳號註冊機制，不蒐集使用者之電子郵件地址、電話號碼、出生年月日或國民身分證統一編號。使用者之一般測驗作答內容及完整報告，僅於其自身瀏覽器內進行計分及保存，不傳輸至後端伺服器。後端系統接收之資料，包括使用者完成測驗時所傳輸之一筆匿名統計計數（測驗代號及結果代碼，用以顯示全站完成人數及結果比例）、匿名錯題回報、社群測驗之出題者名稱、題目、答案與作答者暱稱、答案及分數（保存 180 天，出題者可刪除，請勿填寫真實個資），以及小遊戲排行榜之暱稱與分數（僅於使用者主動按下送出時接收，並公開顯示於排行榜，請勿填寫真實姓名）。</p>
 <h3>第二條　個人資料之定義</h3>
 <p>依《個人資料保護法》第 2 條第 1 款規定，個人資料係指自然人之姓名、出生年月日、國民身分證統一編號、護照號碼、特徵、指紋、婚姻、家庭、教育、職業、病歷、醫療、基因、性生活、健康檢查、犯罪前科、聯絡方式、財務情況、社會活動，以及其他得以直接或間接方式識別該個人之資料。其判斷基準在於該資料是否足以識別特定個人，而非有無姓名。本平台之匿名統計計數不含任何得以識別個人之欄位，亦不保存得回溯至個人之對照資料，故非以個人為單位之紀錄。</p>
 <h3>第三條　特種個人資料之特別保護</h3>
@@ -12411,9 +13270,9 @@ privacy:{title:'隱私政策',html:`
 <p>依《個人資料保護法》第 8 條規定，應告知事項如下：</p>
 <ol>
 <li><strong>蒐集者之名稱：</strong>洞心心理測驗Find Myself Testing 經營者。</li>
-<li><strong>蒐集之目的：</strong>提供娛樂性測驗與社群測驗服務、顯示匿名之全站完成人數及結果比例、顯示社群測驗排行榜，以及維持服務之運作與安全，包括防止統計數據遭不當灌入。</li>
+<li><strong>蒐集之目的：</strong>提供娛樂性測驗、社群測驗與小遊戲服務、顯示匿名之全站完成人數及結果比例、顯示社群測驗排行榜與小遊戲排行榜（暱稱與分數公開顯示），以及維持服務之運作與安全，包括防止統計數據遭不當灌入。</li>
 <li><strong>個人資料之類別：</strong>傳輸至後端者，包括匿名統計計數（測驗代號及結果代碼）、匿名錯題回報，以及社群測驗由使用者自行填寫之出題者名稱、題目、答案與作答者暱稱、答案及分數；電子郵件地址及原始 IP 位址不傳輸。請勿於社群測驗填寫真實個資。</li>
-<li><strong>利用之期間、地區、對象及方式：</strong>社群測驗資料保存 180 天，屆期失效，出題者得隨時刪除；匿名統計計數以彙總統計之形式長期保存，並顯示於本平台；其處理地區為本平台託管服務及後端服務所在之雲端地區；利用對象僅限於經營者及提供託管服務之服務提供者；利用方式為自動化計數及彙總，不為個人剖析，不為廣告追蹤，亦不出售予第三人。</li>
+<li><strong>利用之期間、地區、對象及方式：</strong>社群測驗資料保存 180 天，屆期失效，出題者得隨時刪除；小遊戲排行榜之暱稱與分數於排行榜公開顯示並保存至經營者移除或服務終止為止，使用者送出前應確認暱稱不含真實姓名或其他個人資料；匿名統計計數以彙總統計之形式長期保存，並顯示於本平台；其處理地區為本平台託管服務及後端服務所在之雲端地區；利用對象僅限於經營者及提供託管服務之服務提供者；利用方式為自動化計數及彙總，不為個人剖析，不為廣告追蹤，亦不出售予第三人。</li>
 <li><strong>使用者之權利：</strong>依《個人資料保護法》第 3 條規定，使用者就其個人資料，得行使查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集、處理或利用，以及請求刪除等權利，且該等權利不得預先拋棄。因後端系統不保存得以識別使用者之資料，經營者通常無從以個人為單位查詢或刪除；至保存於使用者裝置之紀錄，使用者得隨時清除瀏覽器資料自行刪除，其方式詳見第六條。</li>
 <li><strong>不提供資料之影響：</strong>使用者無須提供任何個人資料，即得進行作答。使用者如阻擋本平台與統計後端之連線，測驗、計分及本機紀錄仍得正常使用，惟全站人數及比例可能無法顯示，其完成紀錄亦不計入統計。</li>
 </ol>
@@ -12422,6 +13281,7 @@ privacy:{title:'隱私政策',html:`
 <li><strong>匿名統計計數：</strong>使用者完成測驗時，系統僅傳輸一筆匿名計數，即測驗代號及結果代碼；後端系統僅將對應結果之人數累加，不保存作答內容，不保存裝置識別碼，亦不建立個人檔案。</li>
 <li><strong>匿名錯題回報：</strong>使用者點選作答畫面之「回報錯題」並送出時，系統僅傳輸測驗代號、題目文字、回報原因及使用者自行填寫之補充說明，不傳輸姓名、作答內容或年齡；該回報僅供經營者檢視及修正題目之用。使用者如於補充說明中自行填寫足以識別個人之資訊，該資訊將隨回報一併保存，請勿填寫個人資料。</li>
 <li><strong>社群測驗資料：</strong>使用者建立朋友默契測驗時，出題者名稱、題目、選項與正確答案將傳輸至後端保存；朋友作答時，其暱稱、作答內容與分數亦將保存並顯示於該測驗之排行榜。社群測驗資料保存期間為 180 天，屆期自動失效；出題者得隨時於「我的社群測驗」刪除其測驗，刪除後朋友即無法再作答。請勿於名稱、暱稱或自訂題目中填寫真實姓名、聯絡方式或其他個人資料。</li>
+<li><strong>小遊戲排行榜資料：</strong>小遊戲之個人最高紀錄僅儲存於使用者裝置之瀏覽器。使用者於遊戲結束後主動填寫暱稱並按下送出時，該暱稱與該次分數（及遊戲與模式代號）將傳輸至後端保存，並公開顯示於該遊戲之排行榜（全服前十名）；未按下送出者，不會傳輸。離線或送出失敗時，暱稱與分數可能暫存於使用者裝置，待連線後由使用者自行送出。請勿於暱稱中填寫真實姓名、聯絡方式或其他個人資料；暱稱一經送出即公開顯示，經營者不保證得逐筆刪除。</li>
 <li><strong>流量限制所使用之 IP 雜湊值：</strong>為防止統計數據遭不當灌入，統計後端就每一 IP 位址，每分鐘至多接受十次紀錄請求。判斷流量限制時，系統僅將 IP 位址經 SHA-256 雜湊運算後之值保留一小時，不保存原始 IP 位址，亦不將該雜湊值與測驗結果連結為個人紀錄。</li>
 <li><strong>請求來源之限制：</strong>後端系統僅接受本平台正式網域（https://findmyself-testing.pages.dev 及其子網域部署網址）所發出之跨來源請求，不開放予任意網站呼叫。</li>
 <li><strong>託管服務之技術紀錄：</strong>網站託管及雲端服務提供者基於維運及安全之需要，可能於其系統中產生一般性之連線技術紀錄；經營者不將該等紀錄與測驗作答或結果連結使用。本平台不使用廣告追蹤像素，亦不使用第三方分析識別工具。</li>
@@ -12462,13 +13322,13 @@ security:{title:'資安與資料保護說明',html:`
 <p class="doc-preamble">為使使用者瞭解洞心心理測驗Find Myself Testing（以下簡稱「本平台」）於資訊安全及資料保護所採行之措施，經營者特訂定本說明。本說明與《隱私政策》併同適用。</p>
 <h3>第一條　資料保護原則</h3>
 <ul>
-<li>使用者之一般測驗作答、未完成測驗之暫時存檔、計分、完整報告及歷史紀錄，均於其自身瀏覽器內完成，僅保存於該裝置之瀏覽器中，不將作答內容或暫時存檔傳輸至任何伺服器。社群測驗未送出之出題與作答進度亦僅暫存於本機。社群測驗之題目、答案、暱稱與分數則依《隱私政策》傳輸至後端保存 180 天，出題者得隨時刪除。</li>
+<li>使用者之一般測驗作答、未完成測驗之暫時存檔、計分、完整報告及歷史紀錄，均於其自身瀏覽器內完成，僅保存於該裝置之瀏覽器中，不將作答內容或暫時存檔傳輸至任何伺服器。社群測驗未送出之出題與作答進度亦僅暫存於本機。社群測驗之題目、答案、暱稱與分數則依《隱私政策》傳輸至後端保存 180 天，出題者得隨時刪除；小遊戲排行榜之暱稱與分數僅於使用者主動送出時傳輸至後端並公開顯示。</li>
 <li>本平台不設帳號及登入機制，不設置電子郵件地址之輸入欄位，故無帳號資料庫得供外洩或查詢。社群測驗之名稱與暱稱由使用者自行填寫，請勿填寫真實個資。</li>
 <li>分享功能僅產生包含結果代碼之連結及結果摘要文字，不夾帶作答內容或歷史紀錄。</li>
 </ul>
 <h3>第二條　後端系統之處理範圍與安全邊界</h3>
 <ul>
-<li>統計後端保存彙總計數，即測驗別、結果別及其各別之人數，不保存電子郵件地址或原始 IP 位址。社群測驗後端保存出題者名稱、題目、答案與作答者暱稱、答案及分數 180 天，供排行榜與出題者管理使用，出題者得隨時刪除；管理權限僅存於出題者裝置之瀏覽器。</li>
+<li>統計後端保存彙總計數，即測驗別、結果別及其各別之人數，不保存電子郵件地址或原始 IP 位址。社群測驗後端保存出題者名稱、題目、答案與作答者暱稱、答案及分數 180 天，供排行榜與出題者管理使用，出題者得隨時刪除；管理權限僅存於出題者裝置之瀏覽器。小遊戲排行榜後端保存使用者主動送出之暱稱與分數，並公開顯示於排行榜。</li>
 <li>跨來源資源存取（CORS）僅允許本平台正式網域 https://findmyself-testing.pages.dev 及其子網域部署網址呼叫，不開放予任意網站。</li>
 <li>紀錄端點設有流量限制：每一 IP 位址每分鐘至多接受十次紀錄請求。流量限制之判斷，僅使用 IP 位址經 SHA-256 雜湊運算後之值，並保留一小時，不保存原始 IP 位址。</li>
 <li>應特別說明者，匿名計數並無登入機制把關，流量限制僅得降低不當灌入之情形，無法完全杜絕之。是以全站人數及比例係屬參考性數據，而非嚴謹之統計調查結果。</li>
@@ -12502,7 +13362,7 @@ $('#btnLegalHome').onclick=()=>{if(!hasConsent()){showConsent();return;}show('ho
 $('#btnLegalConsent').onclick=()=>{showConsent();};
 
 const CONSENT_KEY='mindlab_consent_v1';
-const CONSENT_VERSION='2026-12-11-v3';
+const CONSENT_VERSION='2026-12-12-v4';
 function hasConsent(){
 try{const v=JSON.parse(localStorage.getItem(CONSENT_KEY)||'null');return !!(v&&v.agreed===true&&v.version===CONSENT_VERSION);}catch(e){return false;}
 }
