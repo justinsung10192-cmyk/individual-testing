@@ -317,6 +317,9 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 .report-item.removed{opacity:.72}
 .report-count{color:var(--red);font-weight:700}
 .removed-badge{border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 9px;font-weight:600}
+.report-item.dismissed{opacity:.85}
+.dismissed-badge{border:1px solid var(--accent);background:var(--art-soft);color:var(--accent);border-radius:99px;padding:0 9px;font-weight:600}
+.report-count.ok{color:var(--accent)}
 .reason-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .reason-chips span{background:var(--surface2);border-radius:99px;padding:3px 11px;font-size:13px}
 .report-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:12px}
@@ -703,7 +706,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <section id="view-admin" class="view">
 <div class="admin-box" id="adminLoginBox">
 <h2>後台管理</h2>
-<p>輸入管理密碼後，可以查看各測驗的完成人數、結果比例，以及使用者回報的錯題，並可移除有問題的題目。密碼只會在這次後台查看期間保留在記憶體中供驗證與移除操作使用，關閉後台即清除，不會保存在這台裝置。</p>
+<p>輸入管理密碼後，可以查看各測驗的完成人數、結果比例，以及使用者回報的錯題，並可將沒問題的題目標記為「題目正確」，或移除有問題的題目。密碼只會在這次後台查看期間保留在記憶體中供驗證與後台操作使用，關閉後台即清除，不會保存在這台裝置。</p>
 <label for="adminPw" style="font-weight:600;font-size:14px;display:block;margin-bottom:6px">管理密碼</label>
 <input type="password" id="adminPw" autocomplete="current-password" placeholder="請輸入管理密碼">
 <div class="form-err" id="adminErr"></div>
@@ -713,7 +716,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </div>
 </div>
 <div id="adminData" style="display:none">
-<div class="sec-title"><h2>後台數據</h2><p>各測驗完成人數與結果比例；錯題回報已依同一題合併整理，可直接移除題目。</p></div>
+<div class="sec-title"><h2>後台數據</h2><p>各測驗完成人數與結果比例；錯題回報已依同一題合併整理，可標記題目正確或直接移除題目。</p></div>
 <div id="adminContent"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">
 <button class="btn ghost" id="btnAdminRefresh">重新整理數據</button>
@@ -5256,6 +5259,7 @@ err.style.display='block';
 
 /* 後台：密碼只在查看當下送出驗證，不寫入任何儲存 */
 let adminBusy=false,adminPwMem='',adminDataCache=null,adminConfirmKey=null,adminBusyKey=null,adminActionErr=null;
+let adminPendingGroups=[],adminDismissedGroups=[];
 const adminExpanded=new Set();
 function openAdmin(){
 $('#adminPw').value='';
@@ -5268,7 +5272,7 @@ $('#adminContent').innerHTML='';
 $('#adminData').style.display='none';
 $('#adminLoginBox').style.display='';
 $('#adminPw').value='';
-adminPwMem='';adminDataCache=null;adminConfirmKey=null;adminBusyKey=null;adminActionErr=null;adminExpanded.clear();
+adminPwMem='';adminDataCache=null;adminConfirmKey=null;adminBusyKey=null;adminActionErr=null;adminExpanded.clear();adminPendingGroups=[];adminDismissedGroups=[];
 }
 $('#btnAdminBack').onclick=()=>show('home');
 $('#btnAdminHome').onclick=()=>{closeAdminData();show('home');};
@@ -5335,7 +5339,9 @@ groups.forEach(g=>g.items.sort((a,b)=>((new Date(b.created_at||0).getTime()||0)-
 groups.sort((a,b)=>(b.items.length-a.items.length)||(b.latest-a.latest));
 return groups;
 }
-function adminGroupCard(g,idx){
+function adminGroupCard(g,idx,dismissedEntry){
+const isDismissed=!!dismissedEntry;
+const section=isDismissed?'dismissed':'pending';
 const isRemoved=removedKeys.has(removedKey(g.test_id,g.question_text));
 const busy=adminBusyKey===g.key;
 const reasonChips=Object.keys(g.reasons).sort((a,b)=>g.reasons[b]-g.reasons[a]).map(rc=>`<span>${esc(REPORT_REASON_LABEL[rc]||rc)} × ${g.reasons[rc]}</span>`).join('');
@@ -5346,21 +5352,24 @@ if(g.items[0].detail)detailHtml=`<div class="rdetail">補充：${esc(g.items[0].
 detailHtml='<div class="report-details">'+g.items.map(r=>`<div class="report-one"><div class="rmeta2"><span class="rreason">${esc(REPORT_REASON_LABEL[r.reason]||r.reason||'其他')}</span>${r.created_at?`<span>${esc(fmtAdminTime(r.created_at))}</span>`:''}</div>${r.detail?`<div class="rdetail" style="margin-top:2px">補充：${esc(r.detail)}</div>`:'<div class="rdetail" style="margin-top:2px">（未填補充說明）</div>'}</div>`).join('')+'</div>';
 }
 let actions='';
-if(isRemoved){
-actions=`<button class="btn ghost small" type="button" data-admin-action="restore" data-idx="${idx}" ${busy?'disabled':''}>${busy?'處理中…':'取消移除'}</button>`;
+if(isDismissed){
+actions=`<button class="btn ghost small" type="button" data-admin-action="undismiss" data-admin-section="${section}" data-idx="${idx}" ${busy?'disabled':''}>${busy?'處理中…':'復原為待處理'}</button>`;
+if(isRemoved)actions+=`<button class="btn ghost small" type="button" data-admin-action="restore" data-admin-section="${section}" data-idx="${idx}" ${busy?'disabled':''}>取消移除</button>`;
+}else if(isRemoved){
+actions=`<button class="btn ghost small" type="button" data-admin-action="restore" data-admin-section="${section}" data-idx="${idx}" ${busy?'disabled':''}>${busy?'處理中…':'取消移除'}</button>`;
 }else if(adminConfirmKey===g.key){
-actions=`<span class="confirm-note">確定要移除這題嗎？移除後所有使用者都不會再遇到這題（之後可以取消移除）。</span><button class="btn danger small" type="button" data-admin-action="confirm-remove" data-idx="${idx}" ${busy?'disabled':''}>${busy?'處理中…':'確定移除'}</button><button class="btn ghost small" type="button" data-admin-action="cancel-remove" data-idx="${idx}" ${busy?'disabled':''}>取消</button>`;
+actions=`<span class="confirm-note">確定要移除這題嗎？移除後所有使用者都不會再遇到這題（之後可以取消移除）。</span><button class="btn danger small" type="button" data-admin-action="confirm-remove" data-admin-section="${section}" data-idx="${idx}" ${busy?'disabled':''}>${busy?'處理中…':'確定移除'}</button><button class="btn ghost small" type="button" data-admin-action="cancel-remove" data-admin-section="${section}" data-idx="${idx}" ${busy?'disabled':''}>取消</button>`;
 }else{
-actions=`<button class="btn danger small" type="button" data-admin-action="ask-remove" data-idx="${idx}" ${busy?'disabled':''}>移除這題</button>`;
+actions=`<button class="btn small" type="button" data-admin-action="dismiss" data-admin-section="${section}" data-idx="${idx}" ${busy?'disabled':''}>${busy?'處理中…':'題目正確'}</button><button class="btn danger small" type="button" data-admin-action="ask-remove" data-admin-section="${section}" data-idx="${idx}" ${busy?'disabled':''}>移除這題</button>`;
 }
 if(g.items.length>1){
-actions+=`<button class="btn ghost small" type="button" data-admin-action="toggle-details" data-idx="${idx}">${adminExpanded.has(g.key)?'收起明細':'展開 '+g.items.length+' 筆回報明細'}</button>`;
+actions+=`<button class="btn ghost small" type="button" data-admin-action="toggle-details" data-admin-section="${section}" data-idx="${idx}">${adminExpanded.has(g.key)?'收起明細':'展開 '+g.items.length+' 筆回報明細'}</button>`;
 }
 const errHtml=(adminActionErr&&adminActionErr.key===g.key)?`<div class="report-err">${esc(adminActionErr.msg)}</div>`:'';
-return `<div class="report-item${isRemoved?' removed':''}">
-<div class="rmeta"><span class="report-count">共 ${g.items.length} 次回報</span><span>${esc(adminTestTitle(g.test_id))}</span>${g.latest?`<span>最近回報 ${esc(fmtAdminTime(g.latest))}</span>`:''}${isRemoved?'<span class="removed-badge">已移除</span>':''}</div>
+return `<div class="report-item${isRemoved?' removed':''}${isDismissed?' dismissed':''}">
+<div class="rmeta"><span class="report-count${isDismissed?' ok':''}">${g.items.length?'共 '+g.items.length+' 次回報':'目前無回報紀錄'}</span><span>${esc(adminTestTitle(g.test_id))}</span>${g.latest?`<span>最近回報 ${esc(fmtAdminTime(g.latest))}</span>`:''}${isDismissed?'<span class="dismissed-badge">已確認題目正確</span>':''}${isDismissed&&dismissedEntry.created_at?`<span>確認於 ${esc(fmtAdminTime(dismissedEntry.created_at))}</span>`:''}${isRemoved?'<span class="removed-badge">已移除</span>':''}</div>
 <div class="rq">${esc(g.question_text)}</div>
-<div class="reason-chips">${reasonChips}</div>
+${reasonChips?`<div class="reason-chips">${reasonChips}</div>`:''}
 ${detailHtml}
 <div class="report-actions">${actions}${errHtml}</div>
 </div>`;
@@ -5374,13 +5383,26 @@ const tests=(data&&data.stats&&data.stats.tests)||{};
 const reports=(data&&Array.isArray(data.reports))?data.reports:[];
 if(data&&Array.isArray(data.removed))setRemovedList(data.removed);
 const groups=groupReports(reports);
+const dismissed=(data&&Array.isArray(data.dismissed))?data.dismissed:[];
+const dismissedMap=new Map();
+dismissed.forEach(d=>{if(d)dismissedMap.set((d.test_id||'')+'|'+(d.question_text||''),d);});
+const pendingGroups=groups.filter(g=>!dismissedMap.has(g.key));
+const dismissedGroups=groups.filter(g=>dismissedMap.has(g.key));
+const groupedKeys=new Set(groups.map(g=>g.key));
+dismissed.forEach(d=>{
+if(!d)return;
+const key=(d.test_id||'')+'|'+(d.question_text||'');
+if(!groupedKeys.has(key)){dismissedGroups.push({key:key,test_id:d.test_id||'',question_text:d.question_text||'',items:[],reasons:{},latest:0});groupedKeys.add(key);}
+});
+adminPendingGroups=pendingGroups;adminDismissedGroups=dismissedGroups;
 const ids=Object.keys(tests);
 let totalAll=0;
 ids.forEach(id=>{const e=tests[id];totalAll+=(e&&typeof e.total==='number')?e.total:adminResultList(e).reduce((a,r)=>a+(Number(r.count)||0),0);});
 let html=`<div class="admin-summary">
 <div class="admin-stat"><b>${totalAll}</b><span>全站測驗完成總人次</span></div>
 <div class="admin-stat"><b>${reports.length}</b><span>錯題回報次數</span></div>
-<div class="admin-stat"><b>${groups.length}</b><span>被回報的題目（同一題已合併）</span></div>
+<div class="admin-stat"><b>${pendingGroups.length}</b><span>待處理的回報題目（同一題已合併）</span></div>
+<div class="admin-stat"><b>${dismissedGroups.length}</b><span>已確認題目正確</span></div>
 <div class="admin-stat"><b>${removedList.length}</b><span>已移除題目</span></div>
 </div>
 <div class="sec-title"><h2>各測驗數據</h2><p>完成人數與各結果的人數、比例。</p></div>`;
@@ -5399,9 +5421,12 @@ return `<span>${esc(r.result_code||'—')}：${c} 人（${pct}%）</span>`;
 }else html+='<div class="tot" style="margin:0">尚無結果分布</div>';
 html+='</div>';
 });
-html+='<div class="sec-title"><h2>錯題回報</h2><p>同一題的回報已整理在一起，依回報次數多到少排序。移除後，所有使用者都不會再遇到這題。</p></div>';
-if(!groups.length)html+='<div class="empty" style="margin-top:14px">目前沒有錯題回報。</div>';
-groups.forEach((g,i)=>{html+=adminGroupCard(g,i);});
+html+='<div class="sec-title"><h2>錯題回報（待處理）</h2><p>同一題的回報已整理在一起，依回報次數多到少排序。題目沒問題就按「題目正確」移到已處理區；移除後，所有使用者都不會再遇到這題。</p></div>';
+if(!pendingGroups.length)html+='<div class="empty" style="margin-top:14px">目前沒有待處理的錯題回報。</div>';
+pendingGroups.forEach((g,i)=>{html+=adminGroupCard(g,i,null);});
+html+='<div class="sec-title"><h2>已確認題目正確</h2><p>這些回報已確認題目沒錯，不再算待處理；之後若又有人回報同一題，仍會顯示在這裡並更新回報次數。按「復原為待處理」可以移回待處理清單。</p></div>';
+if(!dismissedGroups.length)html+='<div class="empty" style="margin-top:14px">目前沒有已確認題目正確的回報。</div>';
+dismissedGroups.forEach((g,i)=>{html+=adminGroupCard(g,i,dismissedMap.get(g.key)||{});});
 html+='<div class="sec-title"><h2>已移除的題目</h2><p>這些題目不會再出現在任何測驗中；取消移除後會重新出現。</p></div>';
 const removedSorted=adminRemovedSorted();
 if(!removedSorted.length)html+='<div class="empty" style="margin-top:14px">目前沒有已移除的題目。</div>';
@@ -5443,6 +5468,33 @@ adminBusyKey=null;
 if(adminDataCache)renderAdminData(adminDataCache);
 }
 }
+async function adminToggleDismiss(testId,questionText,dismiss){
+const key=testId+'|'+questionText;
+if(adminBusyKey)return;
+if(!adminPwMem){adminActionErr={key:key,msg:'登入狀態已清除，請關閉後台後重新輸入密碼。'};if(adminDataCache)renderAdminData(adminDataCache);return;}
+adminBusyKey=key;adminActionErr=null;
+if(adminDataCache)renderAdminData(adminDataCache);
+try{
+const res=await fetch(STATS_API+(dismiss?'/api/admin/dismiss':'/api/admin/undismiss'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem,test_id:testId,question_text:questionText})});
+if(res.status===401)throw new Error('密碼驗證失敗，請關閉後台後重新登入再試。');
+if(!res.ok)throw new Error('操作失敗（'+res.status+'），請稍後再試。');
+if(adminDataCache){
+if(!Array.isArray(adminDataCache.dismissed))adminDataCache.dismissed=[];
+if(dismiss){
+if(!adminDataCache.dismissed.some(d=>d&&d.test_id===testId&&d.question_text===questionText))adminDataCache.dismissed.push({test_id:testId,question_text:questionText,created_at:new Date().toISOString()});
+}else{
+adminDataCache.dismissed=adminDataCache.dismissed.filter(d=>!(d&&d.test_id===testId&&d.question_text===questionText));
+}
+}
+adminConfirmKey=null;
+toast(dismiss?'已標記為題目正確，移到已處理區':'已復原為待處理');
+}catch(e){
+adminActionErr={key:key,msg:e&&e.message?e.message:'操作失敗，請稍後再試。'};
+}finally{
+adminBusyKey=null;
+if(adminDataCache)renderAdminData(adminDataCache);
+}
+}
 $('#adminContent').addEventListener('click',e=>{
 const b=e.target.closest?e.target.closest('[data-admin-action]'):null;
 if(!b||b.disabled||!adminDataCache)return;
@@ -5453,14 +5505,16 @@ const r=adminRemovedSorted()[idx];
 if(r)adminToggleRemove(r.test_id,r.question_text,false);
 return;
 }
-const groups=groupReports(Array.isArray(adminDataCache.reports)?adminDataCache.reports:[]);
-const g=groups[idx];
+const list=b.dataset.adminSection==='dismissed'?adminDismissedGroups:adminPendingGroups;
+const g=list[idx];
 if(!g)return;
 if(action==='ask-remove'){adminConfirmKey=g.key;adminActionErr=null;renderAdminData(adminDataCache);}
 else if(action==='cancel-remove'){adminConfirmKey=null;renderAdminData(adminDataCache);}
 else if(action==='toggle-details'){if(adminExpanded.has(g.key))adminExpanded.delete(g.key);else adminExpanded.add(g.key);renderAdminData(adminDataCache);}
 else if(action==='confirm-remove'){adminToggleRemove(g.test_id,g.question_text,true);}
 else if(action==='restore'){adminToggleRemove(g.test_id,g.question_text,false);}
+else if(action==='dismiss'){adminToggleDismiss(g.test_id,g.question_text,true);}
+else if(action==='undismiss'){adminToggleDismiss(g.test_id,g.question_text,false);}
 });
 
 function renderHistory(){
