@@ -26,3 +26,129 @@
   Cache-Control: public, max-age=0, must-revalidate
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/mbti
+  Cache-Control: public, max-age=3600
+
+/iq
+  Cache-Control: public, max-age=3600
+
+/eq
+  Cache-Control: public, max-age=3600
+
+/love
+  Cache-Control: public, max-age=3600
+
+/career
+  Cache-Control: public, max-age=3600
+
+/stress
+  Cache-Control: public, max-age=3600
+
+/attachment
+  Cache-Control: public, max-age=3600
+
+/procrastination
+  Cache-Control: public, max-age=3600
+
+/social-anxiety
+  Cache-Control: public, max-age=3600
+
+/perfectionism
+  Cache-Control: public, max-age=3600
+
+/happiness
+  Cache-Control: public, max-age=3600
+
+/decision
+  Cache-Control: public, max-age=3600
+
+/waste
+  Cache-Control: public, max-age=3600
+
+/office
+  Cache-Control: public, max-age=3600
+
+/procrastination-late
+  Cache-Control: public, max-age=3600
+
+/foodie
+  Cache-Control: public, max-age=3600
+
+/sleep
+  Cache-Control: public, max-age=3600
+
+/awkward
+  Cache-Control: public, max-age=3600
+
+/phone
+  Cache-Control: public, max-age=3600
+
+/luck
+  Cache-Control: public, max-age=3600
+
+/inner-kid
+  Cache-Control: public, max-age=3600
+
+/procrastination-zoo
+  Cache-Control: public, max-age=3600
+
+/love-brain
+  Cache-Control: public, max-age=3600
+
+/social-phobia
+  Cache-Control: public, max-age=3600
+
+/indecision
+  Cache-Control: public, max-age=3600
+
+/night-owl
+  Cache-Control: public, max-age=3600
+
+/money-style
+  Cache-Control: public, max-age=3600
+
+/people-pleaser
+  Cache-Control: public, max-age=3600
+
+/control-freak
+  Cache-Control: public, max-age=3600
+
+/gossip-radar
+  Cache-Control: public, max-age=3600
+
+/direction-blind
+  Cache-Control: public, max-age=3600
+
+/jealousy
+  Cache-Control: public, max-age=3600
+
+/emo-index
+  Cache-Control: public, max-age=3600
+
+/spotlight
+  Cache-Control: public, max-age=3600
+
+/zen-mode
+  Cache-Control: public, max-age=3600
+
+/grind-king
+  Cache-Control: public, max-age=3600
+
+/lie-flat
+  Cache-Control: public, max-age=3600
+
+/chatterbox
+  Cache-Control: public, max-age=3600
+
+/clean-freak
+  Cache-Control: public, max-age=3600
+
+/collector
+  Cache-Control: public, max-age=3600
+
+/binge-watch
+  Cache-Control: public, max-age=3600
+
+/guide
+  Cache-Control: public, max-age=3600
