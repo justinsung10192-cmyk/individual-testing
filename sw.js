@@ -1,4 +1,4 @@
-const CACHE = 'findmyself-v1';
+const CACHE = 'findmyself-v2';
 const PRECACHE = [
   '/', '/index.html', '/manifest.webmanifest',
   '/favicon.ico', '/favicon-16.png', '/favicon-32.png',
@@ -8,7 +8,7 @@ const PRECACHE = [
   '/social-anxiety.html', '/perfectionism.html', '/happiness.html',
   '/decision.html', '/waste.html', '/office.html',
   '/procrastination-late.html', '/foodie.html', '/sleep.html',
-  '/awkward.html', '/phone.html', '/luck.html', '/inner-kid.html'
+  '/awkward.html', '/phone.html', '/luck.html', '/inner-kid.html', '/guide.html'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(

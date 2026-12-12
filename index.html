@@ -68,11 +68,30 @@
         { "@type": "ListItem", "position": 20, "name": "幸運體質測驗", "url": "https://findmyself-testing.pages.dev/luck" },
         { "@type": "ListItem", "position": 21, "name": "內心小學生指數", "url": "https://findmyself-testing.pages.dev/inner-kid" }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://findmyself-testing.pages.dev/#faq",
+      "url": "https://findmyself-testing.pages.dev/",
+      "inLanguage": "zh-Hant",
+      "mainEntity": [
+        { "@type": "Question", "name": "心理測驗要做幾題比較好？", "acceptedAnswer": { "@type": "Answer", "text": "題目越多，結果越穩定；題目越少，越快看到大方向。快速版 12 題適合先看大方向，標準版題數剛好，深度版 100 題與完整版 200 題適合想認真做一次的人。智力測驗固定 30 題，先選年齡層再開始。" } },
+        { "@type": "Question", "name": "不想答的題目可以跳過嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。一般測驗跳過的題目不計分，之後也能回上一題補答；智力測驗跳過會以未答對計，交卷時間也會影響分數，所以不要在一題上卡太久。" } },
+        { "@type": "Question", "name": "測驗做到一半離開，進度會不見嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不會。每答一題都會自動暫存在這台裝置，重新整理、關掉再開或不小心跳出去，回到首頁都能繼續作答或放棄重來。社群測驗的出題與作答進度也會自動暫存，送出前只存在本機。" } },
+        { "@type": "Question", "name": "怎麼和朋友比較測驗結果？", "acceptedAnswer": { "@type": "Answer", "text": "每份結果都有一組代碼，例如 MBTI-INTJ-84。可以用結果頁的分享功能把連結傳給朋友，也能把兩個人的代碼貼到「結果比較」並排看；限動圖卡則能把結果做成直式圖片，附 QR code 和網址，朋友掃描就能開始測驗。" } },
+        { "@type": "Question", "name": "社群測驗怎麼玩？", "acceptedAnswer": { "@type": "Answer", "text": "先選主題出 10 題並選好自己的答案，產生連結後傳給朋友；朋友輸入暱稱作答猜你的答案，猜對越多排名越前面，結果會公布分數、稱號與排行榜。測驗建立後保存 180 天，出題者可以隨時刪除。" } },
+        { "@type": "Question", "name": "小遊戲的關卡、無限模式和排行榜是什麼？", "acceptedAnswer": { "@type": "Answer", "text": "多款小遊戲有 5 個關卡，過關解鎖下一關，進度存在這台裝置。能計分的遊戲可以切換無限模式，難度隨進度上升直到失敗，挑戰破紀錄；排行榜包含我的最高紀錄與全服前十名，送分要自己按送出才會上傳暱稱與分數。" } },
+        { "@type": "Question", "name": "沒網路也能用嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。先在有網路時打開網站並加入主畫面，之後離線也能做心理測驗、玩小遊戲、看歷史紀錄與續做暫存進度；社群測驗、排行榜、統計與後台需要網路。" } },
+        { "@type": "Question", "name": "我的紀錄存在哪裡？", "acceptedAnswer": { "@type": "Answer", "text": "一般測驗的作答、暫存進度與歷史結果只存在這台裝置的瀏覽器，不會傳到後端；換裝置或清除瀏覽器資料就會消失。社群測驗的名稱、題目、答案與朋友分數會存在後端 180 天，排行榜暱稱與分數在你主動送出後公開顯示，請不要填真實個資。" } },
+        { "@type": "Question", "name": "題目有問題可以回報嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以。作答時點「這題有問題？回報錯題」，選原因並可補充說明，匿名送出；只會送出題目、原因與補充，不會送出你的姓名、答案或年齡。" } },
+        { "@type": "Question", "name": "進入測驗或遊戲前為什麼會出現廣告？", "acceptedAnswer": { "@type": "Answer", "text": "進入心理測驗、社群測驗或小遊戲時，可能會先顯示一則本站自製廣告，3 秒後就能關閉，關閉後才開始計時與作答。離線或沒有啟用廣告時會直接進入，不會被擋住。" } },
+        { "@type": "Question", "name": "這些測驗結果可以當成心理診斷嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不行。本站測驗是娛樂與自我探索性質，不是正式心理評估，也不能作為診斷、篩檢或治療依據。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。" } }
+      ]
     }
   ]
 }
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://mindlab-stats-api.justinsung1019-2.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mindlab-stats-api.justinsung1019-2.workers.dev; media-src 'self' blob: https://mindlab-stats-api.justinsung1019-2.workers.dev; connect-src 'self' https://mindlab-stats-api.justinsung1019-2.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"/>
@@ -479,6 +498,60 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 .game-badge{font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 9px}
 /* 需要拖曳／滑動／按住的遊戲：完全接管觸控，避免捲動與縮放搶手勢（其餘畫布的 inline touch-action:none 不受影響） */
 #view-game .cube-scene,#view-game .hold-btn,#view-game #g2048Board,#view-game #snakeCv,#view-game #tetrisCv,#view-game #breakoutCv,#view-game #bounceCv,#view-game #bounceLeft,#view-game #bounceRight,#view-game #jump3dBtn,#view-game #sleepBtn{touch-action:none}
+/* ===== 使用教學分頁 ===== */
+.home-tab{min-width:0}
+@media(max-width:640px){.home-tabs{gap:4px}.home-tab{font-size:14px;padding:10px 2px}.home-tab small{font-size:11px;line-height:1.35}}
+.guide{max-width:760px}
+.guide>h2{font-size:22px;font-weight:700;margin:22px 0 6px;line-height:1.4}
+.guide .guide-lead{color:var(--muted);font-size:15.5px;margin:0 0 8px}
+.guide section{margin-top:30px}
+.guide h3{font-size:18px;font-weight:700;margin:0 0 8px;line-height:1.45}
+.guide h4{font-size:15.5px;font-weight:700;margin:18px 0 4px}
+.guide p{margin:0 0 10px;font-size:15.5px}
+.guide ol,.guide ul{margin:0 0 12px;padding-left:22px;font-size:15.5px}
+.guide li{margin:5px 0}
+.guide .guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.guide details{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:13px 16px;margin-top:10px}
+.guide summary{font-weight:700;font-size:15.5px;cursor:pointer;line-height:1.55}
+.guide details p{margin:8px 0 2px;color:var(--muted);font-size:15px}
+.guide .guide-note{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:14px 16px;font-size:15px;margin-top:26px}
+.guide .guide-note p{margin:0}
+/* ===== 自製廣告彈窗 ===== */
+.ad-overlay{position:fixed;inset:0;background:rgba(20,20,19,.68);z-index:300;display:none;align-items:center;justify-content:center;padding:16px 14px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+.ad-overlay.open{display:flex}
+.ad-box{width:min(560px,100%);max-height:100%;overflow-y:auto;background:var(--surface);color:var(--ink);border-radius:14px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);outline:none}
+.ad-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ad-badge{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface2)}
+.ad-close{margin-left:auto;border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:not-allowed;min-height:40px}
+.ad-close.ready{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){.ad-close.ready{color:#10201a}}
+.ad-media{display:block;border-radius:10px;overflow:hidden;background:var(--surface2);text-align:center}
+.ad-media img,.ad-media video{display:block;width:100%;max-height:min(62vh,520px);object-fit:contain;background:#000}
+.ad-media img{background:transparent}
+a.ad-media{text-decoration:none}
+.ad-title{margin:12px 2px 2px;font-size:16px;font-weight:700;line-height:1.55;word-break:break-word}
+.ad-hint{margin:4px 2px 0;color:var(--muted);font-size:13px}
+/* ===== 後台廣告管理 ===== */
+.admin-ads{margin-top:36px;border-top:1px solid var(--line);padding-top:6px}
+.ad-form{display:grid;gap:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:18px;margin-top:14px}
+.ad-form label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
+.ad-form .fld-hint{color:var(--muted);font-size:13px;margin:4px 0 0;line-height:1.6}
+.ad-form input[type="text"],.ad-form input[type="url"]{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;background:var(--surface);color:var(--ink);font-family:inherit}
+.ad-form input[type="file"]{width:100%;font-size:14.5px;color:var(--ink)}
+.ad-form-msg{font-size:14.5px;display:none;border-radius:8px;padding:11px 14px;line-height:1.6}
+.ad-form-msg.ok{display:block;background:var(--art-soft);color:var(--ink)}
+.ad-form-msg.err{display:block;background:transparent;border:1px solid var(--red);color:var(--red)}
+.ad-list{display:grid;gap:12px;margin-top:16px}
+.ad-item{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px}
+@media(max-width:560px){.ad-item{grid-template-columns:minmax(0,1fr)}}
+.ad-thumb{border-radius:8px;overflow:hidden;background:var(--surface2);align-self:start}
+.ad-thumb img,.ad-thumb video{display:block;width:100%;max-height:170px;object-fit:contain;background:#000}
+.ad-thumb img{background:transparent}
+.ad-item h3{margin:0 0 4px;font-size:16px;font-weight:700;word-break:break-word}
+.ad-meta{color:var(--muted);font-size:13.5px;line-height:1.7;word-break:break-all}
+.ad-state{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 10px;border:1px solid var(--line);color:var(--muted);background:var(--surface2)}
+.ad-state.on{color:var(--accent);border-color:var(--accent);background:var(--art-soft)}
+.ad-item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 </style>
 </head>
 <body>
@@ -593,9 +666,10 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <div class="note">提醒：這些測驗是娛樂性質，題目是本站自己編的，不是正式的心理評估。作答途中會自動暫存在這台裝置，不小心跳出去、重新整理或關掉再開，都可以回來繼續。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</div>
 
 <div class="home-tabs" role="tablist" aria-label="主頁分頁">
-<button class="home-tab on" role="tab" aria-selected="true" data-home-tab="tests" onclick="switchHomeTab('tests')">心理測驗<small>21 種 · 題庫 21000 題</small></button>
-<button class="home-tab" role="tab" aria-selected="false" data-home-tab="friend" onclick="switchHomeTab('friend')">社群測驗<small>10 種 · 朋友排行榜</small></button>
-<button class="home-tab" role="tab" aria-selected="false" data-home-tab="games" onclick="switchHomeTab('games')">小遊戲<small>80 種 · 無限模式與排行榜</small></button>
+<button class="home-tab on" role="tab" aria-selected="true" data-home-tab="tests" onclick="switchHomeTab('tests')">心理測驗<small>21 種 · 21000 題</small></button>
+<button class="home-tab" role="tab" aria-selected="false" data-home-tab="friend" onclick="switchHomeTab('friend')">社群測驗<small>10 種 · 排行榜</small></button>
+<button class="home-tab" role="tab" aria-selected="false" data-home-tab="games" onclick="switchHomeTab('games')">小遊戲<small>80 種 · 無限模式</small></button>
+<button class="home-tab" role="tab" aria-selected="false" data-home-tab="guide" onclick="switchHomeTab('guide')">使用教學<small>新手必看</small></button>
 </div>
 
 <div class="home-panel on" id="panel-tests" role="tabpanel">
@@ -650,6 +724,127 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </div>
 <div class="grid" id="gameGrid"></div>
 <div class="load-more-row" id="gameMoreRow"></div>
+</div>
+
+<div class="home-panel" id="panel-guide" role="tabpanel">
+<article class="guide">
+<h2>使用教學：洞心心理測驗怎麼玩</h2>
+<p class="guide-lead">洞心心理測驗Find Myself Testing 不用註冊就能開始：21 種免費心理測驗（MBTI 人格、IQ 智力、EQ 情緒智商、愛情類型、職業適性、壓力指數等，題庫共 21000 題）、10 種社群測驗可以出題考朋友，還有 80 種小遊戲（含多人同樂、北爛專區與 3D 遊戲）。這一頁把選題數、跳題、暫存續做、分享結果、排行榜與離線使用一次講清楚，第一次來照著做就好。</p>
+<div class="guide-actions">
+<button class="btn" type="button" onclick="switchHomeTab('tests')">去做心理測驗</button>
+<button class="btn ghost" type="button" onclick="switchHomeTab('friend')">去出社群測驗</button>
+<button class="btn ghost" type="button" onclick="switchHomeTab('games')">去玩小遊戲</button>
+</div>
+
+<section aria-labelledby="guide-tests">
+<h3 id="guide-tests">一、心理測驗：選題數、跳題、續做與結果</h3>
+<h4>怎麼開始、題數怎麼選</h4>
+<ol>
+<li>在「心理測驗」分頁用搜尋或分類找到想做的測驗，點「開始」。</li>
+<li>選題數：快速版 12 題先看大方向，標準版題數剛好、最多人選，深度版 100 題與完整版 200 題結果更穩定。題目越多結果越穩定，題目越少越快看到大方向，隨便選一個就好，之後想再做隨時可以重來。</li>
+<li>智力測驗例外：固定 30 題，先選年齡層，題目以圖形幾何為主、難度一路往上爬，最後還有超難題，結果依答對的難度和花費的時間一起算。</li>
+<li>照最近的真實狀態、第一直覺選就好，沒有對錯；刻意選「理想答案」，結果反而會不像你。</li>
+</ol>
+<p>熱門測驗也有專屬介紹頁，可以先看介紹再開始，例如 <a href="/mbti" data-test-link="mbti">MBTI 人格測驗</a>、<a href="/iq" data-test-link="iq">智力測驗 IQ</a>、<a href="/eq" data-test-link="eq">情緒智商 EQ 測驗</a>、<a href="/love" data-test-link="love">愛情類型測驗</a>、<a href="/stress" data-test-link="stress">壓力指數測驗</a>。</p>
+<h4>跳題與改答案</h4>
+<p>不想答或答不出來的題目可以直接點「跳過這題」，一般測驗跳過不計分，之後也能回上一題補答或改答案；交卷前如果還有沒答完的題目，系統會提醒你回去補答，或直接交卷看結果。智力測驗跳過會以未答對計，交卷時間也會影響分數，所以不要在一題上卡太久。</p>
+<h4>暫存與續做</h4>
+<p>每答一題都會自動暫存在這台裝置。作答途中不小心跳出去、重新整理、關掉再開，回到首頁會看到未完成測驗的提示，可以接著上次進度繼續，或放棄重來；智力測驗還會記住年齡層與已用時間，離開期間不計時。完成測驗或放棄重來後，暫存就會清除。</p>
+<h4>結果代碼、比較與分享</h4>
+<p>每份結果都有一組代碼，像是 MBTI-INTJ-84，結果頁會說明代碼裡每個字母或數字的意思，以及每一軸百分比偏向哪一邊。想和朋友比一比，有三種方式：</p>
+<ul>
+<li><strong>分享結果：</strong>把連結傳給朋友，朋友打開連結會自動帶入你的代碼。</li>
+<li><strong>結果比較：</strong>把兩個人的代碼貼到上方「結果比較」，並排看兩份結果。</li>
+<li><strong>限動圖卡：</strong>把結果做成 1080×1920 直式圖片，測驗結果會形象化成一個人物角色（小遊戲則是遊戲場景），圖上有 QR code 和網址，朋友掃描就能開始測驗；圖卡人物可以在結果頁選年齡層和性別，選了會記住。分享時會連同連結一起傳，裝置不支援時會下載圖卡並複製連結，發到限動後在 Instagram 加連結貼紙貼上即可。</li>
+</ul>
+<p>結果頁也能複製摘要、下載結果文字檔，或直接再做一次。</p>
+</section>
+
+<section aria-labelledby="guide-friend">
+<h3 id="guide-friend">二、社群測驗：出題、分享連結、朋友作答與排行榜</h3>
+<ol>
+<li><strong>出題：</strong>在「社群測驗」分頁選一個主題（朋友默契、情侶、家人、旅行夥伴、吃貨、遊戲隊友等 10 種），系統從題庫隨機抽 10 題，不喜歡可以換一題，也可以改成自己寫的題目。填你的名字、選好你自己的答案，就能建立測驗。</li>
+<li><strong>分享連結：</strong>建立完成會產生專屬連結，複製或用系統分享傳給朋友，也能做限動圖卡附 QR code。測驗建立後保存 180 天，管理權限只存在出題的這台裝置。</li>
+<li><strong>朋友作答：</strong>朋友打開連結、輸入暱稱，逐題猜你的答案；作答進度會自動暫存在朋友的裝置，離開後可以繼續，全部猜完才公布對錯。</li>
+<li><strong>排行榜：</strong>送出後公布分數、稱號與排行榜，猜對越多排名越前面。出題者可以在首頁「我的社群測驗」看排行榜、每位朋友的逐題答案，或刪除測驗。</li>
+</ol>
+<p>提醒：社群測驗的名稱、題目、答案、暱稱與分數會存在後端 180 天並顯示於排行榜，請不要填真實個資。</p>
+</section>
+
+<section aria-labelledby="guide-games">
+<h3 id="guide-games">三、小遊戲：關卡制、無限模式、排行榜與多人同樂</h3>
+<ul>
+<li><strong>關卡制：</strong>多款遊戲有 5 個關卡，一關一關過，過關解鎖下一關，難度逐步上升；進度存在這台裝置，失敗可以重試本關。</li>
+<li><strong>無限模式：</strong>能計分的遊戲多數可以切換無限模式，沒有關卡上限，玩越久越難，直到失敗結束，挑戰破自己的紀錄。一般模式與無限模式的排行榜分開計算。</li>
+<li><strong>排行榜：</strong>能計分的遊戲都有排行榜，包含我的最高紀錄（存在本機）與全服前十名。送分要自己填暱稱按送出才會上傳，離線時分數會先暫存，連線後再送。</li>
+<li><strong>多人同樂：</strong>10 種多人遊戲在同一台裝置輪流或同畫面對戰，適合和朋友面對面玩；另外還有北爛專區與 3D 遊戲（製作食物、日常小事等）。</li>
+</ul>
+<p>用「小遊戲」分頁的搜尋與分類可以快速找到想玩的遊戲，手機觸控就能操作，不用安裝任何東西。</p>
+</section>
+
+<section aria-labelledby="guide-offline">
+<h3 id="guide-offline">四、離線使用與加入主畫面</h3>
+<p>先在有網路時打開網站，之後沒網路也能做心理測驗、玩小遊戲、看歷史紀錄與續做暫存進度。把網站加入主畫面開啟更快：iPhone 用 Safari 下方的分享按鈕選「加入主畫面」，Android 點網站跳出的加入主畫面提示即可。社群測驗、排行榜、統計與後台需要網路，離線時會出現提示，不會擋住測驗和遊戲。</p>
+</section>
+
+<section aria-labelledby="guide-data">
+<h3 id="guide-data">五、歷史紀錄與錯題回報</h3>
+<p>做過的測驗結果會存在「我的結果」，只保存在這台裝置的瀏覽器，重新整理也還在；換裝置或清除瀏覽器資料就會消失，也不會傳到後端。共用或公用裝置上做完測驗，建議清除瀏覽器網站資料。</p>
+<p>作答時如果覺得題目有問題，點「這題有問題？回報錯題」，選原因（答案好像錯了、題目看不懂、有錯字、題目重複等）並可補充說明，匿名送出；只會送出題目、原因與補充，不會送出你的姓名、答案或年齡。離線時回報需要網路，作答進度會先暫存在本機。</p>
+</section>
+
+<section aria-labelledby="guide-faq">
+<h3 id="guide-faq">六、常見問題</h3>
+<details>
+<summary>心理測驗要做幾題比較好？</summary>
+<p>題目越多，結果越穩定；題目越少，越快看到大方向。快速版 12 題適合先看大方向，標準版題數剛好，深度版 100 題與完整版 200 題適合想認真做一次的人。智力測驗固定 30 題，先選年齡層再開始。</p>
+</details>
+<details>
+<summary>不想答的題目可以跳過嗎？</summary>
+<p>可以。一般測驗跳過的題目不計分，之後也能回上一題補答；智力測驗跳過會以未答對計，交卷時間也會影響分數，所以不要在一題上卡太久。</p>
+</details>
+<details>
+<summary>測驗做到一半離開，進度會不見嗎？</summary>
+<p>不會。每答一題都會自動暫存在這台裝置，重新整理、關掉再開或不小心跳出去，回到首頁都能繼續作答或放棄重來。社群測驗的出題與作答進度也會自動暫存，送出前只存在本機。</p>
+</details>
+<details>
+<summary>怎麼和朋友比較測驗結果？</summary>
+<p>每份結果都有一組代碼，例如 MBTI-INTJ-84。可以用結果頁的分享功能把連結傳給朋友，也能把兩個人的代碼貼到「結果比較」並排看；限動圖卡則能把結果做成直式圖片，附 QR code 和網址，朋友掃描就能開始測驗。</p>
+</details>
+<details>
+<summary>社群測驗怎麼玩？</summary>
+<p>先選主題出 10 題並選好自己的答案，產生連結後傳給朋友；朋友輸入暱稱作答猜你的答案，猜對越多排名越前面，結果會公布分數、稱號與排行榜。測驗建立後保存 180 天，出題者可以隨時刪除。</p>
+</details>
+<details>
+<summary>小遊戲的關卡、無限模式和排行榜是什麼？</summary>
+<p>多款小遊戲有 5 個關卡，過關解鎖下一關，進度存在這台裝置。能計分的遊戲可以切換無限模式，難度隨進度上升直到失敗，挑戰破紀錄；排行榜包含我的最高紀錄與全服前十名，送分要自己按送出才會上傳暱稱與分數。</p>
+</details>
+<details>
+<summary>沒網路也能用嗎？</summary>
+<p>可以。先在有網路時打開網站並加入主畫面，之後離線也能做心理測驗、玩小遊戲、看歷史紀錄與續做暫存進度；社群測驗、排行榜、統計與後台需要網路。</p>
+</details>
+<details>
+<summary>我的紀錄存在哪裡？</summary>
+<p>一般測驗的作答、暫存進度與歷史結果只存在這台裝置的瀏覽器，不會傳到後端；換裝置或清除瀏覽器資料就會消失。社群測驗的名稱、題目、答案與朋友分數會存在後端 180 天，排行榜暱稱與分數在你主動送出後公開顯示，請不要填真實個資。</p>
+</details>
+<details>
+<summary>題目有問題可以回報嗎？</summary>
+<p>可以。作答時點「這題有問題？回報錯題」，選原因並可補充說明，匿名送出；只會送出題目、原因與補充，不會送出你的姓名、答案或年齡。</p>
+</details>
+<details>
+<summary>進入測驗或遊戲前為什麼會出現廣告？</summary>
+<p>進入心理測驗、社群測驗或小遊戲時，可能會先顯示一則本站自製廣告，3 秒後就能關閉，關閉後才開始計時與作答。離線或沒有啟用廣告時會直接進入，不會被擋住。</p>
+</details>
+<details>
+<summary>這些測驗結果可以當成心理診斷嗎？</summary>
+<p>不行。本站測驗是娛樂與自我探索性質，不是正式心理評估，也不能作為診斷、篩檢或治療依據。如果最近心情真的很不好，建議找信任的人聊聊，或尋求專業協助。</p>
+</details>
+</section>
+
+<div class="guide-note">
+<p><strong>娛樂非診斷聲明：</strong>本站所有測驗與遊戲結果僅供娛樂與自我探索參考，不是正式的心理評估，不能作為診斷、篩檢或治療任何疾病或心理問題的依據。如果最近心情真的很不好，建議找信任的人聊聊，或尋求合格心理師、精神科醫師等專業協助。</p>
+</div>
+</article>
 </div>
 </section>
 
@@ -764,8 +959,33 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 </div>
 </div>
 <div id="adminData" style="display:none">
-<div class="sec-title"><h2>後台數據</h2><p>各測驗完成人數與結果比例；錯題回報已依同一題合併整理，可標記題目正確或直接移除題目。</p></div>
+<div class="sec-title"><h2>後台數據</h2><p>各測驗完成人數與結果比例；錯題回報已依同一題合併整理，可標記題目正確或直接移除題目。廣告管理在頁面下方。</p></div>
 <div id="adminContent"></div>
+<section class="admin-ads" id="adminAdsSection" aria-labelledby="adminAdsTitle">
+<div class="sec-title"><h2 id="adminAdsTitle">廣告管理</h2><p>上傳圖片或影片作為本站自製廣告。啟用的廣告會在使用者進入心理測驗、社群測驗或小遊戲時彈出，3 秒後可關閉；多支啟用時輪流顯示。停用或刪除後立即不再顯示。</p></div>
+<form class="ad-form" id="adUploadForm">
+<div>
+<label for="adFile">廣告檔案（圖片或影片）</label>
+<input type="file" id="adFile" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm">
+<p class="fld-hint">圖片上限 5MB（jpg／png／webp／gif）；影片上限 20MB（mp4／webm），播放時自動靜音循環。</p>
+</div>
+<div>
+<label for="adTitleInput">廣告標題（可不填）</label>
+<input type="text" id="adTitleInput" maxlength="120" placeholder="例如：新測驗上線，來看看你的結果">
+</div>
+<div>
+<label for="adLinkInput">點擊連結（可不填，http／https）</label>
+<input type="url" id="adLinkInput" maxlength="500" placeholder="https://example.com">
+<p class="fld-hint">有填連結時，使用者點廣告內容會在新分頁開啟。</p>
+</div>
+<div class="ad-form-msg" id="adUploadMsg" role="status"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" type="submit" id="btnAdUpload">上傳廣告</button>
+<button class="btn ghost" type="button" id="btnAdReload">重新整理廣告清單</button>
+</div>
+</form>
+<div class="ad-list" id="adminAdsList"><p class="muted-p">登入後載入廣告清單…</p></div>
+</section>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">
 <button class="btn ghost" id="btnAdminRefresh">重新整理數據</button>
 <button class="btn ghost" id="btnAdminClose">關閉後台</button>
@@ -797,6 +1017,14 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:6px;p
 <button class="btn" id="btnReportSubmit">送出回報</button>
 <button class="btn ghost" id="btnReportCancel">取消</button>
 </div>
+</div>
+</div>
+<div class="ad-overlay" id="adOverlay">
+<div class="ad-box" id="adBox" role="dialog" aria-modal="true" aria-label="廣告" tabindex="-1">
+<div class="ad-head"><span class="ad-badge">廣告</span><button class="ad-close" id="adCloseBtn" type="button" disabled>3 秒後可關閉</button></div>
+<div id="adMediaWrap"></div>
+<p class="ad-title" id="adTitle" style="display:none"></p>
+<p class="ad-hint" id="adHint">廣告結束後即可開始，計時尚未開始。</p>
 </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -3153,6 +3381,13 @@ toast('已放棄未完成進度，可以重新開始');
 function continueQuizDraft(id){
 const draft=getQuizDrafts()[id];
 if(!draft){renderDraftPrompts();renderSetupDraft(id);toast('找不到未完成進度，請重新開始');return;}
+const fromSetup=!!document.querySelector('#view-setup.on');
+const go=function(){continueQuizDraftNow(id);};
+if(fromSetup)gateAdOnce('test:'+id,go);else gateAd('test:'+id,go);
+}
+function continueQuizDraftNow(id){
+const draft=getQuizDrafts()[id];
+if(!draft){renderDraftPrompts();renderSetupDraft(id);toast('找不到未完成進度，請重新開始');return;}
 const test=draft.test;
 cur=Object.assign({},test,{qs:draft.questions});
 answers=draft.answers.slice();skipped=draft.skipped.slice();qi=draft.qi;
@@ -3273,6 +3508,13 @@ const drafts=getFriendDrafts();
 if(drafts.play[id]){delete drafts.play[id];writeDraftMap(FRIEND_DRAFT_KEY,drafts);}
 }
 function continueFriendCreateDraft(theme){
+const draft=getFriendDrafts().create[theme];
+if(!draft){renderDraftPrompts();toast('找不到未完成出題進度');return;}
+const fromPrompt=!!document.querySelector('#view-friend.on');
+const go=function(){continueFriendCreateDraftNow(theme);};
+if(fromPrompt)gateAdOnce('fc:'+theme,go);else gateAd('fc:'+theme,go);
+}
+function continueFriendCreateDraftNow(theme){
 const draft=getFriendDrafts().create[theme];
 if(!draft){renderDraftPrompts();toast('找不到未完成出題進度');return;}
 friendDraft=draft;
@@ -3575,6 +3817,10 @@ function estMins(test,count){const sec=test.timed?30:18;return Math.max(1,Math.r
 function openSetup(id,keepUrl){
 const test=TESTS.find(t=>t.id===id);
 if(!test)return;
+gateAd('test:'+id,function(){openSetupNow(test,keepUrl);});
+}
+function openSetupNow(test,keepUrl){
+const id=test.id;
 setupId=id;setupTier='std';
 $('#setupCat').textContent=test.cat+' · '+test.sub;
 $('#setupTitle').textContent=test.title;
@@ -5448,6 +5694,372 @@ netFetch(STATS_API+'/api/removed')
 }catch(e){}
 }
 fetchRemoved();
+
+/* ===== 自製廣告：公開清單預載、進入測驗／遊戲前彈出、後台上傳管理 =====
+   公開讀取 GET /api/ads/active；後台清單／上傳／啟用停用／刪除見下方 admin 函式。
+   離線、後端失敗或沒有啟用廣告時直接進入，不擋住使用。 */
+let publicAds=[],publicAdsLoaded=false,publicAdsPromise=null;
+let adRotateIdx=Math.floor(Math.random()*1000);
+const adPass={};
+let adOverlayOpen=false,adPendingProceed=null,adCountdownTimer=null,adReturnFocus=null,adCloseReady=false;
+function safeAdUrl(u){
+if(typeof u!=='string')return '';
+const s=u.trim();
+if(!s)return '';
+if(s.charAt(0)==='/'&&s.charAt(1)!=='/')return s;
+try{const p=new URL(s);return (p.protocol==='https:'||p.protocol==='http:')?s:'';}catch(e){return '';}
+}
+function normalizeAd(a){
+if(!a||(a.type!=='image'&&a.type!=='video'))return null;
+const url=safeAdUrl(a.url);
+if(!url)return null;
+return {id:a.id,type:a.type,url:url,title:typeof a.title==='string'?a.title:'',link_url:safeAdUrl(a.link_url)};
+}
+function preloadAds(force){
+if(publicAdsPromise&&!force)return publicAdsPromise;
+if(isOffline()){publicAdsLoaded=true;return Promise.resolve(publicAds);}
+publicAdsPromise=netFetch(STATS_API+'/api/ads/active',{},6000)
+.then(function(res){return res.ok?res.json():Promise.reject(new Error('ads failed '+res.status));})
+.then(function(d){
+publicAds=(d&&Array.isArray(d.ads)?d.ads:[]).map(normalizeAd).filter(Boolean);
+publicAdsLoaded=true;
+return publicAds;
+})
+.catch(function(){publicAds=[];publicAdsLoaded=true;return publicAds;})
+.then(function(list){publicAdsPromise=null;return list;});
+return publicAdsPromise;
+}
+preloadAds();
+window.addEventListener('online',function(){preloadAds(true);});
+function pickNextAd(){
+if(!publicAds.length)return null;
+const ad=publicAds[adRotateIdx%publicAds.length];
+adRotateIdx++;
+return ad;
+}
+function gateAd(key,proceed){
+const done=function(){if(key)adPass[key]=Date.now();if(proceed)proceed();};
+if(adOverlayOpen){adPendingProceed=done;return;}
+if(isOffline()){done();return;}
+const decide=function(){
+if(adOverlayOpen){adPendingProceed=done;return;}
+if(isOffline()||!publicAds.length){done();return;}
+showAdOverlay(pickNextAd(),done);
+};
+if(publicAdsLoaded){decide();return;}
+let settled=false;
+const timer=setTimeout(function(){if(!settled){settled=true;decide();}},1500);
+preloadAds().then(function(){if(!settled){settled=true;clearTimeout(timer);decide();}});
+}
+function gateAdOnce(key,proceed){
+if(key&&adPass[key]&&Date.now()-adPass[key]<15*60*1000){delete adPass[key];if(proceed)proceed();return;}
+gateAd(key,proceed);
+}
+function replayGame(){openGame(currentGameId);}
+function showAdOverlay(ad,proceed){
+const overlay=document.getElementById('adOverlay');
+const box=document.getElementById('adBox');
+const wrap=document.getElementById('adMediaWrap');
+const titleEl=document.getElementById('adTitle');
+const hintEl=document.getElementById('adHint');
+const closeBtn=document.getElementById('adCloseBtn');
+if(!overlay||!box||!wrap||!closeBtn||!ad){if(proceed)proceed();return;}
+adOverlayOpen=true;adCloseReady=false;adPendingProceed=proceed;
+adReturnFocus=document.activeElement;
+wrap.innerHTML='';
+let media;
+if(ad.type==='video'){
+media=document.createElement('video');
+media.src=ad.url;
+media.autoplay=true;media.muted=true;media.loop=true;media.controls=true;
+media.setAttribute('playsinline','');
+media.setAttribute('preload','auto');
+media.setAttribute('aria-label',ad.title||'廣告影片');
+const holder=document.createElement('div');
+holder.className='ad-media';
+holder.appendChild(media);
+wrap.appendChild(holder);
+const playPromise=media.play();
+if(playPromise&&playPromise.catch)playPromise.catch(function(){});
+}else{
+media=document.createElement('img');
+media.src=ad.url;
+media.alt=ad.title||'廣告圖片';
+if(ad.link_url){
+const link=document.createElement('a');
+link.className='ad-media';
+link.href=ad.link_url;
+link.target='_blank';
+link.rel='noopener sponsored';
+link.setAttribute('aria-label',(ad.title||'廣告圖片')+'（在新分頁開啟廣告連結）');
+link.appendChild(media);
+wrap.appendChild(link);
+}else{
+const holder=document.createElement('div');
+holder.className='ad-media';
+holder.appendChild(media);
+wrap.appendChild(holder);
+}
+}
+if(ad.title){titleEl.textContent=ad.title;titleEl.style.display='';}
+else{titleEl.textContent='';titleEl.style.display='none';}
+if(ad.link_url&&ad.type==='video'){
+hintEl.innerHTML='';
+const a=document.createElement('a');
+a.href=ad.link_url;a.target='_blank';a.rel='noopener sponsored';
+a.textContent='開啟廣告連結 →';
+hintEl.appendChild(a);
+hintEl.appendChild(document.createTextNode('　廣告結束後即可開始，計時尚未開始。'));
+}else{
+hintEl.textContent='廣告結束後即可開始，計時尚未開始。';
+}
+closeBtn.disabled=true;
+closeBtn.classList.remove('ready');
+closeBtn.textContent='3 秒後可關閉';
+overlay.classList.add('open');
+document.body.classList.add('locked');
+box.focus({preventScroll:true});
+const endAt=Date.now()+3000;
+clearInterval(adCountdownTimer);
+adCountdownTimer=setInterval(function(){
+const remainMs=endAt-Date.now();
+if(remainMs>0){
+closeBtn.textContent=Math.ceil(remainMs/1000)+' 秒後可關閉';
+return;
+}
+clearInterval(adCountdownTimer);adCountdownTimer=null;
+adCloseReady=true;
+closeBtn.disabled=false;
+closeBtn.classList.add('ready');
+closeBtn.textContent='關閉廣告 ✕';
+if(document.activeElement===box)closeBtn.focus({preventScroll:true});
+},100);
+}
+function closeAdOverlay(){
+if(!adOverlayOpen||!adCloseReady)return;
+const overlay=document.getElementById('adOverlay');
+const wrap=document.getElementById('adMediaWrap');
+clearInterval(adCountdownTimer);adCountdownTimer=null;
+adOverlayOpen=false;adCloseReady=false;
+if(overlay)overlay.classList.remove('open');
+if(wrap)wrap.innerHTML='';
+const consent=document.getElementById('consentOverlay');
+const report=document.getElementById('reportOverlay');
+if(!(consent&&consent.classList.contains('open'))&&!(report&&report.classList.contains('open'))){
+document.body.classList.remove('locked');
+}
+const proceed=adPendingProceed;adPendingProceed=null;
+const ret=adReturnFocus;adReturnFocus=null;
+if(proceed)proceed();
+if(ret&&ret!==document.body&&ret.isConnected&&ret.offsetParent!==null&&typeof ret.focus==='function'){
+ret.focus({preventScroll:true});
+}else{
+const h=document.querySelector('.view.on h2, .view.on h1');
+if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+}
+}
+(function(){
+const overlay=document.getElementById('adOverlay');
+const box=document.getElementById('adBox');
+const closeBtn=document.getElementById('adCloseBtn');
+if(closeBtn)closeBtn.addEventListener('click',closeAdOverlay);
+if(overlay)overlay.addEventListener('keydown',function(e){
+if(e.key==='Escape'){e.preventDefault();e.stopPropagation();return;}
+if(e.key!=='Tab'||!box)return;
+const focusables=Array.prototype.slice.call(box.querySelectorAll('a[href],button:not([disabled]),video[controls],[tabindex]:not([tabindex="-1"])'))
+.filter(function(el){return el.offsetParent!==null;});
+if(!focusables.length){e.preventDefault();box.focus({preventScroll:true});return;}
+const first=focusables[0],last=focusables[focusables.length-1];
+if(e.shiftKey&&(document.activeElement===first||document.activeElement===box)){e.preventDefault();last.focus();}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+})();
+
+/* 後台廣告管理：密碼沿用既有後台，只放記憶體（adminPwMem），不存 localStorage */
+let adminAds=[],adminAdsLoaded=false,adminAdsBusyId=null,adminAdConfirmDeleteId=null;
+function adApiId(id){return /^\d+$/.test(String(id))?Number(id):id;}
+function adEnabledValue(v){return v===true||v===1||v==='1'||v==='true';}
+function fmtAdSize(n){
+const size=Number(n);
+if(!isFinite(size)||size<0)return '大小未知';
+if(size<1024)return size+' B';
+if(size<1024*1024)return Math.round(size/1024*10)/10+' KB';
+return Math.round(size/1024/1024*10)/10+' MB';
+}
+function adApiError(data,status){
+if(data&&(data.error||data.message))return String(data.error||data.message);
+if(status===401)return '密碼驗證失敗，請關閉後台後重新登入再試。';
+if(status===413)return '檔案太大，超過後端允許的大小。';
+return '操作失敗（'+status+'），請稍後再試。';
+}
+function renderAdminAds(){
+const list=document.getElementById('adminAdsList');
+if(!list)return;
+if(!adminAdsLoaded){list.innerHTML='<p class="muted-p">載入廣告清單中…</p>';return;}
+if(!adminAds.length){list.innerHTML='<div class="empty-note">目前還沒有任何廣告。用上方表單上傳第一支圖片或影片廣告。</div>';return;}
+list.innerHTML=adminAds.map(function(a){
+const enabled=adEnabledValue(a.enabled);
+const busy=String(adminAdsBusyId)===String(a.id);
+const confirming=String(adminAdConfirmDeleteId)===String(a.id);
+const url=safeAdUrl(a.url);
+const link=safeAdUrl(a.link_url);
+const title=a.title||'（未命名廣告）';
+let preview='';
+if(url&&a.type==='video')preview='<video src="'+esc(url)+'" controls muted loop playsinline preload="metadata" aria-label="'+esc(a.title||'廣告影片')+'"></video>';
+else if(url)preview='<img src="'+esc(url)+'" alt="'+esc(a.title||'廣告圖片')+'" loading="lazy">';
+else preview='<p class="muted-p" style="padding:14px;margin:0">預覽網址無效</p>';
+let actions='';
+if(confirming){
+actions='<span class="confirm-note">確定刪除這支廣告？刪除後無法復原。</span>'
++'<button class="btn danger small" type="button" data-ad-action="confirm-delete" data-ad-id="'+esc(a.id)+'"'+(busy?' disabled':'')+'>'+(busy?'刪除中…':'確定刪除')+'</button>'
++'<button class="btn ghost small" type="button" data-ad-action="cancel-delete" data-ad-id="'+esc(a.id)+'"'+(busy?' disabled':'')+'>取消</button>';
+}else{
+actions='<button class="btn small" type="button" data-ad-action="toggle" data-ad-id="'+esc(a.id)+'"'+(busy?' disabled':'')+'>'+(busy?'處理中…':(enabled?'停用':'啟用'))+'</button>'
++'<button class="btn danger small" type="button" data-ad-action="ask-delete" data-ad-id="'+esc(a.id)+'"'+(busy?' disabled':'')+'>刪除</button>';
+}
+return '<article class="ad-item"><div class="ad-thumb">'+preview+'</div><div>'
++'<h3>'+esc(title)+'</h3>'
++'<div class="ad-meta"><span class="ad-state'+(enabled?' on':'')+'">'+(enabled?'啟用中':'已停用')+'</span> '
++esc(a.type==='video'?'影片':'圖片')+' · '+esc(fmtAdSize(a.size))
++(a.created_at?' · 上傳於 '+esc(fmtAdminTime(a.created_at)):'')
++(link?'<br>連結：<a href="'+esc(link)+'" target="_blank" rel="noopener sponsored">'+esc(link)+'</a>':'<br>未設定點擊連結')
++'</div><div class="ad-item-actions">'+actions+'</div></div></article>';
+}).join('');
+}
+async function loadAdminAds(){
+if(!adminPwMem)return;
+renderAdminAds();
+try{
+const res=await netFetch(STATS_API+'/api/admin/ads/list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem})});
+let data=null;try{data=await res.json();}catch(e){}
+if(!res.ok||!data||data.ok===false)throw new Error(adApiError(data,res.status));
+adminAds=Array.isArray(data.ads)?data.ads:[];
+adminAdsLoaded=true;
+renderAdminAds();
+}catch(e){
+adminAdsLoaded=true;
+const list=document.getElementById('adminAdsList');
+if(list)list.innerHTML='<div class="empty-note">廣告清單載入失敗：'+esc(e.message||'請稍後再試')+'<br><button class="btn ghost small" type="button" id="btnAdRetry" style="margin-top:10px">重新載入</button></div>';
+const retry=document.getElementById('btnAdRetry');
+if(retry)retry.onclick=loadAdminAds;
+}
+}
+function resetAdminAds(){
+adminAds=[];adminAdsLoaded=false;adminAdsBusyId=null;adminAdConfirmDeleteId=null;
+const form=document.getElementById('adUploadForm');
+if(form)form.reset();
+const msg=document.getElementById('adUploadMsg');
+if(msg){msg.className='ad-form-msg';msg.textContent='';}
+const list=document.getElementById('adminAdsList');
+if(list)list.innerHTML='<p class="muted-p">登入後載入廣告清單…</p>';
+}
+function setAdUploadMsg(text,kind){
+const msg=document.getElementById('adUploadMsg');
+if(!msg)return;
+msg.className='ad-form-msg'+(kind?' '+kind:'');
+msg.textContent=text||'';
+}
+async function adminAdToggle(ad){
+if(adminAdsBusyId!==null)return;
+const next=!adEnabledValue(ad.enabled);
+adminAdsBusyId=ad.id;renderAdminAds();
+try{
+const res=await netFetch(STATS_API+'/api/admin/ads/toggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem,id:adApiId(ad.id),enabled:next})});
+let data=null;try{data=await res.json();}catch(e){}
+if(!res.ok||!data||data.ok===false)throw new Error(adApiError(data,res.status));
+ad.enabled=next;
+toast(next?'廣告已啟用，進入測驗或遊戲時會顯示':'廣告已停用，不再顯示');
+preloadAds(true);
+}catch(e){
+toast('切換失敗：'+(e.message||'請稍後再試'));
+}finally{
+adminAdsBusyId=null;renderAdminAds();
+}
+}
+async function adminAdDelete(ad){
+if(adminAdsBusyId!==null)return;
+adminAdsBusyId=ad.id;renderAdminAds();
+try{
+const res=await netFetch(STATS_API+'/api/admin/ads/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:adminPwMem,id:adApiId(ad.id)})});
+let data=null;try{data=await res.json();}catch(e){}
+if(!res.ok||!data||data.ok===false)throw new Error(adApiError(data,res.status));
+adminAds=adminAds.filter(function(x){return String(x.id)!==String(ad.id);});
+adminAdConfirmDeleteId=null;
+toast('廣告已刪除');
+preloadAds(true);
+}catch(e){
+toast('刪除失敗：'+(e.message||'請稍後再試'));
+}finally{
+adminAdsBusyId=null;renderAdminAds();
+}
+}
+(function(){
+const form=document.getElementById('adUploadForm');
+const reloadBtn=document.getElementById('btnAdReload');
+if(reloadBtn)reloadBtn.addEventListener('click',loadAdminAds);
+const list=document.getElementById('adminAdsList');
+if(list)list.addEventListener('click',function(e){
+const b=e.target.closest?e.target.closest('[data-ad-action]'):null;
+if(!b||b.disabled)return;
+const ad=adminAds.find(function(x){return String(x.id)===String(b.dataset.adId);});
+if(!ad)return;
+const action=b.dataset.adAction;
+if(action==='toggle')adminAdToggle(ad);
+else if(action==='ask-delete'){adminAdConfirmDeleteId=ad.id;renderAdminAds();}
+else if(action==='cancel-delete'){adminAdConfirmDeleteId=null;renderAdminAds();}
+else if(action==='confirm-delete')adminAdDelete(ad);
+});
+if(!form)return;
+form.addEventListener('submit',async function(e){
+e.preventDefault();
+if(!adminPwMem){setAdUploadMsg('登入狀態已清除，請關閉後台後重新輸入密碼。','err');return;}
+const fileInput=document.getElementById('adFile');
+const file=fileInput&&fileInput.files?fileInput.files[0]:null;
+const title=(document.getElementById('adTitleInput').value||'').trim().slice(0,120);
+const linkRaw=(document.getElementById('adLinkInput').value||'').trim().slice(0,500);
+if(!file){setAdUploadMsg('請先選擇要上傳的圖片或影片。','err');return;}
+const ext=(file.name.split('.').pop()||'').toLowerCase();
+const imageExts=['jpg','jpeg','png','webp','gif'];
+const videoExts=['mp4','webm'];
+const isImage=imageExts.indexOf(ext)>=0;
+const isVideo=videoExts.indexOf(ext)>=0;
+if(!isImage&&!isVideo){setAdUploadMsg('檔案類型不支援。圖片請用 jpg／png／webp／gif，影片請用 mp4／webm。','err');return;}
+if(file.type&&isImage&&file.type.indexOf('image/')!==0){setAdUploadMsg('檔案內容不是圖片，請確認檔案類型（jpg／png／webp／gif）。','err');return;}
+if(file.type&&isVideo&&file.type.indexOf('video/')!==0){setAdUploadMsg('檔案內容不是影片，請確認檔案類型（mp4／webm）。','err');return;}
+const limit=isImage?5*1024*1024:20*1024*1024;
+if(file.size>limit){setAdUploadMsg((isImage?'圖片':'影片')+'太大（'+fmtAdSize(file.size)+'），上限是 '+(isImage?'5MB':'20MB')+'，請壓縮後再上傳。','err');return;}
+let linkUrl='';
+if(linkRaw){
+try{
+const parsed=new URL(linkRaw);
+if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')throw new Error('bad protocol');
+linkUrl=linkRaw;
+}catch(err){setAdUploadMsg('點擊連結格式不正確，請填完整的 http／https 網址，或留空。','err');return;}
+}
+const btn=document.getElementById('btnAdUpload');
+btn.disabled=true;btn.textContent='上傳中…';
+setAdUploadMsg('上傳中，請稍候，不要關閉後台…','ok');
+try{
+const fd=new FormData();
+fd.append('password',adminPwMem);
+fd.append('file',file);
+fd.append('title',title);
+fd.append('link_url',linkUrl);
+const res=await netFetch(STATS_API+'/api/admin/ads/upload',{method:'POST',body:fd},120000);
+let data=null;try{data=await res.json();}catch(err){}
+if(!res.ok||!data||data.ok===false)throw new Error(adApiError(data,res.status));
+form.reset();
+setAdUploadMsg('廣告上傳成功，已加入下方清單，可以預覽並啟用或停用。','ok');
+toast('廣告上傳成功');
+await loadAdminAds();
+preloadAds(true);
+}catch(err){
+setAdUploadMsg('上傳失敗：'+(err.message||'請檢查網路後再試一次。'),'err');
+}finally{
+btn.disabled=false;btn.textContent='上傳廣告';
+}
+});
+})();
 function iqReportText(q){
 let txt=q.t||'';
 txt+='（難度 Lv'+(q.diff||'')+'・'+(IQ_CAT_NAME[q.cat]||q.cat||'')+'）';
@@ -5538,6 +6150,7 @@ $('#adminData').style.display='none';
 $('#adminLoginBox').style.display='';
 $('#adminPw').value='';
 adminPwMem='';adminDataCache=null;adminConfirmKey=null;adminBusyKey=null;adminActionErr=null;adminExpanded.clear();adminPendingGroups=[];adminDismissedGroups=[];
+resetAdminAds();
 }
 $('#btnAdminBack').onclick=()=>show('home');
 $('#btnAdminHome').onclick=()=>{closeAdminData();show('home');};
@@ -5560,6 +6173,7 @@ if(!res.ok)throw new Error('admin failed '+res.status);
 const data=await res.json();
 adminPwMem=pw;
 renderAdminData(data);
+loadAdminAds();
 $('#adminLoginBox').style.display='none';
 $('#adminData').style.display='';
 window.scrollTo({top:0});
@@ -5980,6 +6594,11 @@ return '<ol class="board">'+rows.map(function(r,i){return '<li><span class="boar
 }
 function openFriendCreate(theme,mode){
 if(!FRIEND_THEMES[theme])theme='classic';
+const fromPrompt=mode==='new'&&!!document.querySelector('#view-friend.on');
+const go=function(){openFriendCreateNow(theme,mode);};
+if(fromPrompt)gateAdOnce('fc:'+theme,go);else gateAd('fc:'+theme,go);
+}
+function openFriendCreateNow(theme,mode){
 const draft=getFriendDrafts().create[theme];
 if(draft&&mode!=='new'){renderFriendCreateDraftPrompt(theme,draft);show('friend');return;}
 const bank=shuffleArr(friendBank(theme).slice());
@@ -6168,6 +6787,7 @@ const draft=getFriendDrafts().play[id]||null;
 try{
 const data=await friendApi('/api/friend/quiz?id='+encodeURIComponent(id));
 const fresh={creator:data.creator_name||'朋友',questions:data.questions||[],board:data.board||[],themeName:data.theme_name||'',theme:data.theme||''};
+gateAd('fp:'+id,function(){
 if(draft&&mode==='continue'){
 if(activateFriendPlayDraft(draft,fresh)){toast('已回到上次作答進度');return;}
 clearFriendPlayDraft(id);
@@ -6178,6 +6798,7 @@ return;
 }
 friendPlay={id:id,creator:fresh.creator,questions:fresh.questions,board:fresh.board,themeName:fresh.themeName||'',theme:fresh.theme||'',idx:0,answers:[],nickname:'',busy:false,draftDone:false};
 renderFriendStart();
+});
 }catch(e){
 if(draft&&mode==='continue'){
 activateFriendPlayDraft(draft,null);
@@ -6696,6 +7317,9 @@ const g=(typeof GAMES!=='undefined'?GAMES:[]).find(function(x){return x.id===cur
 shareCard('小遊戲結果',big,[rest,g.desc].filter(Boolean),'小遊戲結果.png',t,'https://findmyself-testing.pages.dev/','掃描 QR code 來玩',{icon:(typeof GAME_ICONS!=='undefined'?GAME_ICONS[currentGameId]:null)||'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor"/><circle cx="18" cy="13.8" r=".9" fill="currentColor"/>',kicker:'小遊戲'+(g.cat?' · '+g.cat:''),itemTitle:g.title||'無厘頭小遊戲',desc:g.desc||'手機就能玩的無厘頭小遊戲，玩完還能分享結果。',scene:{type:'game',id:currentGameId}});
 }
 function openGame(id,mode){
+gateAd('game:'+id,function(){openGameNow(id,mode);});
+}
+function openGameNow(id,mode){
 if(mode==='endless'||mode==='normal')gameMode=mode;
 currentGameId=id;
 endlessCarry=null;pendingScore=null;
@@ -6767,7 +7391,7 @@ show('game');
 /* ===== 主頁分頁與遊戲清單 ===== */
 function switchHomeTab(tab){
 document.querySelectorAll('[data-home-tab]').forEach(function(b){const on=b.dataset.homeTab===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
-['tests','friend','games'].forEach(function(k){const el=document.getElementById('panel-'+k);if(el)el.classList.toggle('on',k===tab);});
+['tests','friend','games','guide'].forEach(function(k){const el=document.getElementById('panel-'+k);if(el)el.classList.toggle('on',k===tab);});
 }
 function backToGames(){show('home');switchHomeTab('games');}
 /* 小遊戲圖示（inline SVG 線條圖，限動圖卡放大呈現，不外連圖片） */
@@ -6988,7 +7612,7 @@ const pad=document.getElementById('clickPad');if(pad)pad.textContent='時間到�
 const per=(s.n/10).toFixed(1);
 const title=endlessOn()?(s.n>=220?'手指永動機':s.n>=150?'無限點擊大師':s.n>=90?'耐力型手指':s.n>=45?'普通人的手指':'手指先投降了'):(s.n>=80?'手指閃電俠':s.n>=60?'點擊高手':s.n>=40?'普通人的手指':s.n>=20?'佛系點擊':'手指在放假');
 document.getElementById('clickResult').innerHTML=gameResultBox(endlessOn()?('無限模式點了 '+s.n+' 下'):(s.n+' 下 · 每秒 '+per+' 下'),'稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderClick()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns(endlessOn()?('點擊速度無限模式我點了 '+s.n+' 下，稱號「'+title+'」。你的手指撐得住嗎？'):('點擊速度挑戰我 10 秒點了 '+s.n+' 下，稱號「'+title+'」。你的手指有多快？'));
 reportScore(s.n);
 }
@@ -7025,7 +7649,7 @@ document.getElementById('guessResult').innerHTML=gameResultBox('第 '+s.round+' 
 const title=s.tries<=3?'通靈體質，數字自己招供':s.tries<=5?'邏輯大師':s.tries<=8?'穩紮穩打':'慢慢猜也是猜到了';
 const points=Math.max(0,110-s.tries*10);
 document.getElementById('guessResult').innerHTML=gameResultBox(s.tries+' 次猜中 · '+points+' 分','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderGuess()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns('猜數字我用了 '+s.tries+' 次猜中，稱號「'+title+'」。你幾次能猜中？');
 reportScore(points);
 }
@@ -7034,7 +7658,7 @@ s.done=true;
 const title=s.total>=300?'數字獵人':s.total>=180?'邏輯大師':s.total>=80?'穩紮穩打':'數字表示很會躲';
 info.textContent='次數用完了，答案是 '+s.target+'。';
 document.getElementById('guessResult').innerHTML=gameResultBox('無限模式結束 · 累計 '+s.total+' 分','撐到第 '+s.round+' 輪 · 稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderGuess()">再挑戰一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再挑戰一次</button></div>'
 +gameShareBtns('猜數字無限模式我累計 '+s.total+' 分，稱號「'+title+'」。你能撐到第幾輪？');
 reportScore(s.total);
 }else{
@@ -7074,7 +7698,7 @@ s.done=true;if(s.timer)clearInterval(s.timer);
 const title=s.best>=8?'猜拳之神':s.best>=5?'連勝高手':s.best>=3?'小有手氣':s.best>=1?'電腦今天運氣比較好':'一拳就下班';
 const info=document.getElementById('rpsInfo');if(info)info.textContent=reason;
 document.getElementById('rpsResult').innerHTML=gameResultBox('無限模式最佳連勝 '+s.best+' · 共贏 '+s.wins+' 回合','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderRps()">再挑戰一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再挑戰一次</button></div>'
 +gameShareBtns('剪刀石頭布無限模式我最佳連勝 '+s.best+' 把，稱號「'+title+'」。來挑戰連勝');
 reportScore(s.best);
 }
@@ -7101,7 +7725,7 @@ if(s.rounds>=15){
 s.done=true;
 const title=s.best>=5?'猜拳之神':s.best>=3?'連勝高手':s.best>=2?'小有手氣':'電腦今天運氣比較好';
 document.getElementById('rpsResult').innerHTML=gameResultBox('最佳連勝 '+s.best+' · 共贏 '+s.wins+' 回合','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderRps()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns('剪刀石頭布我最佳連勝 '+s.best+' 把，稱號「'+title+'」。來挑戰連勝');
 reportScore(s.best);
 }
@@ -7150,7 +7774,7 @@ document.getElementById('stroopWord').textContent='時間到';
 document.getElementById('stroopWord').style.color='';
 document.getElementById('stroopBtns').innerHTML='';
 document.getElementById('stroopResult').innerHTML=gameResultBox('答對 '+s.score+' / '+s.total+' 題','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderStroop()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns(endlessOn()?('顏色文字大混亂無限模式我答對 '+s.score+' 題，稱號「'+title+'」。你的腦袋會被字騙嗎？'):('顏色文字大混亂我 30 秒答對 '+s.score+' 題，稱號「'+title+'」。你的腦袋會被字騙嗎？'));
 reportScore(s.score);
 }
@@ -7203,7 +7827,7 @@ document.getElementById('nummemShow').textContent=s.answer;
 document.getElementById('nummemInfo').textContent=msg;
 document.getElementById('nummemRow').style.display='none';
 document.getElementById('nummemResult').innerHTML=gameResultBox('記住了 '+s.best+' 位數','稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderNummem()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns('數字記憶挑戰我記住了 '+s.best+' 位數，稱號「'+title+'」。你的腦容量有多大？');
 reportScore(s.best);
 }
@@ -7519,7 +8143,7 @@ const s=typingState;if(!s||s.done)return;
 s.done=true;stopGames();
 const title=s.total>=260?'鍵盤俠本俠':s.total>=170?'打字高手':s.total>=90?'普通人的手指':'一指神功傳人';
 document.getElementById('typingResult').innerHTML=gameResultBox('無限模式結束 · 累計 '+s.total+' 分','撐到第 '+s.round+' 句 · 稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderTyping()">再挑戰一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再挑戰一次</button></div>'
 +gameShareBtns('打字速度無限模式我累計 '+s.total+' 分，稱號「'+title+'」。你的手指有多快？');
 reportScore(s.total);
 }
@@ -7546,7 +8170,7 @@ return;
 const title=cpm>=70&&acc>=95?'鍵盤俠本俠':cpm>=45?'打字高手':cpm>=28?'普通人的手指':'一指神功傳人';
 const points=Math.round(cpm*acc/100);
 document.getElementById('typingResult').innerHTML=gameResultBox('每分鐘 '+cpm+' 字 · 正確率 '+acc+'% · '+points+' 分','用時 '+sec.toFixed(1)+' 秒 · 稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderTyping()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns('打字速度挑戰我每分鐘打 '+cpm+' 字、正確率 '+acc+'%，稱號「'+title+'」。你的手指有多快？');
 reportScore(points);
 }
@@ -7678,7 +8302,7 @@ const s=riddleState,box=document.getElementById('riddleBox');
 s.done=true;s.token=(s.token||0)+1;stopGames();
 const title=endlessOn()?(s.score>=25?'腦筋急轉彎之王':s.score>=15?'反應很快':s.score>=8?'普通人的腦迴路':'太正經了，放輕鬆想'):(s.score>=9?'腦筋急轉彎之王':s.score>=7?'反應很快':s.score>=4?'普通人的腦迴路':'太正經了，放輕鬆想');
 box.innerHTML=gameResultBox(endlessOn()?('無限模式連續答對 '+s.score+' 題'):('答對 '+s.score+' / 10 題'),'稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderRiddle()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns(endlessOn()?('腦筋急轉彎無限模式我連續答對 '+s.score+' 題，稱號「'+title+'」。來挑戰你的腦迴路'):('腦筋急轉彎我答對 '+s.score+' / 10 題，稱號「'+title+'」。來挑戰你的腦迴路'));
 reportScore(s.score);
 }
@@ -7752,7 +8376,7 @@ document.getElementById('diceBtn').disabled=true;
 const win=s.me>s.cpu,tie=s.me===s.cpu;
 const title=win?'骰子之神眷顧你':tie?'勢均力敵，再來一場':'電腦今天手氣比較旺';
 document.getElementById('diceResult').innerHTML=gameResultBox((win?'你贏了！':tie?'平手！':'電腦贏了')+' '+s.me+' 比 '+s.cpu,'稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderDice()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns('擲骰子比大小我和電腦 '+s.me+' 比 '+s.cpu+'，稱號「'+title+'」。來拚手氣');
 reportScore(s.me);
 }
@@ -7882,7 +8506,7 @@ const s=underState;
 const caught=pick===s.under;
 document.getElementById('underBox').innerHTML=gameResultBox(caught?'抓到臥底了！':'抓錯人了！',
 '臥底是 '+(s.under+1)+' 號，臥底的詞是「'+s.underWord+'」，大家的詞是「'+s.normalWord+'」。')
-+'<div class="g-btns"><button class="btn" onclick="renderUndercover()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns('誰是臥底我們'+(caught?'成功抓到臥底':'抓錯人了')+'，臥底詞是「'+s.underWord+'」。揪朋友一起玩');
 }
 /* 節奏點擊 */
@@ -7943,7 +8567,7 @@ return;
 const finalScore=endlessOn()?s.totalScore+score:score;
 const title=endlessOn()?(finalScore>=3200?'節拍器本人':finalScore>=2000?'節奏感很好':finalScore>=1000?'普通人的節奏':'你的節拍在另一個時空'):(score>=max*0.85?'節拍器本人':score>=max*0.6?'節奏感很好':score>=max*0.35?'普通人的節奏':'你的節拍在另一個時空');
 document.getElementById('rhythmResult').innerHTML=gameResultBox(endlessOn()?('無限模式累計 '+finalScore+' 分 · 本輪跟上 '+hit+' 拍'):(score+' / '+max+' 分 · 跟上 '+hit+' 拍'),'稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderRhythm()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns(endlessOn()?('節奏點擊無限模式我累計 '+finalScore+' 分，稱號「'+title+'」。你的節奏感有多準？'):('節奏點擊我得了 '+score+' 分，稱號「'+title+'」。你的節奏感有多準？'));
 reportScore(finalScore);
 }
@@ -7973,7 +8597,7 @@ const survived=s.round;
 const title=survived>=12?'閃電俠本俠':survived>=8?'反應靈敏的正常人':survived>=4?'佛系反應，穩如泰山':'樹懶認證，慢慢來就好';
 pad.className='react-pad done';pad.textContent='太慢了！撐過 '+survived+' 回合';
 info.innerHTML='無限模式結束 · 稱號：<b>'+esc(title)+'</b>';
-gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="renderReaction()">再挑戰一次</button></div>'+gameShareBtns('反應力無限模式我撐過 '+survived+' 回合，稱號「'+title+'」。來測測你的反應速度'));
+gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="replayGame()">再挑戰一次</button></div>'+gameShareBtns('反應力無限模式我撐過 '+survived+' 回合，稱號「'+title+'」。來測測你的反應速度'));
 reportScore(survived);
 },limit);
 }
@@ -7986,7 +8610,7 @@ const survived=s.round;
 const title=survived>=12?'閃電俠本俠':survived>=8?'反應靈敏的正常人':survived>=4?'佛系反應，穩如泰山':'樹懶認證，慢慢來就好';
 pad.className='react-pad done';pad.textContent='偷跑被抓！撐過 '+survived+' 回合';
 info.innerHTML='無限模式結束 · 稱號：<b>'+esc(title)+'</b>';
-gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="renderReaction()">再挑戰一次</button></div>'+gameShareBtns('反應力無限模式我撐過 '+survived+' 回合，稱號「'+title+'」。來測測你的反應速度'));
+gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="replayGame()">再挑戰一次</button></div>'+gameShareBtns('反應力無限模式我撐過 '+survived+' 回合，稱號「'+title+'」。來測測你的反應速度'));
 reportScore(survived);
 return;
 }
@@ -8004,7 +8628,7 @@ const best=Math.min.apply(null,s.results);
 const title=avg<220?'閃電俠本俠':avg<300?'反應靈敏的正常人':avg<420?'佛系反應，穩如泰山':'樹懶認證，慢慢來就好';
 pad.className='react-pad done';pad.textContent='平均 '+avg+' 毫秒';
 info.innerHTML='三回合：'+s.results.join('、')+' 毫秒 · 最快 '+best+' 毫秒<br>稱號：<b>'+esc(title)+'</b>';
-gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="renderReaction()">再玩一次</button></div>'+gameShareBtns('我的反應力平均 '+avg+' 毫秒，稱號「'+title+'」。來測測你的反應速度'));
+gameBox().insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="replayGame()">再玩一次</button></div>'+gameShareBtns('我的反應力平均 '+avg+' 毫秒，稱號「'+title+'」。來測測你的反應速度'));
 reportScore(Math.max(0,600-avg));
 s.phase='done';
 }else{
@@ -8170,7 +8794,7 @@ function memEndlessEnd(){
 const s=memState;if(!s||s.done)return;
 s.done=true;stopGames();
 const title=s.total>=500?'記憶大師，過目不忘':s.total>=320?'腦力不錯':s.total>=160?'正常人類':'金魚記憶，七秒就忘';
-document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">無限模式結束 · 累計 '+s.total+' 分</p><p class="muted-p">撐到第 '+s.round+' 盤 · 稱號：'+esc(title)+'</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="renderMemory()">再挑戰一次</button></div>'+gameShareBtns('記憶翻牌無限模式我累計 '+s.total+' 分，稱號「'+title+'」。來挑戰你的記憶力');
+document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">無限模式結束 · 累計 '+s.total+' 分</p><p class="muted-p">撐到第 '+s.round+' 盤 · 稱號：'+esc(title)+'</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="replayGame()">再挑戰一次</button></div>'+gameShareBtns('記憶翻牌無限模式我累計 '+s.total+' 分，稱號「'+title+'」。來挑戰你的記憶力');
 reportScore(s.total);
 }
 function memFlip(i){
@@ -8200,7 +8824,7 @@ document.getElementById('memResult').innerHTML='<div class="box" style="text-ali
 }else{
 const title=s.moves<=12?'記憶大師，過目不忘':s.moves<=18?'腦力不錯':s.moves<=26?'正常人類':'金魚記憶，七秒就忘';
 const points=Math.max(0,320-s.moves*12-Math.floor(sec/2));
-document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">完成！'+s.moves+' 步 · '+sec+' 秒 · '+points+' 分</p><p class="muted-p">稱號：'+esc(title)+'</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="renderMemory()">再玩一次</button></div>'+gameShareBtns('記憶翻牌我用了 '+s.moves+' 步、'+sec+' 秒完成，稱號「'+title+'」。來挑戰你的記憶力');
+document.getElementById('memResult').innerHTML='<div class="box" style="text-align:center;margin-top:14px"><p style="font-size:24px;font-weight:700;margin:4px 0">完成！'+s.moves+' 步 · '+sec+' 秒 · '+points+' 分</p><p class="muted-p">稱號：'+esc(title)+'</p></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="replayGame()">再玩一次</button></div>'+gameShareBtns('記憶翻牌我用了 '+s.moves+' 步、'+sec+' 秒完成，稱號「'+title+'」。來挑戰你的記憶力');
 reportScore(points);
 }
 }
@@ -8241,7 +8865,7 @@ src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(t);
 function gEnd(id,big,sub,share,replay,score){
 const el=document.getElementById(id);if(!el)return;
 el.innerHTML=gameResultBox(big,sub)
-+'<div class="g-btns"><button class="btn" onclick="'+replay+'">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns(share);
 if(typeof score==='number'&&isFinite(score))reportScore(score,big);
 }
@@ -8570,7 +9194,7 @@ gameBox().innerHTML=gameHead('掃雷','數字是線索，別踩到地雷',endles
 +'<p class="g-info" id="minesInfo"></p>'
 +'<div class="g-grid g-board" id="minesBoard" style="grid-template-columns:repeat('+cfg[0]+',1fr);max-width:400px;gap:4px"></div>'
 +'<div class="g-btns"><button class="btn ghost" id="minesFlagBtn" onclick="minesToggleFlag()">🚩 插旗模式：關</button>'
-+'<button class="btn ghost" onclick="renderMines()">重新開始</button></div><div id="minesResult"></div>';
++'<button class="btn ghost" onclick="replayGame()">重新開始</button></div><div id="minesResult"></div>';
 minesDraw();
 }
 function minesNeighbors(i){
@@ -8691,7 +9315,7 @@ gameBox().innerHTML=gameHead('數獨簡化版','6×6 數獨，數字 1 到 6',en
 +'<div class="g-grid" style="grid-template-columns:repeat(7,1fr);max-width:400px;gap:6px">'
 +[1,2,3,4,5,6].map(function(n){return '<button class="g-cell" style="font-size:20px;font-weight:700" onclick="sudokuFill('+n+')">'+n+'</button>';}).join('')
 +'<button class="g-cell" style="font-size:15px;font-weight:700" onclick="sudokuFill(0)">清除</button></div>'
-+'<div class="g-btns"><button class="btn ghost" onclick="renderSudoku()">換一題</button></div><div id="sudokuResult"></div>';
++'<div class="g-btns"><button class="btn ghost" onclick="replayGame()">換一題</button></div><div id="sudokuResult"></div>';
 sudokuDraw();
 }
 function sudokuDraw(){
@@ -8779,7 +9403,7 @@ gameBox().innerHTML=gameHead('連連看','相同圖案，連得起來就消除',
 +'<div class="g-grid g-board" id="linkBoard" style="grid-template-columns:repeat('+cols+',1fr);max-width:400px;gap:5px"></div>'
 +'<div class="g-btns"><button class="btn ghost" onclick="linkHint()">提示</button>'
 +'<button class="btn ghost" onclick="linkShuffle()">洗牌重排</button>'
-+'<button class="btn ghost" onclick="renderLink()">重新開始</button></div><div id="linkResult"></div>';
++'<button class="btn ghost" onclick="replayGame()">重新開始</button></div><div id="linkResult"></div>';
 linkDraw();
 if(endlessOn()){
 const s=linkState;
@@ -8905,7 +9529,7 @@ slideState={board:board,moves:0,done:false,startAt:Date.now(),stage:carry?carry.
 gameBox().innerHTML=gameHead('拼圖滑塊','把數字排回 1 到 8',endlessOn()?('無限模式第 '+slideState.stage+' 盤：把 1–8 排好，最多用 '+slideState.budget+' 步。完成進下一盤（洗牌更亂、步數更少），超步結束。目前累計 '+slideState.total+' 分。'):'點空格旁邊的數字滑過去，把 1–8 依序排好，空格回到右下角就完成。')
 +'<p class="g-info" id="slideInfo">步數 0</p>'
 +'<div class="g-grid c3 g-board" id="slideBoard" style="max-width:320px"></div>'
-+'<div class="g-btns"><button class="btn ghost" onclick="renderSlide()">重新洗牌</button></div><div id="slideResult"></div>';
++'<div class="g-btns"><button class="btn ghost" onclick="replayGame()">重新洗牌</button></div><div id="slideResult"></div>';
 slideDraw();
 }
 function slideNeighbors(i){
@@ -9689,7 +10313,7 @@ const s=mixState,box=document.getElementById('mixBox');
 s.done=true;s.token=(s.token||0)+1;stopGames();
 const title=endlessOn()?(s.score>=25?'色彩大師':s.score>=15?'調色高手':s.score>=8?'普通人的色感':'顏料表示很混亂'):(s.score>=9?'色彩大師':s.score>=7?'調色高手':s.score>=4?'普通人的色感':'顏料表示很混亂');
 box.innerHTML=gameResultBox(endlessOn()?('無限模式連續答對 '+s.score+' 題'):('答對 '+s.score+' / 10 題'),'稱號：'+title)
-+'<div class="g-btns"><button class="btn" onclick="renderMix()">再玩一次</button></div>'
++'<div class="g-btns"><button class="btn" onclick="replayGame()">再玩一次</button></div>'
 +gameShareBtns(endlessOn()?('猜顏色無限模式我連續答對 '+s.score+' 題，稱號「'+title+'」。你的色感有多好？'):('猜顏色混色我答對 '+s.score+' / 10 題，稱號「'+title+'」。你的色感有多好？'));
 reportScore(s.score);
 }
@@ -12797,7 +13421,8 @@ return '<div class="mp-scores">'+names.map(function(n,i){
 return '<span class="mp-score'+(turn===i?' on':'')+'">'+esc(n)+' <b>'+scores[i]+'</b></span>';}).join('')+'</div>';
 }
 function mpEnd(title,sub,share,againFn){
-return gameResultBox(title,sub)+'<div class="g-btns"><button class="btn" onclick="'+againFn+'">再玩一次</button></div>'+gameShareBtns(share);
+const again=/Next\(\)$/.test(againFn)?againFn:'replayGame()';
+return gameResultBox(title,sub)+'<div class="g-btns"><button class="btn" onclick="'+again+'">再玩一次</button></div>'+gameShareBtns(share);
 }
 function mpPickPlayers(title,desc,min,max,fnName){
 let btns='';
