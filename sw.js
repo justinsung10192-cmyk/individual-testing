@@ -1,4 +1,4 @@
-const CACHE = 'findmyself-v4';
+const CACHE = 'findmyself-v5';
 const PRECACHE = [
   '/', '/index.html', '/manifest.webmanifest',
   '/favicon.ico', '/favicon-16.png', '/favicon-32.png',
